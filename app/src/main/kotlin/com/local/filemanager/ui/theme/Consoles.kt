@@ -45,6 +45,12 @@ internal fun consoleType(style: Style) = remember(style) {
     Style.Holo -> consoleFont(0f, 385, 99f)
     Style.Win11 -> consoleFont(0f, 420, 98f)
     Style.Beos -> consoleFont(0f, 480, 95f)
+    Style.Silica -> consoleFont(0f, 340, 96f)
+    Style.Tape -> consoleFont(0f, 515, 94f)
+    Style.Garmin -> consoleFont(0f, 530, 89f)
+    Style.Inbox -> consoleFont(0f, 420, 99f)
+    Style.Gear -> consoleFont(28f, 425, 99f)
+    Style.Vim -> terminal()
     Style.Mobile65 -> consoleFont(0f, 450, 94f)
     Style.S60 -> consoleFont(0f, 540, 85f)
     Style.Newton -> consoleFont(0f, 530, 93f)
@@ -83,6 +89,7 @@ internal fun consoleType(style: Style) = remember(style) {
 
 @Composable
 internal fun consoleColors(style: Style, dark: Boolean, black: Boolean): ColorScheme {
+  if (style.custom) return profileColors(style, black)
   if (style == Style.Mobile65) return mobile65Colors(dark, black)
   if (style == Style.S60) return s60Colors(dark, black)
   if (style == Style.Beos) return beColors(dark, black)
@@ -139,6 +146,10 @@ internal fun Style.radius() = when (this) {
   Style.Holo -> 0.dp
   Style.Win11 -> 8.dp
   Style.Beos -> 0.dp
+  Style.Gear -> 24.dp
+  Style.Inbox -> 3.dp
+  Style.Tape -> 5.dp
+  Style.Garmin, Style.Silica, Style.Vim -> 0.dp
   Style.Mobile65 -> 1.dp
   Style.S60 -> 3.dp
   Style.Newton -> 4.dp
@@ -165,6 +176,7 @@ internal fun Style.trim() = when (this) {
   Style.Holo -> Color(0xff33b5e5)
   Style.Win11 -> Color(0xff1870c6)
   Style.Beos -> Color(0xff245dad)
+  Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim -> surface().accent
   Style.Mobile65 -> Mobile65Blue
   Style.S60 -> S60Blue
   Style.Newton -> NewtonPaper
@@ -229,7 +241,8 @@ private val glassy = Brush.verticalGradient(0f to Color(0xFF9395A1), .42f to Col
 internal fun Style.active() = when (this) {
   Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense,
       Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum,
-      Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next, Style.Newton, Style.Beos, Style.S60, Style.Mobile65 -> classicSelection(this)
+      Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next, Style.Newton, Style.Beos, Style.S60, Style.Mobile65,
+      Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim -> classicSelection(this)
   Style.Palm -> palmPress
   Style.Blades -> blade
   Style.Vita -> marine
@@ -338,6 +351,7 @@ internal fun BladeHeading(title: String, back: () -> Unit) {
 
 @Composable
 internal fun Modifier.consoleKey(style: Style, pressed: Boolean, active: Boolean): Modifier {
+  if (style.custom) return instrument(style, pressed, active)
   if (style == Style.Mobile65) return mobile65Key(pressed || active)
   if (style == Style.S60) return s60Key(pressed || active)
   if (style == Style.Beos) return beKey(pressed || active)
@@ -371,6 +385,7 @@ internal fun Modifier.consoleKey(style: Style, pressed: Boolean, active: Boolean
 @Composable
 internal fun Modifier.consoleBar(style: Style, title: Boolean): Modifier {
   val dark = AquaNight
+  if (style.custom) return background(if (title) style.surface().bar else style.surface().panel)
   if (style == Style.Mobile65) return mobile65Rule(title)
   if (style == Style.S60) {
     if (title || dark) return s60Rule(title)
@@ -453,8 +468,11 @@ internal fun ConsoleTool(style: Style, label: Int, down: Boolean, selected: Bool
     scaleX = if (down) .91f else 1f
     scaleY = scaleX
   }
+  if (style.custom) return Box(area.size(48.dp).instrument(style, down, selected), contentAlignment = Alignment.Center) {
+    CompositionLocalProvider(LocalContentColor provides (if (active) Color.White else LocalContentColor.current)) { content() }
+  }
   if (style.classic) {
-    val key = area.size(40.dp, 35.dp)
+    val key = if (style == Style.Beos || style == Style.Unity || style == Style.Win98) area.size(48.dp).padding(4.dp) else area.size(40.dp, 35.dp)
     if (style == Style.Beos) return Box(key, contentAlignment = Alignment.Center) { BeTool(label, active, content) }
     if (style == Style.S60 || style == Style.Newton) {
       Box(key, contentAlignment = Alignment.Center) {

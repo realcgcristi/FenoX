@@ -49,10 +49,12 @@ internal enum class Command(val key: Int, val title: Int, val label: String, val
 }
 
 @Composable
-internal fun Shortcuts(available: (Command) -> Boolean = { it == Command.Actions }, handle: (Command) -> Boolean) {
+internal fun Shortcuts(available: (Command) -> Boolean = { it == Command.Actions },
+  modal: ((KeyEvent) -> Boolean)? = null, handle: (Command) -> Boolean) {
   val window = LocalActivity.current?.window ?: return
   val keys = remember(window) { Bindings(window.context) }
   val latest by rememberUpdatedState(handle)
+  val mode by rememberUpdatedState(modal)
   val enabled by rememberUpdatedState(available)
   LifecycleResumeEffect(window) {
     val previous = window.callback
@@ -66,6 +68,8 @@ internal fun Shortcuts(available: (Command) -> Boolean = { it == Command.Actions
       }
 
       override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.action == ACTION_DOWN && !event.isCtrlPressed && !event.isAltPressed && !event.isMetaPressed &&
+          mode?.invoke(event) == true) return true
         if (event.keyCode == KEYCODE_SPACE && event.hasNoModifiers()) {
           if (forwarded == event.downTime) return previous.dispatchKeyEvent(event)
           if (event.action == ACTION_DOWN && event.repeatCount == 0 && previous.dispatchKeyEvent(event)) {

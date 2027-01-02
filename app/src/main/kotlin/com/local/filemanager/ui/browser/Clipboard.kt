@@ -111,6 +111,8 @@ internal fun Clipboard(
   val aero = LocalAero.current
   val xmb = LocalXmb.current
   val aqua = LocalAqua.current
+  val route = LocalConsole.current == Style.Garmin
+  val review: () -> Unit = if (route) ({ expanded = true }) else paste
   val flat = metro || aero || xmb || aqua
   val compact = LocalConfiguration.current.screenWidthDp < 400 || LocalDensity.current.fontScale > 1.3f
   val shape = RoundedCornerShape(if (flat) 0.dp else 32.dp)
@@ -147,11 +149,11 @@ internal fun Clipboard(
           Icon(Icons.Rounded.Queue, stringResource(R.string.file_activity))
         }
         if (folder != null && compact) {
-          IconButton(onClick = paste, enabled = writable && blocked == null) {
+          IconButton(onClick = review, enabled = writable && blocked == null) {
             Icon(if (cut) Icons.Rounded.DriveFileMove else Icons.Rounded.ContentPaste, action)
           }
         } else if (folder != null && aqua) {
-          ActionButton(paste, Modifier.widthIn(max = 132.dp), writable && blocked == null) {
+          ActionButton(review, Modifier.widthIn(max = 132.dp), writable && blocked == null) {
             Text(action, maxLines = 2, overflow = TextOverflow.Ellipsis)
           }
         } else if (folder != null && xmb) {
@@ -172,7 +174,7 @@ internal fun Clipboard(
           com.local.filemanager.ui.theme.MetroButton(if (cut) R.string.move_here else R.string.copy_here, paste, writable && blocked == null) {
             Icon(if (cut) Icons.Rounded.DriveFileMove else Icons.Rounded.ContentPaste, null)
           }
-        } else if (folder != null) FilledIconButton(onClick = paste, enabled = writable && blocked == null) {
+        } else if (folder != null) FilledIconButton(onClick = review, enabled = writable && blocked == null) {
           Icon(if (cut) Icons.Rounded.DriveFileMove else Icons.Rounded.ContentPaste, action)
         }
         IconButton(onClick = clear, enabled = !busy) {
@@ -184,11 +186,22 @@ internal fun Clipboard(
   if (picking) TransferTo(folder ?: root.path, clipboard, { picking = false })
   if (expanded) BrowserSheet("$title · $count$size", { expanded = false }) {
     val show = LocalPanel.current
+    if (route && folder != null) {
+      val origin = if (clipboard.paths.any { File(it).parent != first.parent }) stringResource(R.string.multiple_folders)
+        else first.parent.orEmpty()
+      listOf(stringResource(R.string.source_folder, origin), stringResource(R.string.automation_target) + "  " + folder)
+        .forEachIndexed { index, text ->
+          Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            RouteStop(index > 0, index == 0)
+            Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+          }
+        }
+    }
     Option(R.string.clips_title, Icons.Rounded.History) {
       expanded = false
       show { close -> ClipHistory(close) }
     }
-    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 340.dp)) {
+    LazyColumn(Modifier.fillMaxWidth().heightIn(max = if (route) 160.dp else 340.dp)) {
       items(clipboard.paths, key = { it }) { path ->
         val file = File(path)
         Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically,

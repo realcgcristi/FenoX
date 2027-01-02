@@ -72,6 +72,7 @@ import com.local.filemanager.ui.theme.LocalXmb
 import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.aeroItem
 import com.local.filemanager.ui.theme.LocalFold
+import com.local.filemanager.ui.theme.surface
 import java.io.File
 
 @Composable
@@ -99,7 +100,8 @@ internal fun Locations(
         val colors = MaterialTheme.colorScheme
         val aqua = LocalAqua.current
         val console = LocalConsole.current
-        val railColor = when (console) {
+        val panel = console?.takeIf { it.custom }?.surface()
+        val railColor = panel?.panel ?: when (console) {
           Style.Newton -> colors.surface
           Style.S60, Style.Mobile65 -> colors.surfaceContainer
           Style.Beos -> Be.grey
@@ -118,12 +120,13 @@ internal fun Locations(
             val aero = LocalAero.current
             val xmb = LocalXmb.current
             Surface(
-              modifier = Modifier.landing(path).then(if (aqua) Modifier.finderSurface(false, false, selected)
+              modifier = Modifier.landing(path).then(if (panel != null) Modifier else if (aqua) Modifier.finderSurface(false, false, selected)
                 else if (aero) Modifier.aeroItem(selected) else Modifier.crystal(RoundedCornerShape(18.dp), selected)),
               selected = selected,
               onClick = { if (path != current) navigate(path) },
               shape = if (aqua) RectangleShape else if (metro || aero) MaterialTheme.shapes.large else RoundedCornerShape(18.dp),
               color = when {
+                panel != null && selected -> panel.focus
                 !selected || LocalGlass.current || aero || xmb || aqua -> Color.Transparent
                 metro -> colors.primaryContainer
                 else -> colors.primary
@@ -161,7 +164,12 @@ internal fun Locations(
             }
           }
           val title = stringResource(R.string.app_name)
-          when (console) {
+          if (panel != null) {
+            Text(if (console == Style.Vim) "~/" + title else title,
+              Modifier.fillMaxWidth().background(panel.bar).padding(14.dp),
+              color = if (console == Style.Silica || console == Style.Vim) panel.accent else panel.heading,
+              style = MaterialTheme.typography.titleLarge)
+          } else when (console) {
             Style.Beos -> Row(Modifier.fillMaxWidth().background(Be.sky)) { BeTab(null) { Text(title) } }
             Style.Mobile65 -> Text(title, Modifier.fillMaxWidth().mobile65Rule(true).padding(12.dp),
               style = MaterialTheme.typography.titleMedium, color = Color.White)

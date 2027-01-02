@@ -247,6 +247,8 @@ internal fun AquaWindow(
   properties: DialogProperties = DialogProperties(usePlatformDefaultWidth = false),
   content: @Composable ColumnScope.() -> Unit,
 ) {
+  val studio = LocalConsole.current
+  if (studio != null && studio.custom) return StudioWindow(studio, dismiss, title, actions, modifier, properties, content)
   if (LocalConsole.current == Style.Beos) return BeWindow(dismiss, title, actions, modifier, properties, content)
   if (LocalConsole.current == Style.Mobile65) return Mobile65Window(dismiss, title, actions, modifier, properties, content)
   if (LocalConsole.current == Style.S60) return S60Window(dismiss, title, actions, modifier, properties, content)
@@ -289,7 +291,7 @@ internal fun AquaSheet(title: String, dismiss: () -> Unit, content: @Composable 
     AquaButton(dismiss, Modifier, true) { Text(stringResource(R.string.properties_close)) }
   }) {
     Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)
-      .verticalScroll(rememberScrollState()).padding(horizontal = if (LocalConsole.current == Style.Ipod || LocalConsole.current == Style.Win11 || LocalConsole.current == Style.Next || LocalConsole.current == Style.Newton) 10.dp else 0.dp, vertical = 4.dp), content = content)
+      .verticalScroll(rememberScrollState()).padding(horizontal = if (LocalConsole.current?.custom == true || LocalConsole.current == Style.Ipod || LocalConsole.current == Style.Win11 || LocalConsole.current == Style.Next || LocalConsole.current == Style.Newton) 10.dp else 0.dp, vertical = 4.dp), content = content)
   }
 }
 

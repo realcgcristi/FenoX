@@ -1,6 +1,12 @@
 package com.local.filemanager
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.setValue
@@ -121,14 +127,20 @@ abstract class FenoXActivity : ComponentActivity() {
         if (appLanguage != attachedLanguage) recreate()
       }
 
+      val systemDark = isSystemInDarkTheme()
+      val navigation = WindowInsets.navigationBars
+      val density = LocalDensity.current
+      val buttons = navigation.getBottom(density).takeIf { it > with(density) { 32.dp.toPx() } } ?: 0
       SideEffect {
         val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { darkTheme || style == Style.Xmb || style == Style.Vita || style.dim }
         val status = when {
+          style.custom -> SystemBarStyle.dark(Color.TRANSPARENT)
           style == Style.Beos || style == Style.Newton || style == Style.Win98 || style == Style.Switch || style == Style.Win11 || style == Style.Platinum -> bars
           style == Style.Palm || style.classic -> SystemBarStyle.dark(Color.TRANSPARENT)
           else -> bars
         }
-        val dark = darkTheme || style == Style.Xmb || style == Style.Vita || style.dim || style == Style.S60 || style == Style.Mobile65
+        val dark = if (buttons > 0) systemDark else darkTheme || style == Style.Xmb || style == Style.Vita || style.dim || style == Style.S60 || style == Style.Mobile65 ||
+          style == Style.Luna || style == Style.Ios6 || style == Style.Unity || style == Style.Blades
         val nav = if (dark) SystemBarStyle.dark(Color.TRANSPARENT)
           else SystemBarStyle.light(Color.TRANSPARENT, 0x80141414.toInt())
         enableEdgeToEdge(statusBarStyle = status, navigationBarStyle = nav)
@@ -158,7 +170,13 @@ abstract class FenoXActivity : ComponentActivity() {
             com.local.filemanager.ui.settings.LocalTrialActive provides (trial != null)) {
             InterfaceSounds(style, trial?.sound ?: enabled) {
               IpodFrame(style == Style.Ipod) {
-                Column(Modifier.fillMaxSize()) {
+                Column(Modifier.fillMaxSize().drawWithContent {
+                  drawContent()
+                  if (buttons > 0 && style != Style.Ipod) {
+                    val tint = if (systemDark) androidx.compose.ui.graphics.Color.Black else androidx.compose.ui.graphics.Color(0xffe6e9ed)
+                    drawRect(tint, Offset(0f, size.height - buttons), Size(size.width, buttons.toFloat()))
+                  }
+                }) {
                   Box(Modifier.weight(1f)) {
                     BackSurface(trial?.motion ?: (motion != TransitionMode.Instant)) {
                       com.local.filemanager.ui.theme.Arrival { FoldLayout { Content(settings) } }

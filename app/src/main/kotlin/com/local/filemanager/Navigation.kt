@@ -48,6 +48,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.material3.Text
 import androidx.compose.ui.res.stringResource
 import com.local.filemanager.ui.browser.LocalCommands
+import com.local.filemanager.ui.browser.LocalReconnect
+import com.local.filemanager.ui.browser.workflows
 import com.local.filemanager.ui.browser.LocalPalette
 import com.local.filemanager.ui.browser.Commands
 import com.local.filemanager.ui.browser.Command
@@ -144,9 +146,15 @@ import com.local.filemanager.ui.editor.Editor
 @Composable
 fun MainNavigation(settingsStore: SettingsStore) {
   var panel by remember { mutableStateOf<Panel?>(null) }
-  CompositionLocalProvider(LocalPanel provides { panel = it }) {
-    com.local.filemanager.ui.browser.DragDestinations { Destinations(settingsStore) }
-    panel?.invoke { panel = null }
+  val transcripts = viewModel { com.local.filemanager.ui.viewer.Transcripts() }
+  com.local.filemanager.ui.home.ServerEditors {
+    CompositionLocalProvider(
+      LocalPanel provides { panel = it },
+      com.local.filemanager.ui.viewer.LocalTranscripts provides transcripts,
+    ) {
+      com.local.filemanager.ui.browser.DragDestinations { Destinations(settingsStore) }
+      panel?.invoke { panel = null }
+    }
   }
 }
 
@@ -177,7 +185,7 @@ private fun Destinations(settingsStore: SettingsStore) {
   val currentKey = backStack.lastOrNull()
   val root = Environment.getExternalStorageDirectory().absolutePath
   val independent = activity is FolderWindow
-  val trail = remember { Trail() }
+  val trail = remember(settingsStore) { Trail(settingsStore::omitted) }
   val tabs = remember(backStack, settingsStore) {
     Tabs(settingsStore, independent, { stack, panes ->
       trail.forward.clear()
@@ -222,9 +230,16 @@ private fun Destinations(settingsStore: SettingsStore) {
     }
   }
   val hidden by settingsStore.hidden.collectAsStateWithLifecycle()
-  LaunchedEffect(hidden) {
+  val omitted by settingsStore.omissions.collectAsStateWithLifecycle()
+  LaunchedEffect(hidden, omitted, currentKey) {
     trail.hidden(hidden)
-    if (!hidden) tabs.hide()
+    if (!hidden || omitted.isNotEmpty()) {
+      tabs.hide()
+      for (i in backStack.lastIndex downTo 1) {
+        val path = (backStack[i] as? Browser)?.path ?: continue
+        if (settingsStore.omitted(path) || !hidden && "/." in path) backStack.removeAt(i)
+      }
+    }
   }
   androidx.compose.runtime.DisposableEffect(tabs) {
     onDispose {
@@ -239,6 +254,7 @@ private fun Destinations(settingsStore: SettingsStore) {
       com.local.filemanager.data.ThumbnailLoader.clear()
     }
     if (currentKey is Browser) {
+      if (settingsStore.omitted(currentKey.path ?: root)) return@LaunchedEffect
       if (settingsStore.recording) trail.visit(currentKey.path ?: root)
       tabs.visit(backStack.takeLastWhile { it is Browser }.filterIsInstance<Browser>())
     }
@@ -268,6 +284,7 @@ private fun Destinations(settingsStore: SettingsStore) {
   val channel = androidx.compose.runtime.saveable.rememberSaveable(console) { mutableStateOf<String?>(null) }
   com.local.filemanager.ui.theme.Immersive(when (console) {
     Style.Beos, Style.S60, Style.Mobile65 -> currentKey !is VideoPlayer && currentKey !is PreviewFile && currentKey != ThemePhotos
+    Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim -> false
     null, Style.Ipod, Style.Newton, Style.Ios6, Style.Sense, Style.Holo, Style.TouchWiz -> false
     else -> currentKey == Home
   })
@@ -392,6 +409,7 @@ private fun Destinations(settingsStore: SettingsStore) {
     }
     true
   }
+  val reconnect: () -> Unit = { if (backStack.lastOrNull() != Server) backStack.add(Server) }
   val global: Commands.() -> Unit = {
     add(R.string.home) { goHome() }
     add(R.string.internal_storage) { browse(root) }
@@ -401,6 +419,7 @@ private fun Destinations(settingsStore: SettingsStore) {
     add(R.string.reach_mode) { lowered = !lowered }
     add(R.string.shortcuts) { panel { close -> com.local.filemanager.ui.browser.KeyboardHelp(close) } }
     add(R.string.tags) { panel { close -> Collections(settingsStore, ::browse, ::open, close) } }
+    workflows(settingsStore.recording, panel, ::reveal, reconnect)
     add(R.string.mount_list) { panel { close -> com.local.filemanager.ui.browser.Mounted(null, { backStack.add(Archive(it)) }, close) } }
     if (settingsStore.recording) add(R.string.clips_title) { panel { close -> com.local.filemanager.ui.browser.ClipHistory(close) } }
     add(R.string.go_path) { panel { close -> com.local.filemanager.ui.browser.Address(root, ::browse, close) } }
@@ -426,6 +445,7 @@ private fun Destinations(settingsStore: SettingsStore) {
     add(R.string.trash) { backStack.add(Bin) }
     for (page in StoragePage.entries) add(page.title) { backStack.add(Analysis(page.name)) }
   }
+  CompositionLocalProvider(LocalReconnect provides reconnect) {
   BoxWithConstraints(area.fillMaxSize().palette(!palette && !fullscreen) { palette = true }) {
   val gap = if (lowered && !fullscreen && maxHeight > 550.dp) minOf(maxHeight * .3f, 245.dp) else 0.dp
   if (gap > 0.dp) {
@@ -461,6 +481,7 @@ private fun Destinations(settingsStore: SettingsStore) {
         LocalOpened provides recent, LocalTabs provides tabs, LocalHex provides { backStack.add(HexFile(it)) },
         LocalTags provides { panel { close -> Collections(settingsStore, ::browse, ::open, close) } },
       ) {
+      com.local.filemanager.ui.viewer.TranscriptsPanel(::reveal)
       if (palette) Commands(tabs, settingsStore, ::browse, { palette = false }) {}
       NavDisplay(
         backStack = backStack,
@@ -667,6 +688,7 @@ private fun Destinations(settingsStore: SettingsStore) {
         onNext = { AudioPlayback.skipNext() },
       )
     }
+  }
   }
   }
 }

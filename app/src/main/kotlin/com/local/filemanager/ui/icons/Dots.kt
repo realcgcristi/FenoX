@@ -85,6 +85,11 @@ internal fun Icon(
   tint: Color = LocalContentColor.current,
 ) {
   val style = LocalConsole.current
+  if (style?.custom == true) {
+    val glyph = if (style == Style.Silica || style == Style.Vim) outline(imageVector) else imageVector
+    androidx.compose.material3.Icon(glyph, contentDescription, modifier, tint)
+    return
+  }
   if (style == Style.S60 || style == Style.Mobile65 || style == Style.Beos) {
     val art = when (imageVector.name.substringAfterLast('.')) {
       "AddToDrive", "Storage", "Usb", "SdCard", "Save" -> "drive"

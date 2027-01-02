@@ -6,6 +6,9 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculateCentroid
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Autorenew
+import androidx.compose.material.icons.rounded.Fingerprint
+import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.rememberUpdatedState
@@ -406,7 +409,7 @@ internal fun BrowserScreen(
   val sharePanel = LocalPanel.current
   fun shareSelected() {
     val selected = state.selectedEntries
-    if (selected.any { it.isDirectory }) {
+    if (selected.size > 1 || selected.any { it.isDirectory }) {
       sharePanel { close -> ZipShare(selected, close) { viewModel.clearSelection() } }
       return
     }
@@ -681,6 +684,7 @@ internal fun ActivityMenu(dismiss: () -> Unit, more: @Composable () -> Unit = {}
   val paused by settings.paused.collectAsStateWithLifecycle()
   val panel = LocalPanel.current
   val recent = LocalOpened.current
+  val reconnect = LocalReconnect.current
   BrowserSheet(stringResource(R.string.file_activity), dismiss) {
     more()
     if (clipboard.isActive) Clipboard(clipboard, embedded = true)
@@ -709,7 +713,9 @@ internal fun ActivityMenu(dismiss: () -> Unit, more: @Composable () -> Unit = {}
         }
       }
     }
+    Option(R.string.workflow_picker, Icons.Rounded.PhoneAndroid) { dismiss(); panel { close -> Publications(close) } }
     if (!paused && settings.recording) {
+      Option(R.string.workflow_attention, Icons.Rounded.Queue) { dismiss(); panel { close -> Attention(close, reconnect) } }
       Option(R.string.clips_title, Icons.Rounded.History) { dismiss(); panel { close -> ClipHistory(close) } }
       Option(R.string.transfer_history, Icons.Rounded.Queue) { dismiss(); panel { close -> CopyHistory(hidden, close) } }
       Option(R.string.undo_history, Icons.AutoMirrored.Rounded.Undo) { dismiss(); panel { close -> UndoHistory(hidden, close) } }
@@ -961,6 +967,7 @@ internal fun BrowserContent(
   val xmb = LocalXmb.current
   val aqua = LocalAqua.current
   val newton = LocalConsole.current == Style.Newton
+  val studio = LocalConsole.current?.takeIf { it.custom }
   val mobile65 = LocalConsole.current == Style.Mobile65
   val s60 = LocalConsole.current == Style.S60
   var covers by rememberSaveable(state.path) { mutableStateOf(false) }
@@ -1163,6 +1170,17 @@ internal fun BrowserContent(
     if (com.local.filemanager.ui.viewer.repository(File(folder))) {
       add(R.string.git_open) { panel { close -> com.local.filemanager.ui.viewer.Repository(File(folder), close) } }
     }
+    if (single?.isDirectory == true || !selectionMode) {
+      place(local.getString(R.string.folder_style), folder, Icons.Rounded.Palette) {
+        panel { close -> com.local.filemanager.ui.icons.FolderStyle(folder, close) }
+      }
+      place(local.getString(R.string.checksums), folder, Icons.Rounded.Fingerprint) {
+        panel { close -> com.local.filemanager.ui.viewer.Checksums(folder, close) }
+      }
+      if (!secret && writable) place(local.getString(R.string.automation), folder, Icons.Rounded.Autorenew) {
+        panel { close -> Automations(folder, close) }
+      }
+    }
     if (writable && (single?.isDirectory == true || !selectionMode)) {
       add(R.string.project_title) { panel { close -> ProjectReview(folder, false, close) } }
       add(R.string.project_links) { panel { close -> ProjectReview(folder, true, close) } }
@@ -1189,6 +1207,7 @@ internal fun BrowserContent(
         add(R.string.hex_viewer) { binary(single.path) }
         add(R.string.image_as) { picture(single.path) }
         add(R.string.archive_browse) { onArchive(single.path) }
+        if (writable && single.name.endsWith(".zip", true)) add(R.string.extract, onExtract)
         if (single.name.endsWith(".pdf", true)) {
           fun process(searchable: Boolean) {
             panel { close ->
@@ -1256,7 +1275,36 @@ internal fun BrowserContent(
       else -> true
     }
   }
-  Shortcuts(::enabled) { command ->
+  fun vim(event: android.view.KeyEvent): Boolean {
+    if (searchActive || commands || state.busy || state.loading) return false
+    val current = focusIndex.takeIf { it in state.entries.indices }
+      ?: (list.firstVisibleItemIndex - if (hint) 1 else 0).coerceAtLeast(0)
+    val file = state.entries.getOrNull(current)
+    when (event.unicodeChar.toChar()) {
+      ':' -> commands = true
+      '/' -> searchActive = true
+      'h' -> if (!state.isRoot) File(state.path).parent?.let(onOpenPath) else onNavigateHome()
+      'l', '\n' -> if (file != null && !selectionMode) {
+        if (file.isDirectory) onOpenPath(file.path) else onOpenFile(file)
+      } else return false
+      'v' -> if (file != null && writable) onToggleEntry(file.path) else return false
+      'p' -> if (writable && clipboard.isActive && clipboard.blocked(state.path) == null) onPasteHere() else return false
+      'j', 'k', 'g', 'G' -> {
+        if (file == null) return false
+        focusIndex = when (event.unicodeChar.toChar()) {
+          'j' -> minOf(current + 1, state.entries.lastIndex)
+          'k' -> maxOf(0, current - 1)
+          'G' -> state.entries.lastIndex
+          else -> 0
+        }
+        val slot = focusIndex + if (hint) 1 else 0
+        if (list.layoutInfo.visibleItemsInfo.none { it.index == slot }) list.requestScrollToItem(slot)
+      }
+      else -> return false
+    }
+    return true
+  }
+  Shortcuts({ enabled(it) }, if (studio == Style.Vim) ({ event -> vim(event) }) else null) { command ->
     if (!enabled(command)) return@Shortcuts false
     when (command) {
       Command.ExtendUp -> shift(-1)
@@ -1304,7 +1352,8 @@ internal fun BrowserContent(
   }
 
   val path = @Composable {
-    if (mobile65) Mobile65Path(state, onNavigateHome, onOpenPath)
+    if (studio != null) StudioPath(studio, state, onNavigateHome, onOpenPath, { searchActive = true }, grid, onToggleGrid)
+    else if (mobile65) Mobile65Path(state, onNavigateHome, onOpenPath)
     else if (s60) S60Path(state, onNavigateHome, onOpenPath)
     else if (newton) NewtonPath(state, onNavigateHome, onOpenPath)
     else if (aqua) FinderToolbar(
@@ -1318,7 +1367,10 @@ internal fun BrowserContent(
       state, previous ?: onBack, next, { history = true }, onNavigateHome,
       { cancelSelection(); onOpenPath(it) }, { cancelSelection(); searchActive = true },
     )
-    if (tabs != null && tabs.entries.size > 1 && !searchActive && !short) TabStrip(tabs)
+    if (tabs != null && !searchActive && !short) {
+      if (studio == Style.Tape) TapeTabs(tabs, state.path, store.recording && !secret)
+      else if (tabs.entries.size > 1) TabStrip(tabs)
+    }
     if (xmb) XmbPath(state, onNavigateHome, onOpenPath, grid, onToggleGrid)
     else if (metro) MetroPath(state, onNavigateHome, onOpenPath, grid, onToggleGrid)
     else if (!aero && !aqua) BreadcrumbBar(
@@ -1390,7 +1442,8 @@ internal fun BrowserContent(
             }
             else -> {
               val title = if (state.isRoot) stringResource(R.string.internal_storage) else state.folderName
-              if (dots) DotTitle(title) else Text(
+              if (studio == Style.Garmin) RouteTitle(title, state, onNavigateHome, onOpenPath, isCurrentBookmarked, onToggleBookmark)
+              else if (dots) DotTitle(title) else Text(
                 text = title,
                 style = if (glass) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
                 maxLines = 1,
@@ -1770,22 +1823,9 @@ internal fun BrowserContent(
           )
         } else if (clipboard.isActive) {
           Clipboard(clipboard, state.path, backdrop, writable, onClearClipboard, onPasteHere)
-        } else if (mobile65 && !searchActive && state.hasAccess) {
-          Mobile65Tools(state, list, writable, onOpenPath, onNavigateHome, onOpenSettings, { searchActive = true },
-            { commands = true }, { undoHistory = true }, onToggleGrid, onCreate, { choosing = true },
-            ::fileTools, onDual, { sortExpanded = true }, { moreExpanded = true }, previous ?: onBack)
-        } else if (s60 && !searchActive && state.hasAccess) {
-          S60Tools(state, list, writable, onOpenPath, onNavigateHome, onOpenSettings, { searchActive = true },
-            { commands = true }, { undoHistory = true }, onToggleGrid, onCreate, { choosing = true },
-            ::fileTools, onDual, { sortExpanded = true }, { moreExpanded = true }, previous ?: onBack)
-        } else if (newton && !searchActive && state.hasAccess) {
-          NewtonTools(state, list, writable, onOpenPath, onNavigateHome, onOpenSettings, { searchActive = true },
-            { commands = true }, { undoHistory = true }, onToggleGrid, onCreate, { choosing = true },
-            ::fileTools, onDual, { sortExpanded = true }, { moreExpanded = true })
         } else if (!searchActive && state.hasAccess) {
           val recent = LocalOpened.current
-          Toolbar(store, backdrop, writable, selectable = writable && state.entries.isNotEmpty(),
-            menuOpen = moreExpanded, more = { moreExpanded = true }) { tool ->
+          fun perform(tool: Tool) {
             when (tool) {
               Tool.Tabs -> tabs?.visible = true
               Tool.Folder -> onCreate(true)
@@ -1801,6 +1841,34 @@ internal fun BrowserContent(
               Tool.Settings -> onOpenSettings()
             }
           }
+          val preferred = if (mobile65 || s60 || newton) {
+            val names by store.toolbar.collectAsStateWithLifecycle()
+            if (names == null) emptyList() else tools(store).mapNotNull { tool ->
+              val enabled = when (tool) {
+                Tool.Folder, Tool.File, Tool.Panes -> writable
+                Tool.Select -> writable && state.entries.isNotEmpty()
+                Tool.Tabs -> tabs != null
+                Tool.Recent -> store.recording
+                else -> true
+              }
+              if (enabled) com.local.filemanager.ui.home.DeskItem(stringResource(tool.title), tool.name.lowercase()) { perform(tool) }
+              else null
+            }
+          } else emptyList()
+          if (mobile65) {
+            Mobile65Tools(state, list, writable, onOpenPath, onNavigateHome, onOpenSettings, { searchActive = true },
+              { commands = true }, { undoHistory = true }, onToggleGrid, onCreate, { choosing = true },
+              ::fileTools, onDual, { sortExpanded = true }, { moreExpanded = true }, previous ?: onBack, preferred)
+          } else if (s60) {
+            S60Tools(state, list, writable, onOpenPath, onNavigateHome, onOpenSettings, { searchActive = true },
+              { commands = true }, { undoHistory = true }, onToggleGrid, onCreate, { choosing = true },
+              ::fileTools, onDual, { sortExpanded = true }, { moreExpanded = true }, previous ?: onBack, preferred)
+          } else if (newton) {
+            NewtonTools(state, list, writable, onOpenPath, onNavigateHome, onOpenSettings, { searchActive = true },
+              { commands = true }, { undoHistory = true }, onToggleGrid, onCreate, { choosing = true },
+              ::fileTools, onDual, { sortExpanded = true }, { moreExpanded = true }, preferred)
+          } else Toolbar(store, backdrop, writable, selectable = writable && state.entries.isNotEmpty(),
+            menuOpen = moreExpanded, more = { moreExpanded = true }, perform = ::perform)
         }
       }
       if (aero && (selectionMode || (!searchActive && !clipboard.isActive))) {
@@ -1910,6 +1978,7 @@ internal fun BrowserContent(
       }
       StepColumns(state, hidden, onNavigateHome, onOpenPath) {
       val navigate = !searchActive && !selectionMode && !state.busy
+      StudioPull(studio, { !list.canScrollBackward }, navigate, writable, onRefresh, { onCreate(true) }, { searchActive = true }) {
       val folders = Modifier.fillMaxSize().swipe(previous.takeIf { navigate }, next.takeIf { navigate }).aeroView(grid)
       when {
         !state.hasAccess -> Column(
@@ -2007,6 +2076,7 @@ internal fun BrowserContent(
                 androidx.compose.runtime.derivedStateOf { list.firstVisibleItemIndex == index + if (hint) 1 else 0 }
               }.value
               FileRow(
+                number = index + 1,
                 desktop = if (!writable || ancestor != null) Modifier else Modifier
                   .then(if (entry.isDirectory) Modifier.landing(entry.path) { onOpenPath(entry.path) } else Modifier)
                   .mouse(
@@ -2023,7 +2093,7 @@ internal fun BrowserContent(
                     commands = true
                   },
                 ),
-                focused = focused || pager?.currentPage == index || ipod == index,
+                focused = focused || pager?.currentPage == index || ipod == index || studio == Style.Vim && focusIndex == index,
                 striped = index % 2 == 1,
                 section = section,
                 first = index == 0 || section != null,
@@ -2075,6 +2145,7 @@ internal fun BrowserContent(
             }),
           )
         }
+      }
       }
       }
     }
@@ -2411,6 +2482,7 @@ private fun SelectionActionBar(
   val inset = if (metro || xmb || LocalAero.current || LocalAqua.current) Modifier else Modifier.dock().navigationBarsPadding().padding(12.dp)
   Box(Modifier.fillMaxWidth().then(inset), contentAlignment = Alignment.Center) {
     SelectionDock(backdrop, expanded, more = { if (enabled) expanded = true }) {
+      if (LocalConsole.current == Style.Gear) GearActions(selectedEntries, enabled, onCopy, onRename, onQuickShare, onProperties) { expanded = true }
       for (tool in chosen) {
         val click: (() -> Unit)? = when (tool) {
           Pick.Copy -> onCopy
@@ -3065,6 +3137,7 @@ private fun Arrivals(state: BrowserUiState, inset: Int, enabled: Boolean, inbox:
 
 @Composable
 private fun FileRow(
+  number: Int,
   desktop: Modifier,
   focused: Boolean,
   striped: Boolean,
@@ -3315,6 +3388,15 @@ private fun FileRow(
           horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
           visual()
           caption(Modifier.weight(1f))
+          if (selectionMode) check()
+        }
+        return@Column
+      }
+      if (console != null && console.custom) {
+        StudioRow(console, entry, target, compact, blue, selected, number) {
+          visual()
+          caption(Modifier.weight(1f))
+          if (wide) FileColumns(bytes, date, Modifier, LocalContentColor.current)
           if (selectionMode) check()
         }
         return@Column

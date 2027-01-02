@@ -37,7 +37,7 @@ import com.local.filemanager.ui.icons.IosIcon
 import com.local.filemanager.ui.theme.*
 
 private val Style?.desktop31 get() = this == Style.Win98 || this == Style.Unity
-internal val Style?.windowed get() = desktop31 || this == Style.Beos || this == Style.S60 || this == Style.Mobile65 || this == Style.Next || this == Style.Luna || this == Style.Ios6 || this == Style.Win11 || this == Style.Platinum
+internal val Style?.windowed get() = this?.custom == true || desktop31 || this == Style.Beos || this == Style.S60 || this == Style.Mobile65 || this == Style.Next || this == Style.Luna || this == Style.Ios6 || this == Style.Win11 || this == Style.Platinum
 
 @Composable
 private fun WindowTitle(folder: String, folded: Boolean, toggle: () -> Unit) {
@@ -97,6 +97,7 @@ internal fun WindowBar(
   title: @Composable () -> Unit, navigationIcon: @Composable () -> Unit, actions: @Composable RowScope.() -> Unit,
 ) {
   val style = LocalConsole.current
+  if (style != null && style.custom) return StudioBar(style, selecting, searching, path, title, navigationIcon, actions)
   if (style == Style.Mobile65) return Mobile65Bar(selecting, searching, path, folder, finder, title, navigationIcon, actions)
   if (style == Style.S60) return S60Bar(selecting, searching, path, folder, finder, title, navigationIcon, actions)
   if (style == Style.Next) return StepBar(selecting, searching, path, folder, finder, title, navigationIcon, actions)
@@ -137,6 +138,7 @@ internal fun WindowBar(
 @Composable
 internal fun WindowDock(content: @Composable RowScope.() -> Unit) {
   val style = LocalConsole.current
+  if (style != null && style.custom) return StudioDock(style, content)
   if (style == Style.Beos) return BeDock(content)
   if (style.desktop31) return DeskDock31(content)
   val fill = when (style) {

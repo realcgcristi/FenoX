@@ -141,6 +141,7 @@ internal fun Inspect(path: String, dismiss: () -> Unit) {
 
 @Composable
 internal fun Option(@StringRes label: Int, icon: ImageVector, action: () -> Unit) {
+  if (label == R.string.properties_close && sheetClose) return
   SheetAction({ Text(stringResource(label)) }, { Icon(icon, null) }, action)
 }
 
