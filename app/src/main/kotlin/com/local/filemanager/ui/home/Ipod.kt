@@ -248,7 +248,8 @@ internal fun IpodFrame(enabled: Boolean, dialog: Boolean = false, content: @Comp
       ime -> 0.dp
       else -> minOf(maxWidth - padding * 2, maxHeight * .47f, 400.dp)
     }.coerceAtLeast(0.dp)
-    val wheel = if (space >= 168.dp) space else 0.dp
+    var folded by rememberSaveable { mutableStateOf(false) }
+    val wheel = if (folded && space >= 168.dp) 52.dp else if (space >= 168.dp) space else 0.dp
     val end = if (landscape) wheel else 0.dp
     val bottom = if (landscape) 0.dp else wheel
     val target = remember { FocusRequester() }
@@ -311,10 +312,30 @@ internal fun IpodFrame(enabled: Boolean, dialog: Boolean = false, content: @Comp
     }
     val size = maxOf(168.dp, wheel * .92f)
     val alignment = if (landscape) Alignment.CenterEnd else Alignment.BottomCenter
+    if (folded) {
+      val playing by remember { AudioPlayback.state.map { it.isPlaying }.distinctUntilChanged() }.collectAsStateWithLifecycle(false)
+      val keys: @Composable () -> Unit = {
+        val ink = if (dark) Color.White else Color.Black
+        IconButton({ skip(false) }) { Icon(Icons.Filled.SkipPrevious, stringResource(R.string.player_previous), tint = ink) }
+        IconButton(::select) { Icon(Icons.Filled.CheckCircle, stringResource(R.string.quick_open), tint = ink) }
+        IconButton({ current()?.play?.invoke() ?: AudioPlayback.togglePlayPause() }) {
+          Icon(if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+            stringResource(if (playing) R.string.player_pause else R.string.player_play), tint = ink)
+        }
+        IconButton({ skip(true) }) { Icon(Icons.Filled.SkipNext, stringResource(R.string.player_next), tint = ink) }
+        IconButton({ folded = false }) { Icon(Icons.Filled.ExpandLess, stringResource(R.string.preview_expand), tint = ink) }
+      }
+      if (landscape) Column(Modifier.align(alignment).padding(padding).verticalScroll(rememberScrollState())) { keys() }
+      else Row(Modifier.align(alignment).padding(padding).horizontalScroll(rememberScrollState())) { keys() }
+      return@BoxWithConstraints
+    }
     Box(Modifier.align(alignment).padding(padding).size(wheel), contentAlignment = Alignment.Center) {
       Wheel(Modifier.size(size), dark, size < 220.dp, ::select,
         { current()?.menu?.invoke() ?: back?.onBackPressed() }, ::turn,
         { current()?.play?.invoke() ?: AudioPlayback.togglePlayPause() }, { skip(false) }, { skip(true) })
+      IconButton({ folded = true }, Modifier.align(Alignment.BottomEnd)) {
+        Icon(Icons.Filled.ExpandMore, stringResource(R.string.preview_collapse), tint = if (dark) Color.White else Color.Black)
+      }
     }
   }
 }
