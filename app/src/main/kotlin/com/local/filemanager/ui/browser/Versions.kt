@@ -42,7 +42,8 @@ internal fun Versions(initial: String?, reveal: ((String) -> Unit)?, close: () -
   var picker by remember { mutableStateOf(false) }
   var version by remember { mutableLongStateOf(0L) }
   var history by remember { mutableStateOf(emptyList<FolderVersion>()) }
-  var daily by remember { mutableStateOf(false) }
+  var daily by remember(folder) { mutableStateOf(false) }
+  var paused by remember(folder) { mutableStateOf(false) }
   var retention by remember(folder) { mutableIntStateOf(7) }
   var extended by remember(folder) { mutableStateOf(false) }
   var review by remember(folder) { mutableStateOf<Rotation?>(null) }
@@ -96,7 +97,8 @@ internal fun Versions(initial: String?, reveal: ((String) -> Unit)?, close: () -
       if (path != null) {
         retention = repo.keep(path)
         extended = repo.extended(path)
-        destination = repo.target(path)
+        destination = withContext(Dispatchers.IO) { repo.target(path) }
+        paused = withContext(Dispatchers.IO) { repo.paused(path) }
       }
     } catch (e: CancellationException) { throw e }
     catch (_: Exception) { error = true }
@@ -243,6 +245,7 @@ internal fun Versions(initial: String?, reveal: ((String) -> Unit)?, close: () -
           Text(stringResource(R.string.sync_daily), Modifier.weight(1f))
           Switch(daily, { enable -> run { repo.schedule(path, enable) } })
         }
+        if (paused) Detail(stringResource(R.string.backup_source_changed))
         if (daily) {
           Detail(stringResource(R.string.backup_keep))
           FlowRow(Modifier.padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {

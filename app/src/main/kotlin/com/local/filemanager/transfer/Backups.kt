@@ -210,7 +210,7 @@ internal class Backup private constructor(
     }
   }
 
-  suspend fun verify(progress: (String) -> Unit, manifest: List<StoredCopy>? = null): Health {
+  suspend fun verify(progress: (String) -> Unit, manifest: List<StoredCopy>? = null): Health = DeviceUse.use(volume) {
     val job = currentCoroutineContext()
     val proof = Proof { job.ensureActive() }
     val files = manifest ?: ledger.files(record.id)
@@ -249,10 +249,10 @@ internal class Backup private constructor(
     proof.unchanged()
     val result = health()
     if (manifest == null && unreadable > 0) ledger.checkpoint(record.id, files.size - unreadable, result, verified)
-    return result
+    result
   }
 
-  suspend fun restore(group: CopySet, parent: File, progress: (String) -> Unit): File {
+  suspend fun restore(group: CopySet, parent: File, progress: (String) -> Unit): File = DeviceUse.use(volume) {
     val job = currentCoroutineContext()
     val ready = { job.ensureActive() }
     check(parent.canonicalFile == parent && parent.isDirectory)
@@ -289,7 +289,7 @@ internal class Backup private constructor(
       }
       proof.unchanged()
       tested = true
-      return folder
+      folder
     } finally {
       if (paths.isNotEmpty()) {
         FileRepository(context).notifyFilesChanged(paths)
@@ -298,10 +298,10 @@ internal class Backup private constructor(
     }
   }
 
-  suspend fun restore(manifest: RestoreList, parent: File, progress: (String) -> Unit): File {
+  suspend fun restore(manifest: RestoreList, parent: File, progress: (String) -> Unit): File = DeviceUse.use(volume) {
     val task = currentCoroutineContext()
     val proof = Proof { task.ensureActive() }
-    return manifest.publish(context, parent) { file, entry ->
+    manifest.publish(context, parent) { file, entry ->
       progress(entry.path)
       file.outputStream().use { out ->
         proof.remote(entry, out)
@@ -311,7 +311,7 @@ internal class Backup private constructor(
     }
   }
 
-  suspend fun trash(groups: List<CopySet>, progress: (String) -> Unit) {
+  suspend fun trash(groups: List<CopySet>, progress: (String) -> Unit): Unit = DeviceUse.use(volume) {
     check(tested && groups.isNotEmpty() && groups.all { it.available })
     val job = currentCoroutineContext()
     val ready = { job.ensureActive() }

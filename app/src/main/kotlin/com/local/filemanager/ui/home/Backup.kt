@@ -114,7 +114,7 @@ internal fun PendingCopy(record: CopyRecord, server: Location.Server?, done: () 
     failed = !transfer.enqueue(context, skip)
     if (!failed) {
       done()
-      val names = if (skip == true) transfer.conflicts.mapTo(hashSetOf()) { it.name.lowercase() } else emptySet()
+      val names = if (skip == true) transfer.conflicts.filterNot { it.folder }.mapTo(hashSetOf()) { it.name.lowercase() } else emptySet()
       val count = transfer.items.count { it.name.lowercase() !in names }
       if (count > 0) Toast.makeText(context, resources.getString(R.string.transfer_queued_copy, count), Toast.LENGTH_SHORT).show()
     }
@@ -130,6 +130,7 @@ internal fun PendingCopy(record: CopyRecord, server: Location.Server?, done: () 
       } catch (error: Exception) {
         problem = when {
           error is RemoteError && error.status == 401 -> R.string.remote_credentials
+          error is RemoteError && error.status == 409 -> R.string.remote_relink
           error is RemoteError && error.status == 403 -> R.string.remote_denied
           com.local.filemanager.transfer.RemoteCopies.transient(error) -> R.string.remote_unreachable
           else -> R.string.transfer_changed
@@ -225,7 +226,7 @@ internal fun PendingCopy(record: CopyRecord, server: Location.Server?, done: () 
       text = {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
           Text(record.target, style = type.bodySmall)
-          Text(stringResource(R.string.verify_resume))
+          Text(stringResource(if (transfer.conflicts.any { it.folder }) R.string.cloud_merge else R.string.verify_resume))
           LazyColumn(Modifier.fillMaxWidth().heightIn(max = 220.dp)) {
             items(transfer.conflicts) { entry ->
               val size = if (entry.bytes >= 0) formatSize(entry.bytes) else stringResource(R.string.unknown)
@@ -400,7 +401,7 @@ private fun BackupFolder(initial: Location, close: () -> Unit, reading: Boolean 
   val context = LocalContext.current
   val page by produceState<Result<Listing>?>(null, here, reload) {
     value = null
-    value = withContext(Dispatchers.IO) { runCatching { here.listing(context, false) } }
+    value = withContext(Dispatchers.IO) { runCatching { here.browser(context, false) } }
   }
   val listing = page?.getOrNull()
   Inspect(stringResource(R.string.backup_target), here.label(), close, { reload++ }) {

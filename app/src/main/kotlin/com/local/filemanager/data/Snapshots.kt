@@ -135,7 +135,10 @@ internal class Snapshots(private val context: Context) {
     !Trash.reserved(folder.path) && !FileOperations.staging(folder.path) && folder != repository.root && !folder.startsWith(context.applicationInfo.dataDir)
 
   fun keep(path: String) = prefs.getInt("keep:$path", 7).coerceIn(1, 90)
-  fun target(path: String) = prefs.getString("target:$path", null)
+  fun target(path: String) = prefs.getString("target:$path", null)?.takeIf {
+    val source = prefs.getString("exporter:$path", null) ?: prefs.getString("source:$path", null)
+    source == null || stamp(path, true) == source
+  }
 
   fun keep(path: String, count: Int) {
     require(count in 1..90)
@@ -161,8 +164,8 @@ internal class Snapshots(private val context: Context) {
     return Rotation(versions, versions.filterNot { it in retained }, prefs.getBoolean("hold:$path", false))
   }
 
-  suspend fun rotate(path: String, id: Long? = null, approved: Rotation? = null) = lock.withLock {
-    check(daily(path))
+  suspend fun rotate(path: String, id: Long? = null, approved: Rotation? = null, source: String? = null) = lock.withLock {
+    check(daily(path) && (source == null || source == stamp(path, true)))
     if (id != null) {
       val previous = rotation(path).selected.firstOrNull()
       check(history(path).any { it.id == id && it.copies })
@@ -193,7 +196,9 @@ internal class Snapshots(private val context: Context) {
 
   fun target(path: String, folder: String?) {
     val identity = folder?.let { destination(path, File(it)) }
-    check(prefs.edit().putString("target:$path", folder).putString("identity:$path", identity).commit())
+    val source = if (folder != null) checkNotNull(stamp(path, true)) else null
+    check(prefs.edit().putString("target:$path", folder).putString("identity:$path", identity)
+      .putString("exporter:$path", source).commit())
   }
 
   fun exported(id: Long): File? = db().rawQuery("SELECT path,identity FROM exports WHERE version=?", arrayOf(id.toString())).use { row ->
@@ -383,11 +388,13 @@ internal class Snapshots(private val context: Context) {
 
   fun daily(folder: String): Boolean {
     if (!prefs.getBoolean(folder, false)) return false
-    val source = prefs.getString("source:$folder", null) ?: return true
+    val source = prefs.getString("source:$folder", null) ?: return false
     return stamp(folder, true) == source
   }
 
-  fun schedule(folder: String, enabled: Boolean) {
+  fun paused(folder: String) = prefs.getBoolean(folder, false) && !daily(folder)
+
+  suspend fun schedule(folder: String, enabled: Boolean) = lock.withLock {
     val name = "versions:" + java.util.UUID.nameUUIDFromBytes(folder.toByteArray())
     val work = WorkManager.getInstance(context)
     val identity = if (enabled) checkNotNull(stamp(folder, true)) else null
@@ -398,7 +405,18 @@ internal class Snapshots(private val context: Context) {
         .setConstraints(Constraints.Builder().setRequiresBatteryNotLow(true).setRequiresStorageNotLow(true).build()).build()
       work.enqueueUniquePeriodicWork(name, ExistingPeriodicWorkPolicy.UPDATE, request).result.get()
     } else work.cancelUniqueWork(name).result.get()
-    check(prefs.edit().putBoolean(folder, enabled).putString("source:$folder", identity).commit())
+    val update = prefs.edit().putBoolean(folder, enabled)
+    if (enabled) {
+      val previous = prefs.getString("source:$folder", null)
+      if (previous != identity) {
+        update.remove("auto:$folder").remove("hold:$folder")
+        val exporter = prefs.getString("exporter:$folder", null)
+        if (exporter != identity && (previous != null || exporter != null))
+          update.remove("target:$folder").remove("identity:$folder").remove("exporter:$folder")
+      }
+      update.putString("source:$folder", identity)
+    }
+    check(update.commit())
   }
 }
 
@@ -406,14 +424,12 @@ class VersionWorker(context: Context, params: WorkerParameters) : CoroutineWorke
   override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
     val path = inputData.getString("path") ?: return@withContext Result.failure()
     val versions = Snapshots(applicationContext)
-    if (!versions.daily(path)) return@withContext Result.success()
+    if (!versions.daily(path)) return@withContext if (versions.paused(path)) Result.failure() else Result.success()
     try {
       val source = checkNotNull(stamp(path, true))
       val id = versions.capture(File(path), true, scheduled = true) { _, _ -> }
-      val prefs = applicationContext.getSharedPreferences("backups", Context.MODE_PRIVATE)
       check(source == stamp(path, true) && versions.daily(path))
-      if (!prefs.contains("source:$path")) prefs.edit().putString("source:$path", source).apply()
-      versions.rotate(path, id)
+      versions.rotate(path, id, source = source)
       Result.success()
     } catch (e: CancellationException) { throw e }
     catch (_: Exception) { if (runAttemptCount < 2) Result.retry() else Result.failure() }
