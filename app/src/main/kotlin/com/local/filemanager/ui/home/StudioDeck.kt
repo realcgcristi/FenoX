@@ -163,3 +163,104 @@ internal fun Tape(s: Places) {
     }
   }
 }
+
+@Composable
+internal fun Route(s: Places) {
+  val list = s.list.distinctBy { it.label }
+  var stop by rememberSaveable { mutableIntStateOf(0) }
+  var zoom by rememberSaveable { mutableFloatStateOf(1f) }
+  val index = stop.coerceIn(list.indices)
+  val item = list[index]
+  val purple = Color(0xffbb1dbe)
+  val narrow = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 520
+  val p = s.p
+  @Composable fun directions(modifier: Modifier) {
+    Column(modifier) {
+      Row(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color(0xff079748), Color(0xff006932))))
+        .clickable(onClick = item.run).padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(Icons.Rounded.TurnRight, null, Modifier.size(37.dp), tint = Color.White)
+        Column(Modifier.weight(1f).padding(horizontal = 13.dp)) {
+          Text(item.label, color = Color.White, fontSize = 21.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+          if (!narrow && item.note.isNotBlank()) Text(item.note, color = Color.White, fontSize = 14.sp, maxLines = 1)
+        }
+        Icon(Icons.Rounded.ChevronRight, null, tint = Color.White)
+      }
+      Box(Modifier.fillMaxWidth().then(if (narrow) Modifier.weight(1f) else Modifier.height(218.dp))
+        .background(Color(0xffe6edee))) {
+        Canvas(Modifier.fillMaxSize().clipToBounds()) {
+          val w = size.width
+          val h = size.height
+          val turn = if (index % 2 == 0) 1f else -1f
+          fun road(ink: Color, width: Float, vararg points: Pair<Float, Float>) {
+            val path = Path()
+            points.forEachIndexed { i, (x, y) ->
+              val px = w * ((x - .5f) * zoom + .5f)
+              val py = h * ((y - .45f) * zoom + .45f)
+              if (i == 0) path.moveTo(px, py) else path.lineTo(px, py)
+            }
+            drawPath(path, ink, style = Stroke(width.dp.toPx(), join = StrokeJoin.Round))
+          }
+          road(Color(0xffbcdcb6), 82f, -.3f to -.16f, .22f to .10f, .29f to -.4f)
+          road(Color(0xff92ccdf), 20f, .91f to -.2f, .89f to .17f, .73f to .73f, .74f to 1.6f)
+          for (i in -2..5) {
+            val t = i * .29f
+            road(Color(0xff9cb7bf), 1.3f, -.4f to t, .2f to t + .12f, .6f to t, 1.4f to t + .2f)
+            road(Color.White, 4f, t to -.5f, t + .18f to .35f, t + .05f to .6f, t + .17f to 1.5f)
+          }
+          for ((color, width) in listOf(Color(0xffc7a364) to 9f, Color(0xfffceccc) to 6f)) {
+            road(color, width, -.5f to .1f, .35f to .17f, .72f to .46f, 1.5f to .51f)
+          }
+          for ((color, width) in listOf(Color.White to 10f, purple to 6f)) {
+            road(color, width, .5f to 1.5f, .5f to .48f, (.5f + turn * .22f) to .41f, (.5f + turn * .22f) to -.5f)
+          }
+          val arrow = Path().apply {
+            moveTo(w * .5f, h * .67f); lineTo(w * .5f + 15.dp.toPx(), h * .85f)
+            lineTo(w * .5f, h * .81f); lineTo(w * .5f - 15.dp.toPx(), h * .85f); close()
+          }
+          drawPath(arrow, Color.White, style = Stroke(5.dp.toPx()))
+          drawPath(arrow, Color(0xff037bd5))
+        }
+        Column(Modifier.padding(10.dp).shadow(3.dp).background(Color.White)) {
+          IconButton({ zoom = min(1.6f, zoom + .2f) }) { Icon(Icons.Rounded.Add, stringResource(R.string.viewer_zoom)) }
+          IconButton({ zoom = max(.7f, zoom - .2f) }) { Icon(Icons.Rounded.Remove, stringResource(R.string.video_less, (zoom * 100).roundToInt().toString() + "%")) }
+        }
+        Row(Modifier.align(Alignment.Center).shadow(3.dp, RoundedCornerShape(5.dp)).background(Color.White)
+          .clickable(onClick = item.run).padding(horizontal = 12.dp, vertical = 7.dp),
+          verticalAlignment = Alignment.CenterVertically) {
+          StudioIcon(s.style, item.picture, Modifier.size(23.dp))
+          Text(item.label, Modifier.widthIn(max = 150.dp).padding(start = 6.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        Text(s.desk.storage.label, Modifier.align(Alignment.BottomCenter).background(Color.White).padding(6.dp, 2.dp),
+          style = MaterialTheme.typography.labelMedium)
+      }
+      Row(Modifier.fillMaxWidth().background(p.player), verticalAlignment = Alignment.CenterVertically) {
+        IconButton({ stop = (index + list.size - 1) % list.size }) {
+          Icon(Icons.Rounded.ChevronLeft, stringResource(R.string.folder_previous), tint = Color.White)
+        }
+        Box(Modifier.weight(1f).background(Color.White).heightIn(min = 48.dp).clickable(onClick = item.run),
+          contentAlignment = Alignment.Center) {
+          Text(item.note.ifBlank { item.label }, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        IconButton({ stop = (index + 1) % list.size }) {
+          Icon(Icons.Rounded.ChevronRight, stringResource(R.string.folder_next), tint = Color.White)
+        }
+      }
+    }
+  }
+  Row(Modifier.fillMaxSize()) {
+    if (narrow) directions(Modifier.fillMaxHeight().fillMaxWidth(.48f))
+    Column(Modifier.weight(1f)) {
+      if (!narrow) directions(Modifier.fillMaxWidth())
+      LazyColumn(Modifier.weight(1f)) {
+        items(s.all) { entry ->
+          Place(s, entry, Modifier.background(if (entry == item) Color(0xffe5f4e3) else Color.White)) {
+            Icon(Icons.Rounded.ChevronRight, null, tint = p.accent)
+          }
+          HorizontalDivider(color = Color(0xffd9dcda))
+          if (entry == s.desk.storage) s.drives()
+        }
+      }
+      Controls(s, dark = true, modifier = Modifier.background(p.player))
+    }
+  }
+}
