@@ -14,12 +14,12 @@ import javax.net.ssl.SSLException
 import org.json.JSONArray
 import kotlin.math.min
 
-internal class RemoteCopies(context: Context, private val source: Location.Server) {
+internal class RemoteCopies(private val context: Context, private val source: Location.Server) {
   private val directory = File(context.cacheDir, "receiving")
 
   companion object {
-    private const val block = 4 * 1024 * 1024
-    private val active = ConcurrentHashMap.newKeySet<File>()
+    const val block = 4 * 1024 * 1024
+    val active = ConcurrentHashMap.newKeySet<File>()
 
     fun unfinished(context: Context): Int {
       val directory = File(context.cacheDir, "receiving")
@@ -88,12 +88,27 @@ internal class RemoteCopies(context: Context, private val source: Location.Serve
     }
   }
 
+  fun reconnect(saved: Download, ready: () -> Unit): Pair<RemoteEntry, Long> {
+    require(saved.place.matches(source))
+    val item = source.client.list(source.path).single { it.name == saved.name && !it.directory }
+    val file = key(item)
+    check(saved.key == file.name && active.add(file))
+    try {
+      if (min(file.lastModified(), hashes(file).lastModified()) < System.currentTimeMillis() - 7L * 86400000L) {
+        check(!file.exists() || file.delete())
+        hashes(file).delete()
+      }
+      return item to checked(file, item, ready)
+    } finally { active.remove(file) }
+  }
+
   fun discard(item: RemoteEntry) {
     val file = key(item)
     check(active.add(file))
     try {
       check(!file.exists() || file.delete())
       hashes(file).delete()
+      Downloads.done(context, file)
     } finally {
       active.remove(file)
     }
@@ -160,22 +175,38 @@ internal class RemoteCopies(context: Context, private val source: Location.Serve
     }
   }
 
+  fun deliver(item: RemoteEntry, ready: () -> Unit, destination: String, publish: (InputStream) -> Unit) {
+    val file = key(item)
+    check(active.add(file))
+    try {
+      check(checked(file, item, ready) == item.size)
+      runCatching { Downloads.note(context, source, file, item, destination) }
+      file.inputStream().use(publish)
+      file.delete()
+      hashes(file).delete()
+      Downloads.done(context, file)
+    } finally { active.remove(file) }
+  }
+
   fun <T> receive(
     item: RemoteEntry,
     ready: () -> Unit,
     progress: (Long) -> Unit,
+    destination: String? = null,
+    keep: Boolean = false,
     publish: (InputStream) -> T,
   ): T {
     val file = key(item)
     check(active.add(file))
     try {
       check(directory.isDirectory || directory.mkdirs())
+      runCatching { Downloads.note(context, source, file, item, destination) }
       val client = source.client
       val path = source.path + item.name
       val digest = MessageDigest.getInstance("SHA-256")
       val buffer = ByteArray(128 * 1024)
       var failures = 0
-      var ranges = client.address.substringBefore(':').lowercase() in setOf("https", "s3", "cloud")
+      var ranges = client.address.substringBefore(':').lowercase() in setOf("https", "s3", "cloud", "nfs")
       while (true) {
         ready()
         var offset = checked(file, item, ready)
@@ -234,8 +265,10 @@ internal class RemoteCopies(context: Context, private val source: Location.Serve
       }
       ready()
       val result = file.inputStream().use(publish)
+      if (keep) return result
       file.delete()
       hashes(file).delete()
+      Downloads.done(context, file)
       return result
     } finally {
       active.remove(file)
