@@ -31,31 +31,77 @@ internal fun Templates(path: String, close: () -> Unit) {
   var name by remember { mutableStateOf("") }
   var body by remember { mutableStateOf("") }
   var target by remember { mutableStateOf("") }
+  val starters = remember { context.getSharedPreferences("template_content", Context.MODE_PRIVATE) }
+  var files by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
+  var chosen by remember { mutableStateOf<String?>(null) }
+  var failed by remember { mutableStateOf(false) }
+  val pick = androidx.activity.compose.rememberLauncherForActivityResult(
+    androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
+  ) { uri ->
+    val key = chosen
+    if (uri != null && key != null) {
+      failed = runCatching {
+        require(uri.scheme == "content")
+        context.contentResolver.takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        files = files + (key to "uri:$uri")
+      }.isFailure
+    }
+  }
+  val destinations = remember(body) { runCatching { templatePaths(body).filterNot { it.endsWith('/') } }.getOrDefault(emptyList()) }
   val valid = remember(body) { runCatching { templatePaths(body) }.isSuccess }
   Workshop(R.string.templates, close) { work ->
     Detail(stringResource(R.string.template_paths))
     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
       names.forEach { id ->
-        ScopeButton(name == id, { name = id; body = prefs.getString(id, "").orEmpty() }, { Text(id) })
+        ScopeButton(name == id, {
+          name = id
+          body = prefs.getString(id, "").orEmpty()
+          val row = org.json.JSONObject(starters.getString(id, null) ?: "{}")
+          files = row.keys().asSequence().associateWith { row.getString(it) }
+          chosen = null
+        }, { Text(id) })
       }
     }
     ShortField(R.string.template_name, name) { name = it.take(80) }
     EntryField(body, { body = it.take(16000) }, Modifier.fillMaxWidth(), minLines = 3, maxLines = 8,
       isError = body.isNotBlank() && !valid, label = { Text(stringResource(R.string.template_tree)) })
+    val active = files.filterKeys { it in destinations }
+    if (destinations.isNotEmpty()) {
+      Detail(stringResource(R.string.template_note) + " · {name} · {date}")
+      Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        destinations.forEach { path ->
+          ScopeButton(path == chosen, { chosen = path }, { Text((if (path in files) "✓ " else "") + path) })
+        }
+      }
+      chosen?.takeIf { it in destinations }?.let { key ->
+        val value = files[key].orEmpty()
+        if (value.startsWith("uri:")) Detail(android.net.Uri.parse(value.drop(4)).lastPathSegment.orEmpty())
+        else EntryField(value.removePrefix("text:"), { text ->
+          files = if (text.isEmpty()) files - key else files + (key to ("text:" + text.take(8192)))
+        }, Modifier.fillMaxWidth(), maxLines = 5, label = { Text(stringResource(R.string.template_note)) })
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+          BorderButton({ pick.launch(arrayOf("*/*")) }) { Text(stringResource(R.string.editor_copy)) }
+          if (value.isNotEmpty()) BorderButton({ files = files - key }) { Text(stringResource(R.string.archive_clear)) }
+        }
+        if (failed) Detail(stringResource(R.string.action_problem))
+      }
+    }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
       BorderButton({
+        starters.edit().putString(name, org.json.JSONObject(active).toString()).apply()
         prefs.edit().putString(name, body).apply()
         names = prefs.all.keys.sorted()
       }, Modifier.weight(1f), enabled = valid && name.isNotBlank() && name == name.trim()) { Text(stringResource(R.string.template_save)) }
       if (name in names) BorderButton({
         prefs.edit().remove(name).apply()
+        starters.edit().remove(name).apply()
         names = prefs.all.keys.sorted()
       }) { Text(stringResource(R.string.action_delete)) }
     }
     ShortField(R.string.template_title, target) { target = it.take(255) }
     Detail(File(path, target).path)
     Run(R.string.create, valid && FileOperations.isValidName(target)) {
-      work.run({ makeTemplate(context, File(path), target, body) }) { close(); reveal?.invoke(it.path) }
+      work.run({ makeTemplate(context, File(path), target, body, active) }) { close(); reveal?.invoke(it.path) }
     }
   }
 }
