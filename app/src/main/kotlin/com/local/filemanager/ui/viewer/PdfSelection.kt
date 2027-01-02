@@ -27,6 +27,21 @@ internal class PdfSelection(val page: Int, private val text: String, private val
   private var end by mutableIntStateOf(text.length)
   val selected get() = text.substring(start, end)
 
+  fun regions(): List<Rect> {
+    val lines = mutableListOf<Rect>()
+    for (i in start until end) {
+      val box = boxes[i] ?: continue
+      val last = lines.lastOrNull()
+      if (last == null || kotlin.math.abs(last.center.y - box.center.y) > minOf(last.height, box.height) * .35f ||
+        box.left > last.right + box.height || box.right < last.left - box.height) {
+        if (lines.size == 2048) return emptyList()
+        lines.add(box)
+      } else lines[lines.lastIndex] = Rect(minOf(last.left, box.left), minOf(last.top, box.top),
+        maxOf(last.right, box.right), maxOf(last.bottom, box.bottom))
+    }
+    return lines
+  }
+
   private fun nearest(point: Offset): Int {
     var best = Float.POSITIVE_INFINITY
     var index = 0

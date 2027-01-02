@@ -50,6 +50,7 @@ import com.tom_roush.pdfbox.text.PDFTextStripper
 import com.tom_roush.pdfbox.text.TextPosition
 import java.io.File
 import java.io.StringWriter
+import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.*
 
@@ -61,20 +62,40 @@ internal const val pdfLimit = 1000
 private val searching = Dispatchers.IO.limitedParallelism(1)
 private val spaces = Regex("\\s+")
 
-internal fun TextPosition.bounds(): Rect? {
+internal fun TextPosition.bounds(strict: Boolean = false): Rect? {
   val w = if (rotation % 180 == 0) pageWidth else pageHeight
   val h = if (rotation % 180 == 0) pageHeight else pageWidth
   if (w <= 0 || h <= 0) return null
-  val ascent = height * 1.35f
-  val descent = height * .32f
+  var ascent = height * 1.35f
+  var descent = height * .32f
   val end = widthDirAdj
+  var margin = 0f
+  if (strict) {
+    val value = unicode ?: return null
+    if (value.codePointCount(0, value.length) != 1 || value.first() in '\uFB00'..'\uFB06') return null
+    if (font is com.tom_roush.pdfbox.pdmodel.font.PDType3Font || end <= 0f || height <= 0f) return null
+    val matrix = textMatrix
+    val horizontal = when (dir) {
+      0f, 180f -> true
+      90f, 270f -> false
+      else -> return null
+    }
+    val em = abs(if (horizontal) matrix.scaleY else matrix.shearX)
+    val cross = if (horizontal) maxOf(abs(matrix.shearX), abs(matrix.shearY))
+      else maxOf(abs(matrix.scaleX), abs(matrix.scaleY))
+    if (!em.isFinite() || em <= 0f || !cross.isFinite() || cross > em * .001f || !end.isFinite()) return null
+    ascent = maxOf(ascent, em * 1.15f)
+    descent = maxOf(height * .55f, em * .42f)
+    margin = maxOf(height * .35f, em * .28f)
+  }
   val box = when ((rotation - dir.roundToInt() + 360) % 360) {
     90 -> Rect(x - descent, y, x + ascent, y + end)
     180 -> Rect(x - end, y - descent, x, y + ascent)
     270 -> Rect(x - ascent, y - end, x + descent, y)
     else -> Rect(x, y - ascent, x + end, y + descent)
   }
-  val rect = Rect(box.left / w, box.top / h, box.right / w, box.bottom / h).intersect(Rect(0f, 0f, 1f, 1f))
+  val safe = if (strict) box.inflate(margin) else box
+  val rect = Rect(safe.left / w, safe.top / h, safe.right / w, safe.bottom / h).intersect(Rect(0f, 0f, 1f, 1f))
   return rect.takeIf { it.width.isFinite() && it.height.isFinite() && !it.isEmpty }
 }
 
@@ -135,7 +156,12 @@ private class Locator(
       start = at + needle.length
       val from = maxOf(0, at - 24)
       val excerpt = source.substring(from, minOf(source.length, start + 40))
-      val located = glyphs.subList(at, start).mapNotNull { it?.bounds() }
+      val located = glyphs.subList(at, start).mapNotNull { glyph ->
+        if (glyph == null) null
+        else if (strict && (glyph.rotation != page.rotation || page.rotation % 90 != 0 ||
+            abs(glyph.pageWidth - crop.width) > .25f || abs(glyph.pageHeight - crop.height) > .25f)) null
+        else glyph.bounds(strict)
+      }
       val boxes = if (strict && located.size != needle.count { !it.isWhitespace() }) emptyList() else located
       val y = (boxes.firstOrNull()?.center?.y ?: 0f) * ratio
       found.add(PdfMatch(getCurrentPageNo() - 1, boxes, y.takeIf { it.isFinite() } ?: 0f, excerpt, at - from, start - from))
