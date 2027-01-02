@@ -20,7 +20,7 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 
-internal class Word(val text: String, val box: Rect)
+internal class Word(val text: String, val box: Rect, val confidence: Float)
 
 internal fun screenshot(file: File): Bitmap {
   val budget = minOf(12_000_000L, Runtime.getRuntime().maxMemory() / 16).toInt()
@@ -46,7 +46,9 @@ private fun Bitmap.opaque(w: Int, h: Int): Bitmap {
   return copy
 }
 
-internal suspend fun Recognition.words(source: Bitmap): List<Word> = scan {
+internal suspend fun Recognition.words(source: Bitmap): List<Word> = scan { words(source) }
+
+internal suspend fun Recognition.Reader.words(source: Bitmap): List<Word> {
   val scale = ThumbnailLoader.scale(source.width, source.height, 4096, 3_000_000).coerceAtMost(1f)
   val w = (source.width * scale).roundToInt().coerceAtLeast(1)
   val h = (source.height * scale).roundToInt().coerceAtLeast(1)
@@ -57,8 +59,8 @@ internal suspend fun Recognition.words(source: Bitmap): List<Word> = scan {
   val image = source.opaque(w, h)
   try {
     api.setImage(image)
-    if (api.getUTF8Text().isNullOrBlank()) return@scan emptyList()
-    val iterator = api.getResultIterator() ?: return@scan emptyList()
+    if (api.getUTF8Text().isNullOrBlank()) return emptyList()
+    val iterator = api.getResultIterator() ?: return emptyList()
     val level = TessBaseAPI.PageIteratorLevel.RIL_WORD
     val words = ArrayList<Word>()
     try {
@@ -72,12 +74,12 @@ internal suspend fun Recognition.words(source: Bitmap): List<Word> = scan {
           bounds.left * sx, bounds.top * sy, bounds.right * sx, bounds.bottom * sy,
           maxOf(2f, bounds.height() * sy * 0.12f),
         ) ?: continue
-        words.add(Word(text, box))
+        words.add(Word(text, box, iterator.confidence(level)))
       } while (iterator.next(level))
     } finally {
       iterator.delete()
     }
-    words
+    return words
   } finally {
     api.clear()
     image.recycle()

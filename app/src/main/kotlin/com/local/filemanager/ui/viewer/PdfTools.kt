@@ -31,6 +31,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
 import com.local.filemanager.data.SignedPdf
+import com.local.filemanager.data.Recognition
+import com.local.filemanager.ui.settings.OcrButton
+import com.local.filemanager.ui.settings.currentOcr
 import com.local.filemanager.ui.icons.Icon
 import com.local.filemanager.ui.theme.*
 import java.io.File
@@ -64,6 +67,7 @@ private fun PdfTools(file: File, forms: Boolean, initial: Int, reveal: ((String)
   val masks = remember(file) { mutableStateListOf<Concealed>() }
   var finding by remember(file) { mutableStateOf(false) }
   var saved by remember(file) { mutableStateOf<File?>(null) }
+  var sharing by remember(file) { mutableStateOf(false) }
   var job by remember(file) { mutableStateOf<Job?>(null) }
   var progress by remember(file) { mutableIntStateOf(0) }
   var discard by remember { mutableStateOf(false) }
@@ -82,6 +86,13 @@ private fun PdfTools(file: File, forms: Boolean, initial: Int, reveal: ((String)
     } catch (e: Exception) {
       error = problem(e, false)
     }
+  }
+  val exported = saved
+  if (sharing && exported != null) {
+    val entry = remember(exported) { com.local.filemanager.data.FileEntry(exported.name, exported.path, false,
+      exported.length(), exported.lastModified()) }
+    ReviewCopies(listOf(entry), close = { sharing = false })
+    return
   }
   DocumentDialog(::dismiss) {
     val source = origin
@@ -108,6 +119,7 @@ private fun PdfTools(file: File, forms: Boolean, initial: Int, reveal: ((String)
           output != null -> Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Text(stringResource(R.string.pdf_saved, output.parentFile?.name.orEmpty()), style = MaterialTheme.typography.titleLarge)
             Text(output.name, style = MaterialTheme.typography.bodyLarge)
+            ActionButton({ sharing = true }) { Text(stringResource(R.string.review_outputs)) }
             if (reveal != null) ActionButton({ close(); reveal(output.path) }) { Text(stringResource(R.string.open_location)) }
             PearlButton(close) { Text(stringResource(R.string.review_done)) }
           }
@@ -227,10 +239,15 @@ private fun Blackout(source: PdfOrigin, initial: Int, masks: MutableList<Conceal
   val keyboard = LocalFocusManager.current
   var query by remember(finding) { mutableStateOf("") }
   val needle = remember(query) { query.trim().replace(Regex("\\s+"), " ") }
-  var result by remember(needle) { mutableStateOf<List<PdfMatch>?>(null) }
-  var progress by remember(needle) { mutableIntStateOf(0) }
-  var issue by remember(needle) { mutableIntStateOf(0) }
-  var index by remember(needle) { mutableIntStateOf(0) }
+  val pack = if (finding) currentOcr() else null
+  var rotation by remember { mutableIntStateOf(0) }
+  var scanning by remember(needle, pack, rotation) { mutableStateOf(false) }
+  val mode = if (scanning) pack?.code else null
+  var result by remember(needle, mode) { mutableStateOf<List<PdfMatch>?>(null) }
+  var unread by remember(needle, mode) { mutableStateOf<List<Int>>(emptyList()) }
+  var progress by remember(needle, mode) { mutableIntStateOf(0) }
+  var issue by remember(needle, mode) { mutableIntStateOf(0) }
+  var index by remember(needle, mode) { mutableIntStateOf(0) }
   val hits = result.orEmpty()
   val current = hits.getOrNull(index)
   val mark = remember(current) { current?.mask() }
@@ -238,13 +255,19 @@ private fun Blackout(source: PdfOrigin, initial: Int, masks: MutableList<Conceal
   var image by remember(source, page) { mutableStateOf<ImageBitmap?>(null) }
   var error by remember(source, page) { mutableIntStateOf(0) }
   var box by remember(source, page) { mutableStateOf<Rect?>(null) }
-  LaunchedEffect(needle) {
+  LaunchedEffect(needle, mode) {
     if (needle.isBlank()) return@LaunchedEffect
-    delay(280)
     try {
-      val (found, readable) = source.locate(context, needle) { progress = it }
-      if (!readable) issue = R.string.ocr_none
-      result = found
+      if (mode == null) {
+        delay(280)
+        val (found, readable) = source.locate(context, needle) { progress = it }
+        if (!readable) issue = R.string.ocr_none
+        result = found
+      } else {
+        val (found, missing) = source.scanned(Recognition(context, mode), needle, rotation) { progress = it }
+        result = found
+        unread = missing
+      }
     } catch (e: CancellationException) { throw e }
     catch (_: Exception) { issue = R.string.viewer_failed }
   }
@@ -261,8 +284,24 @@ private fun Blackout(source: PdfOrigin, initial: Int, masks: MutableList<Conceal
       EntryField(query, { query = it.take(256) }, Modifier.fillMaxWidth().padding(horizontal = 10.dp), singleLine = true,
         label = { Text(stringResource(R.string.reader_find)) }, keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { keyboard.clearFocus() }))
-      Text(stringResource(R.string.media_masks), Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-        style = MaterialTheme.typography.bodySmall)
+      Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        OcrButton(pack, Modifier.weight(1f))
+        PearlButton({ rotation = (rotation + 90) % 360 }) {
+          Icon(Icons.Rounded.RotateRight, null)
+          Text("$rotation°")
+        }
+        ScopeButton(scanning, { keyboard.clearFocus(); scanning = !scanning }, {
+          Text(stringResource(R.string.scan_find))
+        }, enabled = pack != null && needle.isNotEmpty())
+      }
+      Text(stringResource(if (scanning) R.string.scan_check else R.string.media_masks),
+        Modifier.padding(horizontal = 10.dp, vertical = 4.dp), style = MaterialTheme.typography.bodySmall)
+      if (hits.size == pdfLimit) Text(stringResource(R.string.scan_limit), color = MaterialTheme.colorScheme.error)
+      if (unread.isNotEmpty()) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.scan_issues), Modifier.padding(horizontal = 8.dp), style = MaterialTheme.typography.labelMedium)
+        unread.forEach { index -> PearlButton({ page = index }) { Text("#" + (index + 1)) } }
+      }
       when {
         issue != 0 -> Text(stringResource(issue))
         needle.isBlank() -> Unit
@@ -289,7 +328,10 @@ private fun Blackout(source: PdfOrigin, initial: Int, masks: MutableList<Conceal
           }, verticalAlignment = Alignment.CenterVertically) {
             AquaCheck(active, null, enabled = ready)
             Column(Modifier.padding(start = 4.dp)) {
-              Text(stringResource(R.string.viewer_page, current.page + 1, source.count), style = MaterialTheme.typography.labelMedium)
+              Text(stringResource(R.string.viewer_page, current.page + 1, source.count) +
+                if (current.uncertain) " · " + stringResource(R.string.scan_uncertain) else "",
+                color = if (current.uncertain) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+                style = MaterialTheme.typography.labelMedium)
               Text(if (mark == null) stringResource(R.string.documents_manual) else current.excerpt,
                 style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }

@@ -206,8 +206,15 @@ internal class PdfOrigin private constructor(
     }
   }
 
+  suspend fun flatten(context: Context, draft: File, progress: (Int) -> Unit) = withContext(documentWork) {
+    require(draft.canonicalFile == draft && draft.parentFile?.parentFile == File(context.cacheDir, "photo-shares").canonicalFile && !draft.exists())
+    validate()
+    conceal(context, draft, emptyList(), coroutineContext.job, progress)
+    validate()
+  }
+
   private fun conceal(context: Context, draft: File, areas: List<Concealed>, job: Job, progress: (Int) -> Unit) {
-    require(areas.isNotEmpty() && areas.all { it.page in 0 until count && it.boxes.all { box ->
+    require(areas.all { it.page in 0 until count && it.boxes.all { box ->
       box.left >= 0f && box.top >= 0f && box.right <= 1f && box.bottom <= 1f && !box.isEmpty
     } })
     val masks = areas.groupBy { it.page }

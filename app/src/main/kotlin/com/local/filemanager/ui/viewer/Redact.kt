@@ -44,7 +44,6 @@ import androidx.compose.ui.unit.dp
 import com.local.filemanager.ui.home.WindowDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.local.filemanager.R
-import com.local.filemanager.data.FileSharing
 import com.local.filemanager.data.Recognition
 import com.local.filemanager.data.Word
 import com.local.filemanager.data.flatten
@@ -93,6 +92,11 @@ internal fun Redact(path: String, close: () -> Unit) {
   val copy = review
   val active = remember(marks, count) { marks.take(count) }
   val zoom = remember(copy) { Zoom() }
+  var sharing by remember(copy) { mutableStateOf(false) }
+  if (copy != null && sharing) {
+    ReviewCopies(painted = copy, close = { sharing = false })
+    return
+  }
 
   fun back() {
     when {
@@ -184,17 +188,7 @@ internal fun Redact(path: String, close: () -> Unit) {
                   modifier = Modifier.weight(1f).crystal(),
                 ) { Text(stringResource(R.string.editor_copy)) }
                 else TextButton(onClick = close, modifier = Modifier.weight(1f).crystal()) { Text(stringResource(R.string.review_done)) }
-                ActionButton({
-                  work {
-                    val file = withContext(Dispatchers.IO) { copy.redacted(context, null) }
-                    try {
-                      context.startActivity(checkNotNull(FileSharing.buildShareIntent(context, listOf(file))))
-                    } catch (_: Exception) {
-                      withContext(Dispatchers.IO) { file.delete() }
-                      error = R.string.share_failed
-                    }
-                  }
-                }, Modifier.weight(1f).heightIn(min = 48.dp)) {
+                ActionButton({ sharing = true }, Modifier.weight(1f).heightIn(min = 48.dp)) {
                   Icon(Icons.Rounded.Share, null)
                   Text(stringResource(R.string.action_share), Modifier.padding(start = 8.dp))
                 }

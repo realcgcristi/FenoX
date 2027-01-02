@@ -56,6 +56,7 @@ import kotlinx.coroutines.*
 
 internal class PdfMatch(
   val page: Int, val boxes: List<Rect>, val y: Float, val excerpt: String, val from: Int, val to: Int,
+  val uncertain: Boolean = false,
 )
 
 internal const val pdfLimit = 1000
