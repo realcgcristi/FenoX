@@ -249,6 +249,6 @@ internal fun AudioTags(entries: List<FileEntry>, reveal: ((String) -> Unit)?, cl
       }
     }
     if (failed) Text(stringResource(R.string.storage_failed), color = MaterialTheme.colorScheme.error)
-    PearlButton(::dismiss, Modifier.fillMaxWidth()) { Text(stringResource(if (busy != null) R.string.rename_cancel else R.string.review_done)) }
+    com.local.filemanager.ui.browser.SheetDone(::dismiss, busy != null)
   }
 }

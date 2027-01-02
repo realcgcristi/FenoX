@@ -42,6 +42,9 @@ import com.local.filemanager.ui.theme.LocalXmb
 import com.local.filemanager.ui.theme.Options
 import com.local.filemanager.ui.theme.crystal
 
+internal val sheetClose: Boolean
+  @Composable get() = LocalAqua.current || com.local.filemanager.ui.theme.LocalGlass.current
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun BrowserSheet(title: String, dismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {

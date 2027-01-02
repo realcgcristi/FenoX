@@ -223,6 +223,6 @@ internal fun AudioConvert(entries: List<FileEntry>, close: () -> Unit) {
         }
       }
     }
-    PearlButton(::dismiss, Modifier.fillMaxWidth()) { Text(stringResource(if (task != null) R.string.rename_cancel else R.string.review_done)) }
+    com.local.filemanager.ui.browser.SheetDone(::dismiss, task != null)
   }
 }

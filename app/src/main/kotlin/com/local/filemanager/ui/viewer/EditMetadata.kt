@@ -203,7 +203,7 @@ internal fun CameraClock(entries: List<FileEntry>, close: () -> Unit) {
       done.second.take(12).forEach { Detail(it) }
       val first = done.first
       if (first != null && reveal != null) Run(R.string.open_location) { close(); reveal(first.path) }
-      Run(R.string.review_done, action = close)
+      com.local.filemanager.ui.browser.SheetDone(close)
       return@Workshop
     }
     Detail(stringResource(R.string.camera_help))
@@ -401,6 +401,6 @@ internal fun BatchMetadata(entries: List<com.local.filemanager.data.FileEntry>, 
         }) { done = it }
       }
     }
-    PearlButton(close, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
+    com.local.filemanager.ui.browser.SheetDone(close)
   }
 }

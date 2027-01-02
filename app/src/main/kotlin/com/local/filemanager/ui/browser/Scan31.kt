@@ -71,7 +71,7 @@ internal fun Scan31(entries: List<FileEntry>, close: () -> Unit) {
         mode = R.string.scan_rename
       }
       if (library || documents.isNotEmpty()) Option(R.string.pdf_split, Icons.Rounded.PictureAsPdf) { mode = R.string.pdf_split }
-      PearlButton(close, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
+      SheetDone(close)
     }
   }
 }

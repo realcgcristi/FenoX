@@ -167,7 +167,7 @@ internal fun Media31(entries: List<FileEntry>, dismiss: () -> Unit) {
       if (library || audio.size > 1) Option(R.string.audio_similar, Icons.Rounded.FindInPage) { mode = R.string.audio_similar }
       if (library || videos.isNotEmpty()) Option(R.string.video_storyboard, Icons.Rounded.Movie) { mode = R.string.video_storyboard }
       Option(R.string.studio_media, Icons.Rounded.Tune) { mode = R.string.studio_media }
-      PearlButton(dismiss, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
+      SheetDone(dismiss)
     }
   }
 }

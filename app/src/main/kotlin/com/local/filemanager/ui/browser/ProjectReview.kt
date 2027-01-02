@@ -55,7 +55,7 @@ internal fun ProjectReview(folder: String, links: Boolean, close: () -> Unit) {
       else if (action != null) BorderButton({
         work.run({ Undo.restore(context, action) }) { reverted = it }
       }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.editor_undo)) }
-      Run(R.string.review_done, action = close)
+      SheetDone(close)
     } else if (plan != null) {
       val files = remember(plan) { plan.rows.filter { it.count > 0 }.map { it.file }.toSet() }
       if (plan.rows.isEmpty()) Detail(stringResource(R.string.search_no_match))

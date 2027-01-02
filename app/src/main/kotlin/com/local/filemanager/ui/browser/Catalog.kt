@@ -156,7 +156,7 @@ internal fun Catalog(active: List<Location>, close: () -> Unit) {
         }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.catalog_update) + " · " + drive.label) }
       }
     }
-    PearlButton(close, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
+    SheetDone(close)
   }
   target?.let { (folder, focus) ->
     com.local.filemanager.ui.home.ConnectedFiles(folder, false, focus) { target = null }

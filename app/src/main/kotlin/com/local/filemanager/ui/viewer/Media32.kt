@@ -122,7 +122,7 @@ internal fun Media32(entries: List<FileEntry>, dismiss: () -> Unit) {
         Text("FFmpeg · " + stringResource(R.string.cat_audio), Modifier.weight(1f))
         AquaCheck(prefer, null)
       }
-      PearlButton(dismiss, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
+      com.local.filemanager.ui.browser.SheetDone(dismiss)
     }
   }
 }
@@ -163,7 +163,7 @@ private fun Engines(item: FileEntry, close: () -> Unit) {
         Text(name + " · " + stringResource(if (installed) R.string.player_play else R.string.remote_download))
       }
     }
-    PearlButton(close, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
+    com.local.filemanager.ui.browser.SheetDone(close)
   }
 }
 
@@ -267,6 +267,6 @@ private fun Albums(folder: File, close: () -> Unit) {
         }
       }
     }
-    PearlButton(::back, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
+    com.local.filemanager.ui.browser.SheetDone(::back)
   }
 }

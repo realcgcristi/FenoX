@@ -96,7 +96,7 @@ internal fun HexEdit(file: File, first: Long, close: () -> Unit) {
       }
     } else {
       Detail(result.path)
-      Run(R.string.review_done, action = close)
+      com.local.filemanager.ui.browser.SheetDone(close)
     }
   }
 }
@@ -127,7 +127,7 @@ internal fun MergeThree(entries: List<FileEntry>, close: () -> Unit) {
   Workshop(R.string.merge_three, close) { work ->
     if (saved != null) {
       Detail(saved!!.path)
-      Run(R.string.review_done, action = close)
+      com.local.filemanager.ui.browser.SheetDone(close)
     } else {
       val text = result
       if (text == null) {

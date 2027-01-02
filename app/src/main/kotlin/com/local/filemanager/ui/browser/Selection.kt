@@ -93,7 +93,7 @@ internal fun Selection(
       horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
     ) {
       TextButton(onClick = invert) { Text(stringResource(R.string.selection_invert)) }
-      if (!aqua) ActionButton(onClick = dismiss) { Text(stringResource(R.string.review_done)) }
+      if (!sheetClose) ActionButton(onClick = dismiss) { Text(stringResource(R.string.review_done)) }
     }
   }
 }

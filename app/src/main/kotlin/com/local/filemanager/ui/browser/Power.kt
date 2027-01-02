@@ -331,7 +331,7 @@ internal fun Attributes(entries: List<FileEntry>, close: () -> Unit) {
       }
     } else {
       Detail(stringResource(R.string.connected_partial, done ?: 0, entries.size - (done ?: 0)))
-      Run(R.string.review_done, action = close)
+      SheetDone(close)
     }
   }
 }

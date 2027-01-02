@@ -301,7 +301,7 @@ private fun GitChanges(folder: File, data: Listing, close: () -> Unit) {
     com.local.filemanager.ui.browser.Detail(branch)
     if (result.isNotEmpty()) {
       com.local.filemanager.ui.browser.Detail(result)
-      com.local.filemanager.ui.browser.Run(R.string.review_done, action = close)
+      com.local.filemanager.ui.browser.SheetDone(close)
     } else {
       if (paths.isNotEmpty()) {
         com.local.filemanager.ui.browser.ReviewRows(paths.map { (if (it in selected) "✓  " else "○  ") + it }) { i ->

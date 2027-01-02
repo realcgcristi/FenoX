@@ -69,6 +69,13 @@ internal fun ShortField(label: Int, text: String, edit: (String) -> Unit) {
 }
 
 @Composable
+internal fun SheetDone(close: () -> Unit, cancel: Boolean = false) {
+  if (cancel || !sheetClose) PearlButton(close, Modifier.fillMaxWidth()) {
+    Text(stringResource(if (cancel) R.string.rename_cancel else R.string.review_done))
+  }
+}
+
+@Composable
 internal fun Run(label: Int, enabled: Boolean = true, action: () -> Unit) {
   ActionButton(action, Modifier.fillMaxWidth(), enabled = enabled) { Text(stringResource(label)) }
 }

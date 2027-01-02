@@ -159,6 +159,6 @@ internal fun MotionPhoto(clip: MotionClip, edit: (() -> Unit)?, close: () -> Uni
       Text(stringResource(R.string.editor_copy) + " · MP4 · " + formatSize(clip.length))
     }
     if (edit != null) PearlButton(edit, Modifier.fillMaxWidth()) { Text(stringResource(R.string.luna_edit)) }
-    PearlButton(close, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
+    com.local.filemanager.ui.browser.SheetDone(close)
   }
 }

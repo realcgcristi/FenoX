@@ -142,7 +142,7 @@ private fun StoryPreview(movie: Footage, cuts: List<Cut>, close: () -> Unit) {
       Detail(stringResource(R.string.review_position, index + 1, cuts.size) + "   ·   " +
         timestamp(it.start) + " → " + timestamp(it.end))
     }
-    PearlButton(close, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
+    com.local.filemanager.ui.browser.SheetDone(close)
   }
 }
 
@@ -311,7 +311,7 @@ internal fun Storyboard(entry: FileEntry, close: () -> Unit) {
         }
       }
     }
-    PearlButton(::dismiss, Modifier.fillMaxWidth()) { Text(stringResource(if (job == null) R.string.review_done else R.string.rename_cancel)) }
+    com.local.filemanager.ui.browser.SheetDone(::dismiss, job != null)
   }
 }
 

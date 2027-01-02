@@ -195,6 +195,6 @@ internal fun Receiver(item: FileEntry, close: () -> Unit) {
       }
       Run(R.string.remote_disconnect, true) { current = null }
     }
-    PearlButton(close, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
+    com.local.filemanager.ui.browser.SheetDone(close)
   }
 }

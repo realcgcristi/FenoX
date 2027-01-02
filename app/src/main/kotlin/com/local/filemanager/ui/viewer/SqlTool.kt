@@ -114,7 +114,7 @@ internal fun SqlTool(file: File, table: String, source: SQLiteDatabase, close: (
     val output = saved
     if (output != null) {
       Detail(output.path)
-      Run(R.string.review_done, action = close)
+      com.local.filemanager.ui.browser.SheetDone(close)
     } else {
       Detail(table)
       if (!editing) {

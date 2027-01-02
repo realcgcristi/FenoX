@@ -293,6 +293,6 @@ internal fun VideoTools(file: File, reveal: ((String) -> Unit)?, close: () -> Un
         }, Modifier.fillMaxWidth(), enabled = valid) { Text(stringResource(R.string.editor_copy)) }
       }
     }
-    PearlButton(::dismiss, Modifier.fillMaxWidth()) { Text(stringResource(if (task == null) R.string.review_done else R.string.rename_cancel)) }
+    com.local.filemanager.ui.browser.SheetDone(::dismiss, task != null)
   }
 }
