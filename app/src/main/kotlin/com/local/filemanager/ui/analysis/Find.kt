@@ -45,7 +45,10 @@ import java.io.File
 import java.text.DateFormat
 import java.util.Date
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -219,6 +222,7 @@ internal fun Find(
   }
   var narrow by remember(query) { mutableStateOf<String?>(null) }
   var result by remember { mutableStateOf<DriveMatches?>(null) }
+  var pages by remember { mutableStateOf<HitPages?>(null) }
   var pending by remember { mutableStateOf<Job?>(null) }
   var loading by remember { mutableStateOf(false) }
   var stopped by remember { mutableStateOf(false) }
@@ -238,10 +242,16 @@ internal fun Find(
       reveal(hit.path)
     } else target = hit
   }
-  LaunchedEffect(hidden, paused) {
+  val omissions by settings.omissions.collectAsStateWithLifecycle()
+  fun reset() {
+    val old = pages
+    pages = null
     pending?.cancel()
+    old?.close()
     result = null
   }
+  DisposableEffect(Unit) { onDispose { reset() } }
+  LaunchedEffect(hidden, paused, omissions) { reset() }
   fun run() {
     if (loading || query.isBlank()) return
     val available = drives.filter { it.key in selection }
@@ -249,34 +259,54 @@ internal fun Find(
     val filters = parsed.takeIf { interpret }
     val term = filters?.term ?: query.trim()
     if (!names && term.isBlank()) return
+    reset()
     loading = true
     stopped = false
     result = DriveMatches()
-    pending = scope.launch {
+    val store = HitPages(context.applicationContext)
+    pages = store
+    pending = scope.launch(start = CoroutineStart.UNDISPATCHED) {
       try {
         val language = if (deep && ocr) pack?.code?.takeUnless { it == "eng" }?.plus("+eng") ?: "eng+ron" else null
         val content = if (deep && term.isNotBlank())
           Universal(context.applicationContext, term, language, remote, names, documents, transcripts) else null
         val request = this
         result = withContext(Dispatchers.IO) {
-          DriveScanner.scan(context, available, term, hidden, content, filters) { page ->
-            request.launch { result = page }
+          DriveScanner.scan(context, available, term, hidden, content, filters, pages = store) { page ->
+            request.launch { if (pages === store && result?.pages == null) result = page }
           }
         }
       } catch (cancelled: CancellationException) {
-        stopped = true
+        if (pages === store) {
+          stopped = true
+          val partial = withContext(NonCancellable) {
+            withContext(Dispatchers.IO) {
+              runCatching {
+                store.finish(filters?.order)
+                store.page()
+              }.getOrNull()
+            }
+          }
+          if (pages === store && partial != null && partial.isNotEmpty()) {
+            result = (result ?: DriveMatches()).copy(found = partial, count = store.size, pages = store)
+          }
+        }
         throw cancelled
       } catch (_: Exception) {
         stopped = true
         Toast.makeText(context, R.string.analysis_failed, Toast.LENGTH_SHORT).show()
       } finally {
+        if (pages === store && result?.pages !== store) {
+          pages = null
+          store.close()
+        }
         loading = false
       }
     }
   }
 
   if (catalog) {
-    com.local.filemanager.ui.browser.Catalog(active) { catalog = false; revision++; result = null }
+    com.local.filemanager.ui.browser.Catalog(active) { catalog = false; revision++; reset() }
     return
   }
   Dialog(close, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
@@ -292,14 +322,13 @@ internal fun Find(
         ToolButton({ catalog = true }, enabled = !loading) {
           Icon(Icons.Rounded.Storage, stringResource(R.string.drive_catalog))
         }
-        IndexButton(!loading) { result = null; revision++ }
+        IndexButton(!loading) { reset(); revision++ }
       }
       Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f)) {
           SearchField(query, initial.isBlank(), ::run) {
-            pending?.cancel()
             query = it
-            result = null
+            reset()
           }
         }
         ToolButton({
@@ -315,7 +344,7 @@ internal fun Find(
           val chosen = drive.key in selection
           ScopeButton(chosen, {
             selection = if (chosen) selection - drive.key else selection + drive.key
-            result = null
+            reset()
           }, enabled = !loading && drive.root != null, label = {
             Text(drive.label, Modifier.widthIn(max = 170.dp), maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
           }, leadingIcon = if (drive.available) null else ({ Icon(Icons.Rounded.LinkOff, stringResource(R.string.find_disconnected, drive.label)) }))
@@ -323,20 +352,20 @@ internal fun Find(
       }
       Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-        if (parsed != null) ScopeButton(interpret, { interpret = !interpret; result = null }, enabled = !loading,
+        if (parsed != null) ScopeButton(interpret, { interpret = !interpret; reset() }, enabled = !loading,
           label = { Text(parsed.label) })
-        ScopeButton(names, { names = !names; result = null }, enabled = !loading && deep,
+        ScopeButton(names, { names = !names; reset() }, enabled = !loading && deep,
           label = { Text(stringResource(R.string.batch_name)) })
-        ScopeButton(documents, { documents = !documents; result = null }, enabled = !loading && (names || transcripts || ocr),
+        ScopeButton(documents, { documents = !documents; reset() }, enabled = !loading && (names || transcripts || ocr),
           label = { Text(stringResource(R.string.search_contents)) })
-        ScopeButton(ocr, { ocr = !ocr; result = null }, enabled = !loading && (names || documents || transcripts),
+        ScopeButton(ocr, { ocr = !ocr; reset() }, enabled = !loading && (names || documents || transcripts),
           label = { Text(stringResource(R.string.ocr_search)) })
-        ScopeButton(transcripts, { transcripts = !transcripts; result = null }, enabled = !loading && (names || documents || ocr),
+        ScopeButton(transcripts, { transcripts = !transcripts; reset() }, enabled = !loading && (names || documents || ocr),
           label = { Text(stringResource(R.string.search_transcripts)) })
         if (ocr && !loading) com.local.filemanager.ui.settings.OcrButton(pack, Modifier.widthIn(max = 170.dp))
         if (documents || ocr) {
           if (drives.any { it.key in selection && (it.root is Location.Device || it.root is Location.Server) }) {
-            ScopeButton(remote, { remote = !remote; result = null }, enabled = !loading,
+            ScopeButton(remote, { remote = !remote; reset() }, enabled = !loading,
               label = { Text(stringResource(R.string.universal_remote)) })
           }
         }
@@ -364,34 +393,61 @@ internal fun Find(
           }
           SkippedButton(current.skipped)
         }
-        val visible = remember(current.found, narrow) {
-          val words = narrow.orEmpty().split(' ').filter(String::isNotBlank)
-          if (words.isEmpty()) current.found else current.found.filter { hit ->
-            words.all { word -> hit.path.contains(word, true) || hit.drive.contains(word, true) ||
-              hit.excerpt?.contains(word, true) == true }
+        val store = current.pages
+        var offset by remember(store, narrow) { mutableIntStateOf(0) }
+        var filter by remember(store, narrow) { mutableStateOf<IntArray?>(null) }
+        var filtering by remember(store, narrow) { mutableStateOf(!narrow.isNullOrBlank() && store != null) }
+        LaunchedEffect(store, narrow) {
+          if (store != null) {
+            val text = narrow.orEmpty()
+            if (text.isNotBlank()) delay(160)
+            filter = withContext(Dispatchers.IO) { store.matches(text) }
+            filtering = false
           }
+        }
+        val count = filter?.size ?: current.count
+        val visible by key(store, offset, filter, narrow, filtering) {
+          produceState<List<DriveHit>>(emptyList(), current) {
+            val words = narrow.orEmpty().split(' ').filter(String::isNotBlank)
+            value = when {
+              filtering -> emptyList()
+              store == null && words.isEmpty() -> current.found
+              store == null -> withContext(Dispatchers.Default) {
+                current.found.filter { hit -> words.all { word -> hit.path.contains(word, true) ||
+                  hit.drive.contains(word, true) || hit.excerpt?.contains(word, true) == true } }
+              }
+              offset == 0 && filter == null -> current.found
+              else -> withContext(Dispatchers.IO) { store.page(offset, filter) }
+            }
+          }
+        }
+        if (store != null && count > 256 && !filtering) Row(Modifier.fillMaxWidth(),
+          horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+          PearlButton({ offset = maxOf(0, offset - 256) }, enabled = offset > 0) { Text(stringResource(R.string.player_previous)) }
+          Text((offset + 1).toString() + "–" + minOf(offset + 256, count) + " / " + count, style = type.labelMedium)
+          PearlButton({ offset += 256 }, enabled = offset + 256 < count) { Text(stringResource(R.string.player_next)) }
         }
         narrow?.let { value ->
           Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) {
               SearchField(value, true, { focus.clearFocus() }) { narrow = it }
             }
-            Text("${visible.size} / ${current.found.size}", Modifier.padding(start = 8.dp), style = type.labelMedium)
+            Text("${if (store == null) visible.size else count} / ${current.count}", Modifier.padding(start = 8.dp), style = type.labelMedium)
           }
         }
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
           val wide = maxWidth >= 640.dp && select == null && LocalFold.current?.vertical != true
-          var chosen by remember(narrow, wide) { mutableStateOf<DriveHit?>(null) }
-          val preview = chosen?.takeIf { it in visible }
-          val list = androidx.compose.foundation.lazy.rememberLazyListState()
+          var chosen by remember(narrow, wide, offset, store) { mutableIntStateOf(-1) }
+          val preview = visible.getOrNull(chosen)
+          val list = key(store, narrow, offset) { androidx.compose.foundation.lazy.rememberLazyListState() }
           val keys = remember { FocusRequester() }
           fun show(hit: DriveHit) {
-            if (hit.cue != null || hit.page >= 0 || hit.line > 0) exact = hit else locate(hit)
+            if (hit.cue != null || hit.page >= 0 || hit.line > 0 || hit.member != null) exact = hit else locate(hit)
           }
           LaunchedEffect(preview) {
             if (preview != null) {
               keys.requestFocus()
-              val at = visible.indexOf(preview) + current.offline.size
+              val at = chosen + current.offline.size
               if (list.layoutInfo.visibleItemsInfo.none { it.index == at }) list.scrollToItem(at)
             }
           }
@@ -400,13 +456,13 @@ internal fun Find(
             when (key.key) {
               Key.DirectionDown, Key.DirectionUp -> {
                 val down = key.key == Key.DirectionDown
-                val at = visible.indexOf(preview)
+                val at = chosen
                 val range = if (down) (at + 1)..visible.lastIndex else (at - 1) downTo 0
                 val next = range.firstOrNull { !visible[it].folder && visible[it].location is Location.Local }
-                if (next != null) chosen = visible[next]
+                if (next != null) chosen = next
                 true
               }
-              Key.Escape -> { chosen = null; true }
+              Key.Escape -> { chosen = -1; true }
               Key.Enter -> { show(preview); true }
               else -> false
             }
@@ -415,18 +471,19 @@ internal fun Find(
               items(current.offline.toList()) {
                 Text(stringResource(R.string.find_disconnected, it), Modifier.padding(12.dp), color = colors.error)
               }
-              if (!loading && visible.isEmpty()) item {
+              if (!loading && !filtering && visible.isEmpty()) item {
                 Text(stringResource(R.string.search_no_match), Modifier.padding(16.dp))
               }
-              items(visible) { hit ->
+              items(visible.size, key = { index -> offset + index }) { index ->
+                val hit = visible[index]
                 val owner = hit.location
                 val name = hit.path.substringAfterLast('/')
-                val matched = hit.cue != null || hit.page >= 0 || hit.line > 0
+                val matched = hit.cue != null || hit.page >= 0 || hit.line > 0 || hit.member != null
                 val fetch = if (owner == null && !hit.folder && select == null && settings.recording)
                   Fetch(hit.driveKey, hit.drive, hit.path, hit.bytes, hit.modified).takeIf { it.valid() } else null
                 Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).crystal().then(if (hit == preview) Modifier.background(colors.primary.copy(.12f)) else Modifier).clickable(enabled = owner != null || fetch != null) {
                   if (owner == null) { requestFile = fetch; return@clickable }
-                  if (wide && owner is Location.Local && !hit.folder && preview != hit) chosen = hit else show(hit)
+                  if (wide && owner is Location.Local && !hit.folder && preview != hit) chosen = index else show(hit)
                 }.padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                   when {
                     owner == null -> Icon(Icons.Rounded.LinkOff, null)
@@ -463,7 +520,7 @@ internal fun Find(
             if (preview != null) {
               val item = FileEntry(File(preview.path).name, preview.path, false, preview.bytes, preview.modified)
               com.local.filemanager.ui.browser.SidePreview(item, Modifier.weight(.86f).fillMaxHeight(),
-                { chosen = null }, { show(preview) })
+                { chosen = -1 }, { show(preview) })
             }
           }
         }
@@ -498,6 +555,11 @@ private fun Exact(hit: DriveHit, folder: (() -> Unit)?, back: () -> Unit) {
   }
   if (!valid) return
   when {
+    hit.member != null -> Dialog(back, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+      DialogBars()
+      com.local.filemanager.ui.browser.ArchiveLayer(hit.path, checkNotNull(file.parentFile), 0, back,
+        { folder?.invoke() ?: back() }, hit.member)
+    }
     hit.cue != null -> com.local.filemanager.ui.viewer.Spoken(file, hit.cue, folder, back)
     hit.line > 0 -> com.local.filemanager.ui.editor.Editor(listOf(hit.path), back, hit.line)
     else -> Dialog(back, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {

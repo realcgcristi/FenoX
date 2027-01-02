@@ -1,6 +1,7 @@
 package com.local.filemanager.ui.analysis
 
 import android.content.Context
+import com.local.filemanager.data.folded
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -108,16 +109,6 @@ internal data class Query(
     if (ocr) return !file.folder && viewable(file.name)
     if (contents) return !file.folder && editable(file.name)
     return if (pattern) regex?.matcher(file.name)?.find() == true else file.name.contains(text, ignoreCase = true)
-  }
-
-  private fun String.folded() = buildString(length) {
-    for (letter in this@folded) append(when (letter.lowercaseChar()) {
-      'ă', 'â' -> 'a'
-      'î' -> 'i'
-      'ș', 'ş' -> 's'
-      'ț', 'ţ' -> 't'
-      else -> letter
-    })
   }
 
   fun hit(source: String, page: Int = 0): Hit? {

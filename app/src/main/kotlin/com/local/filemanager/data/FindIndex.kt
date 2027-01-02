@@ -37,8 +37,14 @@ internal object FindIndex {
   @Volatile private var opened: SQLiteDatabase? = null
   @Volatile private var last: WeakReference<AnalysisStats>? = null
 
+  private inline fun SQLiteDatabase.configure(block: SQLiteDatabase.() -> Unit): SQLiteDatabase =
+    try { apply(block) } catch (failure: Throwable) {
+      close()
+      throw failure
+    }
+
   private fun db(context: Context): SQLiteDatabase = opened ?: synchronized(this) {
-    opened ?: SQLiteDatabase.openOrCreateDatabase(File(context.noBackupFilesDir, "names.db"), null).apply {
+    opened ?: SQLiteDatabase.openOrCreateDatabase(File(context.noBackupFilesDir, "names.db"), null).configure {
       enableWriteAheadLogging()
       execSQL("CREATE TABLE IF NOT EXISTS volumes(id TEXT PRIMARY KEY,title TEXT,scanned INTEGER,previous INTEGER)")
       execSQL("""CREATE TABLE IF NOT EXISTS files(drive TEXT,path TEXT,parent TEXT,folded TEXT,
@@ -66,6 +72,29 @@ internal object FindIndex {
         execSQL("UPDATE extracted SET cost=length(CAST(text AS BLOB))+length(path)+192")
         version = 1
       }
+      if (version < 3) transaction {
+        val ordinal = rawQuery("SELECT * FROM spoken LIMIT 0", null).use { it.getColumnIndex("ordinal") >= 0 }
+        if (!ordinal) {
+          execSQL("""CREATE TABLE cues(path TEXT,bytes INTEGER,modified INTEGER,start INTEGER,end INTEGER,
+            text TEXT,folded TEXT,revision TEXT,ordinal INTEGER,PRIMARY KEY(path,ordinal))""")
+          execSQL("INSERT INTO cues SELECT path,bytes,modified,start,end,text,folded,revision,rowid FROM spoken")
+          execSQL("DROP TABLE spoken")
+          execSQL("ALTER TABLE cues RENAME TO spoken")
+        }
+        execSQL("CREATE INDEX IF NOT EXISTS spoken_time ON spoken(path,start,ordinal)")
+        execSQL("CREATE INDEX IF NOT EXISTS extracted_priority ON extracted(reused)")
+        execSQL("CREATE TABLE IF NOT EXISTS totals(items INTEGER,bytes INTEGER)")
+        execSQL("DELETE FROM totals")
+        execSQL("INSERT INTO totals SELECT count(*),coalesce(sum(cost),0) FROM extracted")
+        execSQL("""CREATE TRIGGER IF NOT EXISTS charge AFTER INSERT ON extracted BEGIN
+          UPDATE totals SET items=items+1,bytes=bytes+new.cost; END""")
+        execSQL("""CREATE TRIGGER IF NOT EXISTS refund AFTER DELETE ON extracted BEGIN
+          UPDATE totals SET items=items-1,bytes=bytes-old.cost; END""")
+        version = 3
+      }
+      execSQL("CREATE TABLE IF NOT EXISTS spoken_audio(path TEXT PRIMARY KEY,track INTEGER,language TEXT,identifier TEXT)")
+      execSQL("""CREATE TRIGGER IF NOT EXISTS remove_audio AFTER DELETE ON spoken WHEN old.ordinal=0 BEGIN
+        DELETE FROM spoken_audio WHERE path=old.path; END""")
       opened = this
     }
   }
@@ -135,13 +164,15 @@ internal object FindIndex {
     if (!allowed(context) || term.isBlank() || term.length > 256) return emptySet()
     val db = db(context)
     return try {
-      if (db.version < 2) db.transaction {
-        if (db.version >= 2) return@transaction
+      fun indexed() = db.rawQuery("SELECT 1 FROM sqlite_master WHERE type='table' AND name='phrases'", null).use {
+        it.moveToFirst()
+      }
+      if (!indexed()) db.transaction {
+        if (indexed()) return@transaction
         db.execSQL("CREATE VIRTUAL TABLE phrases USING fts4(text,content='extracted',tokenize=unicode61)")
         db.execSQL("CREATE TRIGGER remove_phrase BEFORE DELETE ON extracted BEGIN DELETE FROM phrases WHERE docid=old.rowid; END")
         db.execSQL("CREATE TRIGGER add_phrase AFTER INSERT ON extracted BEGIN INSERT INTO phrases(docid,text) VALUES(new.rowid,new.text); END")
         db.execSQL("INSERT INTO phrases(phrases) VALUES('rebuild')")
-        db.version = 2
       }
       val phrase = term.replace('"', ' ').trim()
       db.rawQuery("""SELECT DISTINCT path FROM extracted JOIN phrases ON extracted.rowid=phrases.docid
@@ -175,13 +206,13 @@ internal object FindIndex {
         db.delete("extracted", "path=? AND kind=? AND page=?", arrayOf(path, kind, page.toString()))
         val cost = text.toByteArray().size + path.toByteArray().size + 192
         db.execSQL("INSERT INTO extracted VALUES(?,?,?,?,?,?,0)", arrayOf<Any>(path, version, kind, page, text, cost))
-        val trim = db.rawQuery("SELECT count(*),sum(cost) FROM extracted", null).use {
+        fun over() = db.rawQuery("SELECT items,bytes FROM totals", null).use {
           it.moveToFirst()
           it.getInt(0) > 8192 || it.getLong(1) > 16L * 1024 * 1024
         }
-        if (trim) {
+        while (over()) {
           db.execSQL("DELETE FROM extracted WHERE rowid IN (SELECT rowid FROM extracted ORDER BY reused,rowid LIMIT 128)")
-          db.execSQL("UPDATE extracted SET reused=0 WHERE reused>0")
+          db.execSQL("UPDATE extracted SET reused=0 WHERE reused=1")
         }
         check(mark == token(context))
       }
@@ -189,10 +220,12 @@ internal object FindIndex {
     return text
   }
 
-  suspend fun store(context: Context, file: File, cues: List<Cue>, revision: String?) {
+  suspend fun store(context: Context, file: File, cues: List<Cue>, revision: String?, track: SoundTrack? = null) {
     val mark = checkNotNull(token(context))
     val task = currentCoroutineContext()
     val path = file.path
+    val settings = SettingsStore.get(context)
+    require(!settings.omitted(path))
     val size = file.length()
     val changed = file.lastModified()
     val plan = IndexPlan.read(context)
@@ -202,22 +235,27 @@ internal object FindIndex {
     val db = db(context)
     db.transaction(exclusive = false) {
       db.delete("spoken", "path=?", arrayOf(path))
-      db.compileStatement("INSERT OR REPLACE INTO spoken VALUES(?,?,?,?,?,?,?,?)").use { row ->
+      db.compileStatement("INSERT INTO spoken VALUES(?,?,?,?,?,?,?,?,?)").use { row ->
         row.bindString(1, path)
         row.bindLong(2, size)
         row.bindLong(3, changed)
-        for (cue in cues) {
+        for ((ordinal, cue) in cues.withIndex()) {
           task.ensureActive()
           row.bindLong(4, cue.start)
           row.bindLong(5, cue.end)
           row.bindString(6, cue.text)
           row.bindString(7, cue.text.lowercase())
           row.bindString(8, checkNotNull(revision))
+          row.bindLong(9, ordinal.toLong())
           row.executeInsert()
         }
       }
+      if (cues.isNotEmpty() && track != null) {
+        db.execSQL("INSERT OR REPLACE INTO spoken_audio VALUES(?,?,?,?)",
+          arrayOf<Any?>(path, track.number, track.language, track.id))
+      }
       check(cues.isEmpty() || revision == com.local.filemanager.transfer.version(file))
-      check(mark == token(context) && size == file.length() && changed == file.lastModified())
+      check(mark == token(context) && !settings.omitted(path) && size == file.length() && changed == file.lastModified())
     }
   }
 
@@ -237,10 +275,15 @@ internal object FindIndex {
       db.execSQL("UPDATE spoken SET revision=? WHERE path=? AND revision IS NULL AND bytes=? AND modified=?",
         arrayOf(revision, file.path, size, modified))
     }
-    return db.rawQuery("""SELECT start,end,text FROM spoken WHERE path=? AND revision=?
-      AND instr(folded,?)>0 ORDER BY start LIMIT 50000""", args).use { rows ->
+    return db.rawQuery("""SELECT start,end,text,track,language,identifier FROM spoken LEFT JOIN spoken_audio USING(path)
+      WHERE path=? AND revision=? AND instr(folded,?)>0 ORDER BY start,ordinal LIMIT 50000""", args).use { rows ->
       buildList {
-        while (rows.moveToNext()) add(Cue(rows.getLong(0), rows.getLong(1), rows.getString(2)))
+        if (rows.moveToFirst()) {
+          val track = if (rows.isNull(3)) null else SoundTrack(rows.getInt(3), rows.getString(4), rows.getString(5))
+          do {
+            add(Cue(rows.getLong(0), rows.getLong(1), rows.getString(2), track))
+          } while (rows.moveToNext())
+        }
       }
     }
   }
@@ -463,10 +506,18 @@ internal object FindIndex {
     }
   }
 
+  private fun visible(context: Context, drive: String): String {
+    if (drive != local) return ""
+    val hidden = SettingsStore.get(context).omissions.value
+    if (hidden.isEmpty()) return ""
+    val values = hidden.joinToString(",") { "(" + android.database.DatabaseUtils.sqlEscapeString(it) + ")" }
+    return " AND NOT EXISTS (SELECT 1 FROM (VALUES $values) WHERE path=column1 OR instr(path,column1 || '/')=1)"
+  }
+
   fun growth(context: Context, drive: String): List<FolderDelta> {
     if (!allowed(context)) return emptyList()
     return db(context).rawQuery("""SELECT parent,SUM(ifnull(newSize,0)-ifnull(oldSize,0)) AS delta,count(*)
-      FROM changes WHERE drive=? GROUP BY parent ORDER BY delta DESC,parent""", arrayOf(drive)).use { cursor ->
+      FROM changes WHERE drive=?${visible(context, drive)} GROUP BY parent ORDER BY delta DESC,parent""", arrayOf(drive)).use { cursor ->
       buildList {
         while (cursor.moveToNext()) add(FolderDelta(cursor.getString(0), cursor.getLong(1), cursor.getInt(2)))
       }
@@ -486,6 +537,8 @@ internal object FindIndex {
           add(Reading(rows.getLong(0), rows.getLong(1), rows.getLong(2), List(folders.length()) {
             val folder = folders.getJSONArray(it)
             folder.getString(0) to folder.getLong(1)
+          }.filterNot { (name, _) ->
+            drive == local && SettingsStore.get(context).omitted(File(Environment.getExternalStorageDirectory(), name).path)
           }))
         }
       }
@@ -495,7 +548,9 @@ internal object FindIndex {
   fun alert(context: Context): GrowthAlert {
     if (!allowed(context) || !IndexPlan.read(context).local) return GrowthAlert()
     return db(context).rawQuery("SELECT threshold,at,path,bytes FROM alerts WHERE drive=?", arrayOf(local)).use {
-      if (!it.moveToFirst()) GrowthAlert() else GrowthAlert(it.getInt(0), it.getLong(1), it.getString(2), it.getLong(3))
+      if (!it.moveToFirst()) GrowthAlert()
+      else if (it.getString(2)?.let(SettingsStore.get(context)::omitted) == true) GrowthAlert(it.getInt(0))
+      else GrowthAlert(it.getInt(0), it.getLong(1), it.getString(2), it.getLong(3))
     }
   }
 
@@ -514,7 +569,7 @@ internal object FindIndex {
     if (!allowed(context)) return emptyList()
     val job = currentCoroutineContext()
     return db(context).rawQuery("""SELECT date(modified/1000,'unixepoch','localtime') AS day,
-      count(*),sum(bytes) FROM files WHERE drive=? AND modified>0 AND bytes>=0
+      count(*),sum(bytes) FROM files WHERE drive=? AND modified>0 AND bytes>=0${visible(context, drive)}
       GROUP BY day ORDER BY day DESC""", arrayOf(drive)).use { rows ->
       buildList {
         while (rows.moveToNext()) {
@@ -531,7 +586,7 @@ internal object FindIndex {
     fun start(day: LocalDate) = day.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli().toString()
     val args = arrayOf(drive, start(date), start(date.plusDays(1)), limit.toString())
     return db(context).rawQuery("""SELECT path,bytes,modified FROM files WHERE drive=?
-      AND modified>=? AND modified<? AND bytes>=0 ORDER BY modified DESC,path LIMIT ?""", args).use { rows ->
+      AND modified>=? AND modified<? AND bytes>=0${visible(context, drive)} ORDER BY modified DESC,path LIMIT ?""", args).use { rows ->
       buildList {
         while (rows.moveToNext()) {
           job.ensureActive()
@@ -543,11 +598,13 @@ internal object FindIndex {
 
   fun detail(context: Context, drive: String, path: String): List<FileDelta> {
     if (!allowed(context)) return emptyList()
-    return db(context).rawQuery("""SELECT path,oldSize,newSize,moved FROM changes WHERE drive=? AND parent=?
+    return db(context).rawQuery("""SELECT path,oldSize,newSize,moved FROM changes WHERE drive=? AND parent=?${visible(context, drive)}
       ORDER BY abs(ifnull(newSize,0)-ifnull(oldSize,0)) DESC,path""", arrayOf(drive, path)).use { cursor ->
       buildList {
         while (cursor.moveToNext()) add(FileDelta(cursor.getString(0), if (cursor.isNull(1)) null else cursor.getLong(1),
-          if (cursor.isNull(2)) null else cursor.getLong(2), cursor.getString(3)))
+          if (cursor.isNull(2)) null else cursor.getLong(2), cursor.getString(3)?.takeUnless {
+            drive == local && SettingsStore.get(context).omitted(it)
+          }))
       }
     }
   }
