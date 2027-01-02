@@ -22,7 +22,7 @@ import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 import kotlinx.coroutines.*
 
-private fun seconds(input: String): Long? = input.trim().replace(',', '.').toDoubleOrNull()
+internal fun seconds(input: String): Long? = input.trim().replace(',', '.').toDoubleOrNull()
   ?.takeIf { it in 0.0..35999999.999 }?.let { (it * 1000).roundToLong() }
 
 private suspend fun align(rows: List<Cue>, first: Int, last: Int, start: Long, end: Long): List<Cue>? {
@@ -41,20 +41,36 @@ private suspend fun align(rows: List<Cue>, first: Int, last: Int, start: Long, e
   }
 }
 
+internal class CueSelection(val rows: List<Cue>, val tool: Int) {
+  private var left by mutableIntStateOf(0)
+  private var right by mutableIntStateOf(rows.lastIndex)
+  var start by mutableStateOf((rows[left].start / 1000.0).toString())
+  var end by mutableStateOf((rows[right].start / 1000.0).toString())
+  var first: Int
+    get() = left
+    set(value) {
+      if (left != value) start = (rows[value].start / 1000.0).toString()
+      left = value
+    }
+  var last: Int
+    get() = right
+    set(value) {
+      if (right != value) end = (rows[value].start / 1000.0).toString()
+      right = value
+    }
+}
+
 @Composable
-internal fun CueRange(
-  rows: List<Cue>, tool: Int, playing: Cue?, play: (Cue) -> Unit, close: () -> Unit,
+internal fun CueSelection.CueRange(
+  playing: Cue?, play: (Cue) -> Unit, close: () -> Unit,
   trim: (Long, Long) -> Unit, export: (List<Cue>, String) -> Unit,
 ) {
   val sync = tool == R.string.video_delay
-  var first by remember { mutableIntStateOf(0) }
-  var last by remember { mutableIntStateOf(rows.lastIndex) }
-  var start by remember(first) { mutableStateOf((rows[first].start / 1000.0).toString()) }
-  var end by remember(last) { mutableStateOf((rows[last].start / 1000.0).toString()) }
   val a = seconds(start)
   val b = seconds(end)
   val gap = if (sync) 1 else 0
   val overlaps = remember(rows) { (1..rows.lastIndex).count { rows[it].start < rows[it - 1].end } }
+  val until = remember(rows, first, last) { rows.subList(first, last + 1).maxOf { it.end } }
   var corrected by remember(first, last, a, b) { mutableStateOf<List<Cue>?>(null) }
   var invalid by remember(first, last, a, b) { mutableStateOf(false) }
   LaunchedEffect(first, last, a, b) {
@@ -93,7 +109,7 @@ internal fun CueRange(
         }
         Text(cue.text, maxLines = 3, overflow = TextOverflow.Ellipsis)
         Row(verticalAlignment = Alignment.CenterVertically) {
-          Text(timestamp(if (left || sync) cue.start else cue.end), Modifier.weight(1f))
+          Text(timestamp(if (left || sync) cue.start else until), Modifier.weight(1f))
           if (sync) EntryField(if (left) start else end,
             { if (left) start = it else end = it }, Modifier.weight(1f), label = { Text("→ $label") },
             singleLine = true, isError = invalid || if (left) a == null else b == null)
@@ -109,6 +125,6 @@ internal fun CueRange(
       val output = corrected
       for (format in listOf("srt", "vtt")) ActionButton({ if (output != null) export(output, format) },
         enabled = output != null) { Text(format.uppercase()) }
-    } else ActionButton({ trim(rows[first].start, rows[last].end) }) { Text(stringResource(R.string.review_continue)) }
+    } else ActionButton({ trim(rows[first].start, until) }) { Text(stringResource(R.string.review_continue)) }
   }, dismissButton = { PearlButton(close) { Text(stringResource(R.string.rename_cancel)) } })
 }

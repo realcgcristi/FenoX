@@ -22,6 +22,8 @@ import androidx.media3.common.MediaItem
 import com.local.filemanager.playback.mediaPlayer
 import com.local.filemanager.R
 import com.local.filemanager.data.FileEntry
+import com.local.filemanager.data.SoundFormat
+import com.local.filemanager.data.SoundTrack
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.transfer.TransferService
@@ -36,7 +38,10 @@ import java.nio.ByteOrder
 import kotlin.math.roundToInt
 import kotlinx.coroutines.*
 
-internal data class WaveCut(val entry: FileEntry, val start: Long = 0, val end: Long? = null, val fade: Long = 0)
+internal data class WaveCut(
+  val entry: FileEntry, val start: Long = 0, val end: Long? = null, val fade: Long = 0,
+  val track: SoundTrack = SoundTrack(),
+)
 
 internal suspend fun FileRepository.join(cuts: List<WaveCut>, type: SoundOutput, report: (String) -> Unit): File {
   val inputs = cuts.map { mediaInput(it.entry) }
@@ -50,15 +55,15 @@ internal suspend fun FileRepository.join(cuts: List<WaveCut>, type: SoundOutput,
     try {
       cuts.forEachIndexed { index, edit ->
         report((index + 1).toString() + "/" + cuts.size + " · " + edit.entry.name)
-        var at = 0L
         var count = 0L
-        File(edit.entry.path).decode(context) { data, format, _, duration ->
+        File(edit.entry.path).decode(context, edit.start * 1000, edit.end?.times(1000), edit.track.number) { data, format, time, duration ->
           if (layout == null) {
             layout = format
             writer = SoundWriter(stage, type, format, 192, job)
             checkNotNull(writer).start()
           }
           require(layout == format)
+          val at = (time * format.rate + 500_000L) / 1_000_000L
           val left = edit.start * format.rate / 1000
           val right = edit.end?.let { it * format.rate / 1000 }
             ?: if (edit.fade > 0 && duration > 0) duration * format.rate / 1_000_000 else Long.MAX_VALUE
@@ -81,7 +86,6 @@ internal suspend fun FileRepository.join(cuts: List<WaveCut>, type: SoundOutput,
             checkNotNull(writer).write(temporary)
             count += end - start
           }
-          at += frames
         }
         check(count > 0)
       }
@@ -91,25 +95,42 @@ internal suspend fun FileRepository.join(cuts: List<WaveCut>, type: SoundOutput,
 }
 
 @Composable
-internal fun WaveEditor(tracks: List<FileEntry>, close: () -> Unit, passage: LongRange? = null) {
+internal fun WaveEditor(
+  tracks: List<FileEntry>, close: () -> Unit, passage: LongRange? = null, track: SoundTrack = SoundTrack(),
+) {
   val context = LocalContext.current.applicationContext
   val repo = remember(context) { FileRepository(context) }
-  var cuts by remember(tracks, passage) {
-    mutableStateOf(tracks.map { if (passage == null) WaveCut(it) else WaveCut(it, passage.first, passage.last) })
+  var cuts by remember(tracks, passage, track) {
+    mutableStateOf(tracks.map { if (passage == null) WaveCut(it) else WaveCut(it, passage.first, passage.last, track = track) })
+  }
+  var window by remember(passage) {
+    mutableStateOf(passage?.let { (it.first - 5000L).coerceAtLeast(0L)..(it.last + 5000L) })
   }
   var index by remember { mutableIntStateOf(0) }
   var type by remember { mutableStateOf(SoundOutput.WAV) }
   val cut = cuts[index]
   val uri = remember(cut.entry.path) { Uri.fromFile(File(cut.entry.path)) }
-  val wave = peaks(uri)
-  val duration = wave?.length ?: 0L
+  val wave = peaks(uri, cut.track.number, window)
+  val first = wave?.start ?: 0L
+  val duration = first + (wave?.length ?: 0L)
   val end = cut.end ?: duration
   var saved by remember { mutableStateOf<File?>(null) }
   val player = remember { mediaPlayer(context).build().apply { setAudioAttributes(AudioAttributes.DEFAULT, true) } }
   var playing by remember { mutableStateOf(false) }
   var at by remember { mutableLongStateOf(0L) }
   fun stop() { player.pause(); playing = false }
+  var supported by remember(uri) { mutableStateOf(true) }
   DisposableEffect(player) { onDispose { player.release() } }
+  DisposableEffect(player, uri, cut.track) {
+    val listener = object : androidx.media3.common.Player.Listener {
+      override fun onTracksChanged(tracks: androidx.media3.common.Tracks) {
+        supported = player.audio(tracks, cut.track)
+        if (!supported) stop()
+      }
+    }
+    player.addListener(listener)
+    onDispose { player.removeListener(listener) }
+  }
   LifecycleEventEffect(Lifecycle.Event.ON_STOP) { stop() }
   LaunchedEffect(uri) {
     stop()
@@ -144,7 +165,7 @@ internal fun WaveEditor(tracks: List<FileEntry>, close: () -> Unit, passage: Lon
       }
       if (cuts.size > 1) Detail(stringResource(R.string.studio_match))
       if (wave == null) LoadingBar(Modifier.fillMaxWidth())
-      else if (duration < 2 || cut.start >= duration || end <= cut.start) Detail(stringResource(R.string.waveform_error))
+      else if (!supported || duration - first < 2 || cut.start >= duration || end <= cut.start) Detail(stringResource(R.string.waveform_error))
       else {
         LaunchedEffect(end, duration) {
           if (end > duration) change(cut.copy(end = duration))
@@ -152,8 +173,8 @@ internal fun WaveEditor(tracks: List<FileEntry>, close: () -> Unit, passage: Lon
         Waveform(wave, if (playing) at else cut.start, cut.start, end) { time ->
           if (time in cut.start until end) { player.seekTo(time); player.play(); playing = true }
         }
-        RangeSlider(value = cut.start.toFloat()..minOf(end, duration).toFloat(), valueRange = 0f..duration.toFloat(), onValueChange = { range ->
-          val a = range.start.toLong().coerceIn(0, duration - 1)
+        RangeSlider(value = cut.start.toFloat()..minOf(end, duration).toFloat(), valueRange = first.toFloat()..duration.toFloat(), onValueChange = { range ->
+          val a = range.start.toLong().coerceIn(first, duration - 1)
           change(cut.copy(start = a, end = range.endInclusive.toLong().coerceIn(a + 1, duration)))
         })
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -164,7 +185,7 @@ internal fun WaveEditor(tracks: List<FileEntry>, close: () -> Unit, passage: Lon
               if (playing) R.string.player_pause else R.string.player_play))
           }
           Text(timestamp(cut.start) + " · " + timestamp(end), Modifier.weight(1f))
-          ToolButton({ change(WaveCut(cut.entry)) }) { Icon(Icons.Rounded.Refresh, stringResource(R.string.refresh)) }
+          ToolButton({ window = null; change(WaveCut(cut.entry, track = cut.track)) }) { Icon(Icons.Rounded.Refresh, stringResource(R.string.refresh)) }
         }
         Detail(stringResource(R.string.studio_fade) + " · " + cut.fade + " ms")
         AquaSlider(cut.fade.toFloat(), { change(cut.copy(fade = it.toLong())) },
@@ -179,6 +200,6 @@ internal fun WaveEditor(tracks: List<FileEntry>, close: () -> Unit, passage: Lon
         }
       }
     }
-    PearlButton(close, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
+    com.local.filemanager.ui.browser.SheetDone(close)
   }
 }

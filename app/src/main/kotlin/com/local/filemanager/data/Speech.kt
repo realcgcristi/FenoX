@@ -1,13 +1,11 @@
 package com.local.filemanager.data
 
 import android.content.Context
-import android.media.AudioFormat
 import android.media.MediaCodec
 import android.media.MediaExtractor
 import android.media.MediaFormat
 import java.io.File
 import java.nio.ByteBuffer
-import java.nio.ByteOrder
 import java.security.MessageDigest
 import java.util.Locale
 import java.util.zip.ZipInputStream
@@ -124,7 +122,9 @@ internal class SpeechPack(val language: String, version: String, val size: Long,
   }
 }
 
-internal data class Cue(val start: Long, val end: Long, val text: String) {
+internal data class Cue(
+  val start: Long, val end: Long, val text: String, val track: SoundTrack? = null, val sidecar: String? = null,
+) {
   fun time(ms: Long, vtt: Boolean): String = String.format(Locale.ROOT, "%02d:%02d:%02d%s%03d",
     ms / 3600000, ms / 60000 % 60, ms / 1000 % 60, if (vtt) "." else ",", ms % 1000)
 }
@@ -165,28 +165,12 @@ private class Speech(private val engine: Recognizer) {
   private var sum = 0L
   private var samples = 0
 
-  fun feed(buffer: ByteBuffer, format: MediaFormat, time: Long) {
+  fun feed(buffer: ByteBuffer, format: SoundFormat, time: Long) {
     if (offset < 0) offset = time.coerceAtLeast(0L) / 1000
-    val rate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE)
-    val channels = format.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
-    val encoding = if (format.containsKey(MediaFormat.KEY_PCM_ENCODING)) format.getInteger(MediaFormat.KEY_PCM_ENCODING)
-      else AudioFormat.ENCODING_PCM_16BIT
-    val bytes = when (encoding) {
-      AudioFormat.ENCODING_PCM_16BIT -> 2
-      AudioFormat.ENCODING_PCM_FLOAT -> 4
-      AudioFormat.ENCODING_PCM_8BIT -> 1
-      else -> error("pcm")
-    }
-    require(rate in 4000..384000 && channels in 1..32)
-    buffer.order(ByteOrder.nativeOrder())
-    while (buffer.remaining() >= channels * bytes) {
-      repeat(channels) {
-        sum += when (bytes) {
-          1 -> ((buffer.get().toInt() and 255) - 128) * 256
-          2 -> buffer.short.toInt()
-          else -> (buffer.float.coerceIn(-1f, 1f) * 32767).toInt()
-        }
-      }
+    val rate = format.rate
+    val channels = format.channels
+    while (buffer.remaining() >= format.stride) {
+      repeat(channels) { sum += buffer.short.toInt() }
       samples += channels
       phase += 16000
       if (phase >= rate) {
@@ -234,7 +218,8 @@ private class Speech(private val engine: Recognizer) {
 }
 
 internal suspend fun transcribe(
-  context: Context, file: File, pack: SpeechPack, progress: (Int, List<Cue>) -> Unit,
+  context: Context, file: File, pack: SpeechPack, track: Int = 0, start: Long = 0,
+  progress: (Int, List<Cue>) -> Unit,
 ): List<Cue> = gate.withLock {
   require(file.isFile && file.canonicalFile == file && pack.installed(context))
   Model(pack.folder(context).path).use { model ->
@@ -242,7 +227,7 @@ internal suspend fun transcribe(
       engine.setWords(true)
       val speech = Speech(engine)
       var next = 0L
-      samples(context, android.net.Uri.fromFile(file)) { buffer, output, time, duration ->
+      samples(context, android.net.Uri.fromFile(file), start * 1000, track = track) { buffer, output, time, duration ->
         speech.feed(buffer, output, time)
         if (time >= next) {
           val percent = if (duration > 0) (time * 100 / duration).toInt().coerceIn(0, 99) else 0
@@ -257,7 +242,8 @@ internal suspend fun transcribe(
 }
 
 internal suspend fun samples(
-  context: Context, uri: android.net.Uri, startUs: Long = 0, receive: (ByteBuffer, MediaFormat, Long, Long) -> Unit,
+  context: Context, uri: android.net.Uri, startUs: Long = 0, endUs: Long? = null, track: Int = 0,
+  receive: (ByteBuffer, SoundFormat, Long, Long) -> Unit,
 ) {
   val job = currentCoroutineContext()
   val source = MediaExtractor()
@@ -266,13 +252,30 @@ internal suspend fun samples(
       require(uri.scheme == "content")
       source.setDataSource(context, uri, null)
     }
-    val track = (0 until source.trackCount).first { source.getTrackFormat(it).getString(MediaFormat.KEY_MIME)?.startsWith("audio/") == true }
-    source.selectTrack(track)
-    if (startUs > 0) source.seekTo(startUs, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
-    val format = source.getTrackFormat(track)
-    val duration = if (format.containsKey(MediaFormat.KEY_DURATION)) format.getLong(MediaFormat.KEY_DURATION) else 0
+    val index = source.audioTracks()[track]
+    source.selectTrack(index)
+    val origin = source.sampleTime.coerceAtLeast(0L)
+    if (startUs > 0) source.seekTo((startUs - 250_000L).coerceAtLeast(0L), MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
+    val format = source.getTrackFormat(index)
+    val duration = if (format.containsKey(MediaFormat.KEY_DURATION)) format.getLong(MediaFormat.KEY_DURATION) + origin else 0
     val mime = checkNotNull(format.getString(MediaFormat.KEY_MIME))
-    fun consume(data: ByteBuffer, output: MediaFormat, time: Long) = receive(data, output, time, duration)
+    val converter = Pcm()
+    fun consume(data: ByteBuffer, output: MediaFormat, time: Long): Boolean {
+      if (endUs != null && time >= endUs) return false
+      val (pcm, sound) = converter.convert(data, output)
+      val frames = pcm.remaining() / sound.stride
+      fun frame(us: Long) = (((us - time).coerceAtLeast(0L) * sound.rate + 999_999L) / 1_000_000L)
+        .coerceAtMost(frames.toLong()).toInt()
+      val first = if (startUs > 0) frame(startUs) else 0
+      val last = endUs?.let(::frame) ?: frames
+      if (first < last) {
+        pcm.position(first * sound.stride)
+        pcm.limit(last * sound.stride)
+        val start = time + first * 1_000_000L / sound.rate
+        receive(pcm.slice().order(pcm.order()), sound, start, duration)
+      }
+      return last == frames
+    }
     if (mime == MediaFormat.MIMETYPE_AUDIO_RAW) {
       val raw = ByteBuffer.allocateDirect(1024 * 1024)
       while (true) {
@@ -281,8 +284,7 @@ internal suspend fun samples(
         val n = source.readSampleData(raw, 0)
         if (n < 0) break
         raw.position(0).limit(n)
-        consume(raw, format, source.sampleTime)
-        if (!source.advance()) break
+        if (!consume(raw, format, source.sampleTime) || !source.advance()) break
       }
     } else {
       val codec = MediaCodec.createDecoderByType(mime)
@@ -312,7 +314,7 @@ internal suspend fun samples(
           val slot = codec.dequeueOutputBuffer(info, 10000)
           if (slot >= 0) {
             try {
-              if (info.size > 0) consume(checkNotNull(codec.getOutputBuffer(slot)), codec.outputFormat, info.presentationTimeUs)
+              if (info.size > 0 && !consume(checkNotNull(codec.getOutputBuffer(slot)), codec.outputFormat, info.presentationTimeUs)) break
             } finally { codec.releaseOutputBuffer(slot, false) }
             if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) break
             idle = 0
@@ -323,39 +325,28 @@ internal suspend fun samples(
   } finally { source.release() }
 }
 
-internal class Peaks(val bins: FloatArray, val length: Long)
+internal class Peaks(val bins: FloatArray, val length: Long, val start: Long = 0L, val duration: Long = length)
 
-internal suspend fun waveform(context: Context, uri: android.net.Uri): Peaks {
+internal suspend fun waveform(context: Context, uri: android.net.Uri, track: Int = 0, range: LongRange? = null): Peaks {
+  val first = range?.first ?: 0L
   var length = 0L
+  var full = 0L
   val peaks = FloatArray(960)
-  samples(context, uri) { buffer, format, start, duration ->
-    length = duration / 1000
-    val rate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE)
-    val channels = format.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
-    require(rate in 4000..384000 && channels in 1..32 && duration > 0)
-    val encoding = if (format.containsKey(MediaFormat.KEY_PCM_ENCODING)) format.getInteger(MediaFormat.KEY_PCM_ENCODING)
-      else AudioFormat.ENCODING_PCM_16BIT
-    val width = when (encoding) {
-      AudioFormat.ENCODING_PCM_16BIT -> 2
-      AudioFormat.ENCODING_PCM_FLOAT -> 4
-      AudioFormat.ENCODING_PCM_8BIT -> 1
-      else -> error("pcm")
-    }
-    buffer.order(ByteOrder.nativeOrder())
+  samples(context, uri, first * 1000, range?.last?.times(1000), track) { buffer, format, start, duration ->
+    full = duration / 1000
+    length = minOf(full, range?.last ?: full) - first
+    require(length > 0)
     var i = 0L
-    while (buffer.remaining() >= channels * width) {
-      val time = start + i++ * 1000000 / rate
-      val at = (time.toDouble() / duration * peaks.size).toInt().coerceIn(peaks.indices)
-      repeat(channels) {
-        val value = when (width) {
-          1 -> ((buffer.get().toInt() and 255) - 128) / 128f
-          2 -> buffer.short / 32768f
-          else -> buffer.float
-        }
-        if (value.isFinite()) peaks[at] = maxOf(peaks[at], kotlin.math.abs(value))
+    while (buffer.remaining() >= format.stride) {
+      val time = start - first * 1000 + i++ * 1000000 / format.rate
+      val at = (time.toDouble() / (length * 1000) * peaks.size).toInt().coerceIn(peaks.indices)
+      repeat(format.channels) {
+        val value = buffer.short / 32768f
+        peaks[at] = maxOf(peaks[at], kotlin.math.abs(value))
       }
     }
   }
+  require(length > 0)
   val max = peaks.maxOrNull()?.coerceAtLeast(.0001f) ?: 1f
-  return Peaks(FloatArray(peaks.size) { kotlin.math.sqrt(peaks[it] / max) }, length)
+  return Peaks(FloatArray(peaks.size) { kotlin.math.sqrt(peaks[it] / max) }, length, first, full)
 }

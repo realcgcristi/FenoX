@@ -3,6 +3,10 @@ package com.local.filemanager.ui.viewer
 import android.content.Context
 import android.media.*
 import android.net.Uri
+import androidx.media3.common.C
+import androidx.media3.common.Player
+import androidx.media3.common.TrackSelectionOverride
+import androidx.media3.common.Tracks
 import com.local.filemanager.data.*
 import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.transfer.stamp
@@ -26,6 +30,7 @@ internal suspend fun FileRepository.mediaCopy(
   folder: File, name: String, valid: () -> Boolean, write: suspend (File) -> Unit,
 ): File {
   val job = currentCoroutineContext()
+  val token = SettingsStore.get(context).destinationToken
   require(FileOperations.isValidName(name) && folder.available(root) && valid())
   val parent = checkNotNull(stamp(folder.path, true))
   val stage = File.createTempFile(".fenox-", "." + name.substringAfterLast('.'), folder)
@@ -38,52 +43,36 @@ internal suspend fun FileRepository.mediaCopy(
     val target = FileOperations.uniqueDestination(folder, name, false)
     check(FileOperations.isValidName(target.name) && !Trash.reserved(target.path))
     Trash.transfer(stage, target, false) { job.isActive && folder.available(root) && owned() && valid() }
+    if (token != null) runCatching {
+      Delivery.capture(context, target, temporary, false)?.let { SettingsStore.get(context).deliveries.add(token, listOf(it)) }
+    }
     notifyFilesChanged(listOf(target.path))
     TransferService.changed()
     return target
   } finally { if (owned()) stage.delete() }
 }
 
-internal data class SoundFormat(val rate: Int, val channels: Int) {
-  val stride = channels * 2
-  init { require(rate in 4000..384000 && channels in 1..16) }
-}
-
 internal suspend fun File.decode(
-  context: Context, start: Long = 0, read: (ByteBuffer, SoundFormat, Long, Long) -> Unit,
-) {
-  var temporary = ByteBuffer.allocate(0)
-  samples(context, Uri.fromFile(this), start) { input, output, time, duration ->
-    val format = SoundFormat(output.getInteger(MediaFormat.KEY_SAMPLE_RATE), output.getInteger(MediaFormat.KEY_CHANNEL_COUNT))
-    val encoding = if (output.containsKey(MediaFormat.KEY_PCM_ENCODING)) output.getInteger(MediaFormat.KEY_PCM_ENCODING)
-      else AudioFormat.ENCODING_PCM_16BIT
-    val data = input.slice().order(ByteOrder.LITTLE_ENDIAN)
-    val pcm = if (encoding == AudioFormat.ENCODING_PCM_16BIT) data else {
-      val width = when (encoding) {
-        AudioFormat.ENCODING_PCM_8BIT -> 1
-        AudioFormat.ENCODING_PCM_24BIT_PACKED -> 3
-        AudioFormat.ENCODING_PCM_32BIT, AudioFormat.ENCODING_PCM_FLOAT -> 4
-        else -> error("pcm")
-      }
-      require(data.remaining() % width == 0)
-      val bytes = data.remaining() / width * 2
-      if (temporary.capacity() < bytes) temporary = ByteBuffer.allocate(bytes).order(ByteOrder.LITTLE_ENDIAN)
-      temporary.clear()
-      while (data.hasRemaining()) {
-        val value = when (encoding) {
-          AudioFormat.ENCODING_PCM_8BIT -> ((data.get().toInt() and 255) - 128) shl 8
-          AudioFormat.ENCODING_PCM_24BIT_PACKED -> { data.get(); data.short.toInt() }
-          AudioFormat.ENCODING_PCM_32BIT -> data.int shr 16
-          else -> (data.float.coerceIn(-1f, 1f) * 32767f).toInt()
-        }
-        temporary.putShort(value.toShort())
-      }
-      temporary.flip()
-      temporary
-    }
-    require(pcm.remaining() % format.stride == 0)
-    read(pcm, format, time, duration)
+  context: Context, start: Long = 0, end: Long? = null, track: Int = 0,
+  read: (ByteBuffer, SoundFormat, Long, Long) -> Unit,
+) = samples(context, Uri.fromFile(this), start, end, track, read)
+
+internal fun Player.audio(tracks: Tracks, track: SoundTrack): Boolean {
+  val choices = tracks.groups.filter { it.type == C.TRACK_TYPE_AUDIO }.flatMap { group ->
+    (0 until group.length).map { group to it }
   }
+  if (choices.isEmpty()) return true
+  val id = track.id
+  val language = track.language
+  val exact = id?.let { key -> choices.singleOrNull { (group, i) -> group.getTrackFormat(i).id == key } }
+  val named = language?.let { tag -> choices.singleOrNull { (group, i) ->
+    group.getTrackFormat(i).language.equals(tag, true)
+  } }
+  val (group, index) = exact ?: named ?: choices.getOrNull(track.number) ?: return false
+  if (!group.isTrackSupported(index)) return false
+  if (!group.isTrackSelected(index)) trackSelectionParameters = trackSelectionParameters.buildUpon()
+    .setOverrideForType(TrackSelectionOverride(group.mediaTrackGroup, index)).build()
+  return true
 }
 
 internal enum class SoundOutput(val ext: String) { M4A("m4a"), WAV("wav"), FLAC("flac") }

@@ -13,6 +13,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.MediaItem
+import androidx.media3.common.Player
+import androidx.media3.common.Tracks
 import androidx.media3.ui.PlayerView
 import com.local.filemanager.R
 import com.local.filemanager.data.Cue
@@ -25,20 +27,34 @@ import java.io.File
 @Composable
 internal fun Spoken(file: File, cue: Cue, folder: (() -> Unit)?, close: () -> Unit) {
   val context = LocalContext.current
-  val audio = remember(file) { mediaPlayer(context).build() }
-  LifecycleEventEffect(Lifecycle.Event.ON_STOP) { audio.pause() }
-  DisposableEffect(audio) {
-    audio.setAudioAttributes(AudioAttributes.DEFAULT, true)
-    audio.setMediaItem(MediaItem.fromUri(Uri.fromFile(file)), cue.start)
-    audio.prepare()
-    audio.play()
-    onDispose { audio.release() }
+  val playback = remember(file, cue) { mediaPlayer(context).build() }
+  var failed by remember(playback) { mutableStateOf(false) }
+  LifecycleEventEffect(Lifecycle.Event.ON_STOP) { playback.pause() }
+  DisposableEffect(playback) {
+    playback.setAudioAttributes(AudioAttributes.DEFAULT, true)
+    cue.track?.let { track ->
+      playback.addListener(object : Player.Listener {
+        override fun onTracksChanged(tracks: Tracks) {
+          if (!playback.audio(tracks, track)) {
+            playback.pause()
+            failed = true
+          }
+        }
+      })
+    }
+    playback.setMediaItem(MediaItem.fromUri(Uri.fromFile(file)), cue.start)
+    playback.prepare()
+    playback.play()
+    onDispose { playback.release() }
   }
   BrowserSheet(file.name, close) {
-    AndroidView(factory = { PlayerView(it).apply { player = audio; controllerShowTimeoutMs = 0 } },
-      modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f))
+    if (failed) Text(stringResource(R.string.viewer_failed))
+    else AndroidView(factory = { PlayerView(it).apply { controllerShowTimeoutMs = 0 } },
+      modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f), update = { it.player = playback })
+    cue.sidecar?.let { Text(it) }
+    cue.track?.let { Text(stringResource(R.string.video_track, it.number + 1)) }
     Text(cue.time(cue.start, true) + "   " + cue.text, Modifier.padding(12.dp))
     if (folder != null) PearlButton(folder, Modifier.fillMaxWidth()) { Text(stringResource(R.string.open_location)) }
-    PearlButton(close, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
+    com.local.filemanager.ui.browser.SheetDone(close)
   }
 }
