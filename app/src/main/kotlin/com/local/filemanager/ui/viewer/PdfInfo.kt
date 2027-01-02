@@ -26,7 +26,7 @@ import kotlinx.coroutines.*
 internal class Chapter(val title: String, val page: Int, val depth: Int)
 internal class PageLink(val area: Rect, val page: Int? = null, val url: Uri? = null)
 
-private fun PDPage.area(rect: PDRectangle): Rect? {
+internal fun PDPage.area(rect: PDRectangle): Rect? {
   val crop = cropBox
   val x = (rect.lowerLeftX - crop.lowerLeftX) / crop.width
   val x2 = (rect.upperRightX - crop.lowerLeftX) / crop.width
@@ -152,6 +152,8 @@ internal class PdfInfo(private val context: Context, val file: File, val passwor
     if (letters.boxes.none { it != null }) null
     else PdfSelection(index, letters.value.toString(), letters.boxes)
   }
+
+  suspend fun annotations(): Margins = read { job -> margins(job) }
 
   suspend fun printable() = read { currentAccessPermission.canPrint() }
 

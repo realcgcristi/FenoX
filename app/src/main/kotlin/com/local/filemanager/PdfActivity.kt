@@ -11,11 +11,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.local.filemanager.ui.home.WindowDialog as Dialog
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.data.export
 import com.local.filemanager.transfer.Attachment
 import com.local.filemanager.ui.viewer.Gallery
 import com.local.filemanager.ui.viewer.photoImage
@@ -118,13 +120,11 @@ class PdfActivity : FenoXActivity() {
     return file to Base64.encodeToString(digest.digest(), Base64.NO_WRAP)
   }
 
-  private fun save(file: File, target: Uri): String {
+  private suspend fun save(file: File, target: Uri): String {
     require(target.scheme == "content" && target != intent.data)
     val name = attachment(target).name
     file.inputStream().use { input ->
-      checkNotNull(contentResolver.openOutputStream(target, "wt")).use { output ->
-        check(input.copyTo(output, 64 * 1024) == file.length())
-      }
+      contentResolver.export(target, input, file.length(), currentCoroutineContext())
     }
     return name
   }
@@ -133,10 +133,17 @@ class PdfActivity : FenoXActivity() {
   override fun Content(settings: SettingsStore) {
     val (file, key) = temporary(::load) ?: return
     var busy by remember { mutableStateOf(false) }
+    var expected by rememberSaveable { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     fun failed() = Toast.makeText(this, R.string.provider_copy_failed, Toast.LENGTH_LONG).show()
     val create = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { target ->
+      val requested = expected
+      expected = null
       if (target == null || busy) return@rememberLauncherForActivityResult
+      if (requested != key) {
+        failed()
+        return@rememberLauncherForActivityResult
+      }
       busy = true
       scope.launch {
         val name = withContext(Dispatchers.IO) { runCatching { save(file, target) }.getOrNull() }
@@ -146,7 +153,8 @@ class PdfActivity : FenoXActivity() {
       }
     }
     Viewer(file.path, ::finish, -1, PdfCopy(key) {
-      runCatching { create.launch(file.name) }.onFailure { failed() }
+      expected = key
+      runCatching { create.launch(file.name) }.onFailure { expected = null; failed() }
     })
     if (busy) Dialog(onDismissRequest = {}) { CircularProgressIndicator() }
   }

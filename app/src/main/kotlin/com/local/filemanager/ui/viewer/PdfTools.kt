@@ -290,7 +290,7 @@ private fun Blackout(source: PdfOrigin, initial: Int, masks: MutableList<Conceal
             AquaCheck(active, null, enabled = ready)
             Column(Modifier.padding(start = 4.dp)) {
               Text(stringResource(R.string.viewer_page, current.page + 1, source.count), style = MaterialTheme.typography.labelMedium)
-              Text(if (mark == null) stringResource(R.string.review_failed) else current.excerpt,
+              Text(if (mark == null) stringResource(R.string.documents_manual) else current.excerpt,
                 style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
           }

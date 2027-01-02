@@ -51,7 +51,8 @@ internal fun PdfActions(reader: Reader, close: () -> Unit) {
     { close(); reader.picker = Reader.Picker.Contents }, leadingIcon = { Icon(Icons.Rounded.MenuBook, null) })
   MenuEntry({ Text(stringResource(R.string.pdf_select)) },
     { choose(PdfTool.Select) }, leadingIcon = { Icon(Icons.Rounded.TextFields, null) })
-  if (reader.info.canNote(LocalContext.current)) MenuEntry({ Text(stringResource(R.string.media_notes)) },
+  val notes = if (reader.info.canNote(LocalContext.current)) R.string.media_notes else R.string.documents_annotations
+  MenuEntry({ Text(stringResource(notes)) },
     { close(); reader.notes = true }, leadingIcon = { Icon(Icons.Rounded.NoteAdd, null) })
   MenuEntry({ Text(stringResource(R.string.pdf_links)) },
     { choose(PdfTool.Links) }, leadingIcon = { Icon(Icons.Rounded.Link, null) })
