@@ -29,9 +29,9 @@ import com.local.filemanager.ui.icons.StyledFolder
 import com.local.filemanager.ui.icons.BookmarkGlyph
 
 private val actions = listOf(
-  R.string.shelf_add, R.string.media_tools, R.string.scan_tools, R.string.archive_tools,
+  R.string.shelf_add, R.string.localsend, R.string.coverage_check, R.string.media_tools, R.string.scan_tools, R.string.archive_tools,
   R.string.list_export, R.string.time_edit, R.string.file_links, R.string.project_title, R.string.project_links,
-  R.string.references, R.string.templates, R.string.folder_twins, R.string.flatten_here, R.string.checksums,
+  R.string.compare_zip, R.string.offline_check, R.string.references, R.string.affected_links, R.string.templates, R.string.folder_twins, R.string.flatten_here, R.string.checksums,
   R.string.automation, R.string.snapshot_title, R.string.git_open, R.string.folder_style,
   R.string.go_path, R.string.integrity_scan, R.string.wifi_drop, R.string.select_pattern, R.string.saved_groups, R.string.file_handlers, R.string.mtp,
   R.string.root_files, R.string.shizuku, R.string.offline_packs, R.string.merge_three, R.string.side_compare,
@@ -109,6 +109,10 @@ internal fun SelectionActions(entries: List<FileEntry>, dismiss: () -> Unit) {
   }
   Ordered {
     fun tool(title: Int, icon: ImageVector, panel: Panel) = add(title, icon) { dismiss(); show(panel) }
+    tool(R.string.offline_check, Icons.Rounded.OfflinePin) { close -> Offline(entries.associate { it.path to null }, close = close) }
+    tool(R.string.localsend, Icons.Rounded.Send) { LocalSend(entries, it) }
+    if (single != null && recording && "/." !in single.path)
+      tool(R.string.coverage_check, Icons.Rounded.Verified) { com.local.filemanager.ui.home.Coverage(File(single.path), null, it) }
     if (recording) tool(R.string.shelf_add, Icons.Rounded.CollectionsBookmark) { Shelf(entries.map { e -> e.path }, reveal, it) }
     if (single?.isDirectory == true || entries.all { it.name.endsWith(".pdf", true) ||
         com.local.filemanager.ui.icons.fileKindFor(it.name) == com.local.filemanager.ui.icons.FileKind.Image })
@@ -122,8 +126,14 @@ internal fun SelectionActions(entries: List<FileEntry>, dismiss: () -> Unit) {
     tool(R.string.list_export, Icons.Rounded.List) { FileList(entries, it) }
     if (entries.size == 3 && entries.all { !it.isDirectory && com.local.filemanager.ui.editor.editable(it.name) })
       tool(R.string.merge_three, Icons.Rounded.Merge) { com.local.filemanager.ui.viewer.MergeThree(entries, it) }
+    if (entries.size == 2 && entries.all { !it.isDirectory && it.name.endsWith(".zip", true) })
+      tool(R.string.compare_zip, Icons.Rounded.CompareArrows) { close ->
+        ZipCheck(File(entries.first().path), close, second = File(entries.last().path))
+      }
     if (entries.size == 2 && entries.all { it.isDirectory })
       tool(R.string.side_compare, Icons.Rounded.CompareArrows) { Folders(entries, it) }
+    if (single != null && single.isDirectory)
+      tool(R.string.affected_links, Icons.Rounded.Link) { Affected(File(single.path), close = it) }
     if (single != null && !single.isDirectory)
       tool(R.string.references, Icons.Rounded.Link) { References(File(single.path), it) }
     if (single != null) tool(R.string.file_links, Icons.Rounded.Link) { Links(single, it) }

@@ -119,6 +119,7 @@ internal fun Media31(entries: List<FileEntry>, dismiss: () -> Unit) {
   val repo = remember { FileRepository(context) }
   val folder = entries.singleOrNull()?.takeIf { it.isDirectory }?.let { File(it.path) } ?: repo.root
   val files = remember(entries) { entries.filterNot { it.isDirectory } }
+  val images = remember(files) { files.filter { fileKindFor(it.name) == FileKind.Image } }
   val audio = remember(files) { files.filter { fileKindFor(it.name) == FileKind.Audio } }
   val videos = remember(files) { files.filter { fileKindFor(it.name) == FileKind.Video } }
   val lists = remember(files) { files.filter { playlist(it.name) } }
@@ -134,6 +135,13 @@ internal fun Media31(entries: List<FileEntry>, dismiss: () -> Unit) {
     create = false
   }
   when (mode) {
+    R.string.burst_title -> Bursts(folder, images, ::back)
+    R.string.contact_title -> {
+      val photos = batch.ifEmpty { images }
+      if (photos.isNotEmpty()) ContactSheet(photos, false, ::back)
+      else MediaPicker(folder, mode, FileKind.Image, ::back, add = { batch = it }, documents = true,
+        minimum = 2) { batch = listOf(it) }
+    }
     R.string.studio_media -> Media32(entries, ::back)
     R.string.audio_similar -> SimilarAudio(folder, audio, ::back)
     R.string.audio_convert -> {
@@ -166,6 +174,10 @@ internal fun Media31(entries: List<FileEntry>, dismiss: () -> Unit) {
       if (library || audio.isNotEmpty()) Option(R.string.audio_convert, Icons.Rounded.GraphicEq) { mode = R.string.audio_convert }
       if (library || audio.size > 1) Option(R.string.audio_similar, Icons.Rounded.FindInPage) { mode = R.string.audio_similar }
       if (library || videos.isNotEmpty()) Option(R.string.video_storyboard, Icons.Rounded.Movie) { mode = R.string.video_storyboard }
+      if (library || images.size > 1) {
+        Option(R.string.burst_title, Icons.Rounded.BurstMode) { mode = R.string.burst_title }
+        Option(R.string.contact_title, Icons.Rounded.GridView) { mode = R.string.contact_title }
+      }
       Option(R.string.studio_media, Icons.Rounded.Tune) { mode = R.string.studio_media }
       SheetDone(dismiss)
     }

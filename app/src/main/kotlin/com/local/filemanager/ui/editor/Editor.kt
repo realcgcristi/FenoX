@@ -116,6 +116,8 @@ import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.FileSharing
+import com.local.filemanager.data.Style
+import com.local.filemanager.ui.theme.LocalConsole
 import dev.snipme.highlights.model.SyntaxLanguage
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -193,6 +195,9 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
   var minimap by rememberSaveable(path) { mutableStateOf(false) }
   val canPreview = file.extension.lowercase() in markdown
   var options by remember { mutableStateOf(false) }
+  val filer = LocalConsole.current == Style.Risc && session.local
+  var drawers by remember { mutableStateOf(false) }
+  if (drawers) RiscSave(session, file, pane) { drawers = false }
   var picking by remember { mutableStateOf(false) }
   var formatting by remember { mutableStateOf(false) }
   var reopening by remember { mutableStateOf(false) }
@@ -384,7 +389,7 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
                 text = { Text(stringResource(R.string.editor_copy)) },
                 onClick = {
                   options = false
-                  session.save(copy = true)
+                  if (filer) drawers = true else session.save(copy = true)
                 },
               )
               DropdownMenuItem(

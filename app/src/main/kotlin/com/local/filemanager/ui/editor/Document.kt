@@ -2,6 +2,8 @@ package com.local.filemanager.ui.editor
 
 import android.system.Os
 import com.local.filemanager.data.FileOperations
+import com.local.filemanager.transfer.stamp
+import com.local.filemanager.ui.browser.available
 import java.io.DataInputStream
 import java.io.File
 import java.io.IOException
@@ -140,10 +142,17 @@ internal class Document(
     return updated
   }
 
-  fun write(value: String, copy: Boolean, output: Format): Document {
+  fun write(value: String, copy: Boolean, output: Format, destination: File? = null): Document {
     val updated = encode(value, output)
-    val folder = requireNotNull(file.parentFile)
-    val target = if (copy) {
+    val folder = destination ?: requireNotNull(file.parentFile)
+    val drawer = destination?.let {
+      require(copy && it.available(android.os.Environment.getExternalStorageDirectory()))
+      checkNotNull(stamp(it.path, true))
+    }
+    val target = if (drawer != null && folder != file.parentFile) {
+      require(FileOperations.isValidName(file.name))
+      FileOperations.uniqueDestination(folder, file.name, false)
+    } else if (copy) {
       var index = 1
       var candidate: File
       do {
@@ -160,6 +169,7 @@ internal class Document(
         it.fd.sync()
       }
       if (copy) {
+        if (drawer != null && (stamp(folder.path, true) != drawer || folder.canonicalFile != folder)) throw Changed()
         if (!target.createNewFile()) throw Changed()
       } else if (file.length() != bytes.size.toLong() || !file.isFile || !file.bytes().contentEquals(bytes)) {
         throw Changed()

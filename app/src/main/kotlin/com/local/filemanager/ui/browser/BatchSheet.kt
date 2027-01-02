@@ -319,7 +319,6 @@ private fun BatchSheet(
                 selected = input.number == number,
                 onClick = { pattern = input.copy(number = number) },
                 enabled = !busy,
-                modifier = Modifier.crystal(RoundedCornerShape(12.dp)),
                 label = { Text(stringResource(if (number) R.string.batch_number else R.string.batch_replace)) },
               )
             }
@@ -361,18 +360,18 @@ private fun BatchSheet(
         item {
           if (input.number) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(input.date, { pattern = input.copy(date = !input.date) }, enabled = !busy,
-              modifier = Modifier.crystal(RoundedCornerShape(12.dp)), label = { Text(date) })
+              label = { Text(date) })
             FilterChip(input.original, { pattern = input.copy(original = !input.original) }, enabled = !busy,
-              modifier = Modifier.crystal(RoundedCornerShape(12.dp)), label = { Text(original) })
+              label = { Text(original) })
             FilterChip(input.perFolder, { pattern = input.copy(perFolder = !input.perFolder) }, enabled = !busy,
-              modifier = Modifier.crystal(RoundedCornerShape(12.dp)), label = { Text(restart) })
+              label = { Text(restart) })
           } else FilterChip(input.regex, { pattern = input.copy(regex = !input.regex) }, enabled = !busy,
-            modifier = Modifier.crystal(RoundedCornerShape(12.dp)), label = { Text(regex) })
+            label = { Text(regex) })
           FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for ((option, label) in cases) {
               val selected = input.casing == option
               FilterChip(selected, { pattern = input.copy(casing = if (selected) null else option) }, enabled = !busy,
-                modifier = Modifier.crystal(RoundedCornerShape(12.dp)), label = { Text(label) })
+                label = { Text(label) })
             }
           }
           Text(

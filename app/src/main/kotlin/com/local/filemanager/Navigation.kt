@@ -284,7 +284,8 @@ private fun Destinations(settingsStore: SettingsStore) {
   val channel = androidx.compose.runtime.saveable.rememberSaveable(console) { mutableStateOf<String?>(null) }
   com.local.filemanager.ui.theme.Immersive(when (console) {
     Style.Beos, Style.S60, Style.Mobile65 -> currentKey !is VideoPlayer && currentKey !is PreviewFile && currentKey != ThemePhotos
-    Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim -> false
+    Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim,
+    Style.Kin, Style.Fsn, Style.Timescape, Style.Arena, Style.Pebble, Style.Risc, Style.Courier -> false
     null, Style.Ipod, Style.Newton, Style.Ios6, Style.Sense, Style.Holo, Style.TouchWiz -> false
     else -> currentKey == Home
   })
@@ -415,6 +416,7 @@ private fun Destinations(settingsStore: SettingsStore) {
     add(R.string.internal_storage) { browse(root) }
     add(R.string.cat_downloads) { browse(downloads.path) }
     add(R.string.settings) { if (currentKey != Settings) backStack.add(Settings) }
+    add(R.string.settings_language) { if (currentKey != LanguageSettings) backStack.add(LanguageSettings) }
     add(R.string.style_studio) { panel { close -> com.local.filemanager.ui.settings.Studio(settingsStore, close) } }
     add(R.string.reach_mode) { lowered = !lowered }
     add(R.string.shortcuts) { panel { close -> com.local.filemanager.ui.browser.KeyboardHelp(close) } }
@@ -423,6 +425,9 @@ private fun Destinations(settingsStore: SettingsStore) {
     add(R.string.mount_list) { panel { close -> com.local.filemanager.ui.browser.Mounted(null, { backStack.add(Archive(it)) }, close) } }
     if (settingsStore.recording) add(R.string.clips_title) { panel { close -> com.local.filemanager.ui.browser.ClipHistory(close) } }
     add(R.string.go_path) { panel { close -> com.local.filemanager.ui.browser.Address(root, ::browse, close) } }
+    if (settingsStore.recording) add(R.string.offline_check) {
+      panel { close -> com.local.filemanager.ui.browser.Offline(emptyMap(), true, close) }
+    }
     add(R.string.offline_packs) { panel { close -> com.local.filemanager.ui.browser.Packs(close) } }
     add(R.string.menu_order) { panel { close -> com.local.filemanager.ui.browser.Orders(close) } }
     add(R.string.saved_groups) { panel { close -> com.local.filemanager.ui.browser.Groups(::browse, close) } }

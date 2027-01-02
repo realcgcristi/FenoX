@@ -81,6 +81,7 @@ internal fun Publications(close: () -> Unit, folder: String? = null) {
   val app = LocalContext.current.applicationContext
   val tags by Tags.get(app).all.collectAsState()
   val places by ConnectedPlaces.revision.collectAsState()
+  val shared by RemoteFolder.current.collectAsState()
   val omissions by SettingsStore.get(app).omissions.collectAsState()
   val scope = rememberCoroutineScope()
   var rows by remember { mutableStateOf<List<Publication>?>(null) }
@@ -121,7 +122,13 @@ internal fun Publications(close: () -> Unit, folder: String? = null) {
     if (failed) Detail(stringResource(R.string.storage_failed))
     if (busy || list == null && !failed) LoadingBar(Modifier.fillMaxWidth())
     if (list != null && !busy) {
-      if (list.isEmpty()) Detail(stringResource(R.string.storage_empty))
+      val remote = shared?.takeIf { folder == null && SettingsStore.get(app).recording }
+      if (list.isEmpty() && remote == null) Detail(stringResource(R.string.storage_empty))
+      if (remote != null) {
+        Text(remote.root.item.name, style = MaterialTheme.typography.titleSmall)
+        Detail(stringResource(R.string.remote_browse_hint))
+        Option(R.string.remote_unpublish, Icons.Rounded.PhoneAndroid) { RemoteFolder.remove(remote.source.client) }
+      }
       LazyColumn(Modifier.fillMaxWidth().heightIn(max = 400.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         items(list, key = { it.tag.id }) { row ->
           Text(row.tag.name, style = MaterialTheme.typography.titleSmall)

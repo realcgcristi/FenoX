@@ -293,7 +293,8 @@ internal fun HomeContent(
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
       Style.Beos -> BeDesktop(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
-      Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim ->
+      Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim,
+      Style.Kin, Style.Fsn, Style.Timescape, Style.Arena, Style.Pebble, Style.Risc, Style.Courier ->
         StudioHome(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
           onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
       Style.Mobile65 -> Mobile65Home(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,

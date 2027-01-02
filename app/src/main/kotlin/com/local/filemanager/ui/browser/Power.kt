@@ -279,6 +279,7 @@ internal fun FileList(entries: List<FileEntry>, close: () -> Unit) {
     if (failure) Detail(stringResource(R.string.action_problem))
     if (busy) LoadingBar(Modifier.fillMaxWidth())
     else {
+      if (entries.isNotEmpty()) CopyList(entries, close)
       Text(stringResource(R.string.inventory), style = MaterialTheme.typography.titleMedium)
       if (entries.any { it.isDirectory }) Choice(R.string.inspect_files_hint, nested) { nested = it }
       Choice(R.string.report_hashes, hashes) { hashes = it }

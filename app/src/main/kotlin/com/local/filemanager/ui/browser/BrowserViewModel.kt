@@ -51,7 +51,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileNotFoundException
 
-enum class SortOption { NameAsc, NameDesc, DateNewest, DateOldest, SizeLargest, SizeSmallest, CountMost, CountLeast }
+enum class SortOption { NameAsc, NameDesc, DateNewest, DateOldest, SizeLargest, SizeSmallest, CountMost, CountLeast, Captured }
 
 enum class SearchType(val label: Int) {
   Any(R.string.properties_type),
@@ -162,6 +162,8 @@ data class BrowserUiState(
   val skipped: Boolean = false,
   val skips: Map<String, Int> = emptyMap(),
   val sort: SortOption = SortOption.NameAsc,
+  val measured: Map<String, Long> = emptyMap(),
+  val measuring: Boolean = false,
   val grid: Boolean = false,
   val hasAccess: Boolean = true,
   /** Paths of the rows currently selected in multi-select mode. */
@@ -295,6 +297,34 @@ class BrowserViewModel(
     else browse(state.query, state.recursive)
   }
 
+  internal suspend fun measure(sizes: Boolean) {
+    ordered?.join()
+    val state = _uiState.value
+    if (state.loading || state.searching || state.added) return
+    val date = state.sort == SortOption.Captured
+    val folders = sizes && state.sort in setOf(SortOption.SizeLargest, SortOption.SizeSmallest) && !state.recursive
+    if (!date && !folders && state.measured.isEmpty()) return
+    val rows = matches ?: rawEntries ?: state.entries
+    _uiState.update { it.copy(measuring = date || folders) }
+    try {
+      val (values, orderedRows) = withContext(Dispatchers.IO) {
+        val values = if (date || folders) measureRows(rows, date, hidden.value, settings) else emptyMap()
+        values to sorted(rows, state.sort, values)
+      }
+      val now = _uiState.value
+      if (state.revision != now.revision || state.sort != now.sort || state.query != now.query || state.filters != now.filters) return
+      val visible = when {
+        matches != null -> { matches = orderedRows; orderedRows.take(now.entries.size) }
+        rawEntries != null -> {
+          rawEntries = orderedRows
+          filter(orderedRows, state.query, state.filters, System.currentTimeMillis())
+        }
+        else -> orderedRows
+      }
+      _uiState.update { it.copy(entries = visible, measured = values) }
+    } finally { _uiState.update { it.copy(measuring = false) } }
+  }
+
   fun setSort(sort: SortOption) = setSort(sort, persist = true)
 
   internal fun arrange(sort: SortOption) = setSort(sort, persist = false)
@@ -307,7 +337,7 @@ class BrowserViewModel(
     val previous = rawEntries
     val deep = matches
     val state = _uiState.value
-    _uiState.update { it.copy(sort = sort) }
+    _uiState.update { it.copy(sort = sort, measured = emptyMap()) }
     ordered = viewModelScope.launch {
       val (all, visible) = withContext(Dispatchers.Default) {
         val all = (deep ?: previous)?.let { sorted(it, sort) }
@@ -892,6 +922,7 @@ class BrowserViewModel(
             skipped = result.skipped,
             skips = result.skips,
             revision = state.revision + 1,
+            measured = emptyMap(),
             entries = entries,
             sources = sources,
             source = source,
@@ -936,7 +967,7 @@ class BrowserViewModel(
     }
   }
 
-  private fun sorted(entries: List<FileEntry>, sort: SortOption): List<FileEntry> {
+  private fun sorted(entries: List<FileEntry>, sort: SortOption, values: Map<String, Long> = emptyMap()): List<FileEntry> {
     val byName = Comparator<FileEntry> { a, b ->
       val order = names.compare(a.name, b.name)
       if (order != 0) order else a.path.compareTo(b.path)
@@ -946,8 +977,9 @@ class BrowserViewModel(
       SortOption.NameDesc -> byName.reversed()
       SortOption.DateNewest -> compareByDescending { it.lastModified }
       SortOption.DateOldest -> compareBy { it.lastModified }
-      SortOption.SizeLargest -> compareByDescending { it.sizeBytes }
-      SortOption.SizeSmallest -> compareBy { it.sizeBytes }
+      SortOption.Captured -> compareByDescending { values[it.path] ?: Long.MIN_VALUE }
+      SortOption.SizeLargest -> compareByDescending { if (it.isDirectory) values[it.path] ?: -1 else it.sizeBytes }
+      SortOption.SizeSmallest -> compareBy { if (it.isDirectory) values[it.path] ?: Long.MAX_VALUE else it.sizeBytes }
       SortOption.CountMost, SortOption.CountLeast -> byName
     }
     val stable = comparator.then(byName)

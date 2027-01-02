@@ -163,7 +163,8 @@ internal data class Action(
   suspend fun run(context: Context, entries: List<FileEntry>, progress: (Int, File?) -> Unit) {
     val repo = FileRepository(context)
     val folder = File(path)
-    check(folder.available(repo.root))
+    val visibility = SettingsStore.get(context)
+    check(folder.available(repo.root) && !visibility.omitted(path))
     val parent = checkNotNull(stamp(path, true))
     val job = currentCoroutineContext()
     val recipe = format?.let { Recipe(it, Resize(edge), watermark = Watermark(mark)) }
@@ -180,6 +181,7 @@ internal data class Action(
         job.ensureActive()
         val source = File(item.path)
         val output = runCatching {
+          check(!visibility.omitted(item.path) && !visibility.omitted(path))
           require(source.startsWith(repo.root) && source.canonicalFile == source && !Trash.reserved(item.path))
           check(!TransferService.inUse(item.path) && !FileOperations.staging(item.path))
           val previous = source.snapshot()
@@ -187,7 +189,7 @@ internal data class Action(
           val name = name(item, index)
           require(FileOperations.isValidName(name))
           val target = FileOperations.uniqueDestination(folder, name, false)
-          fun valid(): Boolean = job.isActive && stamp(path, true) == parent && folder.available(repo.root) &&
+          fun valid(): Boolean = job.isActive && !visibility.omitted(item.path) && !visibility.omitted(path) && stamp(path, true) == parent && folder.available(repo.root) &&
             previous.matches() && !TransferService.inUse(item.path)
           val result = when {
             recipe != null -> {

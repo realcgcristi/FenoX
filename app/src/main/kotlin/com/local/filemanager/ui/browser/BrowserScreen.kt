@@ -513,6 +513,7 @@ internal fun BrowserScreen(
       onInvert = viewModel::invert,
       grid = state.grid,
       onToggleGrid = viewModel::toggleGrid,
+      measure = viewModel::measure,
       hidden = hidden,
       onToggleHidden = onToggleHidden,
       onRange = viewModel::range,
@@ -865,6 +866,7 @@ internal fun BrowserContent(
   onClearSearch: () -> Unit = {},
   grid: Boolean = false,
   onToggleGrid: () -> Unit = {},
+  measure: suspend (Boolean) -> Unit = {},
   hidden: Boolean = false,
   onToggleHidden: () -> Unit = {},
   onEdit: (String) -> Unit = {},
@@ -924,6 +926,9 @@ internal fun BrowserContent(
   }
   var searchActive by rememberSaveable { mutableStateOf(false) }
   var sizes by rememberSaveable { mutableStateOf(false) }
+  LaunchedEffect(sizes, state.path, state.sort, state.revision, state.recursive, state.query, state.filters, state.added) {
+    measure(sizes)
+  }
   val tabs = LocalTabs.current
   val reveal = LocalReveal.current
   val position = remember(tab) { tab?.let { tabs?.position(it) } }
@@ -1071,6 +1076,7 @@ internal fun BrowserContent(
     onClearSelection()
   }
   val writable = !state.busy && !state.searching && !state.loading && state.hasAccess && state.error == null
+  val captions = labels(state.entries)
   val selectedEntries = remember(state.entries, state.selectedPaths) {
     if (state.selectedPaths.isEmpty()) emptyList() else state.selectedEntries
   }
@@ -1165,19 +1171,22 @@ internal fun BrowserContent(
       add(R.string.select_pattern) { panel { close -> SelectPattern(state.entries, onChoose, close) } }
       add(R.string.list_export) { panel { close -> FileList(selectedEntries.ifEmpty { state.entries }, close) } }
     }
+    if (!secret && selectedEntries.isNotEmpty()) add(R.string.localsend) {
+      panel { close -> LocalSend(selectedEntries, close) }
+    }
     val single = selectedEntries.singleOrNull()
     val folder = single?.takeIf { it.isDirectory }?.path ?: state.path
     if (com.local.filemanager.ui.viewer.repository(File(folder))) {
       add(R.string.git_open) { panel { close -> com.local.filemanager.ui.viewer.Repository(File(folder), close) } }
     }
     if (single?.isDirectory == true || !selectionMode) {
-      place(local.getString(R.string.folder_style), folder, Icons.Rounded.Palette) {
+      place(resources.getString(R.string.folder_style), folder, Icons.Rounded.Palette) {
         panel { close -> com.local.filemanager.ui.icons.FolderStyle(folder, close) }
       }
-      place(local.getString(R.string.checksums), folder, Icons.Rounded.Fingerprint) {
+      place(resources.getString(R.string.checksums), folder, Icons.Rounded.Fingerprint) {
         panel { close -> com.local.filemanager.ui.viewer.Checksums(folder, close) }
       }
-      if (!secret && writable) place(local.getString(R.string.automation), folder, Icons.Rounded.Autorenew) {
+      if (!secret && writable) place(resources.getString(R.string.automation), folder, Icons.Rounded.Autorenew) {
         panel { close -> Automations(folder, close) }
       }
     }
@@ -1229,6 +1238,7 @@ internal fun BrowserContent(
       add(R.string.search) { searchActive = true }
       if (writable) {
         add(R.string.new_file) { onCreate(false) }
+        add(R.string.paste_file) { panel { close -> PasteFile(state.path, close) } }
         add(R.string.new_folder) { onCreate(true) }
         add(R.string.file_import) { importing = true }
         add(R.string.scan_document) { scanning = true }
@@ -1648,6 +1658,15 @@ internal fun BrowserContent(
                     },
                   )
                   DropdownMenuItem(
+                    text = { Text(stringResource(R.string.paste_file)) },
+                    leadingIcon = { Icon(Icons.Rounded.NoteAdd, null) },
+                    enabled = writable,
+                    onClick = {
+                      moreExpanded = false
+                      panel { close -> PasteFile(state.path, close) }
+                    },
+                  )
+                  DropdownMenuItem(
                     text = { Text(stringResource(R.string.new_file)) },
                     leadingIcon = { Icon(Icons.Rounded.NoteAdd, null) },
                     enabled = writable,
@@ -1871,7 +1890,12 @@ internal fun BrowserContent(
             menuOpen = moreExpanded, more = { moreExpanded = true }, perform = ::perform)
         }
       }
-      if (aero && (selectionMode || (!searchActive && !clipboard.isActive))) {
+      if ((studio == Style.Kin || studio == Style.Courier) && !secret && state.hasAccess && !searchActive && !short) {
+        Column(Modifier.fillMaxWidth().background(FmCardBg), horizontalAlignment = Alignment.CenterHorizontally) {
+          com.local.filemanager.ui.home.Spot(checkNotNull(studio), selectedEntries)
+          dock()
+        }
+      } else if (aero && (selectionMode || (!searchActive && !clipboard.isActive))) {
         Column(Modifier.fillMaxWidth().background(FmCardBg).navigationBarsPadding()) {
           if (!short && !searchActive && state.hasAccess && !state.loading && state.error == null) {
             AeroDetails(state, selectedEntries, onShowProperties)
@@ -1919,7 +1943,6 @@ internal fun BrowserContent(
           horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
           FilterChip(
-            modifier = Modifier.crystal(RoundedCornerShape(12.dp)),
             selected = state.recursive,
             enabled = !selectionMode,
             onClick = { onRecursive(!state.recursive) },
@@ -1967,7 +1990,7 @@ internal fun BrowserContent(
           style = MaterialTheme.typography.bodyMedium,
         )
       }
-      if (state.busy || state.searching || state.loading && state.entries.isNotEmpty()) {
+      if (state.busy || state.measuring || state.searching || state.loading && state.entries.isNotEmpty()) {
         LinearProgressIndicator(
           modifier = Modifier
             .fillMaxWidth()
@@ -2076,6 +2099,7 @@ internal fun BrowserContent(
                 androidx.compose.runtime.derivedStateOf { list.firstVisibleItemIndex == index + if (hint) 1 else 0 }
               }.value
               FileRow(
+                shorthand = captions[entry.path],
                 number = index + 1,
                 desktop = if (!writable || ancestor != null) Modifier else Modifier
                   .then(if (entry.isDirectory) Modifier.landing(entry.path) { onOpenPath(entry.path) } else Modifier)
@@ -2115,6 +2139,10 @@ internal fun BrowserContent(
                   relative.ifEmpty { if (state.isRoot) stringResource(R.string.internal_storage) else state.folderName }
                 } else null,
                 sizes = sizes,
+                measured = state.measured[entry.path],
+                captured = !state.added && state.sort == SortOption.Captured,
+                sizing = sizes && !state.recursive && state.sort in setOf(SortOption.SizeLargest, SortOption.SizeSmallest),
+                measuring = state.measuring,
                 hidden = hidden,
                 revision = state.revision,
                 selectionMode = selectionMode,
@@ -2138,6 +2166,7 @@ internal fun BrowserContent(
           }
           FastScroll(
             list, state.entries, if (state.added && !deep) SortOption.DateNewest else state.sort, if (hint) 1 else 0,
+            state.measured,
             Modifier.align(Alignment.TopEnd).then(when {
               overlay -> Modifier.padding(innerPadding)
               floating -> Modifier.padding(bottom = innerPadding.calculateBottomPadding())
@@ -2242,7 +2271,6 @@ internal fun <T> SearchChoice(
   val keyboard = LocalSoftwareKeyboardController.current
   Box {
     FilterChip(
-      modifier = Modifier.crystal(RoundedCornerShape(12.dp)),
       selected = value != options.first(),
       enabled = enabled,
       onClick = {
@@ -2802,6 +2830,7 @@ private fun PropertiesDialog(
             HorizontalDivider(color = FmDivider, modifier = Modifier.padding(vertical = 10.dp))
           }
           PropertySection(entry)
+          if (dialog.entries.size == 1 && !entry.isDirectory) com.local.filemanager.ui.viewer.Identify(entry)
         }
       }
     }
@@ -3101,7 +3130,6 @@ private fun Arrivals(state: BrowserUiState, inset: Int, enabled: Boolean, inbox:
   ) {
     if (!LocalAero.current && !LocalXmb.current) FilterChip(
       selected = state.added, onClick = { change(!state.added, null) }, enabled = enabled,
-      modifier = Modifier.crystal(selected = state.added),
       shape = if (LocalDots.current) CircleShape else FilterChipDefaults.shape,
       colors = if (LocalDots.current) FilterChipDefaults.filterChipColors(
         containerColor = FmCardBg,
@@ -3119,7 +3147,6 @@ private fun Arrivals(state: BrowserUiState, inset: Int, enabled: Boolean, inbox:
     if (state.added && state.sources.isNotEmpty()) Box(Modifier.weight(1f, fill = false)) {
       FilterChip(
         selected = state.source != null, onClick = { expanded = true }, enabled = enabled,
-        modifier = Modifier.crystal(selected = state.source != null),
         shape = if (LocalDots.current) CircleShape else FilterChipDefaults.shape,
         label = { Text(state.source ?: stringResource(R.string.all_apps), maxLines = 1, overflow = TextOverflow.Ellipsis) },
         trailingIcon = { Icon(Icons.Rounded.ArrowDropDown, null) },
@@ -3136,8 +3163,24 @@ private fun Arrivals(state: BrowserUiState, inset: Int, enabled: Boolean, inbox:
 }
 
 @Composable
+internal fun SampleRow(number: Int, entry: FileEntry, first: Boolean, last: Boolean, selected: Boolean,
+  selection: Boolean, toggle: () -> Unit, preview: () -> Unit,
+) {
+  CompositionLocalProvider(LocalInspectionMode provides true) {
+    FileRow(number = number, desktop = Modifier, focused = false, striped = number % 2 == 0,
+      section = null, first = first, last = last, added = false, marked = false, tags = emptyList(),
+      entry = entry, grid = false, compact = false, height = 0, wide = false, columns = null,
+      parent = null, included = null, enabled = true, sizes = false, measured = null,
+      captured = false, sizing = false, measuring = false, hidden = false, revision = 0,
+      selected = selected, selectionMode = selection, onClick = toggle, onSelect = toggle,
+      thumbnails = remember { mutableMapOf() }, onQuickLook = preview)
+  }
+}
+
+@Composable
 private fun FileRow(
   number: Int,
+  shorthand: String? = null,
   desktop: Modifier,
   focused: Boolean,
   striped: Boolean,
@@ -3157,6 +3200,10 @@ private fun FileRow(
   included: String?,
   enabled: Boolean,
   sizes: Boolean,
+  measured: Long?,
+  captured: Boolean,
+  sizing: Boolean,
+  measuring: Boolean,
   hidden: Boolean,
   revision: Int,
   selected: Boolean,
@@ -3225,9 +3272,12 @@ private fun FileRow(
       else Modifier.clickable(enabled = enabled && included == null, onClick = onClick))
     .heightIn(min = if (grid || height == 0) 0.dp else height.dp)
   val folder = if (entry.isDirectory) rememberFolder(entry, hidden, revision) else null
-  val date = entry.received ?: entry.lastModified
+  val date = if (captured && !entry.isDirectory) measured ?: 0L else entry.received ?: entry.lastModified
+  val dateText = if (captured && !entry.isDirectory) measured?.let { formatDate(it) } ?: stringResource(R.string.unknown)
+    else formatDate(entry.received ?: entry.lastModified)
   val raw = when {
     !entry.isDirectory -> formatSize(entry.sizeBytes)
+    sizing -> measured?.let(::formatSize) ?: stringResource(if (measuring) R.string.loading else R.string.unknown)
     sizes && included == null && parent == null -> {
       val size by produceState<Long?>(null, entry, revision) {
         value = withContext(statistics) {
@@ -3248,12 +3298,12 @@ private fun FileRow(
     listOfNotNull(
       bytes.takeUnless { separate }, entry.source,
       if (entry.received == null) stringResource(R.string.properties_modified) else null,
-      if (grid) formatDate(date) else null,
+      if (grid) dateText else null,
     ).joinToString(" · ").ifEmpty { null }
   } else bytes.takeUnless { separate }
   val console = LocalConsole.current
   val detail = if ((columns?.date == 0.dp || (console != null && !grid && !wide) || (xmb && !grid && !added)) && included == null && parent == null) {
-    listOfNotNull(summary, formatDate(date)).joinToString(" · ")
+    listOfNotNull(summary, dateText).joinToString(" · ")
   } else summary
 
   @Composable
@@ -3324,7 +3374,8 @@ private fun FileRow(
   fun caption(modifier: Modifier) {
     Column(modifier, horizontalAlignment = if (grid) Alignment.CenterHorizontally else Alignment.Start) {
       Text(
-        entry.name,
+        shorthand ?: entry.name,
+        modifier = if (shorthand == null) Modifier else Modifier.clearAndSetSemantics { contentDescription = entry.name },
         style = when {
           aqua && (console == Style.Blades || console == Style.Palm || console?.classic == true) && !grid -> MaterialTheme.typography.bodyLarge
           aqua -> MaterialTheme.typography.bodyMedium
@@ -3461,7 +3512,7 @@ private fun FileRow(
             FileColumns(bytes, date, Modifier.align(Alignment.CenterVertically))
           } else Column(Modifier.weight(1f)) {
             val show = !entry.isDirectory || sizes || included != null || parent != null
-            MetroDetails(entry.name, entry.isDirectory, date, detail.takeIf { show }, compact)
+            MetroDetails(shorthand ?: entry.name, entry.isDirectory, date, detail.takeIf { show }, compact)
             TagLabels(tags, entry.path, false)
           }
         }
@@ -3484,7 +3535,7 @@ private fun FileRow(
         if (selectionMode) {
           check()
         } else if (!wide) {
-          Text(formatDate(date), style = MaterialTheme.typography.bodySmall, color = FmTextSecondary, maxLines = 1)
+          Text(dateText, style = MaterialTheme.typography.bodySmall, color = FmTextSecondary, maxLines = 1)
         }
         if (glass && entry.isDirectory && !selectionMode) {
           ChevronRightGlyph(Modifier.padding(start = 5.dp).size(20.dp), MaterialTheme.colorScheme.outline)
@@ -3536,6 +3587,7 @@ internal fun sortLabelRes(option: SortOption): Int = when (option) {
   SortOption.DateNewest -> R.string.sort_date_newest
   SortOption.DateOldest -> R.string.sort_date_oldest
   SortOption.SizeLargest -> R.string.file_size_largest
+  SortOption.Captured -> R.string.meta_taken
   SortOption.SizeSmallest -> R.string.file_size_smallest
   SortOption.CountMost -> R.string.sort_count_most
   SortOption.CountLeast -> R.string.sort_count_least
