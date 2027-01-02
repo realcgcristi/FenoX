@@ -37,9 +37,37 @@ enum class Style(val title: String, val console: Boolean = false) {
   Newton("Apple Newton", true),
   Beos("BeOS Tracker", true),
   S60("Nokia N95", true),
-  Mobile65("Windows Mobile 6.5", true);
+  Mobile65("Windows Mobile 6.5", true),
+  Silica("Sailfish OS Silica", true),
+  Inbox("Inbox by Gmail", true),
+  Tape("OP-1 Tape", true),
+  Garmin("Garmin DriveSmart", true),
+  Gear("Samsung Gear S2", true),
+  Vim("LazyVim", true);
 
-  val classic get() = this == Luna || this == Ios6 || this == Walkman || this == Ps2 || this == Sense ||
+  val custom get() = this == Silica || this == Inbox || this == Tape || this == Garmin || this == Gear || this == Vim
+
+  val aliases get() = when (this) {
+    Silica -> "Jolla pulley"
+    Inbox -> "Google mail bundles"
+    Tape -> "Teenage Engineering OP1 recorder"
+    Garmin -> "GPS navigation route Drive Smart"
+    Gear -> "Tizen Galaxy watch bezel"
+    Vim -> "terminal TUI neovim nvim Tokyo Night"
+    S60 -> "Symbian Series 60 Nokia"
+    Mobile65 -> "Titanium Start Windows Phone"
+    Metro -> "Windows Phone Lumia"
+    Xmb -> "PlayStation Portable PSP PS3 Cross Media Bar"
+    Vita -> "PlayStation Vita"
+    Aqua -> "Mac OS X Finder Snow Leopard"
+    Aero -> "Windows 7 Vista"
+    Dots -> "NothingOS dot matrix"
+    Material -> "M3E Material You Expressive"
+    Glass -> "iOS Liquid Glass"
+    else -> ""
+  }
+
+  val classic get() = custom || this == Luna || this == Ios6 || this == Walkman || this == Ps2 || this == Sense ||
     this == TouchWiz || this == Winamp || this == Xbox || this == Holo || this == Win11 || this == Platinum ||
     this == Win98 || this == Switch || this == Ps4 || this == Ipod || this == Unity || this == Next || this == Newton ||
     this == Beos || this == S60 || this == Mobile65
@@ -257,12 +285,15 @@ class SettingsStore private constructor(context: Context) {
 
   private val _omissions = MutableStateFlow(prefs.getStringSet("omitted", null).orEmpty().toSet())
   val omissions = _omissions.asStateFlow()
+  internal val deliveries by lazy { Deliveries(app) }
 
   fun omitted(path: String): Boolean = omissions.value.any { path == it || path.startsWith("$it/") }
 
   private fun omissions(paths: Set<String>) {
     prefs.edit { putStringSet("omitted", paths) }
     _omissions.value = paths
+    if (paths.isNotEmpty()) deliveries.forget(::omitted)
+    com.local.filemanager.refreshCollections(app)
     visible.value = _bookmarks.value.filterNot(::omitted)
   }
 
@@ -568,6 +599,7 @@ class SettingsStore private constructor(context: Context) {
       .putStringSet("home_hidden", layout.hidden)
       .apply()
     _home.value = layout
+    if (old.hidden != layout.hidden) com.local.filemanager.refreshCollections(app)
   }
 
   private val _folders = MutableStateFlow(readList("smart_folders").mapNotNull { json ->
@@ -614,13 +646,16 @@ class SettingsStore private constructor(context: Context) {
   @Volatile private var privateTab = false
   internal fun privacy(window: Any, secret: Boolean): Boolean {
     val changed = if (secret) privateWindows.add(window) else privateWindows.remove(window)
+    val before = privateTab
     privateTab = privateWindows.isNotEmpty()
+    if (before != privateTab) com.local.filemanager.refreshCollections(app)
     return changed
   }
   internal val recording get() = !privateTab && !_paused.value
   internal fun pause(enabled: Boolean) {
     prefs.edit { putBoolean("history_paused", enabled) }
     _paused.value = enabled
+    com.local.filemanager.refreshCollections(app)
     if (enabled) ThumbnailLoader.clear()
   }
 
@@ -646,7 +681,7 @@ class SettingsStore private constructor(context: Context) {
     set(value) { prefs.edit().putString("tabs", value).apply() }
 
   internal data class Place(val index: Int, val offset: Int, val file: String?)
-  internal var cleared = 0
+  @Volatile internal var cleared = 0
     private set
   private val positions = linkedMapOf<String, Place>().apply {
     runCatching {
@@ -723,6 +758,7 @@ class SettingsStore private constructor(context: Context) {
     _destinations.value = emptyList()
     positions.clear()
     cleared++
+    deliveries.forget { true }
     persist()
     runCatching {
       val rows = JSONArray(tabs)
