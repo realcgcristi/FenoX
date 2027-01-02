@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Jaga raamatu avakülg</string>
+  <string name="documents_gutter">Köite asukoht</string>
+  <string name="documents_right">Parem leht esimesena</string>
+  <string name="documents_repeated">Korduvad read ja lahtrid on kirjutuskaitstud. Muudatus mõjutaks kõiki koopiaid.</string>
+  <string name="documents_csv">Impordisätted ja eelvaade</string>
+  <string name="documents_auto">Automaatne</string>
+  <string name="documents_charset">Märgikodeering</string>
+  <string name="documents_separator">Väljaeraldaja</string>
+  <string name="documents_tab">Tabeldusmärk</string>
+  <string name="documents_first">Esimene kaasatav rida</string>
+  <string name="documents_quotes">Piira välju topeltjutumärkidega</string>
+  <string name="documents_annotations">PDF-i kommentaarid ja esiletõstud</string>
+  <string name="documents_import">Impordi uued märkused märkmetesse</string>
+  <string name="documents_annotate">Salvesta märkmetega PDF-i koopia</string>
+  <string name="documents_partial">Osa esiletõstetud teksti ei saanud lugeda. Kontrolli lehte.</string>
+  <string name="documents_older">Taasta vanemad märkmikud</string>
+  <string name="documents_identify">Vanemates märkmikes pole dokumendi nime. Kontrolli märkmeid enne nende kopeerimist selle PDF-i märkmikku.</string>
+  <string name="documents_unmatched">Märkmed on juba olemas või viitavad puuduvatele lehtedele.</string>
+  <string name="documents_manual">Katmiseks lohista käsitsi üle teksti.</string>
+  <string name="documents_match">Eraldatud tekstis ega lehepiltides ei leitud %1$d piksli juures erinevusi.</string>
+  <string name="documents_visual">Võrdle lehepilte</string>
+  <string name="documents_no_regions">Selle eraldusvõimega pole pikslierinevusi.</string>
+  <string name="documents_filtered">Müraläve ületavaid muutusi pole.</string>
+  <string name="documents_marks">Näita või peida muudetud alad</string>
+  <string name="documents_align">Joonda B</string>
+  <string name="documents_exact">Kaasa väikesed muutused</string>
+</resources>

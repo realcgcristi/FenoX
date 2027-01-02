@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Könyvoldalpár szétválasztása</string>
+  <string name="documents_gutter">Kötés helye</string>
+  <string name="documents_right">Jobb oldal először</string>
+  <string name="documents_repeated">Az ismétlődő sorok és cellák csak olvashatók. A módosítás minden másolatot érintene.</string>
+  <string name="documents_csv">Importálási beállítások és előnézet</string>
+  <string name="documents_auto">Automatikus</string>
+  <string name="documents_charset">Karakterkódolás</string>
+  <string name="documents_separator">Mezőelválasztó</string>
+  <string name="documents_tab">Tabulátor</string>
+  <string name="documents_first">Első importálandó sor</string>
+  <string name="documents_quotes">Mezők határolása dupla idézőjellel</string>
+  <string name="documents_annotations">PDF-megjegyzések és kiemelések</string>
+  <string name="documents_import">Új megjegyzések importálása a jegyzetekbe</string>
+  <string name="documents_annotate">PDF-másolat mentése jegyzetekkel</string>
+  <string name="documents_partial">A kiemelt szöveg egy része nem olvasható. Ellenőrizze az oldalt.</string>
+  <string name="documents_older">Régebbi jegyzetfüzetek helyreállítása</string>
+  <string name="documents_identify">A régi füzetekből hiányzik a dokumentum neve. Másolás előtt ellenőrizze, hogy a jegyzetek ehhez a PDF-hez tartoznak-e.</string>
+  <string name="documents_unmatched">A jegyzetek már léteznek vagy hiányzó oldalakra mutatnak.</string>
+  <string name="documents_manual">Húzza végig az ujját a kitakarandó szövegen.</string>
+  <string name="documents_match">%1$d képpontnál nincs eltérés a kinyert szövegben és az oldalképeken.</string>
+  <string name="documents_visual">Oldalképek összevetése</string>
+  <string name="documents_no_regions">Ezen a felbontáson nincs képponteltérés.</string>
+  <string name="documents_filtered">Nincs zajküszöb feletti változás.</string>
+  <string name="documents_marks">Módosult részek megjelenítése vagy elrejtése</string>
+  <string name="documents_align">B igazítása</string>
+  <string name="documents_exact">Apró változások is</string>
+</resources>

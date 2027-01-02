@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Later</string>
+  <string name="workflow_visit">Volgende besoek</string>
+  <string name="workflow_tomorrow">Môre</string>
+  <string name="workflow_picker">Android-lêerkieser</string>
+  <string name="workflow_copies">As jy toegang afskakel, bly gestoorde kopieë in ander programme.</string>
+  <string name="workflow_attention">Aandag nodig</string>
+  <string name="workflow_reconnect">Koppel weer aan die oorspronklike vouer om aflaaie te hervat.</string>
+  <string name="workflow_companions">Gaan verwante lêers na</string>
+  <string name="workflow_required">Verwagte uitbreidings</string>
+</resources>

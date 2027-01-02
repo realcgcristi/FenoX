@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">Weryfikacja odczyta przez sieć %1$s danych.</string>
+  <string name="remote_read_unknown">Weryfikacja odczyta przez sieć całą zawartość. Rozmiar jest nieznany.</string>
+  <string name="remote_separate">Zaznacz pozostałe pliki osobno, aby trwale je usunąć.</string>
+  <string name="remote_old_text">Poprzedni plik tekstowy</string>
+  <string name="remote_new_text">Oczekująca zmiana tekstu</string>
+  <string name="remote_missing_record">Serwer nie wyświetla już tego pliku. Usunąć tylko lokalny wpis?</string>
+  <string name="remote_unidentified">Oryginalna nazwa jest nieznana. Wybierz nazwę przywracanego pliku.</string>
+  <string name="remote_exclusive">Zmiana nazwy na tym serwerze SFTP grozi nadpisaniem innego pliku. Zapisz kopię w innym miejscu.</string>
+  <string name="remote_relink">Nie udało się potwierdzić oryginalnego folderu w chmurze. Wybierz go ponownie i utwórz nowe żądanie.</string>
+  <string name="cloud_merge">Obie opcje kopiują brakujące pliki. „Scal foldery” zachowuje konflikty do przejrzenia. „Pomiń” je odrzuca. Istniejące pliki pozostają bez zmian.</string>
+  <string name="backup_source_changed">Folder źródłowy się zmienił, więc wstrzymano codzienne kopie zapasowe. Włącz je ponownie, aby rozpocząć nową serię. Poprzednie wersje zostaną zachowane.</string>
+  <string name="device_partial">Może pozostać niepełna kopia o nazwie %1$s. Jeśli weryfikacja się nie powiedzie, przenieś ją przed ponowną próbą.</string>
+  <string name="folder_recheck">Pamięć została ponownie zamontowana. Przed kopiowaniem sprawdź bieżącą zawartość folderu.</string>
+  <string name="hidden_copy">Zaznaczenie zawiera ukryty folder. Odkryj go w FenoX i spróbuj ponownie lub wybierz pliki osobno.</string>
+</resources>

@@ -1,0 +1,4 @@
+<resources>
+  <string name="play_silence">Пропускать тишину в этой записи</string>
+  <string name="play_secondary">Вторые субтитры</string>
+</resources>

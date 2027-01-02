@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Digitalizar também imagens em páginas com texto</string>
+  <string name="ocr_existing">Texto existente</string>
+  <string name="ocr_overlap">Camada de OCR existente ou sobreposta</string>
+</resources>

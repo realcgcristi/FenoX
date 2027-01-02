@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">በኋላ</string>
+  <string name="workflow_visit">በሚቀጥለው ጊዜ</string>
+  <string name="workflow_tomorrow">ነገ</string>
+  <string name="workflow_picker">የAndroid ፋይል መምረጫ</string>
+  <string name="workflow_copies">መዳረሻውን ሲያጠፉ ሌሎች መተግበሪያዎች ያስቀመጧቸው ቅጂዎች ይቀራሉ።</string>
+  <string name="workflow_attention">ትኩረት ይፈልጋል</string>
+  <string name="workflow_reconnect">ማውረዱን ለመቀጠል ከመጀመሪያው አቃፊ ጋር እንደገና ይገናኙ።</string>
+  <string name="workflow_companions">ተዛማጅ ፋይሎችን ያረጋግጡ</string>
+  <string name="workflow_required">የሚጠበቁ የፋይል ቅጥያዎች</string>
+</resources>

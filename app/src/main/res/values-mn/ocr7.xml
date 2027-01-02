@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Тексттэй хуудасны зургийг мөн скан хийх</string>
+  <string name="ocr_existing">Байгаа текст</string>
+  <string name="ocr_overlap">Байгаа эсвэл давхардсан OCR давхарга</string>
+</resources>

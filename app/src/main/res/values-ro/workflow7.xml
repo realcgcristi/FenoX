@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Mai târziu</string>
+  <string name="workflow_visit">La următoarea vizită</string>
+  <string name="workflow_tomorrow">Mâine</string>
+  <string name="workflow_picker">Selectorul de fișiere Android</string>
+  <string name="workflow_copies">Dacă dezactivezi accesul, copiile salvate rămân în celelalte aplicații.</string>
+  <string name="workflow_attention">Necesită atenție</string>
+  <string name="workflow_reconnect">Reconectează-te la dosarul inițial pentru a relua descărcările.</string>
+  <string name="workflow_companions">Verifică fișierele asociate</string>
+  <string name="workflow_required">Extensii așteptate</string>
+</resources>

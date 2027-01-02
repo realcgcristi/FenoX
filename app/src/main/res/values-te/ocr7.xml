@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">వచనం ఉన్న పేజీలలో చిత్రాలను కూడా స్కాన్ చేయి</string>
+  <string name="ocr_existing">ఇప్పటికే ఉన్న వచనం</string>
+  <string name="ocr_overlap">ఇప్పటికే ఉన్న లేదా అతివ్యాప్తి చెందే OCR లేయర్</string>
+</resources>

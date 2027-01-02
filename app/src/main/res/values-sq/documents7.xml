@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Ndaj faqen e dyfishtë</string>
+  <string name="documents_gutter">Pozicioni i lidhjes</string>
+  <string name="documents_right">Faqja e djathtë e para</string>
+  <string name="documents_repeated">Rreshtat dhe qelizat e përsëritura vetëm lexohen. Redaktimi do të ndryshonte çdo kopje.</string>
+  <string name="documents_csv">Cilësimet e importit dhe pamja paraprake</string>
+  <string name="documents_auto">Automatike</string>
+  <string name="documents_charset">Kodimi i shenjave</string>
+  <string name="documents_separator">Ndarësi i fushave</string>
+  <string name="documents_tab">Tabulator</string>
+  <string name="documents_first">Rreshti i parë për import</string>
+  <string name="documents_quotes">Kufizo fushat me thonjëza dyshe</string>
+  <string name="documents_annotations">Komentet dhe theksimet në PDF</string>
+  <string name="documents_import">Importo shënimet e reja në fletore</string>
+  <string name="documents_annotate">Ruaj kopje PDF me shënime</string>
+  <string name="documents_partial">Një pjesë e tekstit të theksuar nuk u lexua. Kontrollo faqen.</string>
+  <string name="documents_older">Rikthe fletoret e vjetra</string>
+  <string name="documents_identify">Fletoret e vjetra nuk kanë emrin e dokumentit. Kontrollo shënimet para kopjimit në fletoren e kësaj PDF-je.</string>
+  <string name="documents_unmatched">Shënimet ekzistojnë ose lidhen me faqe që mungojnë.</string>
+  <string name="documents_manual">Tërhiq mbi tekst për ta mbuluar me dorë.</string>
+  <string name="documents_match">Pa dallime në tekstin e nxjerrë ose pamjet e faqeve me %1$d pikselë.</string>
+  <string name="documents_visual">Krahaso pamjet e faqeve</string>
+  <string name="documents_no_regions">Pa dallime mes pikselëve në këtë rezolucion.</string>
+  <string name="documents_filtered">Pa ndryshime mbi pragun e zhurmës.</string>
+  <string name="documents_marks">Shfaq ose fshih zonat e ndryshuara</string>
+  <string name="documents_align">Rreshto B</string>
+  <string name="documents_exact">Përfshi ndryshimet e vogla</string>
+</resources>

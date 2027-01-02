@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Skanna einnig myndir á síðum með texta</string>
+  <string name="ocr_existing">Texti fyrir</string>
+  <string name="ocr_overlap">Fyrirliggjandi OCR-lag eða skörun</string>
+</resources>

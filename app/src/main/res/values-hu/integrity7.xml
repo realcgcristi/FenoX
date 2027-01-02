@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">Az ellenőrzés %1$s adatot olvas be a hálózaton.</string>
+  <string name="remote_read_unknown">Az ellenőrzés a teljes tartalmat beolvassa a hálózaton. A méret ismeretlen.</string>
+  <string name="remote_separate">A többi fájlt külön jelölje ki a végleges törléshez.</string>
+  <string name="remote_old_text">Korábbi szövegfájl</string>
+  <string name="remote_new_text">Függőben lévő szövegmódosítás</string>
+  <string name="remote_missing_record">A kiszolgáló már nem listázza ezt a fájlt. Csak a helyi bejegyzést törli?</string>
+  <string name="remote_unidentified">Az eredeti név ismeretlen. Adjon nevet a visszaállított fájlnak.</string>
+  <string name="remote_exclusive">Az átnevezés ezen az SFTP-kiszolgálón felülírhat egy másik fájlt. Mentse a másolatot máshová.</string>
+  <string name="remote_relink">Nem sikerült megerősíteni az eredeti felhőmappát. Válassza ki újra, és hozzon létre új kérést.</string>
+  <string name="cloud_merge">Mindkét lehetőség átmásolja a hiányzó fájlokat. A „Mappák egyesítése” megőrzi az ütközéseket ellenőrzésre. A „Kihagyás” elveti őket. A meglévő fájlok nem változnak.</string>
+  <string name="backup_source_changed">A forrásmappa megváltozott, ezért a napi mentés szünetel. Új sorozathoz kapcsolja be újra. A korábbi verziók megmaradnak.</string>
+  <string name="device_partial">Egy hiányos másolat maradhat %1$s néven. Ha az ellenőrzés sikertelen, az újabb próbálkozás előtt helyezze át.</string>
+  <string name="folder_recheck">A tárhely újracsatlakozott. Másolás előtt ellenőrizze a mappa jelenlegi tartalmát.</string>
+  <string name="hidden_copy">A kijelölés rejtett mappát tartalmaz. Tegye láthatóvá a FenoX alkalmazásban, és próbálja újra, vagy válasszon külön fájlokat.</string>
+</resources>

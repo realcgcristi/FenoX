@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">La verifica leggerà %1$s tramite la rete.</string>
+  <string name="remote_read_unknown">La verifica leggerà tutto il contenuto tramite la rete. La dimensione è sconosciuta.</string>
+  <string name="remote_separate">Seleziona gli altri file separatamente per eliminarli definitivamente.</string>
+  <string name="remote_old_text">File di testo precedente</string>
+  <string name="remote_new_text">Modifica del testo in sospeso</string>
+  <string name="remote_missing_record">Il server non elenca più questo file. Rimuovere solo la voce locale?</string>
+  <string name="remote_unidentified">Il nome originale è sconosciuto. Scegli un nome per il file ripristinato.</string>
+  <string name="remote_exclusive">Rinominare un file su questo server SFTP potrebbe sovrascriverne un altro. Salva una copia altrove.</string>
+  <string name="remote_relink">Impossibile confermare la cartella cloud originale. Selezionala di nuovo e crea una nuova richiesta.</string>
+  <string name="cloud_merge">Entrambe le opzioni copiano i file mancanti. «Unisci cartelle» conserva i conflitti per la revisione. «Salta» li ignora. I file esistenti restano invariati.</string>
+  <string name="backup_source_changed">I backup giornalieri sono sospesi perché la cartella di origine è cambiata. Riattivali per iniziare una nuova serie. Le versioni precedenti verranno conservate.</string>
+  <string name="device_partial">Potrebbe esserci una copia incompleta con il nome %1$s. Se la verifica fallisce, spostala prima di riprovare.</string>
+  <string name="folder_recheck">Lo spazio di archiviazione è stato rimontato. Controlla il contenuto attuale della cartella prima di copiare.</string>
+  <string name="hidden_copy">La selezione include una cartella nascosta. Rendila visibile in FenoX e riprova oppure seleziona i singoli file.</string>
+</resources>

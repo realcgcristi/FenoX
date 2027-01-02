@@ -1,0 +1,4 @@
+<resources>
+  <string name="play_silence">このトラックの無音部分をスキップ</string>
+  <string name="play_secondary">第2字幕</string>
+</resources>

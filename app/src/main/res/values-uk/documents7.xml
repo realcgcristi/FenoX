@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Розділити розворот</string>
+  <string name="documents_gutter">Положення згину</string>
+  <string name="documents_right">Спочатку права сторінка</string>
+  <string name="documents_repeated">Повторювані рядки й клітинки доступні лише для читання. Зміна зачепила б усі копії.</string>
+  <string name="documents_csv">Параметри імпорту й попередній перегляд</string>
+  <string name="documents_auto">Автоматично</string>
+  <string name="documents_charset">Кодування символів</string>
+  <string name="documents_separator">Роздільник полів</string>
+  <string name="documents_tab">Табуляція</string>
+  <string name="documents_first">Перший рядок для імпорту</string>
+  <string name="documents_quotes">Обмежувати поля подвійними лапками</string>
+  <string name="documents_annotations">Коментарі й виділення у PDF</string>
+  <string name="documents_import">Імпортувати нові анотації до нотаток</string>
+  <string name="documents_annotate">Зберегти копію PDF з нотатками</string>
+  <string name="documents_partial">Частину виділеного тексту не вдалося прочитати. Перевірте сторінку.</string>
+  <string name="documents_older">Відновити старі блокноти</string>
+  <string name="documents_identify">У старих блокнотах немає назви документа. Перевірте нотатки, перш ніж копіювати їх у блокнот цього PDF.</string>
+  <string name="documents_unmatched">Нотатки вже є або посилаються на відсутні сторінки.</string>
+  <string name="documents_manual">Проведіть по тексту, щоб закрити його вручну.</string>
+  <string name="documents_match">У видобутому тексті й зображеннях сторінок при %1$d пікс. відмінностей немає.</string>
+  <string name="documents_visual">Порівняти зображення сторінок</string>
+  <string name="documents_no_regions">За цієї роздільності пікселі не відрізняються.</string>
+  <string name="documents_filtered">Немає змін вище порога шуму.</string>
+  <string name="documents_marks">Показати або сховати змінені ділянки</string>
+  <string name="documents_align">Вирівняти B</string>
+  <string name="documents_exact">Враховувати незначні зміни</string>
+</resources>

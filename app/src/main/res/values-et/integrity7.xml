@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">Kontroll loeb võrgu kaudu %1$s.</string>
+  <string name="remote_read_unknown">Kontroll loeb kogu sisu võrgu kaudu. Suurus pole teada.</string>
+  <string name="remote_separate">Jäädavaks kustutamiseks vali teised failid eraldi.</string>
+  <string name="remote_old_text">Eelmine tekstifail</string>
+  <string name="remote_new_text">Ootel tekstimuudatus</string>
+  <string name="remote_missing_record">Server ei näita enam seda faili. Kas eemaldada ainult kohalik kirje?</string>
+  <string name="remote_unidentified">Algne nimi pole teada. Vali taastatavale failile nimi.</string>
+  <string name="remote_exclusive">Selles SFTP-serveris võib ümbernimetamine teise faili üle kirjutada. Salvesta koopia mujale.</string>
+  <string name="remote_relink">Algset pilvekausta ei saanud kinnitada. Vali see uuesti ja loo uus taotlus.</string>
+  <string name="cloud_merge">Mõlemad valikud kopeerivad puuduvad failid. „Ühenda kaustad“ jätab konfliktid ülevaatamiseks. „Jäta vahele“ eirab neid. Olemasolevad failid ei muutu.</string>
+  <string name="backup_source_changed">Igapäevane varundamine peatati, sest lähtekaust muutus. Uue seeria alustamiseks lülita see uuesti sisse. Varasemad versioonid säilivad.</string>
+  <string name="device_partial">Nimega %1$s võib alles olla poolik koopia. Kui kontroll nurjub, teisalda see enne uut katset.</string>
+  <string name="folder_recheck">Salvestusruum ühendati uuesti. Vaata kausta praegune sisu enne kopeerimist üle.</string>
+  <string name="hidden_copy">Valikus on peidetud kaust. Too see FenoXis nähtavale ja proovi uuesti või vali failid ükshaaval.</string>
+</resources>

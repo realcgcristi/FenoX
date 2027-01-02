@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">A verificação lerá %1$s pela rede.</string>
+  <string name="remote_read_unknown">A verificação lerá todo o conteúdo pela rede. O tamanho é desconhecido.</string>
+  <string name="remote_separate">Selecione os outros arquivos separadamente para excluí-los de vez.</string>
+  <string name="remote_old_text">Arquivo de texto anterior</string>
+  <string name="remote_new_text">Edição de texto pendente</string>
+  <string name="remote_missing_record">O servidor não lista mais este arquivo. Remover apenas o registro local?</string>
+  <string name="remote_unidentified">O nome original é desconhecido. Escolha um nome para o arquivo restaurado.</string>
+  <string name="remote_exclusive">Renomear um arquivo neste servidor SFTP pode sobrescrever outro. Salve uma cópia em outro lugar.</string>
+  <string name="remote_relink">Não foi possível confirmar a pasta original na nuvem. Selecione-a de novo e crie outra solicitação.</string>
+  <string name="cloud_merge">As duas opções copiam os arquivos que faltam. “Mesclar pastas” mantém os conflitos para análise. “Pular” os descarta. Os arquivos existentes não mudam.</string>
+  <string name="backup_source_changed">Os backups diários foram pausados porque a pasta de origem mudou. Reative-os para iniciar uma nova série. As versões anteriores serão mantidas.</string>
+  <string name="device_partial">Pode restar uma cópia incompleta com o nome %1$s. Se a verificação falhar, mova-a antes de tentar novamente.</string>
+  <string name="folder_recheck">O armazenamento foi remontado. Confira o conteúdo atual da pasta antes de copiar.</string>
+  <string name="hidden_copy">A seleção inclui uma pasta oculta. Reexiba a pasta no FenoX e tente de novo ou selecione arquivos individuais.</string>
+</resources>

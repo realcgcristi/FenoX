@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Để sau</string>
+  <string name="workflow_visit">Lần truy cập sau</string>
+  <string name="workflow_tomorrow">Ngày mai</string>
+  <string name="workflow_picker">Trình chọn tệp Android</string>
+  <string name="workflow_copies">Khi bạn tắt quyền truy cập, các bản sao đã lưu vẫn còn trong ứng dụng khác.</string>
+  <string name="workflow_attention">Cần chú ý</string>
+  <string name="workflow_reconnect">Hãy kết nối lại với thư mục ban đầu để tiếp tục tải xuống.</string>
+  <string name="workflow_companions">Kiểm tra tệp đi kèm</string>
+  <string name="workflow_required">Phần mở rộng dự kiến</string>
+</resources>

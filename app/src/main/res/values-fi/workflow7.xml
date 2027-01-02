@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Myöhemmin</string>
+  <string name="workflow_visit">Seuraavalla käynnillä</string>
+  <string name="workflow_tomorrow">Huomenna</string>
+  <string name="workflow_picker">Androidin tiedostonvalitsin</string>
+  <string name="workflow_copies">Kun poistat käyttöoikeuden, tallennetut kopiot säilyvät muissa sovelluksissa.</string>
+  <string name="workflow_attention">Vaatii huomiota</string>
+  <string name="workflow_reconnect">Jatka latauksia yhdistämällä alkuperäiseen kansioon uudelleen.</string>
+  <string name="workflow_companions">Tarkista oheistiedostot</string>
+  <string name="workflow_required">Odotetut tiedostopäätteet</string>
+</resources>

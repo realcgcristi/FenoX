@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">מאוחר יותר</string>
+  <string name="workflow_visit">בביקור הבא</string>
+  <string name="workflow_tomorrow">מחר</string>
+  <string name="workflow_picker">בוחר הקבצים של Android</string>
+  <string name="workflow_copies">לאחר ביטול הגישה יישארו העותקים השמורים באפליקציות האחרות.</string>
+  <string name="workflow_attention">נדרשת תשומת לב</string>
+  <string name="workflow_reconnect">כדי להמשיך את ההורדות יש להתחבר מחדש לתיקייה המקורית.</string>
+  <string name="workflow_companions">בדיקת קבצים נלווים</string>
+  <string name="workflow_required">סיומות צפויות</string>
+</resources>

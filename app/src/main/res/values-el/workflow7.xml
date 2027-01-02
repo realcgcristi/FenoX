@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Αργότερα</string>
+  <string name="workflow_visit">Στην επόμενη επίσκεψη</string>
+  <string name="workflow_tomorrow">Αύριο</string>
+  <string name="workflow_picker">Επιλογή αρχείων Android</string>
+  <string name="workflow_copies">Αν απενεργοποιήσετε την πρόσβαση, τα αποθηκευμένα αντίγραφα θα παραμείνουν στις άλλες εφαρμογές.</string>
+  <string name="workflow_attention">Χρειάζεται προσοχή</string>
+  <string name="workflow_reconnect">Συνδεθείτε ξανά στον αρχικό φάκελο για να συνεχίσετε τις λήψεις.</string>
+  <string name="workflow_companions">Έλεγχος συνοδευτικών αρχείων</string>
+  <string name="workflow_required">Αναμενόμενες επεκτάσεις</string>
+</resources>

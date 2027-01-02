@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">Verifikasi akan membaca %1$s melalui jaringan.</string>
+  <string name="remote_read_unknown">Verifikasi akan membaca seluruh isi melalui jaringan. Ukuran tidak diketahui.</string>
+  <string name="remote_separate">Pilih file lain secara terpisah untuk menghapusnya secara permanen.</string>
+  <string name="remote_old_text">File teks sebelumnya</string>
+  <string name="remote_new_text">Suntingan teks tertunda</string>
+  <string name="remote_missing_record">Server tidak lagi menampilkan file ini. Hapus catatan lokal saja?</string>
+  <string name="remote_unidentified">Nama asli tidak diketahui. Pilih nama untuk file yang dipulihkan.</string>
+  <string name="remote_exclusive">Mengganti nama di server SFTP ini dapat menimpa file lain. Simpan salinan di tempat lain.</string>
+  <string name="remote_relink">Folder cloud asal tidak dapat dikonfirmasi. Pilih lagi dan buat permintaan baru.</string>
+  <string name="cloud_merge">Keduanya menyalin file yang belum ada. “Gabungkan folder” menyimpan konflik untuk ditinjau. “Lewati” mengabaikannya. File yang ada tidak berubah.</string>
+  <string name="backup_source_changed">Pencadangan harian dijeda karena folder sumber berubah. Aktifkan kembali untuk memulai rangkaian baru. Versi sebelumnya akan disimpan.</string>
+  <string name="device_partial">Salinan yang tidak lengkap mungkin tersisa dengan nama %1$s. Jika verifikasi gagal, pindahkan salinan itu sebelum mencoba lagi.</string>
+  <string name="folder_recheck">Penyimpanan dipasang kembali. Periksa isi folder saat ini sebelum menyalin.</string>
+  <string name="hidden_copy">Pilihan ini mencakup folder tersembunyi. Tampilkan di FenoX dan coba lagi, atau pilih file satu per satu.</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">متن والے صفحات پر تصاویر بھی اسکین کریں</string>
+  <string name="ocr_existing">موجودہ متن</string>
+  <string name="ocr_overlap">موجودہ یا متداخل OCR تہہ</string>
+</resources>

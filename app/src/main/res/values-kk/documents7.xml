@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Кітаптың қос бетін бөлу</string>
+  <string name="documents_gutter">Түптеу орны</string>
+  <string name="documents_right">Алдымен оң бет</string>
+  <string name="documents_repeated">Қайталанатын жолдар мен ұяшықтар тек оқуға арналған. Біреуін өңдеу барлық көшірмені өзгертеді.</string>
+  <string name="documents_csv">Импорт баптаулары мен алдын ала қарау</string>
+  <string name="documents_auto">Автоматты</string>
+  <string name="documents_charset">Таңба кодтамасы</string>
+  <string name="documents_separator">Өріс бөлгіші</string>
+  <string name="documents_tab">Табуляция</string>
+  <string name="documents_first">Бірінші қосылатын жол</string>
+  <string name="documents_quotes">Өрістерді қос тырнақшамен шектеу</string>
+  <string name="documents_annotations">PDF пікірлері мен ерекшеленген жерлері</string>
+  <string name="documents_import">Жаңа түсініктемелерді жазбаларға импорттау</string>
+  <string name="documents_annotate">PDF көшірмесін жазбалармен сақтау</string>
+  <string name="documents_partial">Ерекшеленген мәтіннің бір бөлігі оқылмады. Бетті тексеріңіз.</string>
+  <string name="documents_older">Ескі дәптерлерді қалпына келтіру</string>
+  <string name="documents_identify">Ескі дәптерлерде құжат атауы жоқ. Осы PDF дәптеріне көшірмес бұрын жазбаларды тексеріңіз.</string>
+  <string name="documents_unmatched">Жазбалар бар немесе жоқ беттерге сілтейді.</string>
+  <string name="documents_manual">Қолмен жабу үшін мәтін үстінен сырғытыңыз.</string>
+  <string name="documents_match">Алынған мәтінде немесе %1$d пиксельдік бет кескіндерінде айырма жоқ.</string>
+  <string name="documents_visual">Бет кескіндерін салыстыру</string>
+  <string name="documents_no_regions">Бұл ажыратымдылықта пиксель айырмасы жоқ.</string>
+  <string name="documents_filtered">Шу шегінен асатын өзгеріс жоқ.</string>
+  <string name="documents_marks">Өзгерген аймақтарды көрсету немесе жасыру</string>
+  <string name="documents_align">B бетін туралау</string>
+  <string name="documents_exact">Болмашы өзгерістерді қосу</string>
+</resources>

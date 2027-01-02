@@ -1,0 +1,4 @@
+<resources>
+  <string name="play_silence">Hoppa över tystnad i det här spåret</string>
+  <string name="play_secondary">Sekundära undertexter</string>
+</resources>

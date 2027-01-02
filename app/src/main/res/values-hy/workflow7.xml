@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Ավելի ուշ</string>
+  <string name="workflow_visit">Հաջորդ այցելության ժամանակ</string>
+  <string name="workflow_tomorrow">Վաղը</string>
+  <string name="workflow_picker">Android-ի ֆայլերի ընտրիչ</string>
+  <string name="workflow_copies">Մուտքն անջատելիս պահված պատճենները կմնան մյուս հավելվածներում։</string>
+  <string name="workflow_attention">Ուշադրություն է պահանջվում</string>
+  <string name="workflow_reconnect">Ներբեռնումները շարունակելու համար նորից միացեք սկզբնական պանակին։</string>
+  <string name="workflow_companions">Ստուգել ուղեկցող ֆայլերը</string>
+  <string name="workflow_required">Ակնկալվող ընդլայնումներ</string>
+</resources>

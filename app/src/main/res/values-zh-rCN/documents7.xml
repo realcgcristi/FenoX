@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">拆分书本跨页</string>
+  <string name="documents_gutter">装订线位置</string>
+  <string name="documents_right">右页在前</string>
+  <string name="documents_repeated">重复的行和单元格为只读。编辑其中一项会更改所有副本。</string>
+  <string name="documents_csv">导入设置和预览</string>
+  <string name="documents_auto">自动</string>
+  <string name="documents_charset">字符编码</string>
+  <string name="documents_separator">字段分隔符</string>
+  <string name="documents_tab">制表符</string>
+  <string name="documents_first">起始行</string>
+  <string name="documents_quotes">用双引号限定字段</string>
+  <string name="documents_annotations">PDF 批注和高亮</string>
+  <string name="documents_import">将新批注导入笔记</string>
+  <string name="documents_annotate">保存带笔记的 PDF 副本</string>
+  <string name="documents_partial">部分高亮文字无法读取，请查看原页。</string>
+  <string name="documents_older">恢复旧笔记本</string>
+  <string name="documents_identify">旧笔记本没有文档名。复制到此 PDF 的笔记本前，请先核对内容。</string>
+  <string name="documents_unmatched">笔记已存在或指向缺失的页面。</string>
+  <string name="documents_manual">在文字上拖动以手动遮盖。</string>
+  <string name="documents_match">提取的文本和 %1$d 像素的页面图像均未发现差异。</string>
+  <string name="documents_visual">比较页面图像</string>
+  <string name="documents_no_regions">在此分辨率下未发现像素差异。</string>
+  <string name="documents_filtered">没有超出噪声阈值的变化。</string>
+  <string name="documents_marks">显示或隐藏变动区域</string>
+  <string name="documents_align">对齐 B</string>
+  <string name="documents_exact">包括细微变化</string>
+</resources>

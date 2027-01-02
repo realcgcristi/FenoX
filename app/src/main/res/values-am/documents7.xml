@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">የተዘረጋ መጽሐፍን ገጾች ለይ</string>
+  <string name="documents_gutter">የጥራዝ ቦታ</string>
+  <string name="documents_right">ቀኝ ገጽ ይቅደም</string>
+  <string name="documents_repeated">የተደጋገሙ ረድፎችና ሕዋሶች ለንባብ ብቻ ናቸው። አንዱን ማረም ሁሉንም ቅጂዎች ይቀይራል።</string>
+  <string name="documents_csv">የማስገቢያ ቅንብርና ቅድመ እይታ</string>
+  <string name="documents_auto">ራስ-ሰር</string>
+  <string name="documents_charset">የፊደል ኢንኮዲንግ</string>
+  <string name="documents_separator">የመስክ መለያ</string>
+  <string name="documents_tab">ትር</string>
+  <string name="documents_first">የመጀመሪያው ረድፍ</string>
+  <string name="documents_quotes">መስኮችን በድርብ ትምህርተ ጥቅስ ለይ</string>
+  <string name="documents_annotations">የPDF አስተያየቶችና ምልክቶች</string>
+  <string name="documents_import">አዲስ ማብራሪያዎችን ወደ ማስታወሻ አስገባ</string>
+  <string name="documents_annotate">የPDF ቅጂ ከማስታወሻ ጋር አስቀምጥ</string>
+  <string name="documents_partial">የደመቀው ጽሑፍ በከፊል አልተነበበም። ገጹን ያረጋግጡ።</string>
+  <string name="documents_older">የቆዩ ደብተሮችን መልስ</string>
+  <string name="documents_identify">የቆዩ ደብተሮች የሰነድ ስም የላቸውም። ወደዚህ PDF ደብተር ከመቅዳት በፊት ማስታወሻዎቹን ያረጋግጡ።</string>
+  <string name="documents_unmatched">ማስታወሻዎቹ አሉ ወይም ወደ ጎደሉ ገጾች ያመለክታሉ።</string>
+  <string name="documents_manual">በእጅ ለመሸፈን በጽሑፉ ላይ ይጎትቱ።</string>
+  <string name="documents_match">በወጣው ጽሑፍ ወይም በ%1$d ፒክስል የገጽ ምስሎች ልዩነት የለም።</string>
+  <string name="documents_visual">የገጽ ምስሎችን አወዳድር</string>
+  <string name="documents_no_regions">በዚህ ጥራት የፒክስል ልዩነት የለም።</string>
+  <string name="documents_filtered">ከጫጫታ ደረጃ በላይ ለውጥ የለም።</string>
+  <string name="documents_marks">የተለወጡ ቦታዎችን አሳይ ወይም ደብቅ</string>
+  <string name="documents_align">Bን አስተካክል</string>
+  <string name="documents_exact">ትናንሽ ለውጦችን አካትት</string>
+</resources>

@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">Magbabasa ng %1$s sa network para sa pag-verify.</string>
+  <string name="remote_read_unknown">Babasahin ang buong nilalaman sa network para sa pag-verify. Hindi alam ang laki.</string>
+  <string name="remote_separate">Piliin nang hiwalay ang iba pang file para permanenteng i-delete ang mga ito.</string>
+  <string name="remote_old_text">Dating text file</string>
+  <string name="remote_new_text">Nakabinbing pag-edit ng text</string>
+  <string name="remote_missing_record">Wala na sa listahan ng server ang file na ito. Lokal na tala lang ang aalisin?</string>
+  <string name="remote_unidentified">Hindi alam ang orihinal na pangalan. Pumili ng pangalan para sa ibabalik na file.</string>
+  <string name="remote_exclusive">Maaaring mapatungan ang ibang file kapag nagpalit ng pangalan sa SFTP server na ito. Mag-save ng kopya sa ibang lugar.</string>
+  <string name="remote_relink">Hindi makumpirma ang orihinal na folder sa cloud. Piliin itong muli at gumawa ng bagong kahilingan.</string>
+  <string name="cloud_merge">Parehong kokopyahin ang mga kulang na file. Itatabi ng “Pagsamahin ang mga folder” ang mga salungatan para masuri. Babale-walain ng “Laktawan” ang mga ito. Hindi magbabago ang mga kasalukuyang file.</string>
+  <string name="backup_source_changed">Na-pause ang pang-araw-araw na backup dahil nagbago ang pinagmulang folder. I-on ulit para magsimula ng bagong set. Pananatilihin ang mga dating bersyon.</string>
+  <string name="device_partial">Maaaring may naiwang di-kumpletong kopya na may pangalang %1$s. Kung hindi ma-verify, ilipat ito bago subukang muli.</string>
+  <string name="folder_recheck">Muling naikonekta ang storage. Suriin ang kasalukuyang laman ng folder bago kumopya.</string>
+  <string name="hidden_copy">May nakatagong folder sa mga pinili. Ipakita ito sa FenoX at subukang muli o isa-isang piliin ang mga file.</string>
+</resources>

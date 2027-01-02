@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">පෙළ සහිත පිටුවල රූප ද ස්කෑන් කරන්න</string>
+  <string name="ocr_existing">දැනට ඇති පෙළ</string>
+  <string name="ocr_overlap">දැනට ඇති හෝ අතිච්ඡාදනය වන OCR ස්තරය</string>
+</resources>

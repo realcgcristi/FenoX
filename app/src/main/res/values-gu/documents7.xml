@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">પુસ્તકનાં સામસામાં પાનાં અલગ કરો</string>
+  <string name="documents_gutter">બાંધણીનું સ્થાન</string>
+  <string name="documents_right">જમણું પાનું પહેલાં</string>
+  <string name="documents_repeated">પુનરાવર્તિત પંક્તિઓ અને સેલ ફક્ત વાંચી શકાય છે. એકમાં ફેરફાર કરવાથી બધી નકલો બદલાશે.</string>
+  <string name="documents_csv">આયાત સેટિંગ અને પૂર્વાવલોકન</string>
+  <string name="documents_auto">આપમેળે</string>
+  <string name="documents_charset">અક્ષર એન્કોડિંગ</string>
+  <string name="documents_separator">ફીલ્ડ વિભાજક</string>
+  <string name="documents_tab">ટૅબ</string>
+  <string name="documents_first">સમાવવાની પહેલી પંક્તિ</string>
+  <string name="documents_quotes">ફીલ્ડ માટે બેવડાં અવતરણ ચિહ્નો વાપરો</string>
+  <string name="documents_annotations">PDFની ટિપ્પણીઓ અને હાઇલાઇટ</string>
+  <string name="documents_import">નવી ટિપ્પણીઓ નોંધોમાં આયાત કરો</string>
+  <string name="documents_annotate">નોંધો સાથે PDFની નકલ સાચવો</string>
+  <string name="documents_partial">હાઇલાઇટ કરેલું થોડું લખાણ વાંચી શકાયું નથી. પાનું તપાસો.</string>
+  <string name="documents_older">જૂની નોટબુક પાછી મેળવો</string>
+  <string name="documents_identify">જૂની નોટબુકમાં દસ્તાવેજનું નામ નથી. આ PDFની નોટબુકમાં કૉપિ કરતાં પહેલાં નોંધો તપાસો.</string>
+  <string name="documents_unmatched">નોંધો પહેલેથી છે અથવા ગુમ થયેલાં પાનાંની છે.</string>
+  <string name="documents_manual">લખાણ જાતે ઢાંકવા તેના પર ખેંચો.</string>
+  <string name="documents_match">કાઢેલા લખાણ કે %1$d પિક્સેલનાં પાનાંનાં ચિત્રોમાં તફાવત મળ્યો નથી.</string>
+  <string name="documents_visual">પાનાંનાં ચિત્રો સરખાવો</string>
+  <string name="documents_no_regions">આ રિઝોલ્યુશનમાં પિક્સેલનો તફાવત નથી.</string>
+  <string name="documents_filtered">નૉઇઝની મર્યાદાથી વધુ ફેરફાર નથી.</string>
+  <string name="documents_marks">બદલાયેલા ભાગ બતાવો કે છુપાવો</string>
+  <string name="documents_align">B ગોઠવો</string>
+  <string name="documents_exact">નાના ફેરફારો સામેલ કરો</string>
+</resources>

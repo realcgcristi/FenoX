@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">جدا کردن دو صفحهٔ روبه‌رو</string>
+  <string name="documents_gutter">محل صحافی</string>
+  <string name="documents_right">اول صفحهٔ راست</string>
+  <string name="documents_repeated">سطرها و خانه‌های تکراری فقط خواندنی‌اند. ویرایش یکی همهٔ نسخه‌ها را تغییر می‌دهد.</string>
+  <string name="documents_csv">تنظیمات ورود و پیش‌نمایش</string>
+  <string name="documents_auto">خودکار</string>
+  <string name="documents_charset">کدگذاری نویسه‌ها</string>
+  <string name="documents_separator">جداکنندهٔ فیلد</string>
+  <string name="documents_tab">تب</string>
+  <string name="documents_first">اولین سطر ورودی</string>
+  <string name="documents_quotes">مرزبندی فیلدها با گیومهٔ دوتایی</string>
+  <string name="documents_annotations">دیدگاه‌ها و برجسته‌سازی‌های PDF</string>
+  <string name="documents_import">افزودن حاشیه‌نویسی‌های جدید به یادداشت‌ها</string>
+  <string name="documents_annotate">ذخیرهٔ نسخهٔ PDF با یادداشت‌ها</string>
+  <string name="documents_partial">بخشی از متن برجسته خوانده نشد. صفحه را بررسی کنید.</string>
+  <string name="documents_older">بازیابی دفترچه‌های قدیمی</string>
+  <string name="documents_identify">دفترچه‌های قدیمی نام سند را ندارند. پیش از کپی در دفترچهٔ این PDF یادداشت‌ها را بررسی کنید.</string>
+  <string name="documents_unmatched">این یادداشت‌ها موجودند یا به صفحه‌های ناموجود اشاره دارند.</string>
+  <string name="documents_manual">برای پوشاندن دستی روی متن بکشید.</string>
+  <string name="documents_match">در متن استخراج‌شده یا تصاویر صفحات با وضوح %1$d پیکسل تفاوتی نبود.</string>
+  <string name="documents_visual">مقایسهٔ تصاویر صفحات</string>
+  <string name="documents_no_regions">در این وضوح اختلاف پیکسلی نیست.</string>
+  <string name="documents_filtered">تغییری بالاتر از آستانهٔ نویز نیست.</string>
+  <string name="documents_marks">نمایش یا پنهان کردن نواحی تغییرکرده</string>
+  <string name="documents_align">تراز کردن B</string>
+  <string name="documents_exact">شامل تغییرات جزئی</string>
+</resources>

@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">စာအုပ်မျက်နှာချင်းဆိုင် နှစ်မျက်နှာခွဲရန်</string>
+  <string name="documents_gutter">စာအုပ်ချုပ်ရိုးနေရာ</string>
+  <string name="documents_right">ညာဘက်စာမျက်နှာ အရင်</string>
+  <string name="documents_repeated">ထပ်နေသော အတန်းနှင့်အကွက်များကို ဖတ်ရုံသာရသည်။ တစ်ခုကိုပြင်လျှင် မိတ္တူအားလုံး ပြောင်းမည်။</string>
+  <string name="documents_csv">ထည့်သွင်းမှု ဆက်တင်နှင့် အကြိုကြည့်ရန်</string>
+  <string name="documents_auto">အလိုအလျောက်</string>
+  <string name="documents_charset">အက္ခရာကုဒ်စနစ်</string>
+  <string name="documents_separator">အကွက်ခြားသင်္ကေတ</string>
+  <string name="documents_tab">တက်ဘ်</string>
+  <string name="documents_first">စထည့်မည့်အတန်း</string>
+  <string name="documents_quotes">အကွက်များကို မျက်တောင်နှစ်ထပ်ဖြင့် ပိုင်းခြားရန်</string>
+  <string name="documents_annotations">PDF မှတ်ချက်နှင့် အသားပေးစာ</string>
+  <string name="documents_import">မှတ်ချက်အသစ်များကို မှတ်စုထဲထည့်ရန်</string>
+  <string name="documents_annotate">မှတ်စုနှင့်အတူ PDF မိတ္တူ သိမ်းရန်</string>
+  <string name="documents_partial">အသားပေးစာအချို့ ဖတ်မရပါ။ စာမျက်နှာကို စစ်ပါ။</string>
+  <string name="documents_older">မှတ်စုစာအုပ်ဟောင်းများ ပြန်ယူရန်</string>
+  <string name="documents_identify">စာအုပ်ဟောင်းများတွင် စာရွက်စာတမ်းအမည် မပါပါ။ ဤ PDF မှတ်စုစာအုပ်သို့ မကူးမီ မှတ်စုများကို စစ်ပါ။</string>
+  <string name="documents_unmatched">မှတ်စုများရှိပြီးသား သို့မဟုတ် ပျောက်နေသောစာမျက်နှာကို ညွှန်းထားသည်။</string>
+  <string name="documents_manual">စာကို ကိုယ်တိုင်ဖုံးရန် ဆွဲပါ။</string>
+  <string name="documents_match">ထုတ်ယူသည့်စာနှင့် %1$d ပစ်ဇယ် စာမျက်နှာပုံများတွင် ကွာခြားချက်မရှိပါ။</string>
+  <string name="documents_visual">စာမျက်နှာပုံများ နှိုင်းယှဉ်ရန်</string>
+  <string name="documents_no_regions">ဤကြည်လင်နှုန်းတွင် ပစ်ဇယ်ကွာခြားချက်မရှိပါ။</string>
+  <string name="documents_filtered">အနှောင့်အယှက်အဆင့်ထက် ကျော်သောပြောင်းလဲမှုမရှိပါ။</string>
+  <string name="documents_marks">ပြောင်းသောနေရာများ ပြရန် သို့မဟုတ် ဖျောက်ရန်</string>
+  <string name="documents_align">B ကို ချိန်ရန်</string>
+  <string name="documents_exact">အသေးစားပြောင်းလဲမှုများ ထည့်ရန်</string>
+</resources>

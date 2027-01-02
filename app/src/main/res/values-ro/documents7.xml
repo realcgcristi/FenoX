@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Separă paginile cărții</string>
+  <string name="documents_gutter">Poziția cotorului</string>
+  <string name="documents_right">Începe cu pagina din dreapta</string>
+  <string name="documents_repeated">Rândurile și celulele repetate sunt protejate. O modificare ar afecta toate copiile.</string>
+  <string name="documents_csv">Setări de import și previzualizare</string>
+  <string name="documents_auto">Automat</string>
+  <string name="documents_charset">Codificarea caracterelor</string>
+  <string name="documents_separator">Separator de câmpuri</string>
+  <string name="documents_tab">Tabulator</string>
+  <string name="documents_first">Primul rând inclus</string>
+  <string name="documents_quotes">Interpretează câmpurile între ghilimele duble</string>
+  <string name="documents_annotations">Comentarii și evidențieri PDF</string>
+  <string name="documents_import">Importă adnotările noi în notițe</string>
+  <string name="documents_annotate">Salvează o copie PDF cu notițe</string>
+  <string name="documents_partial">O parte din textul evidențiat nu a putut fi citită. Verifică pagina.</string>
+  <string name="documents_older">Recuperează caiete mai vechi</string>
+  <string name="documents_identify">Caietele vechi nu au numele documentului. Verifică notițele înainte de a le copia în caietul acestui PDF.</string>
+  <string name="documents_unmatched">Notițele există deja sau indică pagini lipsă.</string>
+  <string name="documents_manual">Trage peste text pentru a-l acoperi manual.</string>
+  <string name="documents_match">Nicio diferență în textul extras sau în imaginile paginilor la %1$d pixeli.</string>
+  <string name="documents_visual">Compară imaginile paginilor</string>
+  <string name="documents_no_regions">Nicio diferență între pixeli la această rezoluție.</string>
+  <string name="documents_filtered">Nicio schimbare peste pragul de zgomot.</string>
+  <string name="documents_marks">Arată sau ascunde zonele modificate</string>
+  <string name="documents_align">Aliniază B</string>
+  <string name="documents_exact">Include modificările subtile</string>
+</resources>

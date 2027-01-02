@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">สแกนรูปภาพในหน้าที่มีข้อความด้วย</string>
+  <string name="ocr_existing">ข้อความที่มีอยู่</string>
+  <string name="ocr_overlap">เลเยอร์ OCR ที่มีอยู่หรือซ้อนทับกัน</string>
+</resources>

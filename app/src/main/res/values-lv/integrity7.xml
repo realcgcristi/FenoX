@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">Pārbaudot tīklā tiks nolasīti %1$s.</string>
+  <string name="remote_read_unknown">Pārbaudot tīklā tiks nolasīts viss saturs. Izmērs nav zināms.</string>
+  <string name="remote_separate">Atlasiet pārējos failus atsevišķi, lai tos neatgriezeniski izdzēstu.</string>
+  <string name="remote_old_text">Iepriekšējais teksta fails</string>
+  <string name="remote_new_text">Neapstiprināts teksta labojums</string>
+  <string name="remote_missing_record">Serveris vairs nerāda šo failu. Vai noņemt tikai vietējo ierakstu?</string>
+  <string name="remote_unidentified">Sākotnējais nosaukums nav zināms. Izvēlieties nosaukumu atjaunojamajam failam.</string>
+  <string name="remote_exclusive">Pārdēvējot failu šajā SFTP serverī, var pārrakstīt citu failu. Saglabājiet kopiju citur.</string>
+  <string name="remote_relink">Neizdevās apstiprināt sākotnējo mapi mākonī. Atlasiet to vēlreiz un izveidojiet jaunu pieprasījumu.</string>
+  <string name="cloud_merge">Abas opcijas kopē trūkstošos failus. “Apvienot mapes” saglabā konfliktus pārskatīšanai. “Izlaist” tos ignorē. Esošie faili nemainās.</string>
+  <string name="backup_source_changed">Mainījusies avota mape, tāpēc ikdienas dublēšana ir apturēta. Ieslēdziet to vēlreiz, lai sāktu jaunu kopu. Iepriekšējās versijas tiks saglabātas.</string>
+  <string name="device_partial">Var palikt nepabeigta kopija ar nosaukumu %1$s. Ja pārbaude neizdodas, pirms atkārtota mēģinājuma pārvietojiet to citur.</string>
+  <string name="folder_recheck">Krātuve pievienota no jauna. Pirms kopēšanas pārskatiet mapes pašreizējo saturu.</string>
+  <string name="hidden_copy">Atlasē ir slēpta mape. Parādiet to lietotnē FenoX un mēģiniet vēlreiz vai atlasiet failus pa vienam.</string>
+</resources>

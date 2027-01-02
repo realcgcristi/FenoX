@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">ພາຍຫຼັງ</string>
+  <string name="workflow_visit">ເມື່ອເຂົ້າຄັ້ງຕໍ່ໄປ</string>
+  <string name="workflow_tomorrow">ມື້ອື່ນ</string>
+  <string name="workflow_picker">ຕົວເລືອກໄຟລ໌ Android</string>
+  <string name="workflow_copies">ເມື່ອປິດສິດເຂົ້າເຖິງ ສຳເນົາທີ່ບັນທຶກໄວ້ໃນແອັບອື່ນຈະຍັງຢູ່.</string>
+  <string name="workflow_attention">ຕ້ອງກວດເບິ່ງ</string>
+  <string name="workflow_reconnect">ເຊື່ອມຕໍ່ກັບໂຟນເດີເດີມອີກຄັ້ງເພື່ອສືບຕໍ່ດາວໂຫຼດ.</string>
+  <string name="workflow_companions">ກວດເບິ່ງໄຟລ໌ທີ່ກ່ຽວຂ້ອງ</string>
+  <string name="workflow_required">ນາມສະກຸນໄຟລ໌ທີ່ຄາດໄວ້</string>
+</resources>

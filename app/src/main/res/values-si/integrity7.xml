@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">සත්‍යාපනයට ජාලය හරහා %1$s කියවනු ඇත.</string>
+  <string name="remote_read_unknown">සත්‍යාපනයට ජාලය හරහා සියලු අන්තර්ගතය කියවනු ඇත. ප්‍රමාණය නොදනී.</string>
+  <string name="remote_separate">අනෙක් ගොනු ස්ථිරව මැකීමට වෙනම තෝරන්න.</string>
+  <string name="remote_old_text">පෙර පෙළ ගොනුව</string>
+  <string name="remote_new_text">පොරොත්තු වන පෙළ සංස්කරණය</string>
+  <string name="remote_missing_record">සේවාදායකය තවදුරටත් මෙම ගොනුව නොපෙන්වයි. දේශීය සටහන පමණක් ඉවත් කරන්නද?</string>
+  <string name="remote_unidentified">මුල් නම නොදනී. ප්‍රතිසාධනය කරන ගොනුවට නමක් තෝරන්න.</string>
+  <string name="remote_exclusive">මෙම SFTP සේවාදායකයේ නම වෙනස් කිරීමෙන් වෙනත් ගොනුවක් මත ලියැවිය හැක. පිටපතක් වෙනත් තැනක සුරකින්න.</string>
+  <string name="remote_relink">වලාකුළේ මුල් ෆෝල්ඩරය තහවුරු කළ නොහැකි විය. යළි තෝරා අලුත් ඉල්ලීමක් සාදන්න.</string>
+  <string name="cloud_merge">විකල්ප දෙකම නැති ගොනු පිටපත් කරයි. “ෆෝල්ඩර ඒකාබද්ධ කරන්න” ගැටුම් සමාලෝචනයට තබයි. “මඟ හරින්න” ඒවා නොසලකයි. පවතින ගොනු වෙනස් නොවේ.</string>
+  <string name="backup_source_changed">මූලාශ්‍ර ෆෝල්ඩරය වෙනස් වූ නිසා දෛනික උපස්ථ නවතා ඇත. අලුත් කට්ටලයක් සඳහා යළි සක්‍රිය කරන්න. පෙර අනුවාද රැඳේ.</string>
+  <string name="device_partial">%1$s නමින් අසම්පූර්ණ පිටපතක් ඉතිරි විය හැක. සත්‍යාපනය අසාර්ථක නම් යළි උත්සාහයට පෙර එය වෙනත් තැනකට ගෙන යන්න.</string>
+  <string name="folder_recheck">ගබඩාව යළි සම්බන්ධ විය. පිටපත් කිරීමට පෙර ෆෝල්ඩරයේ වත්මන් අන්තර්ගතය බලන්න.</string>
+  <string name="hidden_copy">තේරීමේ සැඟවූ ෆෝල්ඩරයක් ඇත. FenoX හි එය පෙන්වා යළි උත්සාහ කරන්න හෝ ගොනු වෙන වෙනම තෝරන්න.</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">පසුව</string>
+  <string name="workflow_visit">ඊළඟ වර</string>
+  <string name="workflow_tomorrow">හෙට</string>
+  <string name="workflow_picker">Android ගොනු තෝරනය</string>
+  <string name="workflow_copies">ප්‍රවේශය අක්‍රිය කළත් අනෙක් යෙදුම්වල සුරැකි පිටපත් එහිම පවතී.</string>
+  <string name="workflow_attention">අවධානය අවශ්‍යයි</string>
+  <string name="workflow_reconnect">බාගැනීම් නැවත ආරම්භ කිරීමට මුල් ෆෝල්ඩරයට යළි සම්බන්ධ වන්න.</string>
+  <string name="workflow_companions">අදාළ ගොනු පරීක්ෂා කරන්න</string>
+  <string name="workflow_required">අපේක්ෂිත ගොනු දිගු</string>
+</resources>

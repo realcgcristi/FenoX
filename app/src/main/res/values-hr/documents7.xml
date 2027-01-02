@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Razdvoji dvostruku stranicu</string>
+  <string name="documents_gutter">Položaj uveza</string>
+  <string name="documents_right">Prvo desna stranica</string>
+  <string name="documents_repeated">Ponovljeni redci i ćelije samo su za čitanje. Izmjena bi promijenila sve kopije.</string>
+  <string name="documents_csv">Postavke uvoza i pretpregled</string>
+  <string name="documents_auto">Automatski</string>
+  <string name="documents_charset">Kodiranje znakova</string>
+  <string name="documents_separator">Razdjelnik polja</string>
+  <string name="documents_tab">Tabulator</string>
+  <string name="documents_first">Prvi redak za uvoz</string>
+  <string name="documents_quotes">Ograniči polja dvostrukim navodnicima</string>
+  <string name="documents_annotations">Komentari i istaknuti dijelovi PDF-a</string>
+  <string name="documents_import">Uvezi nove napomene u bilješke</string>
+  <string name="documents_annotate">Spremi kopiju PDF-a s bilješkama</string>
+  <string name="documents_partial">Dio istaknutog teksta nije moguće pročitati. Provjerite stranicu.</string>
+  <string name="documents_older">Vrati starije bilježnice</string>
+  <string name="documents_identify">Starije bilježnice nemaju naziv dokumenta. Provjerite bilješke prije kopiranja u bilježnicu ovog PDF-a.</string>
+  <string name="documents_unmatched">Bilješke već postoje ili upućuju na stranice koje nedostaju.</string>
+  <string name="documents_manual">Povucite preko teksta da biste ga ručno prekrili.</string>
+  <string name="documents_match">Nema razlika u izdvojenom tekstu ni slikama stranica pri %1$d piksela.</string>
+  <string name="documents_visual">Usporedi slike stranica</string>
+  <string name="documents_no_regions">Pri ovoj razlučivosti nema razlike u pikselima.</string>
+  <string name="documents_filtered">Nema promjena iznad praga šuma.</string>
+  <string name="documents_marks">Prikaži ili sakrij izmijenjena područja</string>
+  <string name="documents_align">Poravnaj B</string>
+  <string name="documents_exact">Uključi male promjene</string>
+</resources>

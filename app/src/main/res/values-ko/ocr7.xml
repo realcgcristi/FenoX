@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">텍스트가 있는 페이지의 이미지도 스캔</string>
+  <string name="ocr_existing">기존 텍스트</string>
+  <string name="ocr_overlap">기존 또는 겹치는 OCR 레이어</string>
+</resources>

@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Skipta bókaropnu</string>
+  <string name="documents_gutter">Staðsetning kjalar</string>
+  <string name="documents_right">Hægri síða fyrst</string>
+  <string name="documents_repeated">Endurteknar línur og reitir eru skrifvarin. Breyting hefði áhrif á öll afrit.</string>
+  <string name="documents_csv">Innflutningsstillingar og forskoðun</string>
+  <string name="documents_auto">Sjálfvirkt</string>
+  <string name="documents_charset">Stafakóðun</string>
+  <string name="documents_separator">Reitaskil</string>
+  <string name="documents_tab">Dálkalykill</string>
+  <string name="documents_first">Fyrsta línan sem á að taka með</string>
+  <string name="documents_quotes">Afmarka reiti með tvöföldum gæsalöppum</string>
+  <string name="documents_annotations">Athugasemdir og áherslumerkingar í PDF</string>
+  <string name="documents_import">Flytja nýjar merkingar í glósur</string>
+  <string name="documents_annotate">Vista PDF-afrit með glósum</string>
+  <string name="documents_partial">Ekki tókst að lesa allan merkta textann. Athugaðu síðuna.</string>
+  <string name="documents_older">Endurheimta eldri glósubækur</string>
+  <string name="documents_identify">Eldri glósubækur vantar heiti skjalsins. Athugaðu glósurnar áður en þær eru afritaðar í glósubók þessa PDF-skjals.</string>
+  <string name="documents_unmatched">Glósurnar eru þegar til eða vísa á síður sem vantar.</string>
+  <string name="documents_manual">Dragðu yfir textann til að hylja hann handvirkt.</string>
+  <string name="documents_match">Enginn munur á útdregnum texta eða síðumyndum við %1$d mynddíla.</string>
+  <string name="documents_visual">Bera saman síðumyndir</string>
+  <string name="documents_no_regions">Enginn munur á mynddílum í þessari upplausn.</string>
+  <string name="documents_filtered">Engar breytingar yfir suðmörkum.</string>
+  <string name="documents_marks">Sýna eða fela breytt svæði</string>
+  <string name="documents_align">Stilla B af</string>
+  <string name="documents_exact">Taka með daufar breytingar</string>
+</resources>

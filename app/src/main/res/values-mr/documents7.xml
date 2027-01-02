@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">पुस्तकाची समोरासमोरची पाने वेगळी करा</string>
+  <string name="documents_gutter">बांधणीची जागा</string>
+  <string name="documents_right">आधी उजवे पान</string>
+  <string name="documents_repeated">पुनरावृत्त ओळी आणि सेल फक्त वाचता येतात. एक बदलल्यास सर्व प्रती बदलतील.</string>
+  <string name="documents_csv">आयात सेटिंग्ज आणि पूर्वावलोकन</string>
+  <string name="documents_auto">आपोआप</string>
+  <string name="documents_charset">अक्षरांचे एन्कोडिंग</string>
+  <string name="documents_separator">फील्ड विभाजक</string>
+  <string name="documents_tab">टॅब</string>
+  <string name="documents_first">समाविष्ट करायची पहिली ओळ</string>
+  <string name="documents_quotes">फील्डसाठी दुहेरी अवतरणचिन्हे वापरा</string>
+  <string name="documents_annotations">PDF मधील टिप्पण्या आणि ठळक मजकूर</string>
+  <string name="documents_import">नवीन टिप्पण्या टिपांमध्ये आयात करा</string>
+  <string name="documents_annotate">टिपांसह PDF प्रत जतन करा</string>
+  <string name="documents_partial">काही ठळक मजकूर वाचता आला नाही. पान तपासा.</string>
+  <string name="documents_older">जुन्या नोंदवह्या परत मिळवा</string>
+  <string name="documents_identify">जुन्या नोंदवह्यांमध्ये दस्तऐवजाचे नाव नसते. या PDF च्या नोंदवहीत कॉपी करण्यापूर्वी टिपा तपासा.</string>
+  <string name="documents_unmatched">टिपा आधीच आहेत किंवा गहाळ पानांशी संबंधित आहेत.</string>
+  <string name="documents_manual">मजकूर स्वतः झाकण्यासाठी त्यावर बोट ओढा.</string>
+  <string name="documents_match">काढलेल्या मजकुरात किंवा %1$d पिक्सेलच्या पानांच्या प्रतिमांत फरक आढळला नाही.</string>
+  <string name="documents_visual">पानांच्या प्रतिमांची तुलना करा</string>
+  <string name="documents_no_regions">या रिझोल्यूशनमध्ये पिक्सेलचा फरक नाही.</string>
+  <string name="documents_filtered">गोंगाटाच्या मर्यादेपलीकडे कोणताही बदल नाही.</string>
+  <string name="documents_marks">बदललेले भाग दाखवा किंवा लपवा</string>
+  <string name="documents_align">B संरेखित करा</string>
+  <string name="documents_exact">किरकोळ बदल समाविष्ट करा</string>
+</resources>

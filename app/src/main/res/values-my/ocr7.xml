@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">စာသားပါ စာမျက်နှာများရှိ ပုံများကိုလည်း စကင်ဖတ်ရန်</string>
+  <string name="ocr_existing">ရှိပြီးသား စာသား</string>
+  <string name="ocr_overlap">ရှိပြီးသား သို့မဟုတ် ထပ်နေသော OCR အလွှာ</string>
+</resources>

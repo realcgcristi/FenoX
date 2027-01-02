@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Síðar</string>
+  <string name="workflow_visit">Í næstu heimsókn</string>
+  <string name="workflow_tomorrow">Á morgun</string>
+  <string name="workflow_picker">Skráaval Android</string>
+  <string name="workflow_copies">Þegar slökkt er á aðgangi verða vistuð afrit áfram í öðrum forritum.</string>
+  <string name="workflow_attention">Þarfnast athygli</string>
+  <string name="workflow_reconnect">Tengstu upprunalegu möppunni aftur til að halda niðurhali áfram.</string>
+  <string name="workflow_companions">Athuga fylgiskrár</string>
+  <string name="workflow_required">Væntar skráarendingar</string>
+</resources>

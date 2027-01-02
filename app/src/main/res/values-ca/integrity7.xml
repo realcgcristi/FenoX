@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">La verificació llegirà %1$s per la xarxa.</string>
+  <string name="remote_read_unknown">La verificació llegirà tot el contingut per la xarxa. Se’n desconeix la mida.</string>
+  <string name="remote_separate">Selecciona els altres fitxers per separat per suprimir-los definitivament.</string>
+  <string name="remote_old_text">Fitxer de text anterior</string>
+  <string name="remote_new_text">Edició de text pendent</string>
+  <string name="remote_missing_record">El servidor ja no mostra aquest fitxer. Vols treure només el registre local?</string>
+  <string name="remote_unidentified">Es desconeix el nom original. Tria un nom per al fitxer restaurat.</string>
+  <string name="remote_exclusive">Si canvies el nom en aquest servidor SFTP, pots sobreescriure un altre fitxer. Desa una còpia en un altre lloc.</string>
+  <string name="remote_relink">No s’ha pogut confirmar la carpeta original al núvol. Torna-la a seleccionar i crea una altra sol·licitud.</string>
+  <string name="cloud_merge">Totes dues opcions copien els fitxers que falten. «Combina les carpetes» conserva els conflictes per revisar-los. «Omet» els descarta. Els fitxers existents no canvien.</string>
+  <string name="backup_source_changed">Les còpies diàries s’han aturat perquè ha canviat la carpeta d’origen. Torna a activar-les per iniciar una sèrie nova. Es conservaran les versions anteriors.</string>
+  <string name="device_partial">Pot quedar una còpia incompleta amb el nom %1$s. Si la verificació falla, mou-la abans de tornar-ho a provar.</string>
+  <string name="folder_recheck">S’ha tornat a muntar l’emmagatzematge. Revisa el contingut actual de la carpeta abans de copiar.</string>
+  <string name="hidden_copy">La selecció inclou una carpeta oculta. Mostra-la al FenoX i torna-ho a provar o selecciona fitxers individuals.</string>
+</resources>

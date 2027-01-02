@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">पछि</string>
+  <string name="workflow_visit">अर्को पटक</string>
+  <string name="workflow_tomorrow">भोलि</string>
+  <string name="workflow_picker">Android फाइल चयनकर्ता</string>
+  <string name="workflow_copies">पहुँच बन्द गरे पनि अन्य एपमा सुरक्षित गरिएका प्रतिलिपिहरू रहिरहन्छन्।</string>
+  <string name="workflow_attention">ध्यान दिनुपर्छ</string>
+  <string name="workflow_reconnect">डाउनलोड जारी राख्न मूल फोल्डरमा फेरि जडान गर्नुहोस्।</string>
+  <string name="workflow_companions">सम्बन्धित फाइलहरू जाँच्नुहोस्</string>
+  <string name="workflow_required">अपेक्षित एक्सटेन्सनहरू</string>
+</resources>

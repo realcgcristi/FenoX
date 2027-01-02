@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">ແຍກໜ້າຄູ່ຂອງປຶ້ມ</string>
+  <string name="documents_gutter">ຕຳແໜ່ງສັນປຶ້ມ</string>
+  <string name="documents_right">ໜ້າຂວາກ່ອນ</string>
+  <string name="documents_repeated">ແຖວ ແລະ ຊ່ອງທີ່ຊ້ຳກັນອ່ານໄດ້ຢ່າງດຽວ. ການແກ້ໄຂຈະປ່ຽນທຸກສຳເນົາ.</string>
+  <string name="documents_csv">ຕັ້ງຄ່ານຳເຂົ້າ ແລະ ເບິ່ງຕົວຢ່າງ</string>
+  <string name="documents_auto">ອັດຕະໂນມັດ</string>
+  <string name="documents_charset">ການເຂົ້າລະຫັດຕົວອັກສອນ</string>
+  <string name="documents_separator">ຕົວຂັ້ນຊ່ອງ</string>
+  <string name="documents_tab">ແທັບ</string>
+  <string name="documents_first">ແຖວທຳອິດທີ່ນຳເຂົ້າ</string>
+  <string name="documents_quotes">ໃຊ້ວົງຢືມຄູ່ຄອບຊ່ອງ</string>
+  <string name="documents_annotations">ຄຳເຫັນ ແລະ ຈຸດເນັ້ນໃນ PDF</string>
+  <string name="documents_import">ນຳເຂົ້າຄຳອະທິບາຍໃໝ່ໃສ່ບັນທຶກ</string>
+  <string name="documents_annotate">ເກັບສຳເນົາ PDF ພ້ອມບັນທຶກ</string>
+  <string name="documents_partial">ອ່ານຂໍ້ຄວາມທີ່ເນັ້ນບາງສ່ວນບໍ່ໄດ້. ກວດເບິ່ງໜ້ານັ້ນ.</string>
+  <string name="documents_older">ກູ້ປຶ້ມບັນທຶກເກົ່າ</string>
+  <string name="documents_identify">ປຶ້ມເກົ່າບໍ່ມີຊື່ເອກະສານ. ກວດບັນທຶກກ່ອນສຳເນົາໃສ່ປຶ້ມຂອງ PDF ນີ້.</string>
+  <string name="documents_unmatched">ມີບັນທຶກນີ້ແລ້ວ ຫຼື ອ້າງເຖິງໜ້າທີ່ຂາດ.</string>
+  <string name="documents_manual">ລາກຜ່ານຂໍ້ຄວາມເພື່ອປິດເອງ.</string>
+  <string name="documents_match">ຂໍ້ຄວາມທີ່ດຶງອອກ ແລະ ຮູບໜ້າທີ່ %1$d ພິກເຊວບໍ່ຕ່າງກັນ.</string>
+  <string name="documents_visual">ທຽບຮູບໜ້າເອກະສານ</string>
+  <string name="documents_no_regions">ບໍ່ມີພິກເຊວຕ່າງກັນທີ່ຄວາມລະອຽດນີ້.</string>
+  <string name="documents_filtered">ບໍ່ມີການປ່ຽນເກີນລະດັບສິ່ງລົບກວນ.</string>
+  <string name="documents_marks">ສະແດງ ຫຼື ເຊື່ອງຈຸດທີ່ປ່ຽນ</string>
+  <string name="documents_align">ຈັດແນວ B</string>
+  <string name="documents_exact">ລວມການປ່ຽນເລັກນ້ອຍ</string>
+</resources>

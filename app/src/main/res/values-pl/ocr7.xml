@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Skanuj też obrazy na stronach z tekstem</string>
+  <string name="ocr_existing">Istniejący tekst</string>
+  <string name="ocr_overlap">Istniejąca lub nakładająca się warstwa OCR</string>
+</resources>

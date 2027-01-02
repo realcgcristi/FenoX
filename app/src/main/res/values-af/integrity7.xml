@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">Verifikasie sal %1$s oor die netwerk lees.</string>
+  <string name="remote_read_unknown">Verifikasie sal die hele inhoud oor die netwerk lees. Die grootte is onbekend.</string>
+  <string name="remote_separate">Kies die ander lêers afsonderlik om hulle permanent te skrap.</string>
+  <string name="remote_old_text">Vorige tekslêer</string>
+  <string name="remote_new_text">Hangende tekswysiging</string>
+  <string name="remote_missing_record">Die bediener lys nie meer dié lêer nie. Verwyder net die plaaslike rekord?</string>
+  <string name="remote_unidentified">Die oorspronklike naam is onbekend. Kies ’n naam vir die herstelde lêer.</string>
+  <string name="remote_exclusive">Dié SFTP-bediener kan ’n ander lêer oorskryf wanneer die naam verander. Stoor ’n kopie elders.</string>
+  <string name="remote_relink">Kon nie die oorspronklike wolkvouer bevestig nie. Kies dit weer en skep ’n nuwe versoek.</string>
+  <string name="cloud_merge">Albei opsies kopieer ontbrekende lêers. “Voeg vouers saam” hou konflikte vir hersiening. “Slaan oor” laat hulle weg. Bestaande lêers bly onveranderd.</string>
+  <string name="backup_source_changed">Die bronvouer het verander. Daaglikse rugsteun is onderbreek. Skakel dit weer aan vir ’n nuwe stel. Vorige weergawes bly behoue.</string>
+  <string name="device_partial">’n Onvolledige kopie kan as %1$s oorbly. As verifikasie misluk, skuif dit voor jy weer probeer.</string>
+  <string name="folder_recheck">Die berging is weer gekoppel. Gaan die vouer se inhoud na voordat jy kopieer.</string>
+  <string name="hidden_copy">Die keuse bevat ’n versteekte vouer. Maak dit weer sigbaar in FenoX en probeer weer, of kies lêers afsonderlik.</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Scanează și imaginile de pe paginile cu text</string>
+  <string name="ocr_existing">Text existent</string>
+  <string name="ocr_overlap">Strat OCR existent sau suprapus</string>
+</resources>

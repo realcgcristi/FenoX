@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Més tard</string>
+  <string name="workflow_visit">A la propera visita</string>
+  <string name="workflow_tomorrow">Demà</string>
+  <string name="workflow_picker">Selector de fitxers d’Android</string>
+  <string name="workflow_copies">Si desactives l’accés, les altres aplicacions conserven les còpies desades.</string>
+  <string name="workflow_attention">Cal revisar-ho</string>
+  <string name="workflow_reconnect">Torna a connectar-te a la carpeta d’origen per reprendre les baixades.</string>
+  <string name="workflow_companions">Comprova els fitxers associats</string>
+  <string name="workflow_required">Extensions esperades</string>
+</resources>

@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Подели двостраница</string>
+  <string name="documents_gutter">Положба на повезот</string>
+  <string name="documents_right">Прво десната страница</string>
+  <string name="documents_repeated">Повторените редови и ќелии се само за читање. Измената би ги променила сите копии.</string>
+  <string name="documents_csv">Поставки за увоз и преглед</string>
+  <string name="documents_auto">Автоматски</string>
+  <string name="documents_charset">Кодирање знаци</string>
+  <string name="documents_separator">Разделник на полиња</string>
+  <string name="documents_tab">Табулатор</string>
+  <string name="documents_first">Прв ред за увоз</string>
+  <string name="documents_quotes">Ограничи ги полињата со двојни наводници</string>
+  <string name="documents_annotations">Коментари и истакнувања во PDF</string>
+  <string name="documents_import">Увези нови прибелешки во белешките</string>
+  <string name="documents_annotate">Зачувај копија од PDF со белешки</string>
+  <string name="documents_partial">Дел од истакнатиот текст не може да се прочита. Проверете ја страницата.</string>
+  <string name="documents_older">Врати постари тетратки</string>
+  <string name="documents_identify">Постарите тетратки немаат име на документ. Проверете ги белешките пред копирање во тетратката на овој PDF.</string>
+  <string name="documents_unmatched">Белешките веќе постојат или се однесуваат на страници што недостигаат.</string>
+  <string name="documents_manual">Повлечете преку текстот за да го покриете рачно.</string>
+  <string name="documents_match">Нема разлики во извлечениот текст или сликите на страниците при %1$d пиксели.</string>
+  <string name="documents_visual">Спореди слики на страници</string>
+  <string name="documents_no_regions">Нема разлики во пикселите при оваа резолуција.</string>
+  <string name="documents_filtered">Нема промени над прагот на шум.</string>
+  <string name="documents_marks">Прикажи или скриј изменети области</string>
+  <string name="documents_align">Порамни B</string>
+  <string name="documents_exact">Вклучи мали промени</string>
+</resources>

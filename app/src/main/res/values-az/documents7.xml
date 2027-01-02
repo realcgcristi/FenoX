@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Qoşa səhifəni ayır</string>
+  <string name="documents_gutter">Cildin yeri</string>
+  <string name="documents_right">Əvvəl sağ səhifə</string>
+  <string name="documents_repeated">Təkrarlanan sətir və xanalar yalnız oxunur. Dəyişiklik bütün nüsxələrə təsir edər.</string>
+  <string name="documents_csv">İdxal ayarları və önbaxış</string>
+  <string name="documents_auto">Avtomatik</string>
+  <string name="documents_charset">Simvol kodlaşdırması</string>
+  <string name="documents_separator">Sahə ayırıcısı</string>
+  <string name="documents_tab">Tabulyasiya</string>
+  <string name="documents_first">İlk daxil edilən sətir</string>
+  <string name="documents_quotes">Sahələri qoşa dırnaqla ayır</string>
+  <string name="documents_annotations">PDF şərhləri və vurğuları</string>
+  <string name="documents_import">Yeni şərhləri qeydlərə idxal et</string>
+  <string name="documents_annotate">PDF nüsxəsini qeydlərlə saxla</string>
+  <string name="documents_partial">Vurğulanan mətnin bir hissəsi oxunmadı. Səhifəni yoxlayın.</string>
+  <string name="documents_older">Köhnə qeyd dəftərlərini bərpa et</string>
+  <string name="documents_identify">Köhnə dəftərlərdə sənəd adı yoxdur. Bu PDF-in dəftərinə köçürməzdən əvvəl qeydləri yoxlayın.</string>
+  <string name="documents_unmatched">Qeydlər artıq var və ya çatışmayan səhifələrə aiddir.</string>
+  <string name="documents_manual">Əl ilə örtmək üçün mətnin üzərində sürüşdürün.</string>
+  <string name="documents_match">Çıxarılan mətndə və %1$d piksellik səhifə şəkillərində fərq yoxdur.</string>
+  <string name="documents_visual">Səhifə şəkillərini müqayisə et</string>
+  <string name="documents_no_regions">Bu ayırdetmədə piksel fərqi yoxdur.</string>
+  <string name="documents_filtered">Küy həddini aşan dəyişiklik yoxdur.</string>
+  <string name="documents_marks">Dəyişmiş sahələri göstər və ya gizlət</string>
+  <string name="documents_align">B-ni düzləndir</string>
+  <string name="documents_exact">Kiçik dəyişiklikləri daxil et</string>
+</resources>

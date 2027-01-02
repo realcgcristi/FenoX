@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Касније</string>
+  <string name="workflow_visit">При следећој посети</string>
+  <string name="workflow_tomorrow">Сутра</string>
+  <string name="workflow_picker">Android бирач датотека</string>
+  <string name="workflow_copies">Ако искључите приступ, сачуване копије остају у другим апликацијама.</string>
+  <string name="workflow_attention">Потребна је пажња</string>
+  <string name="workflow_reconnect">Поново се повежите са изворном фасциклом да бисте наставили преузимања.</string>
+  <string name="workflow_companions">Провери пратеће датотеке</string>
+  <string name="workflow_required">Очекиване екстензије</string>
+</resources>

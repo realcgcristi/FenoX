@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">Kontrollen läser %1$s via nätverket.</string>
+  <string name="remote_read_unknown">Kontrollen läser hela innehållet via nätverket. Storleken är okänd.</string>
+  <string name="remote_separate">Välj övriga filer separat om du vill radera dem permanent.</string>
+  <string name="remote_old_text">Tidigare textfil</string>
+  <string name="remote_new_text">Väntande textändring</string>
+  <string name="remote_missing_record">Servern visar inte längre filen. Vill du bara ta bort den lokala posten?</string>
+  <string name="remote_unidentified">Det ursprungliga namnet är okänt. Välj ett namn på den återställda filen.</string>
+  <string name="remote_exclusive">Namnbyte på den här SFTP-servern kan skriva över en annan fil. Spara en kopia på en annan plats.</string>
+  <string name="remote_relink">Det gick inte att bekräfta den ursprungliga molnmappen. Välj den igen och skapa en ny begäran.</string>
+  <string name="cloud_merge">Båda alternativen kopierar filer som saknas. ”Slå ihop mappar” sparar konflikter för granskning. ”Hoppa över” ignorerar dem. Befintliga filer ändras inte.</string>
+  <string name="backup_source_changed">Daglig säkerhetskopiering har pausats eftersom källmappen har ändrats. Aktivera den igen för att starta en ny serie. Tidigare versioner behålls.</string>
+  <string name="device_partial">Det kan finnas en ofullständig kopia med namnet %1$s. Flytta den innan du försöker igen om kontrollen misslyckas.</string>
+  <string name="folder_recheck">Lagringen har monterats igen. Granska mappens aktuella innehåll före kopiering.</string>
+  <string name="hidden_copy">Urvalet innehåller en dold mapp. Visa den i FenoX och försök igen eller välj enskilda filer.</string>
+</resources>

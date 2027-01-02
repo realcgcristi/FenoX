@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Dubbele boekpagina splitsen</string>
+  <string name="documents_gutter">Positie van de boekrug</string>
+  <string name="documents_right">Rechterpagina eerst</string>
+  <string name="documents_repeated">Herhaalde rijen en cellen zijn alleen-lezen. Een wijziging zou alle kopieën aanpassen.</string>
+  <string name="documents_csv">Importinstellingen en voorbeeld</string>
+  <string name="documents_auto">Automatisch</string>
+  <string name="documents_charset">Tekencodering</string>
+  <string name="documents_separator">Veldscheidingsteken</string>
+  <string name="documents_tab">Tabteken</string>
+  <string name="documents_first">Eerste op te nemen rij</string>
+  <string name="documents_quotes">Dubbele aanhalingstekens als veldbegrenzers lezen</string>
+  <string name="documents_annotations">PDF-opmerkingen en markeringen</string>
+  <string name="documents_import">Nieuwe aantekeningen in notities importeren</string>
+  <string name="documents_annotate">PDF-kopie met notities opslaan</string>
+  <string name="documents_partial">Een deel van de gemarkeerde tekst is onleesbaar. Controleer de pagina.</string>
+  <string name="documents_older">Oudere notitieboeken herstellen</string>
+  <string name="documents_identify">Oudere notitieboeken missen de documentnaam. Controleer de notities voordat je ze naar het notitieboek van deze PDF kopieert.</string>
+  <string name="documents_unmatched">Deze notities bestaan al of verwijzen naar ontbrekende pagina’s.</string>
+  <string name="documents_manual">Sleep over de tekst om deze handmatig af te dekken.</string>
+  <string name="documents_match">Geen verschillen in de opgehaalde tekst of paginabeelden bij %1$d pixels.</string>
+  <string name="documents_visual">Paginabeelden vergelijken</string>
+  <string name="documents_no_regions">Geen pixelverschillen bij deze resolutie.</string>
+  <string name="documents_filtered">Geen wijzigingen boven de ruisdrempel.</string>
+  <string name="documents_marks">Gewijzigde gebieden tonen of verbergen</string>
+  <string name="documents_align">B uitlijnen</string>
+  <string name="documents_exact">Subtiele wijzigingen opnemen</string>
+</resources>

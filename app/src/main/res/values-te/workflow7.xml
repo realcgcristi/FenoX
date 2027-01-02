@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">తర్వాత</string>
+  <string name="workflow_visit">తదుపరిసారి</string>
+  <string name="workflow_tomorrow">రేపు</string>
+  <string name="workflow_picker">Android ఫైల్ ఎంపిక సాధనం</string>
+  <string name="workflow_copies">యాక్సెస్ ఆఫ్ చేసినా ఇతర యాప్‌లలో సేవ్ చేసిన కాపీలు అలాగే ఉంటాయి.</string>
+  <string name="workflow_attention">శ్రద్ధ అవసరం</string>
+  <string name="workflow_reconnect">డౌన్‌లోడ్‌లను కొనసాగించడానికి అసలు ఫోల్డర్‌కు మళ్లీ కనెక్ట్ చేయండి.</string>
+  <string name="workflow_companions">సంబంధిత ఫైళ్లను తనిఖీ చేయండి</string>
+  <string name="workflow_required">ఆశించిన పొడిగింపులు</string>
+</resources>

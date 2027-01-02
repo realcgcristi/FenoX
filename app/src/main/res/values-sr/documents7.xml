@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Раздвој двострану</string>
+  <string name="documents_gutter">Положај повеза</string>
+  <string name="documents_right">Прво десна страница</string>
+  <string name="documents_repeated">Поновљени редови и ћелије су само за читање. Измена би утицала на све копије.</string>
+  <string name="documents_csv">Подешавања увоза и преглед</string>
+  <string name="documents_auto">Аутоматски</string>
+  <string name="documents_charset">Кодирање знакова</string>
+  <string name="documents_separator">Раздвајач поља</string>
+  <string name="documents_tab">Табулатор</string>
+  <string name="documents_first">Први ред за увоз</string>
+  <string name="documents_quotes">Ограничи поља двоструким наводницима</string>
+  <string name="documents_annotations">Коментари и истакнути делови PDF-а</string>
+  <string name="documents_import">Увези нове напомене у белешке</string>
+  <string name="documents_annotate">Сачувај копију PDF-а са белешкама</string>
+  <string name="documents_partial">Део истакнутог текста није могао да се прочита. Проверите страницу.</string>
+  <string name="documents_older">Врати старије бележнице</string>
+  <string name="documents_identify">Старије бележнице немају назив документа. Проверите белешке пре копирања у бележницу овог PDF-а.</string>
+  <string name="documents_unmatched">Белешке већ постоје или упућују на странице које недостају.</string>
+  <string name="documents_manual">Превуците преко текста да га ручно прекријете.</string>
+  <string name="documents_match">Нема разлика у издвојеном тексту ни сликама страница при %1$d пиксела.</string>
+  <string name="documents_visual">Упореди слике страница</string>
+  <string name="documents_no_regions">При овој резолуцији нема разлике у пикселима.</string>
+  <string name="documents_filtered">Нема промена изнад прага шума.</string>
+  <string name="documents_marks">Прикажи или сакриј измењене области</string>
+  <string name="documents_align">Поравнај B</string>
+  <string name="documents_exact">Укључи ситне промене</string>
+</resources>

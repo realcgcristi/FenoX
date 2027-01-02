@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">ടെക്‌സ്‌റ്റുള്ള പേജുകളിലെ ചിത്രങ്ങളും സ്‌കാൻ ചെയ്യുക</string>
+  <string name="ocr_existing">നിലവിലെ ടെക്‌സ്‌റ്റ്</string>
+  <string name="ocr_overlap">നിലവിലുള്ളതോ ഓവർലാപ്പ് ചെയ്യുന്നതോ ആയ OCR ലെയർ</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Escanear tamén imaxes en páxinas con texto</string>
+  <string name="ocr_existing">Texto existente</string>
+  <string name="ocr_overlap">Capa OCR existente ou superposta</string>
+</resources>

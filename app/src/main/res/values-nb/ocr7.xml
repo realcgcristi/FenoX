@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Skann også bilder på sider med tekst</string>
+  <string name="ocr_existing">Eksisterende tekst</string>
+  <string name="ocr_overlap">Eksisterende eller overlappende OCR-lag</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">ಪಠ್ಯವಿರುವ ಪುಟಗಳ ಚಿತ್ರಗಳನ್ನೂ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</string>
+  <string name="ocr_existing">ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಪಠ್ಯ</string>
+  <string name="ocr_overlap">ಈಗಾಗಲೇ ಇರುವ ಅಥವಾ ಅತಿಕ್ರಮಿಸುವ OCR ಪದರ</string>
+</resources>

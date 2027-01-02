@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Jaa kirjan aukeama</string>
+  <string name="documents_gutter">Sidoksen sijainti</string>
+  <string name="documents_right">Oikea sivu ensin</string>
+  <string name="documents_repeated">Toistuvat rivit ja solut ovat vain luku -tilassa. Muutos koskisi kaikkia kopioita.</string>
+  <string name="documents_csv">Tuontiasetukset ja esikatselu</string>
+  <string name="documents_auto">Automaattinen</string>
+  <string name="documents_charset">Merkistökoodaus</string>
+  <string name="documents_separator">Kenttäerotin</string>
+  <string name="documents_tab">Sarkain</string>
+  <string name="documents_first">Ensimmäinen mukaan otettava rivi</string>
+  <string name="documents_quotes">Rajaa kentät lainausmerkeillä</string>
+  <string name="documents_annotations">PDF-kommentit ja korostukset</string>
+  <string name="documents_import">Tuo uudet merkinnät muistiinpanoihin</string>
+  <string name="documents_annotate">Tallenna PDF-kopio muistiinpanoineen</string>
+  <string name="documents_partial">Osaa korostetusta tekstistä ei voitu lukea. Tarkista sivu.</string>
+  <string name="documents_older">Palauta vanhoja muistikirjoja</string>
+  <string name="documents_identify">Vanhoista muistikirjoista puuttuu asiakirjan nimi. Tarkista muistiinpanot ennen kopiointia tämän PDF:n muistikirjaan.</string>
+  <string name="documents_unmatched">Muistiinpanot ovat jo olemassa tai viittaavat puuttuviin sivuihin.</string>
+  <string name="documents_manual">Peitä teksti käsin vetämällä sen yli.</string>
+  <string name="documents_match">Poimitussa tekstissä tai sivukuvissa ei eroja %1$d pikselin koossa.</string>
+  <string name="documents_visual">Vertaa sivukuvia</string>
+  <string name="documents_no_regions">Tällä tarkkuudella ei ole pikselieroja.</string>
+  <string name="documents_filtered">Ei kohinarajan ylittäviä muutoksia.</string>
+  <string name="documents_marks">Näytä tai piilota muuttuneet alueet</string>
+  <string name="documents_align">Kohdista B</string>
+  <string name="documents_exact">Sisällytä vähäiset muutokset</string>
+</resources>

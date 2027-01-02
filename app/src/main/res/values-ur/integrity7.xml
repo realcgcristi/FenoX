@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">تصدیق کے لیے نیٹ ورک پر %1$s پڑھا جائے گا۔</string>
+  <string name="remote_read_unknown">تصدیق کے لیے نیٹ ورک پر پورا مواد پڑھا جائے گا۔ سائز معلوم نہیں۔</string>
+  <string name="remote_separate">باقی فائلوں کو ہمیشہ کے لیے حذف کرنے کے لیے الگ منتخب کریں۔</string>
+  <string name="remote_old_text">پچھلی متنی فائل</string>
+  <string name="remote_new_text">متن میں زیر التوا ترمیم</string>
+  <string name="remote_missing_record">سرور اب یہ فائل نہیں دکھاتا۔ صرف مقامی ریکارڈ ہٹائیں؟</string>
+  <string name="remote_unidentified">اصل نام معلوم نہیں۔ بحال ہونے والی فائل کا نام منتخب کریں۔</string>
+  <string name="remote_exclusive">اس SFTP سرور پر نام بدلنے سے دوسری فائل کی جگہ یہ فائل لکھی جا سکتی ہے۔ نقل کہیں اور محفوظ کریں۔</string>
+  <string name="remote_relink">کلاؤڈ میں اصل فولڈر کی تصدیق نہیں ہو سکی۔ اسے دوبارہ منتخب کر کے نئی درخواست بنائیں۔</string>
+  <string name="cloud_merge">دونوں اختیارات غائب فائلیں کاپی کرتے ہیں۔ «فولڈرز ضم کریں» تضادات کو جائزے کے لیے رکھتا ہے اور «چھوڑ دیں» انہیں نظرانداز کرتا ہے۔ موجودہ فائلیں نہیں بدلتیں۔</string>
+  <string name="backup_source_changed">اصل فولڈر بدلنے کی وجہ سے روزانہ بیک اپ روک دیے گئے ہیں۔ نیا سلسلہ شروع کرنے کے لیے انہیں دوبارہ فعال کریں۔ پچھلے ورژن محفوظ رہیں گے۔</string>
+  <string name="device_partial">%1$s کے نام سے نامکمل نقل رہ سکتی ہے۔ تصدیق ناکام ہو تو دوبارہ کوشش سے پہلے اسے دوسری جگہ منتقل کریں۔</string>
+  <string name="folder_recheck">اسٹوریج دوبارہ منسلک ہو گئی ہے۔ کاپی کرنے سے پہلے فولڈر کا موجودہ مواد دیکھیں۔</string>
+  <string name="hidden_copy">انتخاب میں پوشیدہ فولڈر شامل ہے۔ اسے FenoX میں ظاہر کر کے دوبارہ کوشش کریں یا فائلیں الگ الگ منتخب کریں۔</string>
+</resources>

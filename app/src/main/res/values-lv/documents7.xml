@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Sadalīt grāmatas atvērumu</string>
+  <string name="documents_gutter">Iesējuma vieta</string>
+  <string name="documents_right">Vispirms labā lapa</string>
+  <string name="documents_repeated">Atkārtotās rindas un šūnas ir tikai lasāmas. Izmaiņas ietekmētu visas kopijas.</string>
+  <string name="documents_csv">Importēšanas iestatījumi un priekšskatījums</string>
+  <string name="documents_auto">Automātiski</string>
+  <string name="documents_charset">Rakstzīmju kodējums</string>
+  <string name="documents_separator">Lauku atdalītājs</string>
+  <string name="documents_tab">Tabulācija</string>
+  <string name="documents_first">Pirmā iekļaujamā rinda</string>
+  <string name="documents_quotes">Norobežot laukus ar dubultpēdiņām</string>
+  <string name="documents_annotations">PDF komentāri un izcēlumi</string>
+  <string name="documents_import">Importēt jaunās anotācijas piezīmēs</string>
+  <string name="documents_annotate">Saglabāt PDF kopiju ar piezīmēm</string>
+  <string name="documents_partial">Daļu izceltā teksta nevarēja nolasīt. Pārbaudiet lapu.</string>
+  <string name="documents_older">Atjaunot vecākas piezīmju grāmatiņas</string>
+  <string name="documents_identify">Vecākās piezīmju grāmatiņās nav dokumenta nosaukuma. Pirms kopēšanas šī PDF piezīmju grāmatiņā pārbaudiet piezīmes.</string>
+  <string name="documents_unmatched">Šīs piezīmes jau ir vai norāda uz trūkstošām lapām.</string>
+  <string name="documents_manual">Velciet pāri tekstam, lai to manuāli aizsegtu.</string>
+  <string name="documents_match">Iegūtajā tekstā un lapu attēlos pie %1$d pikseļiem atšķirību nav.</string>
+  <string name="documents_visual">Salīdzināt lapu attēlus</string>
+  <string name="documents_no_regions">Šajā izšķirtspējā pikseļu atšķirību nav.</string>
+  <string name="documents_filtered">Nav izmaiņu virs trokšņa sliekšņa.</string>
+  <string name="documents_marks">Rādīt vai slēpt mainītās zonas</string>
+  <string name="documents_align">Līdzināt B</string>
+  <string name="documents_exact">Iekļaut nelielas izmaiņas</string>
+</resources>

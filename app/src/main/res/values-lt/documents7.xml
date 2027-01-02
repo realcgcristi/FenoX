@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Padalyti knygos atvartą</string>
+  <string name="documents_gutter">Įrišimo vieta</string>
+  <string name="documents_right">Pirma dešinysis puslapis</string>
+  <string name="documents_repeated">Pasikartojančios eilutės ir langeliai skirti tik skaityti. Pakeitimas paveiktų visas kopijas.</string>
+  <string name="documents_csv">Importavimo nuostatos ir peržiūra</string>
+  <string name="documents_auto">Automatiškai</string>
+  <string name="documents_charset">Simbolių koduotė</string>
+  <string name="documents_separator">Laukų skirtukas</string>
+  <string name="documents_tab">Tabuliacija</string>
+  <string name="documents_first">Pirma įtraukiama eilutė</string>
+  <string name="documents_quotes">Laukus atskirti dvigubomis kabutėmis</string>
+  <string name="documents_annotations">PDF komentarai ir paryškinimai</string>
+  <string name="documents_import">Importuoti naujas anotacijas į pastabas</string>
+  <string name="documents_annotate">Įrašyti PDF kopiją su pastabomis</string>
+  <string name="documents_partial">Nepavyko perskaityti dalies paryškinto teksto. Patikrinkite puslapį.</string>
+  <string name="documents_older">Atkurti senesnes užrašines</string>
+  <string name="documents_identify">Senesnėse užrašinėse nėra dokumento pavadinimo. Prieš kopijuodami pastabas į šio PDF užrašinę jas patikrinkite.</string>
+  <string name="documents_unmatched">Šios pastabos jau yra arba nurodo trūkstamus puslapius.</string>
+  <string name="documents_manual">Norėdami uždengti tekstą rankiniu būdu, braukite per jį.</string>
+  <string name="documents_match">Išgautame tekste ir %1$d pikselių puslapių vaizduose skirtumų nerasta.</string>
+  <string name="documents_visual">Palyginti puslapių vaizdus</string>
+  <string name="documents_no_regions">Šia raiška pikselių skirtumų nerasta.</string>
+  <string name="documents_filtered">Nėra pokyčių virš triukšmo slenksčio.</string>
+  <string name="documents_marks">Rodyti arba slėpti pakeistas sritis</string>
+  <string name="documents_align">Lygiuoti B</string>
+  <string name="documents_exact">Įtraukti nežymius pokyčius</string>
+</resources>

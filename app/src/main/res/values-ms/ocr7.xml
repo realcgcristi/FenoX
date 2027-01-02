@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Imbas juga imej pada halaman yang mengandungi teks</string>
+  <string name="ocr_existing">Teks sedia ada</string>
+  <string name="ocr_overlap">Lapisan OCR sedia ada atau bertindih</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">تصاویر صفحه‌های دارای متن هم اسکن شوند</string>
+  <string name="ocr_existing">متن موجود</string>
+  <string name="ocr_overlap">لایهٔ OCR موجود یا هم‌پوشان</string>
+</resources>

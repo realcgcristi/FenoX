@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">পরে</string>
+  <string name="workflow_visit">পরের বার</string>
+  <string name="workflow_tomorrow">আগামীকাল</string>
+  <string name="workflow_picker">Android ফাইল নির্বাচক</string>
+  <string name="workflow_copies">অ্যাক্সেস বন্ধ করলেও অন্য অ্যাপে সংরক্ষিত কপিগুলি থেকে যাবে।</string>
+  <string name="workflow_attention">মনোযোগ প্রয়োজন</string>
+  <string name="workflow_reconnect">ডাউনলোড চালিয়ে যেতে মূল ফোল্ডারে আবার সংযোগ করুন।</string>
+  <string name="workflow_companions">সংশ্লিষ্ট ফাইল পরীক্ষা করুন</string>
+  <string name="workflow_required">প্রত্যাশিত এক্সটেনশন</string>
+</resources>

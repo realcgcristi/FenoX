@@ -1,0 +1,4 @@
+<resources>
+  <string name="play_silence">跳过此音轨中的静音片段</string>
+  <string name="play_secondary">第二字幕</string>
+</resources>

@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">ચકાસણી માટે નેટવર્ક પરથી %1$s વાંચવામાં આવશે.</string>
+  <string name="remote_read_unknown">ચકાસણી માટે નેટવર્ક પરથી બધી સામગ્રી વાંચવામાં આવશે. કદ અજ્ઞાત છે.</string>
+  <string name="remote_separate">બાકીની ફાઇલો કાયમ માટે કાઢી નાખવા અલગ પસંદ કરો.</string>
+  <string name="remote_old_text">અગાઉની ટેક્સ્ટ ફાઇલ</string>
+  <string name="remote_new_text">ટેક્સ્ટમાં બાકી ફેરફાર</string>
+  <string name="remote_missing_record">સર્વર હવે આ ફાઇલ બતાવતું નથી. ફક્ત સ્થાનિક નોંધ દૂર કરીએ?</string>
+  <string name="remote_unidentified">મૂળ નામ અજ્ઞાત છે. પાછી મેળવવાની ફાઇલનું નામ પસંદ કરો.</string>
+  <string name="remote_exclusive">આ SFTP સર્વર પર નામ બદલવાથી બીજી ફાઇલ પર લખાઈ શકે છે. નકલ બીજે સાચવો.</string>
+  <string name="remote_relink">ક્લાઉડમાં મૂળ ફોલ્ડરની પુષ્ટિ થઈ નથી. ફરી પસંદ કરીને નવી વિનંતી બનાવો.</string>
+  <string name="cloud_merge">બંને વિકલ્પો ખૂટતી ફાઇલો કૉપિ કરે છે. “ફોલ્ડર ભેગાં કરો” વિસંગતિઓ સમીક્ષા માટે રાખે છે. “છોડી દો” તેમને અવગણે છે. હાલની ફાઇલો બદલાતી નથી.</string>
+  <string name="backup_source_changed">સ્રોત ફોલ્ડર બદલાવાથી રોજનું બૅકઅપ થોભાવ્યું છે. નવો સેટ શરૂ કરવા ફરી ચાલુ કરો. અગાઉનાં વર્ઝન સચવાશે.</string>
+  <string name="device_partial">%1$s નામની અધૂરી નકલ રહી શકે છે. ચકાસણી નિષ્ફળ જાય તો ફરી પ્રયાસ પહેલાં તેને બીજે ખસેડો.</string>
+  <string name="folder_recheck">સ્ટોરેજ ફરી જોડાયું છે. કૉપિ કરતાં પહેલાં ફોલ્ડરની હાલની સામગ્રી તપાસો.</string>
+  <string name="hidden_copy">પસંદગીમાં છુપાવેલું ફોલ્ડર છે. FenoXમાં તેને બતાવી ફરી પ્રયાસ કરો અથવા ફાઇલો અલગ પસંદ કરો.</string>
+</resources>

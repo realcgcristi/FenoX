@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">کتاب کے آمنے سامنے کے صفحات الگ کریں</string>
+  <string name="documents_gutter">جلد کی جگہ</string>
+  <string name="documents_right">پہلے دایاں صفحہ</string>
+  <string name="documents_repeated">دہرائی گئی قطاریں اور خانے صرف پڑھے جا سکتے ہیں۔ ایک میں تبدیلی سے تمام نقول بدل جائیں گی۔</string>
+  <string name="documents_csv">درآمد کی ترتیبات اور پیش منظر</string>
+  <string name="documents_auto">خودکار</string>
+  <string name="documents_charset">حروف کی انکوڈنگ</string>
+  <string name="documents_separator">خانوں کی حد بندی</string>
+  <string name="documents_tab">ٹیب</string>
+  <string name="documents_first">شامل کرنے والی پہلی قطار</string>
+  <string name="documents_quotes">خانوں کی حد کے لیے دہرے واوین استعمال کریں</string>
+  <string name="documents_annotations">PDF کے تبصرے اور نمایاں متن</string>
+  <string name="documents_import">نئے تبصرے نوٹس میں درآمد کریں</string>
+  <string name="documents_annotate">نوٹس کے ساتھ PDF کی نقل محفوظ کریں</string>
+  <string name="documents_partial">کچھ نمایاں متن پڑھا نہیں جا سکا۔ صفحہ دیکھیں۔</string>
+  <string name="documents_older">پرانی نوٹ بکس بحال کریں</string>
+  <string name="documents_identify">پرانی نوٹ بکس میں دستاویز کا نام نہیں ہے۔ اس PDF کی نوٹ بک میں نقل کرنے سے پہلے نوٹس دیکھ لیں۔</string>
+  <string name="documents_unmatched">نوٹس پہلے سے موجود ہیں یا غائب صفحات سے متعلق ہیں۔</string>
+  <string name="documents_manual">متن کو خود ڈھانپنے کے لیے اس پر انگلی پھیریں۔</string>
+  <string name="documents_match">اخذ کردہ متن یا %1$d پکسل کی صفحاتی تصاویر میں فرق نہیں ملا۔</string>
+  <string name="documents_visual">صفحات کی تصاویر کا موازنہ کریں</string>
+  <string name="documents_no_regions">اس ریزولیوشن پر پکسل میں کوئی فرق نہیں ملا۔</string>
+  <string name="documents_filtered">شور کی حد سے زیادہ کوئی تبدیلی نہیں۔</string>
+  <string name="documents_marks">بدلے ہوئے حصے دکھائیں یا چھپائیں</string>
+  <string name="documents_align">B کو سیدھ میں لائیں</string>
+  <string name="documents_exact">معمولی تبدیلیاں شامل کریں</string>
+</resources>

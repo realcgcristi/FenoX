@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">टेक्स्ट वाले पेजों की इमेज भी स्कैन करें</string>
+  <string name="ocr_existing">मौजूदा टेक्स्ट</string>
+  <string name="ocr_overlap">मौजूदा या ओवरलैप करती OCR लेयर</string>
+</resources>

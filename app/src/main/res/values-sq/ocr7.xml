@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Skano edhe figurat në faqet me tekst</string>
+  <string name="ocr_existing">Tekst ekzistues</string>
+  <string name="ocr_overlap">Shtresë OCR ekzistuese ose e mbivendosur</string>
+</resources>

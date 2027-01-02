@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Skenovat i obrázky na stránkách s textem</string>
+  <string name="ocr_existing">Stávající text</string>
+  <string name="ocr_overlap">Existující nebo překrývající se vrstva OCR</string>
+</resources>

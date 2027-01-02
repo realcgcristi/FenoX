@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Skanni ka pilte tekstiga lehtedel</string>
+  <string name="ocr_existing">Olemasolev tekst</string>
+  <string name="ocr_overlap">Olemasolev või kattuv OCR-kiht</string>
+</resources>

@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">तपासणीसाठी नेटवर्कवरून %1$s वाचले जाईल.</string>
+  <string name="remote_read_unknown">तपासणीसाठी नेटवर्कवरून सर्व मजकूर वाचला जाईल. आकार माहीत नाही.</string>
+  <string name="remote_separate">इतर फाइल कायमच्या हटवण्यासाठी त्या स्वतंत्रपणे निवडा.</string>
+  <string name="remote_old_text">आधीची मजकूर फाइल</string>
+  <string name="remote_new_text">मजकुरातील प्रलंबित बदल</string>
+  <string name="remote_missing_record">सर्व्हर आता ही फाइल दाखवत नाही. फक्त स्थानिक नोंद काढायची का?</string>
+  <string name="remote_unidentified">मूळ नाव माहीत नाही. पुनर्संचयित करायच्या फाइलचे नाव निवडा.</string>
+  <string name="remote_exclusive">या SFTP सर्व्हरवर नाव बदलल्यास दुसरी फाइल अधिलिखित होऊ शकते. प्रत इतरत्र सेव्ह करा.</string>
+  <string name="remote_relink">क्लाउडमधील मूळ फोल्डरची पुष्टी झाली नाही. ते पुन्हा निवडून नवी विनंती करा.</string>
+  <string name="cloud_merge">दोन्ही पर्याय नसलेल्या फाइल कॉपी करतात. “फोल्डर एकत्र करा” संघर्ष तपासण्यासाठी ठेवते. “वगळा” ते दुर्लक्षित करते. सध्याच्या फाइल बदलत नाहीत.</string>
+  <string name="backup_source_changed">स्रोत फोल्डर बदलल्यामुळे रोजचा बॅकअप थांबला आहे. नवीन संचासाठी तो पुन्हा सुरू करा. आधीच्या आवृत्त्या जतन केल्या जातील.</string>
+  <string name="device_partial">%1$s नावाची अपूर्ण प्रत राहू शकते. तपासणी अयशस्वी झाल्यास पुन्हा प्रयत्न करण्यापूर्वी ती इतरत्र हलवा.</string>
+  <string name="folder_recheck">स्टोरेज पुन्हा जोडले आहे. कॉपी करण्यापूर्वी फोल्डरमधील सध्याची सामग्री तपासा.</string>
+  <string name="hidden_copy">निवडीत लपवलेले फोल्डर आहे. FenoX मध्ये ते दाखवून पुन्हा प्रयत्न करा किंवा फाइल स्वतंत्रपणे निवडा.</string>
+</resources>

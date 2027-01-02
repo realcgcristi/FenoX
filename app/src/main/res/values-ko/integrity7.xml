@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">확인을 위해 네트워크를 통해 %1$s 데이터를 읽습니다.</string>
+  <string name="remote_read_unknown">확인을 위해 네트워크를 통해 전체 내용을 읽습니다. 크기를 알 수 없습니다.</string>
+  <string name="remote_separate">나머지 파일을 영구 삭제하려면 따로 선택하세요.</string>
+  <string name="remote_old_text">이전 텍스트 파일</string>
+  <string name="remote_new_text">보류 중인 텍스트 편집</string>
+  <string name="remote_missing_record">서버 목록에 이 파일이 없습니다. 로컬 기록만 삭제할까요?</string>
+  <string name="remote_unidentified">원래 이름을 알 수 없습니다. 복원할 파일의 이름을 지정하세요.</string>
+  <string name="remote_exclusive">이 SFTP 서버에서 이름을 바꾸면 다른 파일을 덮어쓸 수 있습니다. 사본을 다른 위치에 저장하세요.</string>
+  <string name="remote_relink">원래 클라우드 폴더를 확인할 수 없습니다. 폴더를 다시 선택하고 새 요청을 만드세요.</string>
+  <string name="cloud_merge">두 옵션 모두 누락된 파일을 복사합니다. ‘폴더 병합’은 충돌을 검토할 수 있도록 남겨 두고 ‘건너뛰기’는 충돌을 무시합니다. 기존 파일은 변경되지 않습니다.</string>
+  <string name="backup_source_changed">원본 폴더가 변경되어 매일 백업이 일시 중지되었습니다. 다시 켜면 새 백업 세트가 시작됩니다. 이전 버전은 유지됩니다.</string>
+  <string name="device_partial">%1$s 이름으로 불완전한 사본이 남아 있을 수 있습니다. 확인에 실패하면 다른 위치로 옮긴 후 다시 시도하세요.</string>
+  <string name="folder_recheck">저장소가 다시 마운트되었습니다. 복사하기 전에 현재 폴더 내용을 검토하세요.</string>
+  <string name="hidden_copy">선택한 항목에 숨긴 폴더가 있습니다. FenoX에서 숨김을 해제하고 다시 시도하거나 파일을 개별적으로 선택하세요.</string>
+</resources>

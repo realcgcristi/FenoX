@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">La vérification lira %1$s sur le réseau.</string>
+  <string name="remote_read_unknown">La vérification lira tout le contenu sur le réseau. La taille est inconnue.</string>
+  <string name="remote_separate">Sélectionnez les autres fichiers séparément pour les supprimer définitivement.</string>
+  <string name="remote_old_text">Fichier texte précédent</string>
+  <string name="remote_new_text">Modification du texte en attente</string>
+  <string name="remote_missing_record">Ce fichier ne figure plus sur le serveur. Retirer uniquement l’entrée locale ?</string>
+  <string name="remote_unidentified">Le nom d’origine est inconnu. Choisissez un nom pour le fichier restauré.</string>
+  <string name="remote_exclusive">Sur ce serveur SFTP, renommer un fichier risque d’en écraser un autre. Enregistrez une copie ailleurs.</string>
+  <string name="remote_relink">Impossible de confirmer le dossier d’origine dans le cloud. Sélectionnez-le à nouveau et créez une autre demande.</string>
+  <string name="cloud_merge">Les deux options copient les fichiers manquants. « Fusionner les dossiers » conserve les conflits pour examen. « Ignorer » les écarte. Les fichiers existants restent intacts.</string>
+  <string name="backup_source_changed">Le dossier source a changé. Les sauvegardes quotidiennes sont suspendues. Réactivez-les pour démarrer une nouvelle série. Les versions précédentes seront conservées.</string>
+  <string name="device_partial">Une copie incomplète peut subsister sous le nom %1$s. Si la vérification échoue, déplacez-la avant de réessayer.</string>
+  <string name="folder_recheck">Le stockage a été remonté. Vérifiez le contenu actuel du dossier avant de le copier.</string>
+  <string name="hidden_copy">La sélection contient un dossier masqué. Affichez-le dans FenoX et réessayez, ou sélectionnez les fichiers individuellement.</string>
+</resources>

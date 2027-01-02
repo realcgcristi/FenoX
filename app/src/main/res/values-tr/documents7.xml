@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Karşılıklı sayfaları ayır</string>
+  <string name="documents_gutter">Cilt yeri</string>
+  <string name="documents_right">Önce sağ sayfa</string>
+  <string name="documents_repeated">Yinelenen satır ve hücreler salt okunurdur. Düzenleme tüm kopyaları etkiler.</string>
+  <string name="documents_csv">İçe aktarma ayarları ve önizleme</string>
+  <string name="documents_auto">Otomatik</string>
+  <string name="documents_charset">Karakter kodlaması</string>
+  <string name="documents_separator">Alan ayırıcı</string>
+  <string name="documents_tab">Sekme</string>
+  <string name="documents_first">İlk alınacak satır</string>
+  <string name="documents_quotes">Alanları çift tırnakla sınırla</string>
+  <string name="documents_annotations">PDF yorumları ve vurguları</string>
+  <string name="documents_import">Yeni açıklamaları notlara aktar</string>
+  <string name="documents_annotate">Notlarla PDF kopyası kaydet</string>
+  <string name="documents_partial">Vurgulanan metnin bir kısmı okunamadı. Sayfayı kontrol edin.</string>
+  <string name="documents_older">Eski not defterlerini kurtar</string>
+  <string name="documents_identify">Eski defterlerde belge adı yok. Bu PDF’nin defterine kopyalamadan önce notları kontrol edin.</string>
+  <string name="documents_unmatched">Notlar zaten var veya eksik sayfalara işaret ediyor.</string>
+  <string name="documents_manual">Elle kapatmak için metnin üzerinde sürükleyin.</string>
+  <string name="documents_match">Çıkarılan metinde veya %1$d piksellik sayfa görüntülerinde fark yok.</string>
+  <string name="documents_visual">Sayfa görüntülerini karşılaştır</string>
+  <string name="documents_no_regions">Bu çözünürlükte piksel farkı yok.</string>
+  <string name="documents_filtered">Gürültü eşiğinin üzerinde değişiklik yok.</string>
+  <string name="documents_marks">Değişen bölgeleri göster veya gizle</string>
+  <string name="documents_align">B’yi hizala</string>
+  <string name="documents_exact">Hafif değişiklikleri dahil et</string>
+</resources>

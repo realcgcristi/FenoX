@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">მოგვიანებით</string>
+  <string name="workflow_visit">შემდეგი ვიზიტისას</string>
+  <string name="workflow_tomorrow">ხვალ</string>
+  <string name="workflow_picker">Android-ის ფაილების ამრჩევი</string>
+  <string name="workflow_copies">წვდომის გამორთვის შემდეგ სხვა აპებში შენახული ასლები დარჩება.</string>
+  <string name="workflow_attention">საჭიროებს ყურადღებას</string>
+  <string name="workflow_reconnect">ჩამოტვირთვების გასაგრძელებლად ხელახლა დაუკავშირდით საწყის საქაღალდეს.</string>
+  <string name="workflow_companions">თანმხლები ფაილების შემოწმება</string>
+  <string name="workflow_required">მოსალოდნელი გაფართოებები</string>
+</resources>

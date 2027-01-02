@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">ବହିର ମୁହାଁମୁହିଁ ପୃଷ୍ଠା ଅଲଗା କରନ୍ତୁ</string>
+  <string name="documents_gutter">ବନ୍ଧେଇ ସ୍ଥାନ</string>
+  <string name="documents_right">ପ୍ରଥମେ ଡାହାଣ ପୃଷ୍ଠା</string>
+  <string name="documents_repeated">ପୁନରାବୃତ୍ତ ଧାଡ଼ି ଓ ସେଲ୍ କେବଳ ପଢ଼ିହେବ। ଗୋଟିଏ ବଦଳାଇଲେ ସବୁ କପି ବଦଳିବ।</string>
+  <string name="documents_csv">ଆମଦାନୀ ସେଟିଂ ଓ ପୂର୍ବାବଲୋକନ</string>
+  <string name="documents_auto">ସ୍ୱୟଂଚାଳିତ</string>
+  <string name="documents_charset">ଅକ୍ଷର ଏନକୋଡିଂ</string>
+  <string name="documents_separator">ଫିଲ୍ଡ ବିଭାଜକ</string>
+  <string name="documents_tab">ଟ୍ୟାବ୍</string>
+  <string name="documents_first">ସାମିଲ ହେବାକୁ ଥିବା ପ୍ରଥମ ଧାଡ଼ି</string>
+  <string name="documents_quotes">ଫିଲ୍ଡ ପାଇଁ ଦୁଇଟି ଉଦ୍ଧୃତି ଚିହ୍ନ ବ୍ୟବହାର କରନ୍ତୁ</string>
+  <string name="documents_annotations">PDFର ମନ୍ତବ୍ୟ ଓ ହାଇଲାଇଟ୍</string>
+  <string name="documents_import">ନୂଆ ମନ୍ତବ୍ୟ ନୋଟ୍‌କୁ ଆଣନ୍ତୁ</string>
+  <string name="documents_annotate">ନୋଟ୍ ସହ PDF କପି ସେଭ୍ କରନ୍ତୁ</string>
+  <string name="documents_partial">ହାଇଲାଇଟ୍ କରାଯାଇଥିବା କିଛି ଲେଖା ପଢ଼ିହେଲାନି। ପୃଷ୍ଠା ଯାଞ୍ଚ କରନ୍ତୁ।</string>
+  <string name="documents_older">ପୁରୁଣା ନୋଟ୍‌ବୁକ୍ ଫେରାନ୍ତୁ</string>
+  <string name="documents_identify">ପୁରୁଣା ନୋଟ୍‌ବୁକ୍‌ରେ ଦଲିଲ ନାମ ନାହିଁ। ଏହି PDFର ନୋଟ୍‌ବୁକ୍‌କୁ କପି କରିବା ଆଗରୁ ନୋଟ୍ ଯାଞ୍ଚ କରନ୍ତୁ।</string>
+  <string name="documents_unmatched">ନୋଟ୍ ଆଗରୁ ଅଛି କିମ୍ବା ନଥିବା ପୃଷ୍ଠାର ଅଟେ।</string>
+  <string name="documents_manual">ନିଜେ ଢାଙ୍କିବା ପାଇଁ ଲେଖା ଉପରେ ଟାଣନ୍ତୁ।</string>
+  <string name="documents_match">ବାହାର କରାଯାଇଥିବା ଲେଖା ବା %1$d ପିକ୍ସେଲ୍ ପୃଷ୍ଠା ଛବିରେ ପାର୍ଥକ୍ୟ ନାହିଁ।</string>
+  <string name="documents_visual">ପୃଷ୍ଠା ଛବି ତୁଳନା କରନ୍ତୁ</string>
+  <string name="documents_no_regions">ଏହି ରେଜୋଲ୍ୟୁସନରେ ପିକ୍ସେଲ୍ ପାର୍ଥକ୍ୟ ନାହିଁ।</string>
+  <string name="documents_filtered">ନଏଜ୍ ସୀମା ଉପରେ ପରିବର୍ତ୍ତନ ନାହିଁ।</string>
+  <string name="documents_marks">ବଦଳିଥିବା ଅଂଶ ଦେଖାନ୍ତୁ ବା ଲୁଚାନ୍ତୁ</string>
+  <string name="documents_align">B ସଜାନ୍ତୁ</string>
+  <string name="documents_exact">ସାମାନ୍ୟ ପରିବର୍ତ୍ତନ ସାମିଲ କରନ୍ତୁ</string>
+</resources>

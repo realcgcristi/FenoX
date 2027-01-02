@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Senare</string>
+  <string name="workflow_visit">Vid nästa besök</string>
+  <string name="workflow_tomorrow">I morgon</string>
+  <string name="workflow_picker">Androids filväljare</string>
+  <string name="workflow_copies">När du stänger av åtkomsten finns sparade kopior kvar i andra appar.</string>
+  <string name="workflow_attention">Behöver åtgärdas</string>
+  <string name="workflow_reconnect">Anslut till ursprungsmappen igen för att återuppta nedladdningarna.</string>
+  <string name="workflow_companions">Kontrollera tillhörande filer</string>
+  <string name="workflow_required">Förväntade filnamnstillägg</string>
+</resources>

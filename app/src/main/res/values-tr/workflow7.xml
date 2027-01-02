@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Daha sonra</string>
+  <string name="workflow_visit">Sonraki ziyarette</string>
+  <string name="workflow_tomorrow">Yarın</string>
+  <string name="workflow_picker">Android dosya seçici</string>
+  <string name="workflow_copies">Erişim kapatıldığında diğer uygulamalara kaydedilen kopyalar orada kalır.</string>
+  <string name="workflow_attention">İlgilenmeniz gerekiyor</string>
+  <string name="workflow_reconnect">İndirmeleri sürdürmek için özgün klasöre yeniden bağlanın.</string>
+  <string name="workflow_companions">Eşlik eden dosyaları denetle</string>
+  <string name="workflow_required">Beklenen uzantılar</string>
+</resources>

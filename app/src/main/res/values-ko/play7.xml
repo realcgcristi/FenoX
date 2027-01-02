@@ -1,0 +1,4 @@
+<resources>
+  <string name="play_silence">이 트랙의 무음 구간 건너뛰기</string>
+  <string name="play_secondary">보조 자막</string>
+</resources>

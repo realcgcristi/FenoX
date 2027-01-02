@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Mamaya</string>
+  <string name="workflow_visit">Sa susunod na pagbisita</string>
+  <string name="workflow_tomorrow">Bukas</string>
+  <string name="workflow_picker">Tagapili ng file ng Android</string>
+  <string name="workflow_copies">Kapag in-off ang access, mananatili ang mga kopyang na-save sa ibang app.</string>
+  <string name="workflow_attention">Kailangan ng pansin</string>
+  <string name="workflow_reconnect">Kumonekta ulit sa orihinal na folder para ipagpatuloy ang mga download.</string>
+  <string name="workflow_companions">Suriin ang mga kasamang file</string>
+  <string name="workflow_required">Mga inaasahang extension</string>
+</resources>

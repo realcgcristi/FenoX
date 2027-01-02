@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">បំបែកទំព័រគូនៃសៀវភៅ</string>
+  <string name="documents_gutter">ទីតាំងខ្នងសៀវភៅ</string>
+  <string name="documents_right">ទំព័រស្ដាំមុន</string>
+  <string name="documents_repeated">ជួរ និងក្រឡាដែលដដែលៗអាចអានតែប៉ុណ្ណោះ។ កែតែមួយនឹងប្ដូរគ្រប់ច្បាប់ចម្លង។</string>
+  <string name="documents_csv">ការកំណត់នាំចូល និងមើលជាមុន</string>
+  <string name="documents_auto">ស្វ័យប្រវត្តិ</string>
+  <string name="documents_charset">ការអ៊ិនកូដតួអក្សរ</string>
+  <string name="documents_separator">សញ្ញាបំបែកវាល</string>
+  <string name="documents_tab">ថេប</string>
+  <string name="documents_first">ជួរដំបូងត្រូវនាំចូល</string>
+  <string name="documents_quotes">ប្រើសញ្ញាសម្រង់ទ្វេដើម្បីកំណត់វាល</string>
+  <string name="documents_annotations">មតិ និងអត្ថបទរំលេចក្នុង PDF</string>
+  <string name="documents_import">នាំចំណារថ្មីចូលកំណត់ត្រា</string>
+  <string name="documents_annotate">រក្សាច្បាប់ចម្លង PDF ជាមួយកំណត់ត្រា</string>
+  <string name="documents_partial">មិនអាចអានអត្ថបទរំលេចខ្លះបានទេ។ សូមពិនិត្យទំព័រ។</string>
+  <string name="documents_older">ស្ដារសៀវភៅកត់ត្រាចាស់</string>
+  <string name="documents_identify">សៀវភៅចាស់គ្មានឈ្មោះឯកសារទេ។ ពិនិត្យកំណត់ត្រាមុនចម្លងទៅសៀវភៅនៃ PDF នេះ។</string>
+  <string name="documents_unmatched">កំណត់ត្រាមានរួចឬយោងទៅទំព័រដែលបាត់។</string>
+  <string name="documents_manual">អូសលើអត្ថបទដើម្បីបាំងដោយដៃ។</string>
+  <string name="documents_match">អត្ថបទដែលស្រង់ និងរូបទំព័រនៅ %1$d ភីកសែលគ្មានភាពខុសគ្នាទេ។</string>
+  <string name="documents_visual">ប្រៀបធៀបរូបទំព័រ</string>
+  <string name="documents_no_regions">គ្មានភីកសែលខុសគ្នានៅកម្រិតច្បាស់នេះទេ។</string>
+  <string name="documents_filtered">គ្មានការផ្លាស់ប្ដូរលើសកម្រិតរំខានទេ។</string>
+  <string name="documents_marks">បង្ហាញ ឬលាក់តំបន់ដែលប្ដូរ</string>
+  <string name="documents_align">តម្រឹម B</string>
+  <string name="documents_exact">រួមបញ្ចូលការប្ដូរបន្តិចបន្តួច</string>
+</resources>

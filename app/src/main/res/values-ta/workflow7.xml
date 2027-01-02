@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">பிறகு</string>
+  <string name="workflow_visit">அடுத்த முறை</string>
+  <string name="workflow_tomorrow">நாளை</string>
+  <string name="workflow_picker">Android கோப்புத் தேர்வி</string>
+  <string name="workflow_copies">அணுகலை முடக்கினாலும் பிற ஆப்ஸில் சேமித்த நகல்கள் அப்படியே இருக்கும்.</string>
+  <string name="workflow_attention">கவனம் தேவை</string>
+  <string name="workflow_reconnect">பதிவிறக்கங்களைத் தொடர அசல் கோப்புறையுடன் மீண்டும் இணைக்கவும்.</string>
+  <string name="workflow_companions">தொடர்புடைய கோப்புகளைச் சரிபார்</string>
+  <string name="workflow_required">எதிர்பார்க்கும் நீட்டிப்புகள்</string>
+</resources>

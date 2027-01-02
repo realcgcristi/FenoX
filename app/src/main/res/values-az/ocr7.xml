@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Mətnli səhifələrdəki şəkilləri də skan et</string>
+  <string name="ocr_existing">Mövcud mətn</string>
+  <string name="ocr_overlap">Mövcud və ya üst-üstə düşən OCR qatı</string>
+</resources>

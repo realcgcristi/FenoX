@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">ภายหลัง</string>
+  <string name="workflow_visit">ครั้งถัดไป</string>
+  <string name="workflow_tomorrow">พรุ่งนี้</string>
+  <string name="workflow_picker">เครื่องมือเลือกไฟล์ของ Android</string>
+  <string name="workflow_copies">เมื่อปิดการเข้าถึง สำเนาที่บันทึกในแอปอื่นจะยังคงอยู่</string>
+  <string name="workflow_attention">ต้องตรวจสอบ</string>
+  <string name="workflow_reconnect">เชื่อมต่อกับโฟลเดอร์เดิมอีกครั้งเพื่อดาวน์โหลดต่อ</string>
+  <string name="workflow_companions">ตรวจสอบไฟล์ที่เกี่ยวข้อง</string>
+  <string name="workflow_required">นามสกุลไฟล์ที่คาดไว้</string>
+</resources>

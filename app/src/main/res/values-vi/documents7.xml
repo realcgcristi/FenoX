@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Tách trang sách đôi</string>
+  <string name="documents_gutter">Vị trí gáy sách</string>
+  <string name="documents_right">Trang bên phải trước</string>
+  <string name="documents_repeated">Hàng và ô lặp lại chỉ cho phép đọc. Sửa một mục sẽ thay đổi mọi bản sao.</string>
+  <string name="documents_csv">Cài đặt nhập và xem trước</string>
+  <string name="documents_auto">Tự động</string>
+  <string name="documents_charset">Mã hóa ký tự</string>
+  <string name="documents_separator">Dấu phân cách trường</string>
+  <string name="documents_tab">Dấu tab</string>
+  <string name="documents_first">Hàng đầu tiên cần nhập</string>
+  <string name="documents_quotes">Dùng dấu nháy kép bao quanh trường</string>
+  <string name="documents_annotations">Nhận xét và đánh dấu trong PDF</string>
+  <string name="documents_import">Nhập chú thích mới vào ghi chú</string>
+  <string name="documents_annotate">Lưu bản sao PDF kèm ghi chú</string>
+  <string name="documents_partial">Không đọc được một phần văn bản đã đánh dấu. Hãy kiểm tra trang.</string>
+  <string name="documents_older">Khôi phục sổ ghi chú cũ</string>
+  <string name="documents_identify">Sổ cũ không có tên tài liệu. Kiểm tra ghi chú trước khi sao chép vào sổ của PDF này.</string>
+  <string name="documents_unmatched">Ghi chú đã có hoặc trỏ đến trang bị thiếu.</string>
+  <string name="documents_manual">Kéo qua văn bản để che thủ công.</string>
+  <string name="documents_match">Văn bản trích xuất và ảnh trang ở %1$d pixel không có khác biệt.</string>
+  <string name="documents_visual">So sánh ảnh trang</string>
+  <string name="documents_no_regions">Không có khác biệt điểm ảnh ở độ phân giải này.</string>
+  <string name="documents_filtered">Không có thay đổi vượt ngưỡng nhiễu.</string>
+  <string name="documents_marks">Hiện hoặc ẩn vùng thay đổi</string>
+  <string name="documents_align">Căn chỉnh B</string>
+  <string name="documents_exact">Gồm thay đổi nhỏ</string>
+</resources>

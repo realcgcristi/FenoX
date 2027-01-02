@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">পাছত</string>
+  <string name="workflow_visit">পৰৱৰ্তী বাৰ</string>
+  <string name="workflow_tomorrow">কাইলৈ</string>
+  <string name="workflow_picker">Android ফাইল বাছনি সঁজুলি</string>
+  <string name="workflow_copies">প্ৰৱেশাধিকাৰ বন্ধ কৰিলেও আন এপত সংৰক্ষিত প্ৰতিলিপিবোৰ থাকিব।</string>
+  <string name="workflow_attention">মনোযোগৰ প্ৰয়োজন</string>
+  <string name="workflow_reconnect">ডাউনল’ড পুনৰ আৰম্ভ কৰিবলৈ মূল ফ’ল্ডাৰৰ সৈতে আকৌ সংযোগ কৰক।</string>
+  <string name="workflow_companions">সম্পৰ্কিত ফাইলবোৰ পৰীক্ষা কৰক</string>
+  <string name="workflow_required">প্ৰত্যাশিত এক্সটেনশ্যন</string>
+</resources>

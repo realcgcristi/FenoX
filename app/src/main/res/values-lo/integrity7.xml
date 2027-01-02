@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">ການກວດສອບຈະອ່ານ %1$s ຜ່ານເຄືອຂ່າຍ.</string>
+  <string name="remote_read_unknown">ການກວດສອບຈະອ່ານເນື້ອຫາທັງໝົດຜ່ານເຄືອຂ່າຍ. ບໍ່ຮູ້ຂະໜາດ.</string>
+  <string name="remote_separate">ເລືອກໄຟລ໌ອື່ນແຍກຕ່າງຫາກເພື່ອລຶບຖາວອນ.</string>
+  <string name="remote_old_text">ໄຟລ໌ຂໍ້ຄວາມກ່ອນໜ້າ</string>
+  <string name="remote_new_text">ການແກ້ໄຂຂໍ້ຄວາມທີ່ລໍຖ້າ</string>
+  <string name="remote_missing_record">ເຊີບເວີບໍ່ສະແດງໄຟລ໌ນີ້ແລ້ວ. ລຶບສະເພາະບັນທຶກໃນເຄື່ອງບໍ?</string>
+  <string name="remote_unidentified">ບໍ່ຮູ້ຊື່ເດີມ. ເລືອກຊື່ໃຫ້ໄຟລ໌ທີ່ຈະກູ້ຄືນ.</string>
+  <string name="remote_exclusive">ການປ່ຽນຊື່ໃນເຊີບເວີ SFTP ນີ້ອາດຂຽນທັບໄຟລ໌ອື່ນ. ບັນທຶກສຳເນົາໄວ້ບ່ອນອື່ນ.</string>
+  <string name="remote_relink">ຢືນຢັນໂຟນເດີເດີມໃນຄລາວບໍ່ໄດ້. ເລືອກອີກຄັ້ງ ແລະ ສ້າງຄຳຂໍໃໝ່.</string>
+  <string name="cloud_merge">ທັງສອງວິທີຈະສຳເນົາໄຟລ໌ທີ່ຂາດ. “ຮວມໂຟນເດີ” ເກັບຂໍ້ຂັດແຍ່ງໄວ້ກວດສອບ. “ຂ້າມ” ຈະຂ້າມຂໍ້ຂັດແຍ່ງ. ໄຟລ໌ເດີມບໍ່ປ່ຽນ.</string>
+  <string name="backup_source_changed">ຢຸດການສຳຮອງລາຍວັນຊົ່ວຄາວເພາະໂຟນເດີຕົ້ນທາງປ່ຽນ. ເປີດອີກຄັ້ງເພື່ອເລີ່ມຊຸດໃໝ່. ລຸ້ນເກົ່າຈະຍັງຢູ່.</string>
+  <string name="device_partial">ອາດມີສຳເນົາບໍ່ຄົບຊື່ %1$s ຄ້າງຢູ່. ຖ້າກວດສອບບໍ່ຜ່ານ ໃຫ້ຍ້າຍໄປບ່ອນອື່ນກ່ອນລອງໃໝ່.</string>
+  <string name="folder_recheck">ເຊື່ອມຕໍ່ບ່ອນເກັບຂໍ້ມູນຄືນແລ້ວ. ກວດເນື້ອຫາປັດຈຸບັນກ່ອນສຳເນົາ.</string>
+  <string name="hidden_copy">ລາຍການທີ່ເລືອກມີໂຟນເດີທີ່ເຊື່ອງໄວ້. ສະແດງໃນ FenoX ແລ້ວລອງໃໝ່ ຫຼື ເລືອກແຕ່ລະໄຟລ໌.</string>
+</resources>

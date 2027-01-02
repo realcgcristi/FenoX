@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">稍後</string>
+  <string name="workflow_visit">下次開啟時</string>
+  <string name="workflow_tomorrow">明天</string>
+  <string name="workflow_picker">Android 檔案選擇器</string>
+  <string name="workflow_copies">關閉存取權後，其他應用程式已儲存的副本仍會保留。</string>
+  <string name="workflow_attention">需要處理</string>
+  <string name="workflow_reconnect">請重新連線到原始資料夾以繼續下載。</string>
+  <string name="workflow_companions">檢查相關檔案</string>
+  <string name="workflow_required">預期副檔名</string>
+</resources>

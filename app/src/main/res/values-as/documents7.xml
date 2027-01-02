@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">কিতাপৰ মুখামুখি পৃষ্ঠা পৃথক কৰক</string>
+  <string name="documents_gutter">বন্ধাৰ স্থান</string>
+  <string name="documents_right">আগতে সোঁ পৃষ্ঠা</string>
+  <string name="documents_repeated">পুনৰাবৃত্ত শাৰী আৰু ঘৰ কেৱল পঢ়িব পাৰি। এটা সলালে সকলো প্ৰতিলিপি সলনি হ’ব।</string>
+  <string name="documents_csv">আমদানিৰ ছেটিং আৰু পূৰ্বদৰ্শন</string>
+  <string name="documents_auto">স্বয়ংক্ৰিয়</string>
+  <string name="documents_charset">আখৰৰ এনক’ডিং</string>
+  <string name="documents_separator">ক্ষেত্ৰ বিভাজক</string>
+  <string name="documents_tab">টেব</string>
+  <string name="documents_first">অন্তৰ্ভুক্ত কৰিবলগীয়া প্ৰথম শাৰী</string>
+  <string name="documents_quotes">ক্ষেত্ৰৰ সীমাত দুটা উদ্ধৃতি চিহ্ন ব্যৱহাৰ কৰক</string>
+  <string name="documents_annotations">PDFৰ মন্তব্য আৰু হাইলাইট</string>
+  <string name="documents_import">নতুন মন্তব্য টোকালৈ আমদানি কৰক</string>
+  <string name="documents_annotate">টোকাসহ PDFৰ প্ৰতিলিপি সংৰক্ষণ কৰক</string>
+  <string name="documents_partial">হাইলাইট কৰা কিছুমান লিখনি পঢ়িব পৰা নগ’ল। পৃষ্ঠাটো চাওক।</string>
+  <string name="documents_older">পুৰণি টোকাবহী ঘূৰাই আনক</string>
+  <string name="documents_identify">পুৰণি টোকাবহীত নথিৰ নাম নাই। এই PDFৰ টোকাবহীলৈ কপি কৰাৰ আগতে টোকাবোৰ চাওক।</string>
+  <string name="documents_unmatched">টোকাবোৰ আগৰে পৰা আছে বা নথকা পৃষ্ঠাৰ সৈতে জড়িত।</string>
+  <string name="documents_manual">নিজে ঢাকিবলৈ লিখনিৰ ওপৰেৰে টানক।</string>
+  <string name="documents_match">উলিওৱা লিখনি বা %1$d পিক্সেলৰ পৃষ্ঠাৰ ছবিত পাৰ্থক্য নাই।</string>
+  <string name="documents_visual">পৃষ্ঠাৰ ছবি তুলনা কৰক</string>
+  <string name="documents_no_regions">এই ৰিজ’লিউচনত পিক্সেলৰ পাৰ্থক্য নাই।</string>
+  <string name="documents_filtered">নইজৰ সীমাৰ ওপৰত কোনো পৰিৱৰ্তন নাই।</string>
+  <string name="documents_marks">সলনি হোৱা অংশ দেখুৱাওক বা লুকুৱাওক</string>
+  <string name="documents_align">B মিলাওক</string>
+  <string name="documents_exact">সামান্য পৰিৱৰ্তনো লওক</string>
+</resources>

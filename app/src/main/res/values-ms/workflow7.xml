@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Kemudian</string>
+  <string name="workflow_visit">Lawatan seterusnya</string>
+  <string name="workflow_tomorrow">Esok</string>
+  <string name="workflow_picker">Pemilih fail Android</string>
+  <string name="workflow_copies">Jika akses dimatikan, salinan yang disimpan dalam apl lain akan kekal.</string>
+  <string name="workflow_attention">Perlu perhatian</string>
+  <string name="workflow_reconnect">Sambung semula ke folder asal untuk meneruskan muat turun.</string>
+  <string name="workflow_companions">Semak fail berkaitan</string>
+  <string name="workflow_required">Sambungan fail yang dijangka</string>
+</resources>

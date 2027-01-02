@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">סריקת תמונות גם בעמודים עם טקסט</string>
+  <string name="ocr_existing">טקסט קיים</string>
+  <string name="ocr_overlap">שכבת OCR קיימת או חופפת</string>
+</resources>

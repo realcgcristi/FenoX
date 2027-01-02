@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Numériser aussi les images des pages contenant du texte</string>
+  <string name="ocr_existing">Texte existant</string>
+  <string name="ocr_overlap">Calque OCR existant ou superposé</string>
+</resources>

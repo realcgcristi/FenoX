@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">Tekshirish uchun tarmoq orqali %1$s oʻqiladi.</string>
+  <string name="remote_read_unknown">Tekshirish uchun barcha maʼlumotlar tarmoq orqali oʻqiladi. Hajmi nomaʼlum.</string>
+  <string name="remote_separate">Qolgan fayllarni butunlay oʻchirish uchun alohida tanlang.</string>
+  <string name="remote_old_text">Avvalgi matn fayli</string>
+  <string name="remote_new_text">Kutilayotgan matn tahriri</string>
+  <string name="remote_missing_record">Server bu faylni endi koʻrsatmayapti. Faqat mahalliy yozuv olib tashlansinmi?</string>
+  <string name="remote_unidentified">Asl nomi nomaʼlum. Tiklanadigan faylga nom bering.</string>
+  <string name="remote_exclusive">Bu SFTP serverida nom oʻzgartirilganda boshqa fayl ustiga yozilishi mumkin. Nusxani boshqa joyga saqlang.</string>
+  <string name="remote_relink">Bulutdagi asl jild tasdiqlanmadi. Uni qayta tanlab, yangi soʻrov yarating.</string>
+  <string name="cloud_merge">Har ikkala usul yetishmayotgan fayllarni nusxalaydi. “Jildlarni birlashtirish” ziddiyatlarni koʻrib chiqish uchun saqlaydi. “Oʻtkazib yuborish” ularni eʼtiborsiz qoldiradi. Mavjud fayllar oʻzgarmaydi.</string>
+  <string name="backup_source_changed">Manba jildi oʻzgargani uchun kundalik zaxiralash pauzaga qoʻyildi. Yangi toʻplam uchun uni qayta yoqing. Avvalgi versiyalar saqlanadi.</string>
+  <string name="device_partial">%1$s nomli chala nusxa qolgan boʻlishi mumkin. Tekshiruv oʻtmasa, qayta urinishdan oldin uni boshqa joyga koʻchiring.</string>
+  <string name="folder_recheck">Xotira qayta ulandi. Nusxalashdan oldin jildning hozirgi tarkibini tekshiring.</string>
+  <string name="hidden_copy">Tanlanganlar orasida yashirin jild bor. Uni FenoX ichida koʻrinadigan qilib qayta urining yoki fayllarni alohida tanlang.</string>
+</resources>

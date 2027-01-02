@@ -1,0 +1,4 @@
+<resources>
+  <string name="play_silence">Omitir silencios en esta pista</string>
+  <string name="play_secondary">Subtítulos secundarios</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Мәтіні бар беттердегі суреттерді де сканерлеу</string>
+  <string name="ocr_existing">Бар мәтін</string>
+  <string name="ocr_overlap">Бар немесе қабаттасқан OCR қабаты</string>
+</resources>

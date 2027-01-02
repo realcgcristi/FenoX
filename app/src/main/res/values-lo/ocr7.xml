@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">ສະແກນຮູບພາບໃນໜ້າທີ່ມີຂໍ້ຄວາມນຳ</string>
+  <string name="ocr_existing">ຂໍ້ຄວາມທີ່ມີຢູ່</string>
+  <string name="ocr_overlap">ຊັ້ນ OCR ທີ່ມີຢູ່ ຫຼື ຊ້ອນກັນ</string>
+</resources>

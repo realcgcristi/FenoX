@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">मजकूर असलेल्या पानांवरील इमेजही स्कॅन करा</string>
+  <string name="ocr_existing">विद्यमान मजकूर</string>
+  <string name="ocr_overlap">विद्यमान किंवा ओव्हरलॅप होणारा OCR स्तर</string>
+</resources>

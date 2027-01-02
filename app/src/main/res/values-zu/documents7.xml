@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Hlukanisa amakhasi encwadi avuliwe</string>
+  <string name="documents_gutter">Indawo yokuhlanganisa</string>
+  <string name="documents_right">Ikhasi langakwesokudla kuqala</string>
+  <string name="documents_repeated">Imigqa namaseli aphindwayo afundeka kuphela. Ukuhlela okukodwa kushintsha wonke amakhophi.</string>
+  <string name="documents_csv">Izilungiselelo zokungenisa nokuhlola kuqala</string>
+  <string name="documents_auto">Okuzenzakalelayo</string>
+  <string name="documents_charset">Ukubhalwa kwezinhlamvu ngekhodi</string>
+  <string name="documents_separator">Isihlukanisi sezinkambu</string>
+  <string name="documents_tab">Ithebhu</string>
+  <string name="documents_first">Umugqa wokuqala ozofakwa</string>
+  <string name="documents_quotes">Zungeza izinkambu ngezingcaphuno ezimbili</string>
+  <string name="documents_annotations">Amazwana nokugqamisa kwe-PDF</string>
+  <string name="documents_import">Ngenisa amazwana amasha kumanothi</string>
+  <string name="documents_annotate">Londoloza ikhophi ye-PDF enamanothi</string>
+  <string name="documents_partial">Eminye imibhalo egqanyisiwe ayifundekanga. Hlola ikhasi.</string>
+  <string name="documents_older">Buyisa izincwadi zamanothi ezindala</string>
+  <string name="documents_identify">Izincwadi ezindala azinalo igama ledokhumenti. Hlola amanothi ngaphambi kokuwakopishela encwadini yale PDF.</string>
+  <string name="documents_unmatched">Amanothi asekhona noma abhekisela emakhasini angekho.</string>
+  <string name="documents_manual">Hudula phezu kombhalo ukuze uwuvale ngesandla.</string>
+  <string name="documents_match">Awukho umehluko embhalweni okhishiwe noma ezithombeni zamakhasi ngamaphikseli angu-%1$d.</string>
+  <string name="documents_visual">Qhathanisa izithombe zamakhasi</string>
+  <string name="documents_no_regions">Awukho umehluko wamaphikseli kulokhu kulungiswa.</string>
+  <string name="documents_filtered">Azikho izinguquko ezingaphezu komkhawulo womsindo.</string>
+  <string name="documents_marks">Bonisa noma fihla izindawo ezishintshile</string>
+  <string name="documents_align">Qondanisa u-B</string>
+  <string name="documents_exact">Faka izinguquko ezincane</string>
+</resources>

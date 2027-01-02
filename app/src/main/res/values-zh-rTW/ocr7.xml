@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">一併掃描含文字頁面中的圖片</string>
+  <string name="ocr_existing">現有文字</string>
+  <string name="ocr_overlap">現有或重疊的 OCR 圖層</string>
+</resources>

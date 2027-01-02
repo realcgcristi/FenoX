@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Razdvoj dvostranu</string>
+  <string name="documents_gutter">Položaj poveza</string>
+  <string name="documents_right">Prvo desna stranica</string>
+  <string name="documents_repeated">Ponovljeni redovi i ćelije su samo za čitanje. Izmena bi uticala na sve kopije.</string>
+  <string name="documents_csv">Podešavanja uvoza i pregled</string>
+  <string name="documents_auto">Automatski</string>
+  <string name="documents_charset">Kodiranje znakova</string>
+  <string name="documents_separator">Razdvajač polja</string>
+  <string name="documents_tab">Tabulator</string>
+  <string name="documents_first">Prvi red za uvoz</string>
+  <string name="documents_quotes">Ograniči polja dvostrukim navodnicima</string>
+  <string name="documents_annotations">Komentari i istaknuti delovi PDF-a</string>
+  <string name="documents_import">Uvezi nove napomene u beleške</string>
+  <string name="documents_annotate">Sačuvaj kopiju PDF-a sa beleškama</string>
+  <string name="documents_partial">Deo istaknutog teksta nije mogao da se pročita. Proverite stranicu.</string>
+  <string name="documents_older">Vrati starije beležnice</string>
+  <string name="documents_identify">Starije beležnice nemaju naziv dokumenta. Proverite beleške pre kopiranja u beležnicu ovog PDF-a.</string>
+  <string name="documents_unmatched">Beleške već postoje ili upućuju na stranice koje nedostaju.</string>
+  <string name="documents_manual">Prevucite preko teksta da ga ručno prekrijete.</string>
+  <string name="documents_match">Nema razlika u izdvojenom tekstu ni slikama stranica pri %1$d piksela.</string>
+  <string name="documents_visual">Uporedi slike stranica</string>
+  <string name="documents_no_regions">Pri ovoj rezoluciji nema razlike u pikselima.</string>
+  <string name="documents_filtered">Nema promena iznad praga šuma.</string>
+  <string name="documents_marks">Prikaži ili sakrij izmenjene oblasti</string>
+  <string name="documents_align">Poravnaj B</string>
+  <string name="documents_exact">Uključi sitne promene</string>
+</resources>

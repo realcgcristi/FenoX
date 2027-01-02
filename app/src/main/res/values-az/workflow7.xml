@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Sonra</string>
+  <string name="workflow_visit">Növbəti girişdə</string>
+  <string name="workflow_tomorrow">Sabah</string>
+  <string name="workflow_picker">Android fayl seçicisi</string>
+  <string name="workflow_copies">Girişi bağlasanız da, digər tətbiqlərdə saxlanmış nüsxələr qalacaq.</string>
+  <string name="workflow_attention">Diqqət tələb edir</string>
+  <string name="workflow_reconnect">Endirmələri davam etdirmək üçün ilkin qovluğa yenidən qoşulun.</string>
+  <string name="workflow_companions">Əlaqəli faylları yoxla</string>
+  <string name="workflow_required">Gözlənilən uzantılar</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">உரை உள்ள பக்கங்களின் படங்களையும் ஸ்கேன் செய்</string>
+  <string name="ocr_existing">ஏற்கெனவே உள்ள உரை</string>
+  <string name="ocr_overlap">ஏற்கெனவே உள்ள அல்லது ஒன்றுடன் ஒன்று பொருந்தும் OCR அடுக்கு</string>
+</resources>

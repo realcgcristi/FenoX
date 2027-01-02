@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Taip pat nuskaityti vaizdus puslapiuose su tekstu</string>
+  <string name="ocr_existing">Esamas tekstas</string>
+  <string name="ocr_overlap">Esamas arba persidengiantis OCR sluoksnis</string>
+</resources>

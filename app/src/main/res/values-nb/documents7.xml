@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Del et bokoppslag</string>
+  <string name="documents_gutter">Plassering av bokryggen</string>
+  <string name="documents_right">Høyre side først</string>
+  <string name="documents_repeated">Gjentatte rader og celler er skrivebeskyttet. En endring ville påvirke alle kopiene.</string>
+  <string name="documents_csv">Importinnstillinger og forhåndsvisning</string>
+  <string name="documents_auto">Automatisk</string>
+  <string name="documents_charset">Tegnkoding</string>
+  <string name="documents_separator">Feltskilletegn</string>
+  <string name="documents_tab">Tabulator</string>
+  <string name="documents_first">Første rad som skal tas med</string>
+  <string name="documents_quotes">Avgrens felt med doble anførselstegn</string>
+  <string name="documents_annotations">PDF-kommentarer og uthevinger</string>
+  <string name="documents_import">Importer nye merknader til notater</string>
+  <string name="documents_annotate">Lagre en PDF-kopi med notater</string>
+  <string name="documents_partial">Noe uthevet tekst kunne ikke leses. Sjekk siden.</string>
+  <string name="documents_older">Gjenopprett eldre notatbøker</string>
+  <string name="documents_identify">Eldre notatbøker mangler dokumentnavn. Sjekk notatene før du kopierer dem til notatboken for denne PDF-en.</string>
+  <string name="documents_unmatched">Notatene finnes allerede eller viser til manglende sider.</string>
+  <string name="documents_manual">Dra over teksten for å dekke den manuelt.</string>
+  <string name="documents_match">Ingen forskjeller i uttrukket tekst eller sidebilder ved %1$d piksler.</string>
+  <string name="documents_visual">Sammenlign sidebilder</string>
+  <string name="documents_no_regions">Ingen pikselforskjeller ved denne oppløsningen.</string>
+  <string name="documents_filtered">Ingen endringer over støygrensen.</string>
+  <string name="documents_marks">Vis eller skjul endrede områder</string>
+  <string name="documents_align">Juster B</string>
+  <string name="documents_exact">Ta med små endringer</string>
+</resources>

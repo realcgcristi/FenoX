@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Optično preberi tudi slike na straneh z besedilom</string>
+  <string name="ocr_existing">Obstoječe besedilo</string>
+  <string name="ocr_overlap">Obstoječa ali prekrivajoča se plast OCR</string>
+</resources>

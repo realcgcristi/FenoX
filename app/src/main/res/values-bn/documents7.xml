@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">বইয়ের মুখোমুখি পাতা আলাদা করুন</string>
+  <string name="documents_gutter">বাঁধাইয়ের স্থান</string>
+  <string name="documents_right">ডান পাতা আগে</string>
+  <string name="documents_repeated">বারবার থাকা সারি ও ঘর শুধু পড়া যায়। একটি বদলালে সব কপি বদলে যাবে।</string>
+  <string name="documents_csv">ইমপোর্ট সেটিংস ও প্রিভিউ</string>
+  <string name="documents_auto">স্বয়ংক্রিয়</string>
+  <string name="documents_charset">অক্ষর এনকোডিং</string>
+  <string name="documents_separator">ফিল্ড বিভাজক</string>
+  <string name="documents_tab">ট্যাব</string>
+  <string name="documents_first">প্রথম যে সারি নেবেন</string>
+  <string name="documents_quotes">ফিল্ডের সীমানায় জোড়া উদ্ধৃতি চিহ্ন ব্যবহার করুন</string>
+  <string name="documents_annotations">PDF-এর মন্তব্য ও হাইলাইট</string>
+  <string name="documents_import">নতুন মন্তব্য নোটে ইমপোর্ট করুন</string>
+  <string name="documents_annotate">নোটসহ PDF কপি সেভ করুন</string>
+  <string name="documents_partial">হাইলাইট করা কিছু লেখা পড়া যায়নি। পাতাটি দেখুন।</string>
+  <string name="documents_older">পুরোনো নোটবুক ফেরত পান</string>
+  <string name="documents_identify">পুরোনো নোটবুকে নথির নাম নেই। এই PDF-এর নোটবুকে কপি করার আগে নোটগুলি যাচাই করুন।</string>
+  <string name="documents_unmatched">নোটগুলি আগেই আছে অথবা অনুপস্থিত পাতার সঙ্গে যুক্ত।</string>
+  <string name="documents_manual">নিজে ঢাকতে লেখার ওপর টেনে নিন।</string>
+  <string name="documents_match">বের করা লেখা বা %1$d পিক্সেলের পাতার ছবিতে কোনো পার্থক্য নেই।</string>
+  <string name="documents_visual">পাতার ছবি তুলনা করুন</string>
+  <string name="documents_no_regions">এই রেজোলিউশনে পিক্সেলের পার্থক্য নেই।</string>
+  <string name="documents_filtered">নয়েজের সীমার ওপরে কোনো পরিবর্তন নেই।</string>
+  <string name="documents_marks">বদলানো অংশ দেখান বা লুকান</string>
+  <string name="documents_align">B সারিবদ্ধ করুন</string>
+  <string name="documents_exact">সামান্য পরিবর্তনও দেখান</string>
+</resources>

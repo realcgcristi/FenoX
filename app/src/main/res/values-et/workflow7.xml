@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Hiljem</string>
+  <string name="workflow_visit">Järgmisel külastusel</string>
+  <string name="workflow_tomorrow">Homme</string>
+  <string name="workflow_picker">Androidi failivalija</string>
+  <string name="workflow_copies">Juurdepääsu väljalülitamisel jäävad salvestatud koopiad teistesse rakendustesse.</string>
+  <string name="workflow_attention">Vajab tähelepanu</string>
+  <string name="workflow_reconnect">Allalaadimise jätkamiseks ühenda uuesti algse kaustaga.</string>
+  <string name="workflow_companions">Kontrolli seotud faile</string>
+  <string name="workflow_required">Oodatud faililaiendid</string>
+</resources>

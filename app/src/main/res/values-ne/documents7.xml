@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">किताबका आमनेसामने पृष्ठ छुट्याउनुहोस्</string>
+  <string name="documents_gutter">जिल्दको स्थान</string>
+  <string name="documents_right">दायाँ पृष्ठ पहिले</string>
+  <string name="documents_repeated">दोहोरिएका पङ्क्ति र कक्ष पढ्न मात्र मिल्छ। एउटा फेर्दा सबै प्रतिलिपि बदलिन्छन्।</string>
+  <string name="documents_csv">आयात सेटिङ र पूर्वावलोकन</string>
+  <string name="documents_auto">स्वचालित</string>
+  <string name="documents_charset">अक्षर इन्कोडिङ</string>
+  <string name="documents_separator">फिल्ड विभाजक</string>
+  <string name="documents_tab">ट्याब</string>
+  <string name="documents_first">समावेश गर्ने पहिलो पङ्क्ति</string>
+  <string name="documents_quotes">फिल्ड छुट्याउन दोहोरो उद्धरण चिह्न प्रयोग गर्नुहोस्</string>
+  <string name="documents_annotations">PDF का टिप्पणी र हाइलाइट</string>
+  <string name="documents_import">नयाँ टिप्पणी नोटमा आयात गर्नुहोस्</string>
+  <string name="documents_annotate">नोटसहित PDF प्रतिलिपि सुरक्षित गर्नुहोस्</string>
+  <string name="documents_partial">हाइलाइट गरिएको केही पाठ पढ्न सकिएन। पृष्ठ जाँच्नुहोस्।</string>
+  <string name="documents_older">पुराना नोटबुक पुनः प्राप्त गर्नुहोस्</string>
+  <string name="documents_identify">पुराना नोटबुकमा कागजातको नाम छैन। यो PDF को नोटबुकमा सार्नुअघि नोट जाँच्नुहोस्।</string>
+  <string name="documents_unmatched">यी नोट पहिल्यै छन् वा हराएका पृष्ठसँग सम्बन्धित छन्।</string>
+  <string name="documents_manual">पाठ आफैँ छोप्न त्यसमाथि तान्नुहोस्।</string>
+  <string name="documents_match">निकालिएको पाठ वा %1$d पिक्सेलका पृष्ठका तस्बिरमा फरक भेटिएन।</string>
+  <string name="documents_visual">पृष्ठका तस्बिर तुलना गर्नुहोस्</string>
+  <string name="documents_no_regions">यो रिजोल्युसनमा पिक्सेलको फरक छैन।</string>
+  <string name="documents_filtered">शोरको सीमाभन्दा ठूलो परिवर्तन छैन।</string>
+  <string name="documents_marks">फेरिएका भाग देखाउनुहोस् वा लुकाउनुहोस्</string>
+  <string name="documents_align">B मिलाउनुहोस्</string>
+  <string name="documents_exact">साना परिवर्तन समावेश गर्नुहोस्</string>
+</resources>

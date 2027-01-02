@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">本の見開きを分割</string>
+  <string name="documents_gutter">とじ位置</string>
+  <string name="documents_right">右ページを先にする</string>
+  <string name="documents_repeated">繰り返しの行やセルは読み取り専用です。編集するとすべてのコピーが変わります。</string>
+  <string name="documents_csv">読み込み設定とプレビュー</string>
+  <string name="documents_auto">自動</string>
+  <string name="documents_charset">文字コード</string>
+  <string name="documents_separator">区切り文字</string>
+  <string name="documents_tab">タブ</string>
+  <string name="documents_first">読み込み開始行</string>
+  <string name="documents_quotes">二重引用符で項目を囲む</string>
+  <string name="documents_annotations">PDF のコメントとハイライト</string>
+  <string name="documents_import">新しい注釈をノートに取り込む</string>
+  <string name="documents_annotate">ノート付きの PDF コピーを保存</string>
+  <string name="documents_partial">一部のハイライトを読み取れません。ページを確認してください。</string>
+  <string name="documents_older">古いノートを復元</string>
+  <string name="documents_identify">古いノートには文書名がありません。この PDF のノートにコピーする前に内容を確認してください。</string>
+  <string name="documents_unmatched">すでにあるメモか、存在しないページのメモです。</string>
+  <string name="documents_manual">文字の上をドラッグして手動で隠します。</string>
+  <string name="documents_match">抽出したテキストと %1$d ピクセルのページ画像に違いはありません。</string>
+  <string name="documents_visual">ページ画像を比較</string>
+  <string name="documents_no_regions">この解像度では画素に違いはありません。</string>
+  <string name="documents_filtered">ノイズのしきい値を超える変化はありません。</string>
+  <string name="documents_marks">変更箇所の表示を切り替える</string>
+  <string name="documents_align">B の位置を調整</string>
+  <string name="documents_exact">わずかな変化も含める</string>
+</resources>

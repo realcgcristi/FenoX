@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">Preverjanje bo prek omrežja prebralo %1$s.</string>
+  <string name="remote_read_unknown">Preverjanje bo prek omrežja prebralo celotno vsebino. Velikost ni znana.</string>
+  <string name="remote_separate">Preostale datoteke izberite ločeno, če jih želite trajno izbrisati.</string>
+  <string name="remote_old_text">Prejšnja besedilna datoteka</string>
+  <string name="remote_new_text">Čakajoča sprememba besedila</string>
+  <string name="remote_missing_record">Strežnik te datoteke ne prikazuje več. Odstranim samo lokalni zapis?</string>
+  <string name="remote_unidentified">Izvirno ime ni znano. Izberite ime za obnovljeno datoteko.</string>
+  <string name="remote_exclusive">Preimenovanje na tem strežniku SFTP lahko prepiše drugo datoteko. Kopijo shranite drugam.</string>
+  <string name="remote_relink">Izvirne mape v oblaku ni bilo mogoče potrditi. Znova jo izberite in ustvarite novo zahtevo.</string>
+  <string name="cloud_merge">Obe možnosti kopirata manjkajoče datoteke. »Združi mapi« ohrani spore za pregled. »Preskoči« jih prezre. Obstoječe datoteke ostanejo nespremenjene.</string>
+  <string name="backup_source_changed">Dnevno varnostno kopiranje je začasno ustavljeno zaradi spremembe izvorne mape. Za nov niz ga znova vklopite. Prejšnje različice se ohranijo.</string>
+  <string name="device_partial">Morda je ostala nepopolna kopija z imenom %1$s. Če preverjanje ne uspe, jo pred ponovnim poskusom premaknite drugam.</string>
+  <string name="folder_recheck">Shramba je znova priklopljena. Pred kopiranjem preverite trenutno vsebino mape.</string>
+  <string name="hidden_copy">Izbor vsebuje skrito mapo. Prikažite jo v aplikaciji FenoX in poskusite znova ali izberite posamezne datoteke.</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">പിന്നീട്</string>
+  <string name="workflow_visit">അടുത്ത തവണ</string>
+  <string name="workflow_tomorrow">നാളെ</string>
+  <string name="workflow_picker">Android ഫയൽ പിക്കർ</string>
+  <string name="workflow_copies">ആക്‌സസ് ഓഫാക്കിയാലും മറ്റ് ആപ്പുകളിൽ സംരക്ഷിച്ച പകർപ്പുകൾ അവിടെ തുടരും.</string>
+  <string name="workflow_attention">ശ്രദ്ധ ആവശ്യമാണ്</string>
+  <string name="workflow_reconnect">ഡൗൺലോഡുകൾ തുടരാൻ യഥാർഥ ഫോൾഡറിലേക്ക് വീണ്ടും കണക്റ്റ് ചെയ്യുക.</string>
+  <string name="workflow_companions">അനുബന്ധ ഫയലുകൾ പരിശോധിക്കുക</string>
+  <string name="workflow_required">പ്രതീക്ഷിക്കുന്ന എക്‌സ്‌റ്റൻഷനുകൾ</string>
+</resources>

@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Del et bogopslag</string>
+  <string name="documents_gutter">Bogryggens placering</string>
+  <string name="documents_right">Højre side først</string>
+  <string name="documents_repeated">Gentagne rækker og celler er skrivebeskyttede. En ændring ville påvirke alle kopier.</string>
+  <string name="documents_csv">Importindstillinger og forhåndsvisning</string>
+  <string name="documents_auto">Automatisk</string>
+  <string name="documents_charset">Tegnkodning</string>
+  <string name="documents_separator">Feltseparator</string>
+  <string name="documents_tab">Tabulator</string>
+  <string name="documents_first">Første række, der skal med</string>
+  <string name="documents_quotes">Afgræns felter med dobbelte anførselstegn</string>
+  <string name="documents_annotations">PDF-kommentarer og fremhævninger</string>
+  <string name="documents_import">Importér nye anmærkninger til noter</string>
+  <string name="documents_annotate">Gem PDF-kopi med noter</string>
+  <string name="documents_partial">Noget fremhævet tekst kunne ikke læses. Tjek siden.</string>
+  <string name="documents_older">Gendan ældre notesbøger</string>
+  <string name="documents_identify">Ældre notesbøger mangler dokumentnavnet. Tjek noterne, før du kopierer dem til denne PDF’s notesbog.</string>
+  <string name="documents_unmatched">Noterne findes allerede eller henviser til manglende sider.</string>
+  <string name="documents_manual">Træk hen over teksten for at dække den manuelt.</string>
+  <string name="documents_match">Ingen forskelle i den udtrukne tekst eller sidebillederne ved %1$d pixels.</string>
+  <string name="documents_visual">Sammenlign sidebilleder</string>
+  <string name="documents_no_regions">Ingen pixelforskelle ved denne opløsning.</string>
+  <string name="documents_filtered">Ingen ændringer over støjgrænsen.</string>
+  <string name="documents_marks">Vis eller skjul ændrede områder</string>
+  <string name="documents_align">Justér B</string>
+  <string name="documents_exact">Medtag svage ændringer</string>
+</resources>

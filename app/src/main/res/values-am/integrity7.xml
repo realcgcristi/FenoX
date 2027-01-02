@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">ለማረጋገጥ %1$s በአውታረ መረብ ይነበባል።</string>
+  <string name="remote_read_unknown">ለማረጋገጥ ሙሉ ይዘቱ በአውታረ መረብ ይነበባል። መጠኑ አይታወቅም።</string>
+  <string name="remote_separate">ሌሎቹን ፋይሎች እስከመጨረሻው ለመሰረዝ ለብቻው ይምረጡ።</string>
+  <string name="remote_old_text">የቀድሞው የጽሑፍ ፋይል</string>
+  <string name="remote_new_text">በመጠባበቅ ላይ ያለ የጽሑፍ ማስተካከያ</string>
+  <string name="remote_missing_record">አገልጋዩ ይህን ፋይል አሁን አያሳይም። በመሣሪያው ላይ ያለው መዝገብ ብቻ ይወገድ?</string>
+  <string name="remote_unidentified">ዋናው ስም አይታወቅም። ለሚመለሰው ፋይል ስም ይምረጡ።</string>
+  <string name="remote_exclusive">በዚህ SFTP አገልጋይ ላይ ስም መቀየር ሌላ ፋይል ሊተካ ይችላል። ቅጂውን ሌላ ቦታ ያስቀምጡ።</string>
+  <string name="remote_relink">ዋናውን የደመና አቃፊ ማረጋገጥ አልተቻለም። እንደገና ይምረጡና አዲስ ጥያቄ ይፍጠሩ።</string>
+  <string name="cloud_merge">ሁለቱም አማራጮች የጎደሉ ፋይሎችን ይቀዳሉ። «አቃፊዎችን አዋህድ» ግጭቶችን ለግምገማ ያቆያል። «ዝለል» ያልፋቸዋል። ያሉ ፋይሎች አይለወጡም።</string>
+  <string name="backup_source_changed">የምንጭ አቃፊው ስለተቀየረ ዕለታዊ ምትኬ ቆሟል። አዲስ ስብስብ ለመጀመር መልሰው ያብሩ። የቀድሞ ስሪቶች ይቀመጣሉ።</string>
+  <string name="device_partial">ያልተሟላ ቅጂ %1$s በሚል ስም ሊቀር ይችላል። ማረጋገጥ ካልተቻለ እንደገና ከመሞከርዎ በፊት ወደ ሌላ ቦታ ያዛውሩት።</string>
+  <string name="folder_recheck">ማከማቻው እንደገና ተገናኝቷል። ከመቅዳትዎ በፊት የአቃፊውን ወቅታዊ ይዘት ይፈትሹ።</string>
+  <string name="hidden_copy">ምርጫው የተደበቀ አቃፊ ይዟል። በFenoX ያሳዩትና እንደገና ይሞክሩ ወይም ፋይሎችን በተናጠል ይምረጡ።</string>
+</resources>

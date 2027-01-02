@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">分割書本跨頁</string>
+  <string name="documents_gutter">裝訂線位置</string>
+  <string name="documents_right">右頁優先</string>
+  <string name="documents_repeated">重複的列和儲存格為唯讀。編輯一項會變更所有複本。</string>
+  <string name="documents_csv">匯入設定與預覽</string>
+  <string name="documents_auto">自動</string>
+  <string name="documents_charset">字元編碼</string>
+  <string name="documents_separator">欄位分隔符號</string>
+  <string name="documents_tab">定位字元</string>
+  <string name="documents_first">起始列</string>
+  <string name="documents_quotes">以雙引號界定欄位</string>
+  <string name="documents_annotations">PDF 註解與螢光標示</string>
+  <string name="documents_import">將新註解匯入筆記</string>
+  <string name="documents_annotate">儲存含筆記的 PDF 副本</string>
+  <string name="documents_partial">無法讀取部分標示文字，請檢查原頁。</string>
+  <string name="documents_older">復原舊筆記本</string>
+  <string name="documents_identify">舊筆記本沒有文件名稱。複製到此 PDF 的筆記本前，請先核對內容。</string>
+  <string name="documents_unmatched">筆記已存在或指向缺少的頁面。</string>
+  <string name="documents_manual">在文字上拖曳以手動遮蓋。</string>
+  <string name="documents_match">擷取的文字與 %1$d 像素的頁面影像均無差異。</string>
+  <string name="documents_visual">比較頁面影像</string>
+  <string name="documents_no_regions">此解析度下沒有像素差異。</string>
+  <string name="documents_filtered">沒有超過雜訊閾值的變更。</string>
+  <string name="documents_marks">顯示或隱藏變更區域</string>
+  <string name="documents_align">對齊 B</string>
+  <string name="documents_exact">包括細微變更</string>
+</resources>

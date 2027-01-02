@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">後で</string>
+  <string name="workflow_visit">次回開いたとき</string>
+  <string name="workflow_tomorrow">明日</string>
+  <string name="workflow_picker">Android のファイル選択ツール</string>
+  <string name="workflow_copies">アクセスを無効にしても、他のアプリに保存されたコピーは残ります。</string>
+  <string name="workflow_attention">要確認</string>
+  <string name="workflow_reconnect">ダウンロードを再開するには、元のフォルダに再接続してください。</string>
+  <string name="workflow_companions">関連ファイルを確認</string>
+  <string name="workflow_required">必要な拡張子</string>
+</resources>

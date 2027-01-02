@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">დაასკანირე სურათებიც ტექსტიან გვერდებზე</string>
+  <string name="ocr_existing">არსებული ტექსტი</string>
+  <string name="ocr_overlap">არსებული ან გადაფარული OCR ფენა</string>
+</resources>

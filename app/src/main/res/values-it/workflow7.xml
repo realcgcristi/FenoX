@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Più tardi</string>
+  <string name="workflow_visit">Alla prossima visita</string>
+  <string name="workflow_tomorrow">Domani</string>
+  <string name="workflow_picker">Selettore di file Android</string>
+  <string name="workflow_copies">Se disattivi l’accesso, le copie salvate rimarranno nelle altre app.</string>
+  <string name="workflow_attention">Richiede attenzione</string>
+  <string name="workflow_reconnect">Riconnettiti alla cartella originale per riprendere i download.</string>
+  <string name="workflow_companions">Verifica file associati</string>
+  <string name="workflow_required">Estensioni previste</string>
+</resources>

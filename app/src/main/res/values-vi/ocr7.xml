@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Quét cả hình ảnh trên trang có văn bản</string>
+  <string name="ocr_existing">Văn bản có sẵn</string>
+  <string name="ocr_overlap">Lớp OCR có sẵn hoặc chồng lấp</string>
+</resources>

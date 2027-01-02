@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">ਲਿਖਤ ਵਾਲੇ ਪੰਨਿਆਂ ਦੀਆਂ ਤਸਵੀਰਾਂ ਵੀ ਸਕੈਨ ਕਰੋ</string>
+  <string name="ocr_existing">ਮੌਜੂਦਾ ਲਿਖਤ</string>
+  <string name="ocr_overlap">ਮੌਜੂਦਾ ਜਾਂ ਓਵਰਲੈਪ ਹੋ ਰਹੀ OCR ਪਰਤ</string>
+</resources>

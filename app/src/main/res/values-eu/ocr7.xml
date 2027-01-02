@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Eskaneatu testua duten orrietako irudiak ere</string>
+  <string name="ocr_existing">Lehendik dagoen testua</string>
+  <string name="ocr_overlap">Lehendik dagoen edo gainjarritako OCR geruza</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">লেখাযুক্ত পৃষ্ঠার ছবিগুলিও স্ক্যান করুন</string>
+  <string name="ocr_existing">বিদ্যমান লেখা</string>
+  <string name="ocr_overlap">বিদ্যমান বা ওভারল্যাপ করা OCR স্তর</string>
+</resources>

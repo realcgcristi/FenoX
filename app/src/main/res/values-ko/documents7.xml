@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">책의 펼친 면 분할</string>
+  <string name="documents_gutter">제본 위치</string>
+  <string name="documents_right">오른쪽 페이지 먼저</string>
+  <string name="documents_repeated">반복되는 행과 셀은 읽기 전용입니다. 하나를 편집하면 모든 사본이 바뀝니다.</string>
+  <string name="documents_csv">가져오기 설정 및 미리보기</string>
+  <string name="documents_auto">자동</string>
+  <string name="documents_charset">문자 인코딩</string>
+  <string name="documents_separator">필드 구분 기호</string>
+  <string name="documents_tab">탭</string>
+  <string name="documents_first">가져올 첫 행</string>
+  <string name="documents_quotes">큰따옴표로 필드 묶기</string>
+  <string name="documents_annotations">PDF 댓글 및 강조 표시</string>
+  <string name="documents_import">새 주석을 노트로 가져오기</string>
+  <string name="documents_annotate">노트가 포함된 PDF 사본 저장</string>
+  <string name="documents_partial">강조 표시된 일부 텍스트를 읽지 못했습니다. 페이지를 확인하세요.</string>
+  <string name="documents_older">이전 노트 복구</string>
+  <string name="documents_identify">이전 노트에는 문서 이름이 없습니다. 이 PDF의 노트에 복사하기 전에 내용을 확인하세요.</string>
+  <string name="documents_unmatched">메모가 이미 있거나 없는 페이지를 가리킵니다.</string>
+  <string name="documents_manual">텍스트 위를 드래그하여 직접 가리세요.</string>
+  <string name="documents_match">추출한 텍스트와 %1$d픽셀 페이지 이미지에 차이가 없습니다.</string>
+  <string name="documents_visual">페이지 이미지 비교</string>
+  <string name="documents_no_regions">이 해상도에서 픽셀 차이가 없습니다.</string>
+  <string name="documents_filtered">노이즈 기준을 넘는 변화가 없습니다.</string>
+  <string name="documents_marks">변경 영역 표시 또는 숨기기</string>
+  <string name="documents_align">B 정렬</string>
+  <string name="documents_exact">미세한 변경 포함</string>
+</resources>

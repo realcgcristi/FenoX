@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Separar unha páxina dobre</string>
+  <string name="documents_gutter">Posición do lombo</string>
+  <string name="documents_right">Primeiro a páxina dereita</string>
+  <string name="documents_repeated">As filas e celas repetidas son de só lectura. Un cambio afectaría a todas as copias.</string>
+  <string name="documents_csv">Opcións de importación e vista previa</string>
+  <string name="documents_auto">Automático</string>
+  <string name="documents_charset">Codificación de caracteres</string>
+  <string name="documents_separator">Separador de campos</string>
+  <string name="documents_tab">Tabulador</string>
+  <string name="documents_first">Primeira fila que incluír</string>
+  <string name="documents_quotes">Delimitar os campos con comiñas dobres</string>
+  <string name="documents_annotations">Comentarios e realces do PDF</string>
+  <string name="documents_import">Importar as novas anotacións nas notas</string>
+  <string name="documents_annotate">Gardar unha copia do PDF con notas</string>
+  <string name="documents_partial">Non se puido ler parte do texto realzado. Revisa a páxina.</string>
+  <string name="documents_older">Recuperar cadernos antigos</string>
+  <string name="documents_identify">Os cadernos antigos non indican o nome do documento. Revisa as notas antes de copialas no caderno deste PDF.</string>
+  <string name="documents_unmatched">Estas notas xa existen ou remiten a páxinas que faltan.</string>
+  <string name="documents_manual">Arrastra sobre o texto para tapalo manualmente.</string>
+  <string name="documents_match">Sen diferenzas no texto extraído nin nas imaxes das páxinas a %1$d píxeles.</string>
+  <string name="documents_visual">Comparar imaxes das páxinas</string>
+  <string name="documents_no_regions">Sen diferenzas de píxeles nesta resolución.</string>
+  <string name="documents_filtered">Ningún cambio supera o limiar de ruído.</string>
+  <string name="documents_marks">Amosar ou agochar as zonas modificadas</string>
+  <string name="documents_align">Aliñar B</string>
+  <string name="documents_exact">Incluír cambios sutís</string>
+</resources>

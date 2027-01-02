@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Skeniraj i slike na stranicama s tekstom</string>
+  <string name="ocr_existing">Postojeći tekst</string>
+  <string name="ocr_overlap">Postojeći sloj OCR-a ili preklapanje</string>
+</resources>

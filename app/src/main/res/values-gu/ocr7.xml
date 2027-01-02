@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">ટેક્સ્ટ ધરાવતા પેજ પરની ઇમેજ પણ સ્કૅન કરો</string>
+  <string name="ocr_existing">હાલનો ટેક્સ્ટ</string>
+  <string name="ocr_overlap">હાલનું અથવા ઓવરલૅપ થતું OCR સ્તર</string>
+</resources>

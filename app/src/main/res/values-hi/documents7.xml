@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">किताब के आमने-सामने के पन्ने अलग करें</string>
+  <string name="documents_gutter">जिल्द की जगह</string>
+  <string name="documents_right">दायाँ पन्ना पहले</string>
+  <string name="documents_repeated">दोहराई गई पंक्तियाँ और सेल सिर्फ़ पढ़ सकते हैं। एक में बदलाव करने से सभी प्रतियाँ बदल जाएँगी।</string>
+  <string name="documents_csv">इंपोर्ट सेटिंग और झलक</string>
+  <string name="documents_auto">अपने आप</string>
+  <string name="documents_charset">अक्षरों की एन्कोडिंग</string>
+  <string name="documents_separator">फ़ील्ड विभाजक</string>
+  <string name="documents_tab">टैब</string>
+  <string name="documents_first">शामिल करने वाली पहली पंक्ति</string>
+  <string name="documents_quotes">फ़ील्ड के लिए दोहरे उद्धरण चिह्न इस्तेमाल करें</string>
+  <string name="documents_annotations">PDF में टिप्पणियाँ और हाइलाइट</string>
+  <string name="documents_import">नई टिप्पणियाँ नोट्स में इंपोर्ट करें</string>
+  <string name="documents_annotate">नोट्स के साथ PDF की कॉपी सहेजें</string>
+  <string name="documents_partial">हाइलाइट किया कुछ टेक्स्ट पढ़ा नहीं जा सका। पन्ना जाँचें।</string>
+  <string name="documents_older">पुरानी नोटबुक वापस पाएँ</string>
+  <string name="documents_identify">पुरानी नोटबुक में दस्तावेज़ का नाम नहीं है। इस PDF की नोटबुक में कॉपी करने से पहले नोट्स जाँचें।</string>
+  <string name="documents_unmatched">ये नोट्स पहले से हैं या ऐसे पन्नों के हैं जो मौजूद नहीं हैं।</string>
+  <string name="documents_manual">टेक्स्ट को खुद ढकने के लिए उस पर उँगली खींचें।</string>
+  <string name="documents_match">निकाले गए टेक्स्ट या %1$d पिक्सेल के पन्नों की तस्वीरों में कोई अंतर नहीं मिला।</string>
+  <string name="documents_visual">पन्नों की तस्वीरों की तुलना करें</string>
+  <string name="documents_no_regions">इस रिज़ॉल्यूशन पर पिक्सेल में कोई अंतर नहीं मिला।</string>
+  <string name="documents_filtered">शोर की सीमा से अधिक कोई बदलाव नहीं।</string>
+  <string name="documents_marks">बदले हुए हिस्से दिखाएँ या छिपाएँ</string>
+  <string name="documents_align">B को सीध में लाएँ</string>
+  <string name="documents_exact">हल्के बदलाव शामिल करें</string>
+</resources>

@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Razdeli dvojno stran</string>
+  <string name="documents_gutter">Položaj vezave</string>
+  <string name="documents_right">Najprej desna stran</string>
+  <string name="documents_repeated">Ponovljene vrstice in celice so samo za branje. Urejanje bi spremenilo vse kopije.</string>
+  <string name="documents_csv">Nastavitve uvoza in predogled</string>
+  <string name="documents_auto">Samodejno</string>
+  <string name="documents_charset">Kodiranje znakov</string>
+  <string name="documents_separator">Ločilo polj</string>
+  <string name="documents_tab">Tabulator</string>
+  <string name="documents_first">Prva vključena vrstica</string>
+  <string name="documents_quotes">Polja omeji z dvojnimi narekovaji</string>
+  <string name="documents_annotations">Komentarji in poudarki v PDF-ju</string>
+  <string name="documents_import">Uvozi nove pripombe v zapiske</string>
+  <string name="documents_annotate">Shrani kopijo PDF-ja z zapiski</string>
+  <string name="documents_partial">Dela poudarjenega besedila ni mogoče prebrati. Preverite stran.</string>
+  <string name="documents_older">Obnovi starejše zvezke</string>
+  <string name="documents_identify">Starejši zvezki nimajo imena dokumenta. Pred kopiranjem v zvezek tega PDF-ja preverite zapiske.</string>
+  <string name="documents_unmatched">Zapiski že obstajajo ali kažejo na manjkajoče strani.</string>
+  <string name="documents_manual">Povlecite čez besedilo, da ga ročno prekrijete.</string>
+  <string name="documents_match">Pri %1$d slikovnih pikah ni razlik v pridobljenem besedilu ali slikah strani.</string>
+  <string name="documents_visual">Primerjaj slike strani</string>
+  <string name="documents_no_regions">Pri tej ločljivosti ni razlik med slikovnimi pikami.</string>
+  <string name="documents_filtered">Ni sprememb nad pragom šuma.</string>
+  <string name="documents_marks">Pokaži ali skrij spremenjena območja</string>
+  <string name="documents_align">Poravnaj B</string>
+  <string name="documents_exact">Vključi drobne spremembe</string>
+</resources>

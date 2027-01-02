@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Baadaye</string>
+  <string name="workflow_visit">Utakapofungua tena</string>
+  <string name="workflow_tomorrow">Kesho</string>
+  <string name="workflow_picker">Kiteua faili cha Android</string>
+  <string name="workflow_copies">Ukizima ufikiaji, nakala zilizohifadhiwa zitasalia katika programu nyingine.</string>
+  <string name="workflow_attention">Inahitaji uangalizi</string>
+  <string name="workflow_reconnect">Unganisha tena kwenye folda asili ili kuendelea kupakua.</string>
+  <string name="workflow_companions">Kagua faili zinazoambatana</string>
+  <string name="workflow_required">Viendelezi vinavyotarajiwa</string>
+</resources>

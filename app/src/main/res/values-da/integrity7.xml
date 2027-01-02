@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">Kontrollen læser %1$s via netværket.</string>
+  <string name="remote_read_unknown">Kontrollen læser hele indholdet via netværket. Størrelsen er ukendt.</string>
+  <string name="remote_separate">Vælg de øvrige filer separat for at slette dem permanent.</string>
+  <string name="remote_old_text">Tidligere tekstfil</string>
+  <string name="remote_new_text">Afventende tekstændring</string>
+  <string name="remote_missing_record">Serveren viser ikke længere filen. Vil du kun fjerne den lokale post?</string>
+  <string name="remote_unidentified">Det oprindelige navn er ukendt. Vælg et navn til den gendannede fil.</string>
+  <string name="remote_exclusive">Omdøbning på denne SFTP-server kan overskrive en anden fil. Gem en kopi et andet sted.</string>
+  <string name="remote_relink">Den oprindelige mappe i skyen kunne ikke bekræftes. Vælg den igen, og opret en ny anmodning.</string>
+  <string name="cloud_merge">Begge valg kopierer manglende filer. “Flet mapper” gemmer konflikter til gennemgang. “Spring over” ser bort fra dem. Eksisterende filer ændres ikke.</string>
+  <string name="backup_source_changed">Daglig sikkerhedskopiering er sat på pause, fordi kildemappen er ændret. Slå den til igen for at starte en ny serie. Tidligere versioner bevares.</string>
+  <string name="device_partial">Der kan være en ufuldstændig kopi med navnet %1$s. Flyt den før næste forsøg, hvis kontrollen mislykkes.</string>
+  <string name="folder_recheck">Lageret er tilsluttet igen. Gennemgå mappens aktuelle indhold, før du kopierer.</string>
+  <string name="hidden_copy">Valget indeholder en skjult mappe. Vis den i FenoX, og prøv igen, eller vælg filerne enkeltvis.</string>
+</resources>

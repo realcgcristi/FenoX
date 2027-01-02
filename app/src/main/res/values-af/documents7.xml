@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Verdeel ’n dubbelblad</string>
+  <string name="documents_gutter">Posisie van die boekrug</string>
+  <string name="documents_right">Regterblad eerste</string>
+  <string name="documents_repeated">Herhaalde rye en selle is leesalleen. ’n Wysiging sou alle kopieë verander.</string>
+  <string name="documents_csv">Invoerinstellings en voorskou</string>
+  <string name="documents_auto">Outomaties</string>
+  <string name="documents_charset">Karakterenkodering</string>
+  <string name="documents_separator">Veldskeier</string>
+  <string name="documents_tab">Tabteken</string>
+  <string name="documents_first">Eerste ry om in te sluit</string>
+  <string name="documents_quotes">Gebruik dubbele aanhalingstekens om velde af te baken</string>
+  <string name="documents_annotations">PDF-opmerkings en uitliggings</string>
+  <string name="documents_import">Voer nuwe aantekeninge by notas in</string>
+  <string name="documents_annotate">Stoor PDF-kopie met notas</string>
+  <string name="documents_partial">Van die uitgeligte teks is onleesbaar. Gaan die bladsy na.</string>
+  <string name="documents_older">Herwin ouer notaboeke</string>
+  <string name="documents_identify">Ouer notaboeke bevat geen dokumentnaam nie. Gaan die notas na voor jy dit na dié PDF se notaboek kopieer.</string>
+  <string name="documents_unmatched">Die notas bestaan reeds of verwys na ontbrekende bladsye.</string>
+  <string name="documents_manual">Sleep oor die teks om dit self te bedek.</string>
+  <string name="documents_match">Geen verskille in onttrekte teks of bladsybeelde by %1$d pieksels nie.</string>
+  <string name="documents_visual">Vergelyk bladsybeelde</string>
+  <string name="documents_no_regions">Geen piekselverskille by dié resolusie nie.</string>
+  <string name="documents_filtered">Geen veranderings bo die ruisdrempel nie.</string>
+  <string name="documents_marks">Wys of versteek veranderde gebiede</string>
+  <string name="documents_align">Belyn B</string>
+  <string name="documents_exact">Sluit geringe veranderings in</string>
+</resources>

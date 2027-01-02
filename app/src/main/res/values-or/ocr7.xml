@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">ଲେଖା ଥିବା ପୃଷ୍ଠାର ଛବି ମଧ୍ୟ ସ୍କାନ କରନ୍ତୁ</string>
+  <string name="ocr_existing">ବିଦ୍ୟମାନ ଲେଖା</string>
+  <string name="ocr_overlap">ବିଦ୍ୟମାନ କିମ୍ବା ଓଭରଲାପ କରୁଥିବା OCR ସ୍ତର</string>
+</resources>

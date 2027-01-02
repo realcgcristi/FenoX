@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Разделить разворот</string>
+  <string name="documents_gutter">Положение сгиба</string>
+  <string name="documents_right">Сначала правая страница</string>
+  <string name="documents_repeated">Повторяющиеся строки и ячейки доступны только для чтения. Правка затронула бы все копии.</string>
+  <string name="documents_csv">Настройки импорта и предпросмотр</string>
+  <string name="documents_auto">Автоматически</string>
+  <string name="documents_charset">Кодировка</string>
+  <string name="documents_separator">Разделитель полей</string>
+  <string name="documents_tab">Табуляция</string>
+  <string name="documents_first">Первая строка для импорта</string>
+  <string name="documents_quotes">Ограничивать поля двойными кавычками</string>
+  <string name="documents_annotations">Комментарии и выделения в PDF</string>
+  <string name="documents_import">Импортировать новые пометки в заметки</string>
+  <string name="documents_annotate">Сохранить копию PDF с заметками</string>
+  <string name="documents_partial">Часть выделенного текста не удалось прочитать. Проверьте страницу.</string>
+  <string name="documents_older">Восстановить старые блокноты</string>
+  <string name="documents_identify">В старых блокнотах нет имени документа. Проверьте заметки перед копированием в блокнот этого PDF.</string>
+  <string name="documents_unmatched">Заметки уже есть или ссылаются на отсутствующие страницы.</string>
+  <string name="documents_manual">Проведите по тексту, чтобы закрыть его вручную.</string>
+  <string name="documents_match">В извлечённом тексте и изображениях страниц при %1$d пикс. различий нет.</string>
+  <string name="documents_visual">Сравнить изображения страниц</string>
+  <string name="documents_no_regions">При этом разрешении различий в пикселях нет.</string>
+  <string name="documents_filtered">Нет изменений выше порога шума.</string>
+  <string name="documents_marks">Показать или скрыть изменённые области</string>
+  <string name="documents_align">Выровнять B</string>
+  <string name="documents_exact">Учитывать слабые изменения</string>
+</resources>

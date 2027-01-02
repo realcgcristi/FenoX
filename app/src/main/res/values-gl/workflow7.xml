@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Máis tarde</string>
+  <string name="workflow_visit">Na seguinte visita</string>
+  <string name="workflow_tomorrow">Mañá</string>
+  <string name="workflow_picker">Selector de ficheiros de Android</string>
+  <string name="workflow_copies">Ao desactivar o acceso, as copias gardadas quedan nas outras aplicacións.</string>
+  <string name="workflow_attention">Require atención</string>
+  <string name="workflow_reconnect">Volve conectar co cartafol orixinal para continuar as descargas.</string>
+  <string name="workflow_companions">Comprobar ficheiros asociados</string>
+  <string name="workflow_required">Extensións previstas</string>
+</resources>

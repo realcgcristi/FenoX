@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">နောက်မှ</string>
+  <string name="workflow_visit">နောက်တစ်ကြိမ် ဝင်သည့်အခါ</string>
+  <string name="workflow_tomorrow">မနက်ဖြန်</string>
+  <string name="workflow_picker">Android ဖိုင်ရွေးကိရိယာ</string>
+  <string name="workflow_copies">ဝင်ရောက်ခွင့် ပိတ်လိုက်လျှင် အခြားအက်ပ်များတွင် သိမ်းထားသည့် မိတ္တူများ ကျန်နေပါမည်။</string>
+  <string name="workflow_attention">စစ်ဆေးရန် လိုသည်</string>
+  <string name="workflow_reconnect">ဒေါင်းလုဒ်များ ဆက်လုပ်ရန် မူလဖိုင်တွဲသို့ ပြန်ချိတ်ဆက်ပါ။</string>
+  <string name="workflow_companions">ဆက်စပ်ဖိုင်များ စစ်ဆေးရန်</string>
+  <string name="workflow_required">မျှော်မှန်းထားသော ဖိုင်အဆက်များ</string>
+</resources>

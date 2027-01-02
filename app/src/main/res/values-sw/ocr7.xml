@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Changanua pia picha kwenye kurasa zenye maandishi</string>
+  <string name="ocr_existing">Maandishi yaliyopo</string>
+  <string name="ocr_overlap">Safu ya OCR iliyopo au inayopishana</string>
+</resources>

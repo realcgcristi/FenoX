@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">Quá trình xác minh sẽ đọc %1$s qua mạng.</string>
+  <string name="remote_read_unknown">Quá trình xác minh sẽ đọc toàn bộ nội dung qua mạng. Chưa rõ kích thước.</string>
+  <string name="remote_separate">Chọn riêng các tệp còn lại để xóa vĩnh viễn.</string>
+  <string name="remote_old_text">Tệp văn bản trước đó</string>
+  <string name="remote_new_text">Bản sửa văn bản đang chờ</string>
+  <string name="remote_missing_record">Máy chủ không còn liệt kê tệp này. Chỉ xóa bản ghi trên thiết bị?</string>
+  <string name="remote_unidentified">Không rõ tên gốc. Hãy chọn tên cho tệp được khôi phục.</string>
+  <string name="remote_exclusive">Đổi tên trên máy chủ SFTP này có thể ghi đè tệp khác. Hãy lưu một bản sao ở nơi khác.</string>
+  <string name="remote_relink">Không thể xác nhận thư mục gốc trên đám mây. Hãy chọn lại và tạo yêu cầu mới.</string>
+  <string name="cloud_merge">Cả hai tùy chọn đều sao chép các tệp còn thiếu. “Hợp nhất thư mục” giữ lại các xung đột để xem xét. “Bỏ qua” loại chúng khỏi danh sách. Các tệp hiện có không thay đổi.</string>
+  <string name="backup_source_changed">Đã tạm dừng sao lưu hằng ngày vì thư mục nguồn thay đổi. Bật lại để bắt đầu bộ mới. Các phiên bản cũ vẫn được giữ lại.</string>
+  <string name="device_partial">Có thể còn bản sao chưa hoàn chỉnh tên %1$s. Nếu xác minh không thành công, hãy di chuyển bản sao đó trước khi thử lại.</string>
+  <string name="folder_recheck">Đã kết nối lại bộ nhớ. Kiểm tra nội dung hiện tại của thư mục trước khi sao chép.</string>
+  <string name="hidden_copy">Các mục đã chọn có thư mục ẩn. Hãy hiện thư mục đó trong FenoX rồi thử lại hoặc chọn từng tệp.</string>
+</resources>

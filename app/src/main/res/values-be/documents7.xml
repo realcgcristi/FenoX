@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Падзяліць разварот</string>
+  <string name="documents_gutter">Становішча згіну</string>
+  <string name="documents_right">Спачатку правая старонка</string>
+  <string name="documents_repeated">Паўторныя радкі і ячэйкі толькі для чытання. Змена закранула б усе копіі.</string>
+  <string name="documents_csv">Налады імпарту і перадпрагляд</string>
+  <string name="documents_auto">Аўтаматычна</string>
+  <string name="documents_charset">Кадзіроўка знакаў</string>
+  <string name="documents_separator">Раздзяляльнік палёў</string>
+  <string name="documents_tab">Табуляцыя</string>
+  <string name="documents_first">Першы радок для імпарту</string>
+  <string name="documents_quotes">Абмяжоўваць палі падвойнымі двукоссямі</string>
+  <string name="documents_annotations">Каментарыі і вылучэнні ў PDF</string>
+  <string name="documents_import">Імпартаваць новыя пазнакі ў нататкі</string>
+  <string name="documents_annotate">Захаваць копію PDF з нататкамі</string>
+  <string name="documents_partial">Частку вылучанага тэксту не ўдалося прачытаць. Праверце старонку.</string>
+  <string name="documents_older">Аднавіць старыя нататнікі</string>
+  <string name="documents_identify">У старых нататніках няма назвы дакумента. Праверце нататкі перад капіяваннем у нататнік гэтага PDF.</string>
+  <string name="documents_unmatched">Нататкі ўжо ёсць або спасылаюцца на адсутныя старонкі.</string>
+  <string name="documents_manual">Правядзіце па тэксце, каб закрыць яго ўручную.</string>
+  <string name="documents_match">У атрыманым тэксце і выявах старонак пры %1$d пікс. адрозненняў няма.</string>
+  <string name="documents_visual">Параўнаць выявы старонак</string>
+  <string name="documents_no_regions">Пры гэтым разрозненні пікселі не адрозніваюцца.</string>
+  <string name="documents_filtered">Няма змен вышэй за парог шуму.</string>
+  <string name="documents_marks">Паказаць або схаваць змененыя ўчасткі</string>
+  <string name="documents_align">Выраўнаваць B</string>
+  <string name="documents_exact">Улічыць дробныя змены</string>
+</resources>

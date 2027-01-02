@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">A verificación lerá %1$s pola rede.</string>
+  <string name="remote_read_unknown">A verificación lerá todo o contido pola rede. Descoñécese o tamaño.</string>
+  <string name="remote_separate">Selecciona os demais ficheiros por separado para eliminalos definitivamente.</string>
+  <string name="remote_old_text">Ficheiro de texto anterior</string>
+  <string name="remote_new_text">Edición de texto pendente</string>
+  <string name="remote_missing_record">O servidor xa non amosa este ficheiro. Queres retirar só o rexistro local?</string>
+  <string name="remote_unidentified">Descoñécese o nome orixinal. Escolle un nome para o ficheiro restaurado.</string>
+  <string name="remote_exclusive">Ao cambiar o nome neste servidor SFTP pódese sobrescribir outro ficheiro. Garda unha copia noutro lugar.</string>
+  <string name="remote_relink">Non se puido confirmar o cartafol orixinal na nube. Selecciónao de novo e crea outra solicitude.</string>
+  <string name="cloud_merge">Ambas as opcións copian os ficheiros que faltan. «Combinar cartafoles» conserva os conflitos para revisalos. «Omitir» descártaos. Os ficheiros existentes non cambian.</string>
+  <string name="backup_source_changed">Pausáronse as copias diarias porque cambiou o cartafol de orixe. Actívaas de novo para iniciar outra serie. Conservaranse as versións anteriores.</string>
+  <string name="device_partial">Pode quedar unha copia incompleta co nome %1$s. Se falla a verificación, móvea antes de tentalo de novo.</string>
+  <string name="folder_recheck">Volveuse montar o almacenamento. Revisa o contido actual do cartafol antes de copiar.</string>
+  <string name="hidden_copy">A selección inclúe un cartafol agochado. Amósao en FenoX e téntao de novo ou selecciona ficheiros soltos.</string>
+</resources>

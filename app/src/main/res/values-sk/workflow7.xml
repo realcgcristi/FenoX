@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Neskôr</string>
+  <string name="workflow_visit">Pri ďalšej návšteve</string>
+  <string name="workflow_tomorrow">Zajtra</string>
+  <string name="workflow_picker">Výber súborov Androidu</string>
+  <string name="workflow_copies">Po vypnutí prístupu zostanú uložené kópie v ostatných aplikáciách.</string>
+  <string name="workflow_attention">Vyžaduje pozornosť</string>
+  <string name="workflow_reconnect">Ak chcete pokračovať v sťahovaní, znova sa pripojte k pôvodnému priečinku.</string>
+  <string name="workflow_companions">Skontrolovať súvisiace súbory</string>
+  <string name="workflow_required">Očakávané prípony</string>
+</resources>

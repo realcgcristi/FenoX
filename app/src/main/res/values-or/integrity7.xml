@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">ଯାଞ୍ଚ ପାଇଁ ନେଟୱର୍କରୁ %1$s ପଢ଼ାଯିବ।</string>
+  <string name="remote_read_unknown">ଯାଞ୍ଚ ପାଇଁ ନେଟୱର୍କରୁ ସମସ୍ତ ବିଷୟବସ୍ତୁ ପଢ଼ାଯିବ। ଆକାର ଅଜଣା।</string>
+  <string name="remote_separate">ବାକି ଫାଇଲଗୁଡ଼ିକୁ ସବୁଦିନ ପାଇଁ ହଟାଇବାକୁ ଅଲଗା ବାଛନ୍ତୁ।</string>
+  <string name="remote_old_text">ପୂର୍ବ ଟେକ୍ସଟ୍ ଫାଇଲ</string>
+  <string name="remote_new_text">ଅପେକ୍ଷାରତ ଟେକ୍ସଟ୍ ସମ୍ପାଦନା</string>
+  <string name="remote_missing_record">ସର୍ଭର ଆଉ ଏହି ଫାଇଲ ଦେଖାଉନାହିଁ। କେବଳ ସ୍ଥାନୀୟ ରେକର୍ଡ ହଟାଇବେ?</string>
+  <string name="remote_unidentified">ମୂଳ ନାମ ଅଜଣା। ପୁନରୁଦ୍ଧାର ହେବାକୁ ଥିବା ଫାଇଲର ନାମ ବାଛନ୍ତୁ।</string>
+  <string name="remote_exclusive">ଏହି SFTP ସର୍ଭରରେ ନାମ ବଦଳାଇଲେ ଅନ୍ୟ ଫାଇଲ ଉପରେ ଲେଖାଯାଇପାରେ। କପି ଅନ୍ୟତ୍ର ସେଭ୍ କରନ୍ତୁ।</string>
+  <string name="remote_relink">କ୍ଲାଉଡର ମୂଳ ଫୋଲ୍ଡର ନିଶ୍ଚିତ ହୋଇପାରିଲାନି। ପୁଣି ବାଛି ନୂଆ ଅନୁରୋଧ କରନ୍ତୁ।</string>
+  <string name="cloud_merge">ଉଭୟ ବିକଳ୍ପ ନଥିବା ଫାଇଲ କପି କରେ। “ଫୋଲ୍ଡରଗୁଡ଼ିକ ମିଶାନ୍ତୁ” ଦ୍ୱନ୍ଦ୍ୱଗୁଡ଼ିକୁ ସମୀକ୍ଷା ପାଇଁ ରଖେ। “ଛାଡ଼ିଦିଅନ୍ତୁ” ସେଗୁଡ଼ିକୁ ଏଡ଼ାଇଦିଏ। ଥିବା ଫାଇଲ ବଦଳେନି।</string>
+  <string name="backup_source_changed">ଉତ୍ସ ଫୋଲ୍ଡର ବଦଳିବାରୁ ଦୈନିକ ବ୍ୟାକଅପ୍ ଅଟକିଛି। ନୂଆ ସେଟ୍ ପାଇଁ ପୁଣି ଚାଲୁ କରନ୍ତୁ। ପୂର୍ବ ସଂସ୍କରଣ ରହିବ।</string>
+  <string name="device_partial">%1$s ନାମରେ ଅସମ୍ପୂର୍ଣ୍ଣ କପି ରହିପାରେ। ଯାଞ୍ଚ ବିଫଳ ହେଲେ ପୁଣି ଚେଷ୍ଟା ପୂର୍ବରୁ ଅନ୍ୟତ୍ର ନିଅନ୍ତୁ।</string>
+  <string name="folder_recheck">ଷ୍ଟୋରେଜ୍ ପୁଣି ସଂଯୁକ୍ତ ହୋଇଛି। କପି ପୂର୍ବରୁ ଫୋଲ୍ଡରର ବର୍ତ୍ତମାନର ବିଷୟବସ୍ତୁ ଦେଖନ୍ତୁ।</string>
+  <string name="hidden_copy">ଚୟନରେ ଲୁଚିଥିବା ଫୋଲ୍ଡର ଅଛି। FenoXରେ ତାହା ଦେଖାଇ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ କିମ୍ବା ଫାଇଲ ଅଲଗା ବାଛନ୍ତୁ।</string>
+</resources>

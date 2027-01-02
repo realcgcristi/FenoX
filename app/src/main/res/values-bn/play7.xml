@@ -1,0 +1,4 @@
+<resources>
+  <string name="play_silence">এই ট্র্যাকের নীরব অংশ এড়িয়ে যান</string>
+  <string name="play_secondary">দ্বিতীয় সাবটাইটেল</string>
+</resources>

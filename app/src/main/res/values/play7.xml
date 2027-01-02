@@ -1,0 +1,4 @@
+<resources>
+  <string name="play_silence">Skip silence in this track</string>
+  <string name="play_secondary">Second subtitles</string>
+</resources>

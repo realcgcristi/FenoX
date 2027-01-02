@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">நூலின் எதிரெதிர்ப் பக்கங்களைப் பிரி</string>
+  <string name="documents_gutter">கட்டமைப்பின் மடிப்பு இடம்</string>
+  <string name="documents_right">முதலில் வலது பக்கம்</string>
+  <string name="documents_repeated">மீண்டும் வரும் வரிசைகளையும் கலங்களையும் படிக்க மட்டுமே முடியும். ஒன்றைத் திருத்தினால் எல்லா நகல்களும் மாறும்.</string>
+  <string name="documents_csv">இறக்குமதி அமைப்புகளும் முன்னோட்டமும்</string>
+  <string name="documents_auto">தானாக</string>
+  <string name="documents_charset">எழுத்துக் குறியாக்கம்</string>
+  <string name="documents_separator">புலப் பிரிப்பான்</string>
+  <string name="documents_tab">தாவல்</string>
+  <string name="documents_first">சேர்க்கும் முதல் வரிசை</string>
+  <string name="documents_quotes">இரட்டை மேற்கோள் குறிகளால் புலங்களை வரையறு</string>
+  <string name="documents_annotations">PDF கருத்துகளும் சிறப்புக் குறிகளும்</string>
+  <string name="documents_import">புதிய கருத்துகளைக் குறிப்புகளில் சேர்</string>
+  <string name="documents_annotate">குறிப்புகளுடன் PDF நகலைச் சேமி</string>
+  <string name="documents_partial">சிறப்பித்த உரையின் ஒரு பகுதியைப் படிக்க முடியவில்லை. பக்கத்தைச் சரிபார்க்கவும்.</string>
+  <string name="documents_older">பழைய குறிப்பேடுகளை மீட்டெடு</string>
+  <string name="documents_identify">பழைய குறிப்பேடுகளில் ஆவணப் பெயர் இல்லை. இந்த PDF குறிப்பேட்டுக்கு நகலெடுக்கும் முன் குறிப்புகளைச் சரிபார்க்கவும்.</string>
+  <string name="documents_unmatched">இந்தக் குறிப்புகள் ஏற்கெனவே உள்ளன அல்லது விடுபட்ட பக்கங்களைக் குறிக்கின்றன.</string>
+  <string name="documents_manual">கையால் மறைக்க உரையின் மீது இழுக்கவும்.</string>
+  <string name="documents_match">பிரித்தெடுத்த உரையிலோ %1$d பிக்சல் பக்கப் படங்களிலோ வேறுபாடு இல்லை.</string>
+  <string name="documents_visual">பக்கப் படங்களை ஒப்பிடு</string>
+  <string name="documents_no_regions">இந்தத் தெளிவுத்திறனில் பிக்சல் வேறுபாடு இல்லை.</string>
+  <string name="documents_filtered">இரைச்சல் வரம்புக்கு மேல் மாற்றமில்லை.</string>
+  <string name="documents_marks">மாறிய பகுதிகளைக் காட்டு அல்லது மறை</string>
+  <string name="documents_align">B ஐச் சீரமை</string>
+  <string name="documents_exact">நுண்ணிய மாற்றங்களையும் சேர்</string>
+</resources>

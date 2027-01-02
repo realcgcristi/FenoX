@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Скенирај ги и сликите на страниците со текст</string>
+  <string name="ocr_existing">Постоен текст</string>
+  <string name="ocr_overlap">Постоен или преклопен слој OCR</string>
+</resources>

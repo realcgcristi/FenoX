@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">I-scan din ang mga larawan sa pahinang may teksto</string>
+  <string name="ocr_existing">Kasalukuyang teksto</string>
+  <string name="ocr_overlap">Umiiral o nagsasapawang OCR layer</string>
+</resources>

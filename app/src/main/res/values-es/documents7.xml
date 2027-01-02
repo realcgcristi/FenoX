@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Separar una página doble</string>
+  <string name="documents_gutter">Posición del lomo</string>
+  <string name="documents_right">Primero la página derecha</string>
+  <string name="documents_repeated">Las filas y celdas repetidas son de solo lectura. Editar una cambiaría todas las copias.</string>
+  <string name="documents_csv">Opciones de importación y vista previa</string>
+  <string name="documents_auto">Automático</string>
+  <string name="documents_charset">Codificación de caracteres</string>
+  <string name="documents_separator">Separador de campos</string>
+  <string name="documents_tab">Tabulador</string>
+  <string name="documents_first">Primera fila que se incluirá</string>
+  <string name="documents_quotes">Delimitar campos con comillas dobles</string>
+  <string name="documents_annotations">Comentarios y resaltados del PDF</string>
+  <string name="documents_import">Importar anotaciones nuevas a las notas</string>
+  <string name="documents_annotate">Guardar una copia del PDF con notas</string>
+  <string name="documents_partial">No se pudo leer parte del texto resaltado. Revisa la página.</string>
+  <string name="documents_older">Recuperar cuadernos antiguos</string>
+  <string name="documents_identify">Los cuadernos antiguos no indican el nombre del documento. Revisa las notas antes de copiarlas al cuaderno de este PDF.</string>
+  <string name="documents_unmatched">Estas notas ya existen o hacen referencia a páginas que faltan.</string>
+  <string name="documents_manual">Arrastra sobre el texto para cubrirlo manualmente.</string>
+  <string name="documents_match">No hay diferencias en el texto extraído ni en las imágenes de las páginas a %1$d píxeles.</string>
+  <string name="documents_visual">Comparar imágenes de las páginas</string>
+  <string name="documents_no_regions">No hay diferencias de píxeles a esta resolución.</string>
+  <string name="documents_filtered">Ningún cambio supera el umbral de ruido.</string>
+  <string name="documents_marks">Mostrar u ocultar las zonas modificadas</string>
+  <string name="documents_align">Alinear B</string>
+  <string name="documents_exact">Incluir cambios sutiles</string>
+</resources>

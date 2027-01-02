@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">ጽሑፍ ባላቸው ገጾች ላይ ያሉ ምስሎችንም ይቃኙ</string>
+  <string name="ocr_existing">ነባር ጽሑፍ</string>
+  <string name="ocr_overlap">ነባር ወይም የተደራረበ የOCR ንብርብር</string>
+</resources>

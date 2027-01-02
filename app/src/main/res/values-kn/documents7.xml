@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">ಪುಸ್ತಕದ ಎದುರುಬದುರು ಪುಟಗಳನ್ನು ಬೇರ್ಪಡಿಸಿ</string>
+  <string name="documents_gutter">ಬೈಂಡಿಂಗ್ ಇರುವ ಸ್ಥಳ</string>
+  <string name="documents_right">ಮೊದಲು ಬಲ ಪುಟ</string>
+  <string name="documents_repeated">ಪುನರಾವರ್ತಿತ ಸಾಲುಗಳು ಮತ್ತು ಕೋಶಗಳನ್ನು ಓದಲು ಮಾತ್ರ ಸಾಧ್ಯ. ಒಂದನ್ನು ಬದಲಿಸಿದರೆ ಎಲ್ಲ ಪ್ರತಿಗಳೂ ಬದಲಾಗುತ್ತವೆ.</string>
+  <string name="documents_csv">ಆಮದು ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಮತ್ತು ಮುನ್ನೋಟ</string>
+  <string name="documents_auto">ಸ್ವಯಂಚಾಲಿತ</string>
+  <string name="documents_charset">ಅಕ್ಷರ ಎನ್‌ಕೋಡಿಂಗ್</string>
+  <string name="documents_separator">ಕ್ಷೇತ್ರ ವಿಭಜಕ</string>
+  <string name="documents_tab">ಟ್ಯಾಬ್</string>
+  <string name="documents_first">ಸೇರಿಸಬೇಕಾದ ಮೊದಲ ಸಾಲು</string>
+  <string name="documents_quotes">ಕ್ಷೇತ್ರಗಳನ್ನು ಜೋಡಿ ಉದ್ಧರಣ ಚಿಹ್ನೆಗಳಿಂದ ಸುತ್ತುವರಿಸಿ</string>
+  <string name="documents_annotations">PDF ಕಾಮೆಂಟ್‌ಗಳು ಮತ್ತು ಹೈಲೈಟ್‌ಗಳು</string>
+  <string name="documents_import">ಹೊಸ ಟಿಪ್ಪಣಿಗಳನ್ನು ನೋಟ್ಸ್‌ಗೆ ಆಮದು ಮಾಡಿ</string>
+  <string name="documents_annotate">ಟಿಪ್ಪಣಿಗಳೊಂದಿಗೆ PDF ಪ್ರತಿ ಉಳಿಸಿ</string>
+  <string name="documents_partial">ಹೈಲೈಟ್ ಮಾಡಿದ ಕೆಲವು ಪಠ್ಯ ಓದಲಾಗಲಿಲ್ಲ. ಪುಟ ಪರಿಶೀಲಿಸಿ.</string>
+  <string name="documents_older">ಹಳೆಯ ಟಿಪ್ಪಣಿ ಪುಸ್ತಕಗಳನ್ನು ಮರುಪಡೆಯಿರಿ</string>
+  <string name="documents_identify">ಹಳೆಯ ಪುಸ್ತಕಗಳಲ್ಲಿ ಡಾಕ್ಯುಮೆಂಟ್ ಹೆಸರಿಲ್ಲ. ಈ PDF ಪುಸ್ತಕಕ್ಕೆ ನಕಲಿಸುವ ಮೊದಲು ಟಿಪ್ಪಣಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.</string>
+  <string name="documents_unmatched">ಈ ಟಿಪ್ಪಣಿಗಳು ಈಗಾಗಲೇ ಇವೆ ಅಥವಾ ಕಾಣೆಯಾದ ಪುಟಗಳನ್ನು ಉಲ್ಲೇಖಿಸುತ್ತವೆ.</string>
+  <string name="documents_manual">ಪಠ್ಯವನ್ನು ಕೈಯಾರೆ ಮುಚ್ಚಲು ಅದರ ಮೇಲೆ ಎಳೆಯಿರಿ.</string>
+  <string name="documents_match">ಹೊರತೆಗೆದ ಪಠ್ಯ ಅಥವಾ %1$d ಪಿಕ್ಸೆಲ್ ಪುಟದ ಚಿತ್ರಗಳಲ್ಲಿ ವ್ಯತ್ಯಾಸವಿಲ್ಲ.</string>
+  <string name="documents_visual">ಪುಟದ ಚಿತ್ರಗಳನ್ನು ಹೋಲಿಸಿ</string>
+  <string name="documents_no_regions">ಈ ರೆಸಲ್ಯೂಶನ್‌ನಲ್ಲಿ ಪಿಕ್ಸೆಲ್ ವ್ಯತ್ಯಾಸವಿಲ್ಲ.</string>
+  <string name="documents_filtered">ಶಬ್ದದ ಮಿತಿಗಿಂತ ಹೆಚ್ಚಿನ ಬದಲಾವಣೆ ಇಲ್ಲ.</string>
+  <string name="documents_marks">ಬದಲಾದ ಭಾಗಗಳನ್ನು ತೋರಿಸಿ ಅಥವಾ ಮರೆಮಾಡಿ</string>
+  <string name="documents_align">B ಹೊಂದಿಸಿ</string>
+  <string name="documents_exact">ಸಣ್ಣ ಬದಲಾವಣೆಗಳನ್ನೂ ಸೇರಿಸಿ</string>
+</resources>

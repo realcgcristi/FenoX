@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Дараа</string>
+  <string name="workflow_visit">Дараагийн удаа</string>
+  <string name="workflow_tomorrow">Маргааш</string>
+  <string name="workflow_picker">Android файл сонгогч</string>
+  <string name="workflow_copies">Хандалтыг хаасан ч бусад аппад хадгалсан хуулбарууд үлдэнэ.</string>
+  <string name="workflow_attention">Анхаарах шаардлагатай</string>
+  <string name="workflow_reconnect">Таталтыг үргэлжлүүлэхийн тулд анхны хавтастай дахин холбогдоно уу.</string>
+  <string name="workflow_companions">Дагалдах файлуудыг шалгах</string>
+  <string name="workflow_required">Хүлээгдэж буй өргөтгөлүүд</string>
+</resources>

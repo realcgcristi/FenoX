@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Banatu orrialde bikoitza</string>
+  <string name="documents_gutter">Bizkarraren kokapena</string>
+  <string name="documents_right">Eskuineko orria lehenik</string>
+  <string name="documents_repeated">Errepikatutako errenkadak eta gelaxkak irakurtzeko soilik dira. Aldaketa batek kopia guztiei eragingo lieke.</string>
+  <string name="documents_csv">Inportazio-aukerak eta aurrebista</string>
+  <string name="documents_auto">Automatikoa</string>
+  <string name="documents_charset">Karaktere-kodeketa</string>
+  <string name="documents_separator">Eremu-bereizlea</string>
+  <string name="documents_tab">Tabuladorea</string>
+  <string name="documents_first">Sartu beharreko lehen errenkada</string>
+  <string name="documents_quotes">Mugatu eremuak komatxo bikoitzekin</string>
+  <string name="documents_annotations">PDFko iruzkinak eta nabarmendutako zatiak</string>
+  <string name="documents_import">Inportatu ohar berriak koadernora</string>
+  <string name="documents_annotate">Gorde PDFaren kopia oharrekin</string>
+  <string name="documents_partial">Ezin izan da nabarmendutako testu guztia irakurri. Egiaztatu orria.</string>
+  <string name="documents_older">Berreskuratu koaderno zaharrak</string>
+  <string name="documents_identify">Koaderno zaharrek ez dute dokumentuaren izenik. Egiaztatu oharrak PDF honen koadernora kopiatu aurretik.</string>
+  <string name="documents_unmatched">Ohar horiek badira dagoeneko edo falta diren orriei dagozkie.</string>
+  <string name="documents_manual">Arrastatu testuaren gainetik eskuz estaltzeko.</string>
+  <string name="documents_match">Ez dago alderik ateratako testuan edo orrien irudietan %1$d pixeletan.</string>
+  <string name="documents_visual">Konparatu orrien irudiak</string>
+  <string name="documents_no_regions">Ez dago pixel-alderik bereizmen honetan.</string>
+  <string name="documents_filtered">Zarata-atalasetik gorako aldaketarik ez.</string>
+  <string name="documents_marks">Erakutsi edo ezkutatu aldatutako eremuak</string>
+  <string name="documents_align">Lerrokatu B</string>
+  <string name="documents_exact">Sartu aldaketa txikiak</string>
+</resources>

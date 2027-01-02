@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Skandeer ook prente op bladsye met teks</string>
+  <string name="ocr_existing">Bestaande teks</string>
+  <string name="ocr_overlap">Bestaande of oorvleuelende OCR-laag</string>
+</resources>

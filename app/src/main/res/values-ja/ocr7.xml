@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">テキストを含むページの画像もスキャン</string>
+  <string name="ocr_existing">既存のテキスト</string>
+  <string name="ocr_overlap">既存または重複する OCR レイヤー</string>
+</resources>

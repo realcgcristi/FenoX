@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Rozdělit dvojstranu</string>
+  <string name="documents_gutter">Poloha vazby</string>
+  <string name="documents_right">Nejdřív pravá strana</string>
+  <string name="documents_repeated">Opakované řádky a buňky jsou jen pro čtení. Úprava by změnila všechny kopie.</string>
+  <string name="documents_csv">Nastavení importu a náhled</string>
+  <string name="documents_auto">Automaticky</string>
+  <string name="documents_charset">Kódování znaků</string>
+  <string name="documents_separator">Oddělovač polí</string>
+  <string name="documents_tab">Tabulátor</string>
+  <string name="documents_first">První zahrnutý řádek</string>
+  <string name="documents_quotes">Ohraničit pole dvojitými uvozovkami</string>
+  <string name="documents_annotations">Komentáře a zvýraznění v PDF</string>
+  <string name="documents_import">Importovat nové anotace do poznámek</string>
+  <string name="documents_annotate">Uložit kopii PDF s poznámkami</string>
+  <string name="documents_partial">Část zvýrazněného textu nelze přečíst. Zkontrolujte stránku.</string>
+  <string name="documents_older">Obnovit starší zápisníky</string>
+  <string name="documents_identify">Starší zápisníky neobsahují název dokumentu. Před kopírováním do zápisníku tohoto PDF poznámky zkontrolujte.</string>
+  <string name="documents_unmatched">Tyto poznámky už existují nebo odkazují na chybějící stránky.</string>
+  <string name="documents_manual">Přetažením přes text ho ručně zakryjete.</string>
+  <string name="documents_match">V získaném textu ani v obrázcích stránek při %1$d pixelech nejsou rozdíly.</string>
+  <string name="documents_visual">Porovnat obrázky stránek</string>
+  <string name="documents_no_regions">V tomto rozlišení nejsou rozdíly v pixelech.</string>
+  <string name="documents_filtered">Žádné změny nad prahem šumu.</string>
+  <string name="documents_marks">Zobrazit nebo skrýt změněné oblasti</string>
+  <string name="documents_align">Zarovnat B</string>
+  <string name="documents_exact">Zahrnout jemné změny</string>
+</resources>

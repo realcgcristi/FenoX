@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Διαχωρισμός δισέλιδου</string>
+  <string name="documents_gutter">Θέση βιβλιοδεσίας</string>
+  <string name="documents_right">Πρώτα η δεξιά σελίδα</string>
+  <string name="documents_repeated">Οι επαναλαμβανόμενες γραμμές και τα κελιά είναι μόνο για ανάγνωση. Η αλλαγή θα επηρέαζε όλα τα αντίγραφα.</string>
+  <string name="documents_csv">Ρυθμίσεις εισαγωγής και προεπισκόπηση</string>
+  <string name="documents_auto">Αυτόματα</string>
+  <string name="documents_charset">Κωδικοποίηση χαρακτήρων</string>
+  <string name="documents_separator">Διαχωριστικό πεδίων</string>
+  <string name="documents_tab">Στηλοθέτης</string>
+  <string name="documents_first">Πρώτη γραμμή εισαγωγής</string>
+  <string name="documents_quotes">Οριοθέτηση πεδίων με διπλά εισαγωγικά</string>
+  <string name="documents_annotations">Σχόλια και επισημάνσεις PDF</string>
+  <string name="documents_import">Εισαγωγή νέων σχολίων στις σημειώσεις</string>
+  <string name="documents_annotate">Αποθήκευση αντιγράφου PDF με σημειώσεις</string>
+  <string name="documents_partial">Μέρος του επισημασμένου κειμένου δεν διαβάστηκε. Ελέγξτε τη σελίδα.</string>
+  <string name="documents_older">Ανάκτηση παλαιών σημειωματαρίων</string>
+  <string name="documents_identify">Τα παλιά σημειωματάρια δεν έχουν όνομα εγγράφου. Ελέγξτε τις σημειώσεις πριν τις αντιγράψετε στο σημειωματάριο αυτού του PDF.</string>
+  <string name="documents_unmatched">Οι σημειώσεις υπάρχουν ήδη ή αφορούν σελίδες που λείπουν.</string>
+  <string name="documents_manual">Σύρετε πάνω στο κείμενο για να το καλύψετε με το χέρι.</string>
+  <string name="documents_match">Καμία διαφορά στο εξαγόμενο κείμενο ή τις εικόνες σελίδων στα %1$d pixel.</string>
+  <string name="documents_visual">Σύγκριση εικόνων σελίδων</string>
+  <string name="documents_no_regions">Δεν διαφέρουν τα pixel σε αυτή την ανάλυση.</string>
+  <string name="documents_filtered">Καμία αλλαγή πάνω από το όριο θορύβου.</string>
+  <string name="documents_marks">Εμφάνιση ή απόκρυψη αλλαγμένων περιοχών</string>
+  <string name="documents_align">Ευθυγράμμιση B</string>
+  <string name="documents_exact">Συμπερίληψη μικρών αλλαγών</string>
+</resources>

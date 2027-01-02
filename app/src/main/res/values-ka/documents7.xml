@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">გაშლილი წიგნის გვერდების გაყოფა</string>
+  <string name="documents_gutter">ყდის ნაკეცის მდებარეობა</string>
+  <string name="documents_right">ჯერ მარჯვენა გვერდი</string>
+  <string name="documents_repeated">განმეორებადი რიგები და უჯრები მხოლოდ იკითხება. ცვლილება ყველა ასლზე აისახება.</string>
+  <string name="documents_csv">იმპორტის პარამეტრები და გადახედვა</string>
+  <string name="documents_auto">ავტომატური</string>
+  <string name="documents_charset">სიმბოლოთა კოდირება</string>
+  <string name="documents_separator">ველების გამყოფი</string>
+  <string name="documents_tab">ტაბულაცია</string>
+  <string name="documents_first">პირველი ჩასართავი რიგი</string>
+  <string name="documents_quotes">ველების ორმაგი ბრჭყალებით შემოსაზღვრა</string>
+  <string name="documents_annotations">PDF-ის კომენტარები და მონიშვნები</string>
+  <string name="documents_import">ახალი ანოტაციების შეტანა ჩანაწერებში</string>
+  <string name="documents_annotate">PDF-ის ასლის შენახვა ჩანაწერებით</string>
+  <string name="documents_partial">მონიშნული ტექსტის ნაწილი ვერ წაიკითხა. შეამოწმეთ გვერდი.</string>
+  <string name="documents_older">ძველი რვეულების აღდგენა</string>
+  <string name="documents_identify">ძველ რვეულებს დოკუმენტის სახელი არ აქვს. ამ PDF-ის რვეულში კოპირებამდე შეამოწმეთ ჩანაწერები.</string>
+  <string name="documents_unmatched">ჩანაწერები უკვე არსებობს ან გამოტოვებულ გვერდებს ეხება.</string>
+  <string name="documents_manual">ხელით დასაფარად გადაატარეთ თითი ტექსტს.</string>
+  <string name="documents_match">ამოღებულ ტექსტსა და გვერდების სურათებში %1$d პიქსელზე განსხვავება არ არის.</string>
+  <string name="documents_visual">გვერდების სურათების შედარება</string>
+  <string name="documents_no_regions">ამ გარჩევადობაზე პიქსელები არ განსხვავდება.</string>
+  <string name="documents_filtered">ხმაურის ზღვარს ცვლილება არ სცდება.</string>
+  <string name="documents_marks">შეცვლილი არეების ჩვენება ან დამალვა</string>
+  <string name="documents_align">B-ს გასწორება</string>
+  <string name="documents_exact">მცირე ცვლილებების ჩართვა</string>
+</resources>

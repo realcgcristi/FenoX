@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">Voor de controle wordt %1$s via het netwerk gelezen.</string>
+  <string name="remote_read_unknown">Voor de controle wordt de volledige inhoud via het netwerk gelezen. De grootte is onbekend.</string>
+  <string name="remote_separate">Selecteer de andere bestanden apart om ze definitief te verwijderen.</string>
+  <string name="remote_old_text">Vorig tekstbestand</string>
+  <string name="remote_new_text">Tekstwijziging in afwachting</string>
+  <string name="remote_missing_record">De server toont dit bestand niet meer. Alleen de lokale vermelding verwijderen?</string>
+  <string name="remote_unidentified">De oorspronkelijke naam is onbekend. Kies een naam voor het herstelde bestand.</string>
+  <string name="remote_exclusive">Bij het hernoemen op deze SFTP-server kan een ander bestand worden overschreven. Sla ergens anders een kopie op.</string>
+  <string name="remote_relink">De oorspronkelijke cloudmap kon niet worden bevestigd. Selecteer de map opnieuw en maak een nieuw verzoek.</string>
+  <string name="cloud_merge">Beide opties kopiëren ontbrekende bestanden. Met ‘Mappen samenvoegen’ bewaar je conflicten voor controle. Met ‘Overslaan’ negeer je ze. Bestaande bestanden blijven ongewijzigd.</string>
+  <string name="backup_source_changed">De bronmap is gewijzigd. Dagelijkse back-ups zijn onderbroken. Schakel ze weer in voor een nieuwe reeks. Eerdere versies blijven behouden.</string>
+  <string name="device_partial">Er kan een onvolledige kopie met de naam %1$s achterblijven. Verplaats die als de controle mislukt en probeer het opnieuw.</string>
+  <string name="folder_recheck">De opslag is opnieuw gekoppeld. Controleer de huidige mapinhoud voordat je kopieert.</string>
+  <string name="hidden_copy">De selectie bevat een verborgen map. Maak die zichtbaar in FenoX en probeer het opnieuw of selecteer afzonderlijke bestanden.</string>
+</resources>

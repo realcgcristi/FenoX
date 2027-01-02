@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">بعد میں</string>
+  <string name="workflow_visit">اگلی بار</string>
+  <string name="workflow_tomorrow">کل</string>
+  <string name="workflow_picker">Android فائل چننے والا</string>
+  <string name="workflow_copies">رسائی بند کرنے کے بعد بھی دوسری ایپس میں محفوظ کاپیاں وہیں رہیں گی۔</string>
+  <string name="workflow_attention">توجہ درکار ہے</string>
+  <string name="workflow_reconnect">ڈاؤن لوڈ دوبارہ شروع کرنے کے لیے اصل فولڈر سے دوبارہ منسلک ہوں۔</string>
+  <string name="workflow_companions">متعلقہ فائلیں چیک کریں</string>
+  <string name="workflow_required">متوقع ایکسٹینشنز</string>
+</resources>

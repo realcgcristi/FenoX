@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Metin içeren sayfalardaki resimleri de tara</string>
+  <string name="ocr_existing">Mevcut metin</string>
+  <string name="ocr_overlap">Mevcut veya çakışan OCR katmanı</string>
+</resources>

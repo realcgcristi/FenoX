@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Split a book spread</string>
+  <string name="documents_gutter">Book binding position</string>
+  <string name="documents_right">Right page first</string>
+  <string name="documents_repeated">Repeated rows and cells are read-only. Editing one would change every copy.</string>
+  <string name="documents_csv">Import settings and preview</string>
+  <string name="documents_auto">Automatic</string>
+  <string name="documents_charset">Character encoding</string>
+  <string name="documents_separator">Field separator</string>
+  <string name="documents_tab">Tab</string>
+  <string name="documents_first">First row to include</string>
+  <string name="documents_quotes">Read double quotes as field delimiters</string>
+  <string name="documents_annotations">PDF comments and highlights</string>
+  <string name="documents_import">Import new annotations into notes</string>
+  <string name="documents_annotate">Save a PDF copy with notes</string>
+  <string name="documents_partial">Some highlighted text could not be read. Open the page to check it.</string>
+  <string name="documents_older">Recover older notebooks</string>
+  <string name="documents_identify">Older notebooks lack a document name. Check the notes before copying them into this PDF’s notebook.</string>
+  <string name="documents_unmatched">These notes are already present or refer to missing pages.</string>
+  <string name="documents_manual">Drag over the text to cover it manually.</string>
+  <string name="documents_match">No differences found in the extracted text or page images at %1$d pixels.</string>
+  <string name="documents_visual">Compare page images</string>
+  <string name="documents_no_regions">No pixel differences found at this resolution.</string>
+  <string name="documents_filtered">No changes above the noise threshold.</string>
+  <string name="documents_marks">Show or hide changed regions</string>
+  <string name="documents_align">Align B</string>
+  <string name="documents_exact">Include faint changes</string>
+</resources>

@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Китептин кош бетин бөлүү</string>
+  <string name="documents_gutter">Түптөлгөн жери</string>
+  <string name="documents_right">Адегенде оң бет</string>
+  <string name="documents_repeated">Кайталанган саптар жана уячалар окуу үчүн гана. Түзөтүү бардык көчүрмөлөрдү өзгөртөт.</string>
+  <string name="documents_csv">Импорт жөндөөлөрү жана алдын ала көрүү</string>
+  <string name="documents_auto">Автоматтык</string>
+  <string name="documents_charset">Белгилердин коддолушу</string>
+  <string name="documents_separator">Талаа бөлгүчү</string>
+  <string name="documents_tab">Табуляция</string>
+  <string name="documents_first">Кошулуучу биринчи сап</string>
+  <string name="documents_quotes">Талааларды кош тырмакча менен чектөө</string>
+  <string name="documents_annotations">PDF жорумдары жана белгиленген жерлер</string>
+  <string name="documents_import">Жаңы түшүндүрмөлөрдү жазмаларга кошуу</string>
+  <string name="documents_annotate">PDF көчүрмөсүн жазмалар менен сактоо</string>
+  <string name="documents_partial">Белгиленген тексттин бир бөлүгү окулбады. Бетти текшериңиз.</string>
+  <string name="documents_older">Эски дептерлерди калыбына келтирүү</string>
+  <string name="documents_identify">Эски дептерлерде документтин аты жок. Ушул PDF дептерине көчүрөрдөн мурун жазмаларды текшериңиз.</string>
+  <string name="documents_unmatched">Жазмалар бар же жок беттерге шилтеме берет.</string>
+  <string name="documents_manual">Кол менен жабуу үчүн тексттин үстүнөн сүрүңүз.</string>
+  <string name="documents_match">Алынган текстте же %1$d пикселдик бет сүрөттөрүндө айырма жок.</string>
+  <string name="documents_visual">Бет сүрөттөрүн салыштыруу</string>
+  <string name="documents_no_regions">Бул чечилиште пиксел айырмасы жок.</string>
+  <string name="documents_filtered">Ызы-чуу чегинен ашкан өзгөрүү жок.</string>
+  <string name="documents_marks">Өзгөргөн жерлерди көрсөтүү же жашыруу</string>
+  <string name="documents_align">B бетин тегиздөө</string>
+  <string name="documents_exact">Майда өзгөрүүлөрдү кошуу</string>
+</resources>

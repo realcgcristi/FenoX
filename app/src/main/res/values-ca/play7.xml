@@ -1,0 +1,4 @@
+<resources>
+  <string name="play_silence">Omet els silencis d’aquesta pista</string>
+  <string name="play_secondary">Segons subtítols</string>
+</resources>

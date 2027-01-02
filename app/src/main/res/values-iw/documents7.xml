@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">פיצול כפולת עמודים</string>
+  <string name="documents_gutter">מיקום הכריכה</string>
+  <string name="documents_right">העמוד הימני תחילה</string>
+  <string name="documents_repeated">שורות ותאים חוזרים הם לקריאה בלבד. שינוי באחד ישפיע על כל העותקים.</string>
+  <string name="documents_csv">הגדרות ייבוא ותצוגה מקדימה</string>
+  <string name="documents_auto">אוטומטי</string>
+  <string name="documents_charset">קידוד תווים</string>
+  <string name="documents_separator">מפריד שדות</string>
+  <string name="documents_tab">טאב</string>
+  <string name="documents_first">שורה ראשונה לייבוא</string>
+  <string name="documents_quotes">תחימת שדות במירכאות כפולות</string>
+  <string name="documents_annotations">הערות והדגשות ב־PDF</string>
+  <string name="documents_import">ייבוא הערות חדשות למחברת</string>
+  <string name="documents_annotate">שמירת עותק PDF עם הערות</string>
+  <string name="documents_partial">חלק מהטקסט המודגש לא נקרא. כדאי לבדוק את העמוד.</string>
+  <string name="documents_older">שחזור מחברות ישנות</string>
+  <string name="documents_identify">במחברות ישנות חסר שם המסמך. יש לבדוק את ההערות לפני ההעתקה למחברת של PDF זה.</string>
+  <string name="documents_unmatched">ההערות קיימות או מפנות לעמודים חסרים.</string>
+  <string name="documents_manual">יש לגרור על הטקסט כדי לכסותו ידנית.</string>
+  <string name="documents_match">לא נמצאו הבדלים בטקסט שחולץ או בתמונות העמודים ב־%1$d פיקסלים.</string>
+  <string name="documents_visual">השוואת תמונות עמודים</string>
+  <string name="documents_no_regions">אין הבדלי פיקסלים ברזולוציה זו.</string>
+  <string name="documents_filtered">אין שינויים מעל סף הרעש.</string>
+  <string name="documents_marks">הצגה או הסתרה של אזורים שהשתנו</string>
+  <string name="documents_align">יישור B</string>
+  <string name="documents_exact">כולל שינויים קלים</string>
+</resources>

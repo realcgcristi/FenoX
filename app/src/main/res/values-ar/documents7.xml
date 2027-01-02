@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">تقسيم صفحتين متقابلتين</string>
+  <string name="documents_gutter">موضع التجليد</string>
+  <string name="documents_right">الصفحة اليمنى أولًا</string>
+  <string name="documents_repeated">الصفوف والخلايا المكررة للقراءة فقط. تعديل أحدها يغيّر كل النسخ.</string>
+  <string name="documents_csv">إعدادات الاستيراد والمعاينة</string>
+  <string name="documents_auto">تلقائي</string>
+  <string name="documents_charset">ترميز الأحرف</string>
+  <string name="documents_separator">فاصل الحقول</string>
+  <string name="documents_tab">علامة جدولة</string>
+  <string name="documents_first">أول صف للتضمين</string>
+  <string name="documents_quotes">تحديد الحقول بعلامات اقتباس مزدوجة</string>
+  <string name="documents_annotations">تعليقات PDF ونصوصه المميزة</string>
+  <string name="documents_import">استيراد التعليقات الجديدة إلى الملاحظات</string>
+  <string name="documents_annotate">حفظ نسخة PDF بالملاحظات</string>
+  <string name="documents_partial">تعذرت قراءة بعض النص المميز. راجع الصفحة.</string>
+  <string name="documents_older">استعادة دفاتر قديمة</string>
+  <string name="documents_identify">لا تحتوي الدفاتر القديمة على اسم المستند. راجع الملاحظات قبل نسخها إلى دفتر هذا الملف.</string>
+  <string name="documents_unmatched">الملاحظات موجودة أو تشير إلى صفحات مفقودة.</string>
+  <string name="documents_manual">اسحب فوق النص لتغطيته يدويًا.</string>
+  <string name="documents_match">لا اختلاف في النص المستخرج أو صور الصفحات بدقة %1$d بكسل.</string>
+  <string name="documents_visual">مقارنة صور الصفحات</string>
+  <string name="documents_no_regions">لا اختلاف بين وحدات البكسل بهذه الدقة.</string>
+  <string name="documents_filtered">لا تغييرات فوق حد التشويش.</string>
+  <string name="documents_marks">إظهار المناطق المتغيرة أو إخفاؤها</string>
+  <string name="documents_align">محاذاة B</string>
+  <string name="documents_exact">تضمين التغييرات الطفيفة</string>
+</resources>

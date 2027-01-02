@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Kamuva</string>
+  <string name="workflow_visit">Ekuvakasheleni okulandelayo</string>
+  <string name="workflow_tomorrow">Kusasa</string>
+  <string name="workflow_picker">Isikhethi samafayela se-Android</string>
+  <string name="workflow_copies">Uma uvala ukufinyelela, amakhophi alondoloziwe azosala kwezinye izinhlelo zokusebenza.</string>
+  <string name="workflow_attention">Kudinga ukunakwa</string>
+  <string name="workflow_reconnect">Xhuma futhi kufolda yokuqala ukuze uqhubeke nokudawuniloda.</string>
+  <string name="workflow_companions">Hlola amafayela ahambisanayo</string>
+  <string name="workflow_required">Izandiso ezilindelekile</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Geroago</string>
+  <string name="workflow_visit">Hurrengo bisitan</string>
+  <string name="workflow_tomorrow">Bihar</string>
+  <string name="workflow_picker">Androiden fitxategi-hautatzailea</string>
+  <string name="workflow_copies">Sarbidea desaktibatzean, gordetako kopiak beste aplikazioetan geratuko dira.</string>
+  <string name="workflow_attention">Arreta behar du</string>
+  <string name="workflow_reconnect">Deskargekin jarraitzeko, konektatu berriro jatorrizko karpetara.</string>
+  <string name="workflow_companions">Egiaztatu lotutako fitxategiak</string>
+  <string name="workflow_required">Espero diren luzapenak</string>
+</resources>

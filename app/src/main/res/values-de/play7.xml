@@ -1,0 +1,4 @@
+<resources>
+  <string name="play_silence">Stille in diesem Titel überspringen</string>
+  <string name="play_secondary">Zweite Untertitelspur</string>
+</resources>

@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Dela ett bokuppslag</string>
+  <string name="documents_gutter">Bokryggens placering</string>
+  <string name="documents_right">Höger sida först</string>
+  <string name="documents_repeated">Upprepade rader och celler är skrivskyddade. En ändring skulle påverka alla kopior.</string>
+  <string name="documents_csv">Importinställningar och förhandsgranskning</string>
+  <string name="documents_auto">Automatiskt</string>
+  <string name="documents_charset">Teckenkodning</string>
+  <string name="documents_separator">Fältavgränsare</string>
+  <string name="documents_tab">Tabb</string>
+  <string name="documents_first">Första raden att ta med</string>
+  <string name="documents_quotes">Avgränsa fält med dubbla citattecken</string>
+  <string name="documents_annotations">PDF-kommentarer och markeringar</string>
+  <string name="documents_import">Importera nya kommentarer till anteckningar</string>
+  <string name="documents_annotate">Spara PDF-kopia med anteckningar</string>
+  <string name="documents_partial">En del markerad text kunde inte läsas. Kontrollera sidan.</string>
+  <string name="documents_older">Återställ äldre anteckningsböcker</string>
+  <string name="documents_identify">Äldre anteckningsböcker saknar dokumentnamn. Kontrollera anteckningarna innan de kopieras till den här PDF-filens anteckningsbok.</string>
+  <string name="documents_unmatched">Anteckningarna finns redan eller hänvisar till sidor som saknas.</string>
+  <string name="documents_manual">Dra över texten för att täcka den manuellt.</string>
+  <string name="documents_match">Inga skillnader i den extraherade texten eller sidbilderna vid %1$d pixlar.</string>
+  <string name="documents_visual">Jämför sidbilder</string>
+  <string name="documents_no_regions">Inga pixelskillnader vid den här upplösningen.</string>
+  <string name="documents_filtered">Inga ändringar över bruströskeln.</string>
+  <string name="documents_marks">Visa eller dölj ändrade områden</string>
+  <string name="documents_align">Justera B</string>
+  <string name="documents_exact">Ta med små ändringar</string>
+</resources>

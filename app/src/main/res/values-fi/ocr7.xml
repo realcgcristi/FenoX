@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Skannaa myös tekstiä sisältävien sivujen kuvat</string>
+  <string name="ocr_existing">Olemassa oleva teksti</string>
+  <string name="ocr_overlap">Olemassa oleva tai päällekkäinen OCR-taso</string>
+</resources>

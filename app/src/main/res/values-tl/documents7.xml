@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Hatiin ang magkaharap na pahina</string>
+  <string name="documents_gutter">Puwesto ng bigkis</string>
+  <string name="documents_right">Unahin ang kanang pahina</string>
+  <string name="documents_repeated">Mababasa lang ang mga inuulit na hilera at cell. Pag binago ang isa, magbabago ang lahat ng kopya.</string>
+  <string name="documents_csv">Mga setting ng pag-import at preview</string>
+  <string name="documents_auto">Awtomatiko</string>
+  <string name="documents_charset">Pag-encode ng character</string>
+  <string name="documents_separator">Panghiwalay ng field</string>
+  <string name="documents_tab">Tab</string>
+  <string name="documents_first">Unang hilerang isasama</string>
+  <string name="documents_quotes">Lagyan ng dobleng panipi ang mga field</string>
+  <string name="documents_annotations">Mga komento at highlight sa PDF</string>
+  <string name="documents_import">I-import ang mga bagong anotasyon sa mga tala</string>
+  <string name="documents_annotate">Mag-save ng kopya ng PDF na may tala</string>
+  <string name="documents_partial">Hindi mabasa ang ilang naka-highlight na teksto. Suriin ang pahina.</string>
+  <string name="documents_older">Ibalik ang mga lumang kuwaderno</string>
+  <string name="documents_identify">Walang pangalan ng dokumento ang lumang kuwaderno. Suriin ang mga tala bago kopyahin sa kuwaderno ng PDF na ito.</string>
+  <string name="documents_unmatched">Nariyan na ang mga tala o tumutukoy sa nawawalang pahina.</string>
+  <string name="documents_manual">I-drag sa teksto para takpan ito nang mano-mano.</string>
+  <string name="documents_match">Walang pagkakaiba sa nakuhang teksto o mga larawan ng pahina sa %1$d pixel.</string>
+  <string name="documents_visual">Ihambing ang mga larawan ng pahina</string>
+  <string name="documents_no_regions">Walang pagkakaiba sa mga pixel sa resolusyong ito.</string>
+  <string name="documents_filtered">Walang pagbabagong lampas sa antas ng ingay.</string>
+  <string name="documents_marks">Ipakita o itago ang mga nabagong bahagi</string>
+  <string name="documents_align">Ihanay ang B</string>
+  <string name="documents_exact">Isama ang maliliit na pagbabago</string>
+</resources>

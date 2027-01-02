@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Pisahkan dua halaman buku</string>
+  <string name="documents_gutter">Kedudukan jilid</string>
+  <string name="documents_right">Halaman kanan dahulu</string>
+  <string name="documents_repeated">Baris dan sel berulang hanya boleh dibaca. Menyunting satu akan mengubah semua salinan.</string>
+  <string name="documents_csv">Tetapan import dan pratonton</string>
+  <string name="documents_auto">Automatik</string>
+  <string name="documents_charset">Pengekodan aksara</string>
+  <string name="documents_separator">Pemisah medan</string>
+  <string name="documents_tab">Tab</string>
+  <string name="documents_first">Baris pertama untuk disertakan</string>
+  <string name="documents_quotes">Hadkan medan dengan tanda petik berganda</string>
+  <string name="documents_annotations">Ulasan dan sorotan PDF</string>
+  <string name="documents_import">Import anotasi baharu ke nota</string>
+  <string name="documents_annotate">Simpan salinan PDF dengan nota</string>
+  <string name="documents_partial">Sebahagian teks yang disorot tidak dapat dibaca. Semak halaman.</string>
+  <string name="documents_older">Pulihkan buku nota lama</string>
+  <string name="documents_identify">Buku nota lama tiada nama dokumen. Semak nota sebelum menyalinnya ke buku nota PDF ini.</string>
+  <string name="documents_unmatched">Nota sudah ada atau merujuk halaman yang hilang.</string>
+  <string name="documents_manual">Seret pada teks untuk menutupnya secara manual.</string>
+  <string name="documents_match">Tiada perbezaan pada teks yang diekstrak atau imej halaman pada %1$d piksel.</string>
+  <string name="documents_visual">Bandingkan imej halaman</string>
+  <string name="documents_no_regions">Tiada perbezaan piksel pada resolusi ini.</string>
+  <string name="documents_filtered">Tiada perubahan melebihi ambang hingar.</string>
+  <string name="documents_marks">Tunjukkan atau sembunyikan kawasan berubah</string>
+  <string name="documents_align">Jajarkan B</string>
+  <string name="documents_exact">Sertakan perubahan kecil</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Սկանավորել նաև տեքստով էջերի պատկերները</string>
+  <string name="ocr_existing">Առկա տեքստ</string>
+  <string name="ocr_overlap">Գոյություն ունեցող կամ համընկնող OCR շերտ</string>
+</resources>

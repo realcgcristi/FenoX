@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Բաժանել բացվածքի էջերը</string>
+  <string name="documents_gutter">Կազմի ծալքի դիրքը</string>
+  <string name="documents_right">Նախ աջ էջը</string>
+  <string name="documents_repeated">Կրկնվող տողերն ու բջիջները միայն ընթերցման համար են։ Խմբագրումը կփոխի բոլոր պատճենները։</string>
+  <string name="documents_csv">Ներմուծման կարգավորումներ և նախադիտում</string>
+  <string name="documents_auto">Ինքնաշխատ</string>
+  <string name="documents_charset">Նիշերի կոդավորում</string>
+  <string name="documents_separator">Դաշտերի բաժանիչ</string>
+  <string name="documents_tab">Ներդիր</string>
+  <string name="documents_first">Ներմուծվող առաջին տողը</string>
+  <string name="documents_quotes">Դաշտերը սահմանազատել կրկնակի չակերտներով</string>
+  <string name="documents_annotations">PDF-ի մեկնաբանություններ և ընդգծումներ</string>
+  <string name="documents_import">Նոր ծանոթագրությունները ներմուծել նշումներում</string>
+  <string name="documents_annotate">Պահել PDF-ի պատճենը նշումներով</string>
+  <string name="documents_partial">Ընդգծված տեքստի մի մասը չի կարդացվել։ Ստուգեք էջը։</string>
+  <string name="documents_older">Վերականգնել հին տետրերը</string>
+  <string name="documents_identify">Հին տետրերում փաստաթղթի անունը չկա։ Ստուգեք նշումները նախքան այս PDF-ի տետր պատճենելը։</string>
+  <string name="documents_unmatched">Նշումներն արդեն կան կամ հղվում են բացակայող էջերի։</string>
+  <string name="documents_manual">Ձեռքով ծածկելու համար սահեցրեք տեքստի վրայով։</string>
+  <string name="documents_match">Ստացված տեքստում կամ էջերի պատկերներում %1$d պիքսելի դեպքում տարբերություն չկա։</string>
+  <string name="documents_visual">Համեմատել էջերի պատկերները</string>
+  <string name="documents_no_regions">Այս լուծաչափով պիքսելների տարբերություն չկա։</string>
+  <string name="documents_filtered">Աղմուկի շեմը գերազանցող փոփոխություն չկա։</string>
+  <string name="documents_marks">Ցուցադրել կամ թաքցնել փոխված մասերը</string>
+  <string name="documents_align">Հավասարեցնել B-ն</string>
+  <string name="documents_exact">Ներառել աննշան փոփոխությունները</string>
+</resources>

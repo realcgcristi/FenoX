@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Pisahkan dua halaman buku</string>
+  <string name="documents_gutter">Posisi jilid</string>
+  <string name="documents_right">Halaman kanan dahulu</string>
+  <string name="documents_repeated">Baris dan sel berulang hanya dapat dibaca. Mengedit satu akan mengubah semua salinan.</string>
+  <string name="documents_csv">Setelan impor dan pratinjau</string>
+  <string name="documents_auto">Otomatis</string>
+  <string name="documents_charset">Enkode karakter</string>
+  <string name="documents_separator">Pemisah kolom</string>
+  <string name="documents_tab">Tabulasi</string>
+  <string name="documents_first">Baris pertama yang disertakan</string>
+  <string name="documents_quotes">Batasi kolom dengan tanda petik ganda</string>
+  <string name="documents_annotations">Komentar dan sorotan PDF</string>
+  <string name="documents_import">Impor anotasi baru ke catatan</string>
+  <string name="documents_annotate">Simpan salinan PDF dengan catatan</string>
+  <string name="documents_partial">Sebagian teks tersorot tidak terbaca. Periksa halaman.</string>
+  <string name="documents_older">Pulihkan buku catatan lama</string>
+  <string name="documents_identify">Buku catatan lama tidak memuat nama dokumen. Periksa catatan sebelum menyalinnya ke buku catatan PDF ini.</string>
+  <string name="documents_unmatched">Catatan sudah ada atau merujuk ke halaman yang hilang.</string>
+  <string name="documents_manual">Seret di atas teks untuk menutupinya secara manual.</string>
+  <string name="documents_match">Tidak ada perbedaan pada teks hasil ekstraksi atau gambar halaman pada %1$d piksel.</string>
+  <string name="documents_visual">Bandingkan gambar halaman</string>
+  <string name="documents_no_regions">Tidak ada perbedaan piksel pada resolusi ini.</string>
+  <string name="documents_filtered">Tidak ada perubahan di atas ambang derau.</string>
+  <string name="documents_marks">Tampilkan atau sembunyikan area yang berubah</string>
+  <string name="documents_align">Sejajarkan B</string>
+  <string name="documents_exact">Sertakan perubahan samar</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Сканиране и на изображенията на страници с текст</string>
+  <string name="ocr_existing">Съществуващ текст</string>
+  <string name="ocr_overlap">Съществуващ или застъпващ се OCR слой</string>
+</resources>

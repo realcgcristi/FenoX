@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">പുസ്തകത്തിലെ അഭിമുഖ പേജുകൾ വേർതിരിക്കുക</string>
+  <string name="documents_gutter">ബൈൻഡിങ്ങിന്റെ സ്ഥാനം</string>
+  <string name="documents_right">വലതു പേജ് ആദ്യം</string>
+  <string name="documents_repeated">ആവർത്തിച്ച വരികളും സെല്ലുകളും വായിക്കാൻ മാത്രം. ഒന്ന് തിരുത്തിയാൽ എല്ലാ പകർപ്പും മാറും.</string>
+  <string name="documents_csv">ഇറക്കുമതി ക്രമീകരണങ്ങളും പ്രിവ്യൂവും</string>
+  <string name="documents_auto">സ്വയമേവ</string>
+  <string name="documents_charset">അക്ഷര എൻകോഡിങ്</string>
+  <string name="documents_separator">ഫീൽഡ് വേർതിരിവ്</string>
+  <string name="documents_tab">ടാബ്</string>
+  <string name="documents_first">ഉൾപ്പെടുത്തേണ്ട ആദ്യ വരി</string>
+  <string name="documents_quotes">ഫീൽഡുകൾ ഇരട്ട ഉദ്ധരണി ചിഹ്നങ്ങൾക്കുള്ളിൽ വായിക്കുക</string>
+  <string name="documents_annotations">PDF അഭിപ്രായങ്ങളും ഹൈലൈറ്റുകളും</string>
+  <string name="documents_import">പുതിയ വ്യാഖ്യാനങ്ങൾ കുറിപ്പുകളിലേക്ക് ചേർക്കുക</string>
+  <string name="documents_annotate">കുറിപ്പുകളോടെ PDF പകർപ്പ് സൂക്ഷിക്കുക</string>
+  <string name="documents_partial">ഹൈലൈറ്റ് ചെയ്ത ചില വാചകങ്ങൾ വായിക്കാനായില്ല. പേജ് പരിശോധിക്കുക.</string>
+  <string name="documents_older">പഴയ കുറിപ്പുപുസ്തകങ്ങൾ വീണ്ടെടുക്കുക</string>
+  <string name="documents_identify">പഴയ പുസ്തകങ്ങളിൽ രേഖയുടെ പേരില്ല. ഈ PDF പുസ്തകത്തിലേക്ക് പകർത്തും മുൻപ് കുറിപ്പുകൾ പരിശോധിക്കുക.</string>
+  <string name="documents_unmatched">കുറിപ്പുകൾ നിലവിലുണ്ട് അല്ലെങ്കിൽ കാണാത്ത പേജുകളെ സൂചിപ്പിക്കുന്നു.</string>
+  <string name="documents_manual">സ്വയം മറയ്ക്കാൻ വാചകത്തിനു മുകളിലൂടെ വലിക്കുക.</string>
+  <string name="documents_match">വേർതിരിച്ച വാചകത്തിലോ %1$d പിക്സൽ പേജ് ചിത്രങ്ങളിലോ വ്യത്യാസമില്ല.</string>
+  <string name="documents_visual">പേജ് ചിത്രങ്ങൾ താരതമ്യം ചെയ്യുക</string>
+  <string name="documents_no_regions">ഈ റെസല്യൂഷനിൽ പിക്സൽ വ്യത്യാസമില്ല.</string>
+  <string name="documents_filtered">നോയ്‌സ് പരിധിക്കു മുകളിൽ മാറ്റങ്ങളില്ല.</string>
+  <string name="documents_marks">മാറിയ ഭാഗങ്ങൾ കാണിക്കുക അല്ലെങ്കിൽ മറയ്ക്കുക</string>
+  <string name="documents_align">B ക്രമപ്പെടുത്തുക</string>
+  <string name="documents_exact">നേരിയ മാറ്റങ്ങളും ഉൾപ്പെടുത്തുക</string>
+</resources>

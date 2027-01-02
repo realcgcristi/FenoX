@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">Verification will read %1$s over the network.</string>
+  <string name="remote_read_unknown">Verification will read the full contents over the network. The size is unknown.</string>
+  <string name="remote_separate">Select the other files separately to delete them permanently.</string>
+  <string name="remote_old_text">Previous text file</string>
+  <string name="remote_new_text">Pending text edit</string>
+  <string name="remote_missing_record">The server no longer lists this file. Remove only the local record?</string>
+  <string name="remote_unidentified">The original name is unknown. Choose a name for the recovered file.</string>
+  <string name="remote_exclusive">This SFTP server cannot safely rename files without risking replacement. Save a copy elsewhere.</string>
+  <string name="remote_relink">Couldn’t confirm the original cloud folder. Select it again and create a new request.</string>
+  <string name="cloud_merge">Both options copy missing files. Merge keeps conflicts for review. Skip dismisses them. Existing files stay unchanged.</string>
+  <string name="backup_source_changed">Daily backups paused because the source folder changed. Enable them again to start a new set. Previous versions will be kept.</string>
+  <string name="device_partial">An incomplete copy may remain as %1$s. If verification fails, move it aside before retrying.</string>
+  <string name="folder_recheck">Storage was remounted. Review the current folder contents before copying.</string>
+  <string name="hidden_copy">This selection contains a hidden folder. Unhide it in FenoX and retry, or select individual files.</string>
+</resources>

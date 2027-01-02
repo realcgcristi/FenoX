@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">検証のため、ネットワーク経由で %1$s を読み込みます。</string>
+  <string name="remote_read_unknown">検証のため、ネットワーク経由ですべての内容を読み込みます。サイズは不明です。</string>
+  <string name="remote_separate">残りのファイルを完全に削除するには、別途選択してください。</string>
+  <string name="remote_old_text">変更前のテキストファイル</string>
+  <string name="remote_new_text">保留中のテキスト編集</string>
+  <string name="remote_missing_record">このファイルはサーバーの一覧にありません。ローカルの記録のみを削除しますか？</string>
+  <string name="remote_unidentified">元の名前が不明です。復元するファイルの名前を指定してください。</string>
+  <string name="remote_exclusive">この SFTP サーバーでは、名前を変更すると別のファイルを上書きするおそれがあります。別の場所にコピーを保存してください。</string>
+  <string name="remote_relink">元のクラウドフォルダを確認できませんでした。もう一度選択して、新しいリクエストを作成してください。</string>
+  <string name="cloud_merge">どちらも不足しているファイルをコピーします。「フォルダを統合」では競合を確認用に残し、「スキップ」では競合を無視します。既存のファイルは変更されません。</string>
+  <string name="backup_source_changed">元のフォルダが変わったため、毎日のバックアップを一時停止しました。再度有効にすると、新しいセットを開始します。以前のバージョンは保持されます。</string>
+  <string name="device_partial">%1$s という名前で不完全なコピーが残っている可能性があります。検証に失敗した場合は、別の場所に移してから再試行してください。</string>
+  <string name="folder_recheck">ストレージが再マウントされました。コピーする前にフォルダの現在の内容を確認してください。</string>
+  <string name="hidden_copy">選択した項目に非表示のフォルダがあります。FenoX で再表示してから再試行するか、ファイルを個別に選択してください。</string>
+</resources>

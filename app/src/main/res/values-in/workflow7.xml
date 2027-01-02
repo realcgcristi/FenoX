@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Nanti</string>
+  <string name="workflow_visit">Kunjungan berikutnya</string>
+  <string name="workflow_tomorrow">Besok</string>
+  <string name="workflow_picker">Pemilih file Android</string>
+  <string name="workflow_copies">Jika akses dinonaktifkan, salinan yang tersimpan di aplikasi lain akan tetap ada.</string>
+  <string name="workflow_attention">Perlu perhatian</string>
+  <string name="workflow_reconnect">Hubungkan kembali ke folder asal untuk melanjutkan download.</string>
+  <string name="workflow_companions">Periksa file pendamping</string>
+  <string name="workflow_required">Ekstensi yang diharapkan</string>
+</resources>

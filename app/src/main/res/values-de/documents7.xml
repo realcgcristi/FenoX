@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Buchdoppelseite teilen</string>
+  <string name="documents_gutter">Position des Buchfalzes</string>
+  <string name="documents_right">Rechte Seite zuerst</string>
+  <string name="documents_repeated">Wiederholte Zeilen und Zellen sind schreibgeschützt. Eine Änderung würde alle Kopien betreffen.</string>
+  <string name="documents_csv">Importeinstellungen und Vorschau</string>
+  <string name="documents_auto">Automatisch</string>
+  <string name="documents_charset">Zeichenkodierung</string>
+  <string name="documents_separator">Feldtrenner</string>
+  <string name="documents_tab">Tabulator</string>
+  <string name="documents_first">Erste zu importierende Zeile</string>
+  <string name="documents_quotes">Doppelte Anführungszeichen als Textbegrenzer lesen</string>
+  <string name="documents_annotations">PDF-Kommentare und Markierungen</string>
+  <string name="documents_import">Neue Anmerkungen in Notizen importieren</string>
+  <string name="documents_annotate">PDF-Kopie mit Notizen speichern</string>
+  <string name="documents_partial">Ein Teil des markierten Textes war nicht lesbar. Bitte die Seite prüfen.</string>
+  <string name="documents_older">Ältere Notizbücher wiederherstellen</string>
+  <string name="documents_identify">Ältere Notizbücher enthalten keinen Dokumentnamen. Notizen vor dem Kopieren in das Notizbuch dieser PDF prüfen.</string>
+  <string name="documents_unmatched">Diese Notizen sind bereits vorhanden oder verweisen auf fehlende Seiten.</string>
+  <string name="documents_manual">Zum manuellen Abdecken über den Text ziehen.</string>
+  <string name="documents_match">Bei %1$d Pixeln keine Unterschiede im extrahierten Text oder in den Seitenbildern gefunden.</string>
+  <string name="documents_visual">Seitenbilder vergleichen</string>
+  <string name="documents_no_regions">Bei dieser Auflösung keine Pixelunterschiede gefunden.</string>
+  <string name="documents_filtered">Keine Änderungen über der Rauschschwelle.</string>
+  <string name="documents_marks">Geänderte Bereiche ein- oder ausblenden</string>
+  <string name="documents_align">B ausrichten</string>
+  <string name="documents_exact">Feine Änderungen einbeziehen</string>
+</resources>

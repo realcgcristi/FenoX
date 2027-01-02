@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Skena nezithombe emakhasini anombhalo</string>
+  <string name="ocr_existing">Umbhalo okhona</string>
+  <string name="ocr_overlap">Isendlalelo se-OCR esikhona noma esigqagqene</string>
+</resources>

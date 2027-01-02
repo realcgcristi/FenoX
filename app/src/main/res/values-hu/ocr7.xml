@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">A szöveges oldalakon lévő képek beolvasása is</string>
+  <string name="ocr_existing">Meglévő szöveg</string>
+  <string name="ocr_overlap">Meglévő vagy átfedő OCR-réteg</string>
+</resources>

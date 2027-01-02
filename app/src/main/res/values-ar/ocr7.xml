@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">مسح الصور أيضًا في الصفحات التي تحتوي على نص</string>
+  <string name="ocr_existing">نص موجود</string>
+  <string name="ocr_overlap">طبقة OCR موجودة أو متداخلة</string>
+</resources>

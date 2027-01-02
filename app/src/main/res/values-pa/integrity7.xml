@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">ਜਾਂਚ ਲਈ ਨੈੱਟਵਰਕ ਰਾਹੀਂ %1$s ਪੜ੍ਹਿਆ ਜਾਵੇਗਾ।</string>
+  <string name="remote_read_unknown">ਜਾਂਚ ਲਈ ਨੈੱਟਵਰਕ ਰਾਹੀਂ ਸਾਰੀ ਸਮੱਗਰੀ ਪੜ੍ਹੀ ਜਾਵੇਗੀ। ਆਕਾਰ ਪਤਾ ਨਹੀਂ।</string>
+  <string name="remote_separate">ਬਾਕੀ ਫ਼ਾਈਲਾਂ ਪੱਕੇ ਤੌਰ ’ਤੇ ਮਿਟਾਉਣ ਲਈ ਵੱਖਰੇ ਤੌਰ ’ਤੇ ਚੁਣੋ।</string>
+  <string name="remote_old_text">ਪਿਛਲੀ ਲਿਖਤ ਫ਼ਾਈਲ</string>
+  <string name="remote_new_text">ਲਿਖਤ ਵਿੱਚ ਬਕਾਇਆ ਸੋਧ</string>
+  <string name="remote_missing_record">ਸਰਵਰ ਹੁਣ ਇਹ ਫ਼ਾਈਲ ਨਹੀਂ ਦਿਖਾਉਂਦਾ। ਸਿਰਫ਼ ਸਥਾਨਕ ਰਿਕਾਰਡ ਹਟਾਉਣਾ ਹੈ?</string>
+  <string name="remote_unidentified">ਅਸਲ ਨਾਂ ਪਤਾ ਨਹੀਂ। ਬਹਾਲ ਕੀਤੀ ਜਾਣ ਵਾਲੀ ਫ਼ਾਈਲ ਦਾ ਨਾਂ ਚੁਣੋ।</string>
+  <string name="remote_exclusive">ਇਸ SFTP ਸਰਵਰ ’ਤੇ ਨਾਂ ਬਦਲਣ ਨਾਲ ਹੋਰ ਫ਼ਾਈਲ ਉੱਤੇ ਲਿਖਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਕਾਪੀ ਹੋਰ ਥਾਂ ਸੰਭਾਲੋ।</string>
+  <string name="remote_relink">ਕਲਾਊਡ ਵਿਚਲੇ ਅਸਲ ਫੋਲਡਰ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋਈ। ਮੁੜ ਚੁਣ ਕੇ ਨਵੀਂ ਬੇਨਤੀ ਬਣਾਓ।</string>
+  <string name="cloud_merge">ਦੋਵੇਂ ਚੋਣਾਂ ਲਾਪਤਾ ਫ਼ਾਈਲਾਂ ਕਾਪੀ ਕਰਦੀਆਂ ਹਨ। “ਫੋਲਡਰ ਮਿਲਾਓ” ਟਕਰਾਅ ਸਮੀਖਿਆ ਲਈ ਰੱਖਦਾ ਹੈ। “ਛੱਡੋ” ਉਹਨਾਂ ਨੂੰ ਅਣਡਿੱਠਾ ਕਰਦਾ ਹੈ। ਮੌਜੂਦਾ ਫ਼ਾਈਲਾਂ ਨਹੀਂ ਬਦਲਦੀਆਂ।</string>
+  <string name="backup_source_changed">ਸਰੋਤ ਫੋਲਡਰ ਬਦਲਣ ਕਰਕੇ ਰੋਜ਼ਾਨਾ ਬੈਕਅੱਪ ਰੁਕ ਗਿਆ ਹੈ। ਨਵਾਂ ਸੈੱਟ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਮੁੜ ਚਾਲੂ ਕਰੋ। ਪਿਛਲੇ ਵਰਜਨ ਰੱਖੇ ਜਾਣਗੇ।</string>
+  <string name="device_partial">%1$s ਨਾਂ ਦੀ ਅਧੂਰੀ ਕਾਪੀ ਰਹਿ ਸਕਦੀ ਹੈ। ਜਾਂਚ ਅਸਫਲ ਹੋਵੇ ਤਾਂ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਤੋਂ ਪਹਿਲਾਂ ਇਸਨੂੰ ਹੋਰ ਥਾਂ ਲਿਜਾਓ।</string>
+  <string name="folder_recheck">ਸਟੋਰੇਜ ਮੁੜ ਜੁੜ ਗਈ ਹੈ। ਕਾਪੀ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਫੋਲਡਰ ਦੀ ਮੌਜੂਦਾ ਸਮੱਗਰੀ ਦੇਖੋ।</string>
+  <string name="hidden_copy">ਚੋਣ ਵਿੱਚ ਲੁਕਿਆ ਫੋਲਡਰ ਹੈ। FenoX ਵਿੱਚ ਇਸਨੂੰ ਦਿਖਾ ਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ ਜਾਂ ਫ਼ਾਈਲਾਂ ਵੱਖ-ਵੱਖ ਚੁਣੋ।</string>
+</resources>

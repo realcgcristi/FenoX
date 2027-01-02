@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Vėliau</string>
+  <string name="workflow_visit">Kitą kartą</string>
+  <string name="workflow_tomorrow">Rytoj</string>
+  <string name="workflow_picker">„Android“ failų parinkiklis</string>
+  <string name="workflow_copies">Išjungus prieigą, kitose programose išsaugotos kopijos liks.</string>
+  <string name="workflow_attention">Reikia dėmesio</string>
+  <string name="workflow_reconnect">Norėdami tęsti atsisiuntimus, vėl prisijunkite prie pradinio aplanko.</string>
+  <string name="workflow_companions">Tikrinti susijusius failus</string>
+  <string name="workflow_required">Numatomi plėtiniai</string>
+</resources>

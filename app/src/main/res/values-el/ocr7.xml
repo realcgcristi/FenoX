@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Σάρωση και εικόνων σε σελίδες με κείμενο</string>
+  <string name="ocr_existing">Υπάρχον κείμενο</string>
+  <string name="ocr_overlap">Υπάρχον ή επικαλυπτόμενο επίπεδο OCR</string>
+</resources>

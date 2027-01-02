@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Later</string>
+  <string name="workflow_visit">Next visit</string>
+  <string name="workflow_tomorrow">Tomorrow</string>
+  <string name="workflow_picker">Android file picker</string>
+  <string name="workflow_copies">Turning off access leaves saved copies in other apps.</string>
+  <string name="workflow_attention">Needs attention</string>
+  <string name="workflow_reconnect">Reconnect to the original folder to resume downloads.</string>
+  <string name="workflow_companions">Check companion files</string>
+  <string name="workflow_required">Expected extensions</string>
+</resources>

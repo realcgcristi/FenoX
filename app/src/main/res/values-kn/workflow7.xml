@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">ನಂತರ</string>
+  <string name="workflow_visit">ಮುಂದಿನ ಭೇಟಿಯಲ್ಲಿ</string>
+  <string name="workflow_tomorrow">ನಾಳೆ</string>
+  <string name="workflow_picker">Android ಫೈಲ್ ಆಯ್ಕೆ ಸಾಧನ</string>
+  <string name="workflow_copies">ಪ್ರವೇಶವನ್ನು ಆಫ್ ಮಾಡಿದರೂ ಇತರ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಉಳಿಸಿದ ಪ್ರತಿಗಳು ಹಾಗೆಯೇ ಇರುತ್ತವೆ.</string>
+  <string name="workflow_attention">ಗಮನ ಅಗತ್ಯವಿದೆ</string>
+  <string name="workflow_reconnect">ಡೌನ್‌ಲೋಡ್‌ಗಳನ್ನು ಮುಂದುವರಿಸಲು ಮೂಲ ಫೋಲ್ಡರ್‌ಗೆ ಮತ್ತೆ ಸಂಪರ್ಕಿಸಿ.</string>
+  <string name="workflow_companions">ಸಂಬಂಧಿತ ಫೈಲ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ</string>
+  <string name="workflow_required">ನಿರೀಕ್ಷಿತ ವಿಸ್ತರಣೆಗಳು</string>
+</resources>

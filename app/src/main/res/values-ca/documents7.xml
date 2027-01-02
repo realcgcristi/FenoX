@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Separa una pàgina doble</string>
+  <string name="documents_gutter">Posició del llom</string>
+  <string name="documents_right">Primer la pàgina dreta</string>
+  <string name="documents_repeated">Les files i cel·les repetides són de només lectura. Un canvi afectaria totes les còpies.</string>
+  <string name="documents_csv">Opcions d’importació i previsualització</string>
+  <string name="documents_auto">Automàtic</string>
+  <string name="documents_charset">Codificació de caràcters</string>
+  <string name="documents_separator">Separador de camps</string>
+  <string name="documents_tab">Tabulador</string>
+  <string name="documents_first">Primera fila que cal incloure</string>
+  <string name="documents_quotes">Delimita els camps amb cometes dobles</string>
+  <string name="documents_annotations">Comentaris i ressaltats del PDF</string>
+  <string name="documents_import">Importa les anotacions noves a les notes</string>
+  <string name="documents_annotate">Desa una còpia del PDF amb notes</string>
+  <string name="documents_partial">No s’ha pogut llegir part del text ressaltat. Revisa la pàgina.</string>
+  <string name="documents_older">Recupera llibretes antigues</string>
+  <string name="documents_identify">Les llibretes antigues no indiquen el nom del document. Revisa les notes abans de copiar-les a la llibreta d’aquest PDF.</string>
+  <string name="documents_unmatched">Aquestes notes ja existeixen o remeten a pàgines que falten.</string>
+  <string name="documents_manual">Arrossega sobre el text per tapar-lo manualment.</string>
+  <string name="documents_match">Cap diferència en el text extret ni les imatges de les pàgines a %1$d píxels.</string>
+  <string name="documents_visual">Compara les imatges de les pàgines</string>
+  <string name="documents_no_regions">Cap diferència de píxels en aquesta resolució.</string>
+  <string name="documents_filtered">Cap canvi per sobre del llindar de soroll.</string>
+  <string name="documents_marks">Mostra o amaga les zones modificades</string>
+  <string name="documents_align">Alinea B</string>
+  <string name="documents_exact">Inclou els canvis subtils</string>
+</resources>

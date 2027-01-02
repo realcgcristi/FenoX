@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Дэлгэсэн хоёр хуудсыг салгах</string>
+  <string name="documents_gutter">Нурууны байрлал</string>
+  <string name="documents_right">Баруун хуудас эхэнд</string>
+  <string name="documents_repeated">Давтагдсан мөр, нүдийг зөвхөн уншина. Нэгийг засвал бүх хуулбар өөрчлөгдөнө.</string>
+  <string name="documents_csv">Импортын тохиргоо ба урьдчилж харах</string>
+  <string name="documents_auto">Автоматаар</string>
+  <string name="documents_charset">Тэмдэгтийн кодчилол</string>
+  <string name="documents_separator">Талбар тусгаарлагч</string>
+  <string name="documents_tab">Таб</string>
+  <string name="documents_first">Оруулах эхний мөр</string>
+  <string name="documents_quotes">Талбарыг давхар хашилтаар зааглах</string>
+  <string name="documents_annotations">PDF тайлбар ба тодруулга</string>
+  <string name="documents_import">Шинэ тайлбарыг тэмдэглэлд оруулах</string>
+  <string name="documents_annotate">PDF хуулбарыг тэмдэглэлтэй хадгалах</string>
+  <string name="documents_partial">Тодруулсан бичвэрийн хэсгийг уншиж чадсангүй. Хуудсыг шалгана уу.</string>
+  <string name="documents_older">Хуучин дэвтэр сэргээх</string>
+  <string name="documents_identify">Хуучин дэвтэрт баримтын нэр байхгүй. Энэ PDF-ийн дэвтэрт хуулахаас өмнө тэмдэглэлээ шалгана уу.</string>
+  <string name="documents_unmatched">Тэмдэглэл байгаа эсвэл дутуу хуудас руу зааж байна.</string>
+  <string name="documents_manual">Гараар дарахын тулд бичвэр дээгүүр чирнэ үү.</string>
+  <string name="documents_match">Олборлосон бичвэр болон %1$d пикселийн хуудасны зурагт ялгаа алга.</string>
+  <string name="documents_visual">Хуудасны зураг харьцуулах</string>
+  <string name="documents_no_regions">Энэ нягтаршилд пикселийн ялгаа алга.</string>
+  <string name="documents_filtered">Шуугианы босгоос давсан өөрчлөлт алга.</string>
+  <string name="documents_marks">Өөрчлөгдсөн хэсгийг харуулах эсвэл нуух</string>
+  <string name="documents_align">B-г тэгшлэх</string>
+  <string name="documents_exact">Бүдэг өөрчлөлтийг оруулах</string>
+</resources>

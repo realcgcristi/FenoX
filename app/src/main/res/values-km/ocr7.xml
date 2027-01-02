@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">ស្កេនរូបភាពនៅលើទំព័រដែលមានអត្ថបទផងដែរ</string>
+  <string name="ocr_existing">អត្ថបទដែលមានស្រាប់</string>
+  <string name="ocr_overlap">ស្រទាប់ OCR ដែលមានស្រាប់ ឬត្រួតគ្នា</string>
+</resources>

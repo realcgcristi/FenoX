@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Позже</string>
+  <string name="workflow_visit">При следующем открытии</string>
+  <string name="workflow_tomorrow">Завтра</string>
+  <string name="workflow_picker">Выбор файлов Android</string>
+  <string name="workflow_copies">При отключении доступа сохранённые копии останутся в других приложениях.</string>
+  <string name="workflow_attention">Требует внимания</string>
+  <string name="workflow_reconnect">Чтобы возобновить загрузки, снова подключитесь к исходной папке.</string>
+  <string name="workflow_companions">Проверить связанные файлы</string>
+  <string name="workflow_required">Ожидаемые расширения</string>
+</resources>

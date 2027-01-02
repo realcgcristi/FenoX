@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">Pengesahan akan membaca %1$s melalui rangkaian.</string>
+  <string name="remote_read_unknown">Pengesahan akan membaca semua kandungan melalui rangkaian. Saiz tidak diketahui.</string>
+  <string name="remote_separate">Pilih fail lain secara berasingan untuk memadamkannya secara kekal.</string>
+  <string name="remote_old_text">Fail teks terdahulu</string>
+  <string name="remote_new_text">Suntingan teks tertangguh</string>
+  <string name="remote_missing_record">Pelayan tidak lagi menyenaraikan fail ini. Buang rekod setempat sahaja?</string>
+  <string name="remote_unidentified">Nama asal tidak diketahui. Pilih nama untuk fail yang dipulihkan.</string>
+  <string name="remote_exclusive">Penamaan semula pada pelayan SFTP ini boleh menulis ganti fail lain. Simpan salinan di tempat lain.</string>
+  <string name="remote_relink">Folder awan asal tidak dapat disahkan. Pilih semula dan buat permintaan baharu.</string>
+  <string name="cloud_merge">Kedua-duanya menyalin fail yang tiada. “Gabungkan folder” menyimpan konflik untuk semakan. “Langkau” mengabaikannya. Fail sedia ada tidak berubah.</string>
+  <string name="backup_source_changed">Sandaran harian dijeda kerana folder sumber berubah. Aktifkan semula untuk memulakan set baharu. Versi terdahulu akan dikekalkan.</string>
+  <string name="device_partial">Salinan tidak lengkap bernama %1$s mungkin masih ada. Jika pengesahan gagal, alihkannya sebelum mencuba lagi.</string>
+  <string name="folder_recheck">Storan disambungkan semula. Semak kandungan semasa folder sebelum menyalin.</string>
+  <string name="hidden_copy">Pilihan ini mengandungi folder tersembunyi. Paparkannya dalam FenoX dan cuba lagi atau pilih fail satu demi satu.</string>
+</resources>

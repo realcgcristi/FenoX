@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">Provera će pročitati %1$s preko mreže.</string>
+  <string name="remote_read_unknown">Provera će pročitati ceo sadržaj preko mreže. Veličina nije poznata.</string>
+  <string name="remote_separate">Izaberite ostale datoteke zasebno da biste ih trajno izbrisali.</string>
+  <string name="remote_old_text">Prethodna tekstualna datoteka</string>
+  <string name="remote_new_text">Izmena teksta na čekanju</string>
+  <string name="remote_missing_record">Server više ne prikazuje ovu datoteku. Ukloniti samo lokalni zapis?</string>
+  <string name="remote_unidentified">Izvorni naziv nije poznat. Izaberite naziv za vraćenu datoteku.</string>
+  <string name="remote_exclusive">Promena naziva na ovom SFTP serveru može da prepiše drugu datoteku. Sačuvajte kopiju na drugom mestu.</string>
+  <string name="remote_relink">Izvorna fascikla u oblaku nije potvrđena. Izaberite je ponovo i napravite novi zahtev.</string>
+  <string name="cloud_merge">Obe opcije kopiraju datoteke koje nedostaju. „Objedini fascikle“ čuva sukobe za pregled. „Preskoči“ ih odbacuje. Postojeće datoteke se ne menjaju.</string>
+  <string name="backup_source_changed">Dnevne rezervne kopije su pauzirane jer se izvorna fascikla promenila. Uključite ih ponovo za novi skup. Prethodne verzije se čuvaju.</string>
+  <string name="device_partial">Možda je ostala nepotpuna kopija pod nazivom %1$s. Ako provera ne uspe, premestite je pre novog pokušaja.</string>
+  <string name="folder_recheck">Memorija je ponovo povezana. Pregledajte trenutni sadržaj fascikle pre kopiranja.</string>
+  <string name="hidden_copy">Izbor sadrži skrivenu fasciklu. Prikažite je u aplikaciji FenoX i pokušajte ponovo ili izaberite pojedinačne datoteke.</string>
+</resources>

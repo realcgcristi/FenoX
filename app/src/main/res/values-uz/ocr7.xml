@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Matnli sahifalardagi rasmlarni ham skanerlash</string>
+  <string name="ocr_existing">Mavjud matn</string>
+  <string name="ocr_overlap">Mavjud yoki ustma-ust tushgan OCR qatlami</string>
+</resources>

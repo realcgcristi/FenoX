@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Vēlāk</string>
+  <string name="workflow_visit">Nākamajā reizē</string>
+  <string name="workflow_tomorrow">Rīt</string>
+  <string name="workflow_picker">Android failu atlasītājs</string>
+  <string name="workflow_copies">Izslēdzot piekļuvi, citās lietotnēs saglabātās kopijas paliks.</string>
+  <string name="workflow_attention">Jāpievērš uzmanība</string>
+  <string name="workflow_reconnect">Atkārtoti izveidojiet savienojumu ar sākotnējo mapi, lai turpinātu lejupielādes.</string>
+  <string name="workflow_companions">Pārbaudīt saistītos failus</string>
+  <string name="workflow_required">Paredzētie paplašinājumi</string>
+</resources>

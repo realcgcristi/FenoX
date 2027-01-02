@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">පොතේ යාබද පිටු වෙන් කරන්න</string>
+  <string name="documents_gutter">බැඳුමේ තැන</string>
+  <string name="documents_right">දකුණු පිටුව මුලින්</string>
+  <string name="documents_repeated">නැවත ඇති පේළි හා කොටු කියවීමට පමණි. එකක් සංස්කරණය කළොත් සියලු පිටපත් වෙනස් වේ.</string>
+  <string name="documents_csv">ආයාත සැකසුම් හා පෙරදසුන</string>
+  <string name="documents_auto">ස්වයංක්‍රීය</string>
+  <string name="documents_charset">අක්ෂර කේතනය</string>
+  <string name="documents_separator">ක්ෂේත්‍ර වෙන්කාරකය</string>
+  <string name="documents_tab">ටැබය</string>
+  <string name="documents_first">ඇතුළත් කරන පළමු පේළිය</string>
+  <string name="documents_quotes">ක්ෂේත්‍ර වටා ද්විත්ව උද්ධෘත ලකුණු යොදන්න</string>
+  <string name="documents_annotations">PDF අදහස් හා උද්දීපන</string>
+  <string name="documents_import">නව අදහස් සටහන් වෙත ගන්න</string>
+  <string name="documents_annotate">සටහන් සමඟ PDF පිටපතක් සුරකින්න</string>
+  <string name="documents_partial">උද්දීපිත පෙළෙන් කොටසක් කියවිය නොහැකි විය. පිටුව බලන්න.</string>
+  <string name="documents_older">පැරණි සටහන් පොත් ලබාගන්න</string>
+  <string name="documents_identify">පැරණි පොත්වල ලේඛනයේ නම නැත. මෙම PDF සටහන් පොතට පිටපත් කිරීමට පෙර සටහන් බලන්න.</string>
+  <string name="documents_unmatched">සටහන් දැනටමත් තිබේ හෝ නැති පිටුවලට යොමු වේ.</string>
+  <string name="documents_manual">අතින් වැසීමට පෙළ මත අදින්න.</string>
+  <string name="documents_match">උපුටාගත් පෙළේ හෝ පික්සල %1$d පිටු රූපවල වෙනසක් නැත.</string>
+  <string name="documents_visual">පිටු රූප සසඳන්න</string>
+  <string name="documents_no_regions">මෙම විභේදනයේ පික්සල් වෙනසක් නැත.</string>
+  <string name="documents_filtered">ශබ්ද සීමාව ඉක්මවන වෙනස්කම් නැත.</string>
+  <string name="documents_marks">වෙනස් වූ තැන් පෙන්වන්න හෝ සඟවන්න</string>
+  <string name="documents_align">B පෙළගස්වන්න</string>
+  <string name="documents_exact">සුළු වෙනස්කම් ඇතුළත් කරන්න</string>
+</resources>

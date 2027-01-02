@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Scansiona anche le immagini nelle pagine con testo</string>
+  <string name="ocr_existing">Testo esistente</string>
+  <string name="ocr_overlap">Livello OCR esistente o sovrapposto</string>
+</resources>

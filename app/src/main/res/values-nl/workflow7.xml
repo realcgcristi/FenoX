@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Later</string>
+  <string name="workflow_visit">Bij het volgende bezoek</string>
+  <string name="workflow_tomorrow">Morgen</string>
+  <string name="workflow_picker">Android-bestandskiezer</string>
+  <string name="workflow_copies">Als je de toegang uitschakelt, behouden andere apps hun opgeslagen kopieën.</string>
+  <string name="workflow_attention">Aandacht nodig</string>
+  <string name="workflow_reconnect">Maak opnieuw verbinding met de oorspronkelijke map om de downloads te hervatten.</string>
+  <string name="workflow_companions">Bijbehorende bestanden controleren</string>
+  <string name="workflow_required">Verwachte extensies</string>
+</resources>

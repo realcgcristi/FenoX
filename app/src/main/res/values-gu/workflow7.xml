@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">પછી</string>
+  <string name="workflow_visit">આગલી મુલાકાતે</string>
+  <string name="workflow_tomorrow">આવતીકાલે</string>
+  <string name="workflow_picker">Android ફાઇલ પસંદગીકાર</string>
+  <string name="workflow_copies">ઍક્સેસ બંધ કરવાથી અન્ય ઍપમાં સાચવેલી કૉપીઓ દૂર થતી નથી.</string>
+  <string name="workflow_attention">ધ્યાન આપવાની જરૂર છે</string>
+  <string name="workflow_reconnect">ડાઉનલોડ ફરી શરૂ કરવા માટે મૂળ ફોલ્ડર સાથે ફરી કનેક્ટ કરો.</string>
+  <string name="workflow_companions">સંબંધિત ફાઇલો તપાસો</string>
+  <string name="workflow_required">અપેક્ષિત એક્સ્ટેન્શન</string>
+</resources>

@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Разделяне на разтворена книга</string>
+  <string name="documents_gutter">Място на подвързията</string>
+  <string name="documents_right">Първо дясната страница</string>
+  <string name="documents_repeated">Повторените редове и клетки са само за четене. Промяната би засегнала всички копия.</string>
+  <string name="documents_csv">Настройки за импортиране и преглед</string>
+  <string name="documents_auto">Автоматично</string>
+  <string name="documents_charset">Кодиране на знаци</string>
+  <string name="documents_separator">Разделител на полета</string>
+  <string name="documents_tab">Табулация</string>
+  <string name="documents_first">Първи ред за включване</string>
+  <string name="documents_quotes">Ограждане на полета с двойни кавички</string>
+  <string name="documents_annotations">Коментари и акценти в PDF</string>
+  <string name="documents_import">Импортиране на новите анотации в бележките</string>
+  <string name="documents_annotate">Запазване на PDF копие с бележки</string>
+  <string name="documents_partial">Част от маркирания текст не се чете. Проверете страницата.</string>
+  <string name="documents_older">Възстановяване на стари тетрадки</string>
+  <string name="documents_identify">В старите тетрадки липсва името на документа. Проверете бележките, преди да ги копирате в тетрадката на този PDF.</string>
+  <string name="documents_unmatched">Бележките вече ги има или сочат към липсващи страници.</string>
+  <string name="documents_manual">Плъзнете върху текста, за да го покриете ръчно.</string>
+  <string name="documents_match">При %1$d пиксела няма разлики в извлечения текст или изображенията на страниците.</string>
+  <string name="documents_visual">Сравняване на изображенията на страниците</string>
+  <string name="documents_no_regions">Няма разлики в пикселите при тази разделителна способност.</string>
+  <string name="documents_filtered">Няма промени над прага на шума.</string>
+  <string name="documents_marks">Показване или скриване на променените зони</string>
+  <string name="documents_align">Подравняване на B</string>
+  <string name="documents_exact">Включване на дребни промени</string>
+</resources>

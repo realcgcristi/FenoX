@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Senere</string>
+  <string name="workflow_visit">Ved næste besøg</string>
+  <string name="workflow_tomorrow">I morgen</string>
+  <string name="workflow_picker">Androids filvælger</string>
+  <string name="workflow_copies">Når du slår adgang fra, beholder andre apps deres gemte kopier.</string>
+  <string name="workflow_attention">Kræver opmærksomhed</string>
+  <string name="workflow_reconnect">Opret forbindelse til den oprindelige mappe igen for at genoptage overførslerne.</string>
+  <string name="workflow_companions">Tjek tilhørende filer</string>
+  <string name="workflow_required">Forventede filtypenavne</string>
+</resources>

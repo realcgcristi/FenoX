@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Tenganisha kurasa mbili za kitabu</string>
+  <string name="documents_gutter">Mahali pa mgongo</string>
+  <string name="documents_right">Ukurasa wa kulia kwanza</string>
+  <string name="documents_repeated">Safu mlalo na visanduku vinavyojirudia ni vya kusoma tu. Kuhariri kimoja kutabadilisha nakala zote.</string>
+  <string name="documents_csv">Mipangilio ya kuleta na onyesho la awali</string>
+  <string name="documents_auto">Kiotomatiki</string>
+  <string name="documents_charset">Usimbaji wa herufi</string>
+  <string name="documents_separator">Kitenganishi cha sehemu</string>
+  <string name="documents_tab">Tabo</string>
+  <string name="documents_first">Safu mlalo ya kwanza kujumuisha</string>
+  <string name="documents_quotes">Tumia alama mbili za kunukuu kuzunguka sehemu</string>
+  <string name="documents_annotations">Maoni na viangazio vya PDF</string>
+  <string name="documents_import">Leta maoni mapya kwenye madokezo</string>
+  <string name="documents_annotate">Hifadhi nakala ya PDF yenye madokezo</string>
+  <string name="documents_partial">Baadhi ya maandishi yaliyoangaziwa hayakusomeka. Kagua ukurasa.</string>
+  <string name="documents_older">Rejesha madaftari ya zamani</string>
+  <string name="documents_identify">Madaftari ya zamani hayana jina la hati. Kagua madokezo kabla ya kuyanakili kwenye daftari la PDF hii.</string>
+  <string name="documents_unmatched">Madokezo tayari yapo au yanarejelea kurasa zinazokosekana.</string>
+  <string name="documents_manual">Buruta juu ya maandishi ili kuyafunika mwenyewe.</string>
+  <string name="documents_match">Hakuna tofauti katika maandishi yaliyotolewa au picha za kurasa za pikseli %1$d.</string>
+  <string name="documents_visual">Linganisha picha za kurasa</string>
+  <string name="documents_no_regions">Hakuna tofauti ya pikseli kwa mwonekano huu.</string>
+  <string name="documents_filtered">Hakuna mabadiliko yanayozidi kiwango cha kelele.</string>
+  <string name="documents_marks">Onyesha au ficha sehemu zilizobadilika</string>
+  <string name="documents_align">Pangilia B</string>
+  <string name="documents_exact">Jumuisha mabadiliko madogo</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Később</string>
+  <string name="workflow_visit">A következő megnyitáskor</string>
+  <string name="workflow_tomorrow">Holnap</string>
+  <string name="workflow_picker">Android-fájlválasztó</string>
+  <string name="workflow_copies">A hozzáférés letiltása után a mentett másolatok megmaradnak a többi alkalmazásban.</string>
+  <string name="workflow_attention">Figyelmet igényel</string>
+  <string name="workflow_reconnect">A letöltések folytatásához csatlakozz újra az eredeti mappához.</string>
+  <string name="workflow_companions">Kapcsolódó fájlok ellenőrzése</string>
+  <string name="workflow_required">Várt kiterjesztések</string>
+</resources>

@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">పుస్తకంలో ఎదురెదురు పేజీలను విడదీయండి</string>
+  <string name="documents_gutter">బైండింగ్ స్థానం</string>
+  <string name="documents_right">ముందుగా కుడి పేజీ</string>
+  <string name="documents_repeated">పునరావృతమయ్యే అడ్డు వరుసలు, గడులను చదవగలరు మాత్రమే. ఒకటి మార్చితే అన్ని కాపీలు మారతాయి.</string>
+  <string name="documents_csv">దిగుమతి సెట్టింగ్‌లు, ప్రివ్యూ</string>
+  <string name="documents_auto">ఆటోమేటిక్</string>
+  <string name="documents_charset">అక్షర ఎన్‌కోడింగ్</string>
+  <string name="documents_separator">ఫీల్డ్ విభాజకం</string>
+  <string name="documents_tab">ట్యాబ్</string>
+  <string name="documents_first">చేర్చాల్సిన మొదటి అడ్డు వరుస</string>
+  <string name="documents_quotes">ఫీల్డ్‌లకు జత కొటేషన్ గుర్తులు వాడండి</string>
+  <string name="documents_annotations">PDF వ్యాఖ్యలు, హైలైట్‌లు</string>
+  <string name="documents_import">కొత్త వ్యాఖ్యలను నోట్స్‌లోకి దిగుమతి చేయండి</string>
+  <string name="documents_annotate">నోట్స్‌తో PDF కాపీని సేవ్ చేయండి</string>
+  <string name="documents_partial">హైలైట్ చేసిన కొంత వచనం చదవలేకపోయాం. పేజీని తనిఖీ చేయండి.</string>
+  <string name="documents_older">పాత నోట్‌బుక్‌లను తిరిగి పొందండి</string>
+  <string name="documents_identify">పాత నోట్‌బుక్‌లలో పత్రం పేరు లేదు. ఈ PDF నోట్‌బుక్‌కు కాపీ చేసే ముందు నోట్స్ తనిఖీ చేయండి.</string>
+  <string name="documents_unmatched">ఈ నోట్స్ ఇప్పటికే ఉన్నాయి లేదా లేని పేజీలను సూచిస్తున్నాయి.</string>
+  <string name="documents_manual">మీరే కప్పడానికి వచనంపై లాగండి.</string>
+  <string name="documents_match">సేకరించిన వచనం లేదా %1$d పిక్సెల్ పేజీ చిత్రాల్లో తేడా లేదు.</string>
+  <string name="documents_visual">పేజీ చిత్రాలను పోల్చండి</string>
+  <string name="documents_no_regions">ఈ రిజల్యూషన్‌లో పిక్సెల్ తేడా లేదు.</string>
+  <string name="documents_filtered">నాయిస్ పరిమితికి మించిన మార్పులేవీ లేవు.</string>
+  <string name="documents_marks">మారిన భాగాలను చూపండి లేదా దాచండి</string>
+  <string name="documents_align">B సరిచేయండి</string>
+  <string name="documents_exact">చిన్న మార్పులనూ చేర్చండి</string>
+</resources>

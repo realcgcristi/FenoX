@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">לצורך האימות ייקראו %1$s דרך הרשת.</string>
+  <string name="remote_read_unknown">לצורך האימות ייקרא כל התוכן דרך הרשת. הגודל לא ידוע.</string>
+  <string name="remote_separate">כדי למחוק לצמיתות את שאר הקבצים, יש לבחור אותם בנפרד.</string>
+  <string name="remote_old_text">קובץ הטקסט הקודם</string>
+  <string name="remote_new_text">עריכת טקסט בהמתנה</string>
+  <string name="remote_missing_record">השרת כבר לא מציג את הקובץ הזה. להסיר רק את הרשומה המקומית?</string>
+  <string name="remote_unidentified">השם המקורי לא ידוע. יש לבחור שם לקובץ המשוחזר.</string>
+  <string name="remote_exclusive">שינוי שם בשרת SFTP זה עלול לדרוס קובץ אחר. כדאי לשמור עותק במקום אחר.</string>
+  <string name="remote_relink">לא ניתן לאמת את התיקייה המקורית בענן. יש לבחור אותה שוב וליצור בקשה חדשה.</string>
+  <string name="cloud_merge">שתי האפשרויות מעתיקות את הקבצים החסרים. ״מיזוג תיקיות״ משאיר התנגשויות לבדיקה. ״דילוג״ מתעלם מהן. הקבצים הקיימים לא ישתנו.</string>
+  <string name="backup_source_changed">הגיבוי היומי הושהה כי תיקיית המקור השתנתה. כדי להתחיל סדרה חדשה יש להפעיל אותו שוב. הגרסאות הקודמות יישמרו.</string>
+  <string name="device_partial">ייתכן שנשאר עותק חלקי בשם %1$s. אם האימות נכשל, יש להעביר אותו לפני ניסיון נוסף.</string>
+  <string name="folder_recheck">האחסון חובר מחדש. לפני ההעתקה יש לבדוק את התוכן הנוכחי של התיקייה.</string>
+  <string name="hidden_copy">הבחירה כוללת תיקייה מוסתרת. יש לבטל את ההסתרה ב־FenoX ולנסות שוב או לבחור קבצים בנפרד.</string>
+</resources>

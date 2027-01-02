@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">সত্যাপনৰ বাবে নেটৱৰ্কেৰে %1$s পঢ়া হ’ব।</string>
+  <string name="remote_read_unknown">সত্যাপনৰ বাবে নেটৱৰ্কেৰে সকলো সমল পঢ়া হ’ব। আকাৰ অজ্ঞাত।</string>
+  <string name="remote_separate">বাকী ফাইলবোৰ স্থায়ীভাৱে মচিবলৈ বেলেগে বাছক।</string>
+  <string name="remote_old_text">আগৰ পাঠ্য ফাইল</string>
+  <string name="remote_new_text">পাঠ্যৰ বাকী থকা সম্পাদনা</string>
+  <string name="remote_missing_record">ছাৰ্ভাৰে এই ফাইলটো আৰু নেদেখুৱায়। কেৱল স্থানীয় ৰেকৰ্ড আঁতৰাবনে?</string>
+  <string name="remote_unidentified">মূল নাম অজ্ঞাত। পুনৰুদ্ধাৰ কৰা ফাইলৰ নাম বাছক।</string>
+  <string name="remote_exclusive">এই SFTP ছাৰ্ভাৰত নাম সলালে আন এটা ফাইলৰ ওপৰত লিখা হ’ব পাৰে। প্ৰতিলিপি আন ঠাইত ৰাখক।</string>
+  <string name="remote_relink">ক্লাউডৰ মূল ফ’ল্ডাৰ নিশ্চিত কৰিব পৰা নগ’ল। পুনৰ বাছি নতুন অনুৰোধ কৰক।</string>
+  <string name="cloud_merge">দুয়োটা বিকল্পই নথকা ফাইলবোৰ কপি কৰে। “ফ’ল্ডাৰ একত্ৰিত কৰক” বিকল্পই অমিলবোৰ পৰ্যালোচনাৰ বাবে ৰাখে। “এৰি দিয়ক” বিকল্পই সেইবোৰ উপেক্ষা কৰে। থকা ফাইলবোৰ সলনি নহয়।</string>
+  <string name="backup_source_changed">উৎস ফ’ল্ডাৰ সলনি হোৱাত দৈনিক বেকআপ ৰখোৱা হৈছে। নতুন গোটৰ বাবে পুনৰ চালু কৰক। আগৰ সংস্কৰণবোৰ থাকিব।</string>
+  <string name="device_partial">%1$s নামেৰে অসম্পূৰ্ণ প্ৰতিলিপি থাকিব পাৰে। সত্যাপন বিফল হ’লে পুনৰ চেষ্টা কৰাৰ আগতে আন ঠাইলৈ নিয়ক।</string>
+  <string name="folder_recheck">ষ্ট’ৰেজ পুনৰ সংযোগ কৰা হৈছে। কপি কৰাৰ আগতে ফ’ল্ডাৰৰ বৰ্তমানৰ সমল চাওক।</string>
+  <string name="hidden_copy">বাছনিত লুকুৱাই থোৱা ফ’ল্ডাৰ আছে। FenoX-ত সেইটো দেখুৱাই পুনৰ চেষ্টা কৰক বা ফাইলবোৰ বেলেগে বাছক।</string>
+</resources>

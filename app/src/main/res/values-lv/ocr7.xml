@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Skenēt arī attēlus lapās ar tekstu</string>
+  <string name="ocr_existing">Esošs teksts</string>
+  <string name="ocr_overlap">Esošs vai pārklājošs OCR slānis</string>
+</resources>

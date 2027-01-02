@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">แยกหน้าคู่ของหนังสือ</string>
+  <string name="documents_gutter">ตำแหน่งสันหนังสือ</string>
+  <string name="documents_right">หน้าขวาก่อน</string>
+  <string name="documents_repeated">แถวและเซลล์ซ้ำอ่านได้อย่างเดียว การแก้ไขจะเปลี่ยนทุกสำเนา</string>
+  <string name="documents_csv">การตั้งค่านำเข้าและตัวอย่าง</string>
+  <string name="documents_auto">อัตโนมัติ</string>
+  <string name="documents_charset">การเข้ารหัสอักขระ</string>
+  <string name="documents_separator">ตัวคั่นช่องข้อมูล</string>
+  <string name="documents_tab">แท็บ</string>
+  <string name="documents_first">แถวแรกที่จะนำเข้า</string>
+  <string name="documents_quotes">ใช้เครื่องหมายคำพูดคู่ครอบช่องข้อมูล</string>
+  <string name="documents_annotations">ความคิดเห็นและไฮไลต์ใน PDF</string>
+  <string name="documents_import">นำเข้าคำอธิบายใหม่ไปยังโน้ต</string>
+  <string name="documents_annotate">บันทึกสำเนา PDF พร้อมโน้ต</string>
+  <string name="documents_partial">อ่านข้อความที่ไฮไลต์บางส่วนไม่ได้ โปรดตรวจสอบหน้านั้น</string>
+  <string name="documents_older">กู้คืนสมุดโน้ตเก่า</string>
+  <string name="documents_identify">สมุดเก่าไม่มีชื่อเอกสาร ตรวจสอบโน้ตก่อนคัดลอกไปยังสมุดของ PDF นี้</string>
+  <string name="documents_unmatched">มีโน้ตเหล่านี้แล้วหรือโน้ตอ้างถึงหน้าที่หายไป</string>
+  <string name="documents_manual">ลากบนข้อความเพื่อปิดทับเอง</string>
+  <string name="documents_match">ไม่พบความต่างในข้อความที่ดึงออกมาหรือภาพหน้าที่ %1$d พิกเซล</string>
+  <string name="documents_visual">เปรียบเทียบภาพหน้าเอกสาร</string>
+  <string name="documents_no_regions">ไม่พบพิกเซลที่ต่างกันที่ความละเอียดนี้</string>
+  <string name="documents_filtered">ไม่มีการเปลี่ยนแปลงเกินระดับสัญญาณรบกวน</string>
+  <string name="documents_marks">แสดงหรือซ่อนบริเวณที่เปลี่ยน</string>
+  <string name="documents_align">จัดแนว B</string>
+  <string name="documents_exact">รวมการเปลี่ยนแปลงเล็กน้อย</string>
+</resources>

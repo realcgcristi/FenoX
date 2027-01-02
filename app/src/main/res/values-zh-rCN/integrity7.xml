@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">验证将通过网络读取 %1$s。</string>
+  <string name="remote_read_unknown">验证将通过网络读取全部内容。大小未知。</string>
+  <string name="remote_separate">如需永久删除其余文件，请单独选择。</string>
+  <string name="remote_old_text">先前的文本文件</string>
+  <string name="remote_new_text">待处理的文本修改</string>
+  <string name="remote_missing_record">服务器已不再列出此文件。仅移除本地记录吗？</string>
+  <string name="remote_unidentified">原文件名未知。请为要恢复的文件命名。</string>
+  <string name="remote_exclusive">在此 SFTP 服务器上重命名可能会覆盖其他文件。请将副本保存到其他位置。</string>
+  <string name="remote_relink">无法确认原来的云端文件夹。请重新选择并新建请求。</string>
+  <string name="cloud_merge">两种方式都会复制缺少的文件。“合并文件夹”会保留冲突以供检查，“跳过”会忽略冲突。现有文件保持不变。</string>
+  <string name="backup_source_changed">源文件夹已更改，每日备份已暂停。重新启用即可开始新的一组备份。之前的版本会保留。</string>
+  <string name="device_partial">可能留有名为 %1$s 的不完整副本。如果验证失败，请先将其移至其他位置再重试。</string>
+  <string name="folder_recheck">存储设备已重新挂载。复制前请检查文件夹的当前内容。</string>
+  <string name="hidden_copy">所选内容中有隐藏文件夹。请先在 FenoX 中取消隐藏后重试，或单独选择文件。</string>
+</resources>

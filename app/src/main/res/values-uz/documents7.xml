@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Kitobning qo‘sh sahifasini ajratish</string>
+  <string name="documents_gutter">Muqova buklamasi</string>
+  <string name="documents_right">Avval o‘ng sahifa</string>
+  <string name="documents_repeated">Takroriy qator va kataklar faqat o‘qiladi. Birini tahrirlash barcha nusxalarni o‘zgartiradi.</string>
+  <string name="documents_csv">Import sozlamalari va ko‘rib chiqish</string>
+  <string name="documents_auto">Avtomatik</string>
+  <string name="documents_charset">Belgilar kodlash tizimi</string>
+  <string name="documents_separator">Maydon ajratgichi</string>
+  <string name="documents_tab">Tabulyatsiya</string>
+  <string name="documents_first">Birinchi olinadigan qator</string>
+  <string name="documents_quotes">Maydonlarni juft qo‘shtirnoq bilan chegaralash</string>
+  <string name="documents_annotations">PDF izohlari va ajratilgan joylar</string>
+  <string name="documents_import">Yangi izohlarni qaydlarga olish</string>
+  <string name="documents_annotate">Qaydlar bilan PDF nusxasini saqlash</string>
+  <string name="documents_partial">Ajratilgan matnning bir qismi o‘qilmadi. Sahifani tekshiring.</string>
+  <string name="documents_older">Eski daftarlarni tiklash</string>
+  <string name="documents_identify">Eski daftarlarda hujjat nomi yo‘q. Bu PDF daftariga nusxalashdan avval qaydlarni tekshiring.</string>
+  <string name="documents_unmatched">Qaydlar mavjud yoki yo‘q sahifalarga ishora qiladi.</string>
+  <string name="documents_manual">Qo‘lda yopish uchun matn ustida suring.</string>
+  <string name="documents_match">Olingan matn yoki %1$d pikselli sahifa rasmlarida farq yo‘q.</string>
+  <string name="documents_visual">Sahifa rasmlarini solishtirish</string>
+  <string name="documents_no_regions">Bu aniqlikda piksel farqi yo‘q.</string>
+  <string name="documents_filtered">Shovqin chegarasidan oshgan o‘zgarish yo‘q.</string>
+  <string name="documents_marks">O‘zgargan joylarni ko‘rsatish yoki yashirish</string>
+  <string name="documents_align">B ni tekislash</string>
+  <string name="documents_exact">Mayda o‘zgarishlarni qo‘shish</string>
+</resources>

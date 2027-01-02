@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Më vonë</string>
+  <string name="workflow_visit">Në vizitën tjetër</string>
+  <string name="workflow_tomorrow">Nesër</string>
+  <string name="workflow_picker">Zgjedhësi i skedarëve në Android</string>
+  <string name="workflow_copies">Nëse çaktivizon qasjen, kopjet e ruajtura mbeten në aplikacionet e tjera.</string>
+  <string name="workflow_attention">Kërkon vëmendje</string>
+  <string name="workflow_reconnect">Lidhu sërish me dosjen fillestare për të vazhduar shkarkimet.</string>
+  <string name="workflow_companions">Kontrollo skedarët shoqërues</string>
+  <string name="workflow_required">Prapashtesat e pritshme</string>
+</resources>

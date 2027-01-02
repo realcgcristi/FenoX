@@ -1,0 +1,4 @@
+<resources>
+  <string name="play_silence">Hopp over stillhet i dette sporet</string>
+  <string name="play_secondary">Ekstra undertekster</string>
+</resources>

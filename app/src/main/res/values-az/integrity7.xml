@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">Yoxlama üçün şəbəkə üzərindən %1$s oxunacaq.</string>
+  <string name="remote_read_unknown">Yoxlama üçün bütün məzmun şəbəkə üzərindən oxunacaq. Ölçü məlum deyil.</string>
+  <string name="remote_separate">Digər faylları həmişəlik silmək üçün ayrıca seçin.</string>
+  <string name="remote_old_text">Əvvəlki mətn faylı</string>
+  <string name="remote_new_text">Gözləyən mətn düzəlişi</string>
+  <string name="remote_missing_record">Server artıq bu faylı göstərmir. Yalnız yerli qeyd silinsin?</string>
+  <string name="remote_unidentified">İlkin ad məlum deyil. Bərpa olunan fayla ad verin.</string>
+  <string name="remote_exclusive">Bu SFTP serverində ad dəyişikliyi başqa faylın üzərinə yaza bilər. Nüsxəni başqa yerdə saxlayın.</string>
+  <string name="remote_relink">İlkin bulud qovluğu təsdiqlənmədi. Onu yenidən seçin və yeni sorğu yaradın.</string>
+  <string name="cloud_merge">Hər iki seçim çatışmayan faylları kopyalayır. “Qovluqları birləşdirin” ziddiyyətləri yoxlamaq üçün saxlayır. “Ötürün” onları nəzərə almır. Mövcud fayllar dəyişmir.</string>
+  <string name="backup_source_changed">Mənbə qovluğu dəyişdiyi üçün gündəlik yedəkləmə dayandırılıb. Yeni dəst üçün yenidən aktiv edin. Əvvəlki versiyalar saxlanacaq.</string>
+  <string name="device_partial">%1$s adı ilə natamam nüsxə qala bilər. Yoxlama uğursuz olsa, yenidən cəhddən əvvəl onu başqa yerə köçürün.</string>
+  <string name="folder_recheck">Yaddaş yenidən qoşulub. Kopyalamadan əvvəl qovluğun cari məzmununu yoxlayın.</string>
+  <string name="hidden_copy">Seçimdə gizli qovluq var. Onu FenoX-da göstərin və yenidən cəhd edin, yaxud faylları ayrı-ayrı seçin.</string>
+</resources>

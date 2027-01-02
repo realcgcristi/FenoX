@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">Ukuqinisekisa kuzofunda %1$s ngenethiwekhi.</string>
+  <string name="remote_read_unknown">Ukuqinisekisa kuzofunda konke okuqukethwe ngenethiwekhi. Usayizi awaziwa.</string>
+  <string name="remote_separate">Khetha amanye amafayela ngokwehlukana ukuze uwasuse unomphela.</string>
+  <string name="remote_old_text">Ifayela lombhalo langaphambilini</string>
+  <string name="remote_new_text">Ushintsho lombhalo olulindile</string>
+  <string name="remote_missing_record">Iseva ayisalibonisi leli fayela. Ususa irekhodi elikudivayisi kuphela?</string>
+  <string name="remote_unidentified">Igama lokuqala alaziwa. Khetha igama lefayela elizobuyiselwa.</string>
+  <string name="remote_exclusive">Ukuqamba kabusha kule seva ye-SFTP kungase kubhale phezu kwelinye ifayela. Londoloza ikhophi kwenye indawo.</string>
+  <string name="remote_relink">Ifolda yokuqala esefwini ayiqinisekiswanga. Yikhethe futhi bese wenza isicelo esisha.</string>
+  <string name="cloud_merge">Kokubili kukopisha amafayela angekho. “Hlanganisa amafolda” kugcina ukungqubuzana ukuze kubuyekezwe. “Yeqa” kuyakuziba. Amafayela akhona awashintshi.</string>
+  <string name="backup_source_changed">Ukwenza isipele nsuku zonke kumisiwe ngoba ifolda yomthombo ishintshile. Kuvule futhi ukuze uqale isethi entsha. Izinguqulo zangaphambilini zizogcinwa.</string>
+  <string name="device_partial">Kungase kusale ikhophi engaphelele enegama elithi %1$s. Uma ukuqinisekisa kuhluleka, yihambise ngaphambi kokuzama futhi.</string>
+  <string name="folder_recheck">Isitoreji sixhunywe kabusha. Buyekeza okuqukethwe yifolda manje ngaphambi kokukopisha.</string>
+  <string name="hidden_copy">Okukhethiwe kuhlanganisa ifolda efihliwe. Yiveze ku-FenoX bese uzama futhi noma ukhethe amafayela ngamanye.</string>
+</resources>

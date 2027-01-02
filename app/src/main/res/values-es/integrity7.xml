@@ -1,0 +1,16 @@
+<resources>
+  <string name="remote_read_size">La verificación leerá %1$s a través de la red.</string>
+  <string name="remote_read_unknown">La verificación leerá todo el contenido a través de la red. Se desconoce el tamaño.</string>
+  <string name="remote_separate">Selecciona los demás archivos por separado para eliminarlos definitivamente.</string>
+  <string name="remote_old_text">Archivo de texto anterior</string>
+  <string name="remote_new_text">Edición de texto pendiente</string>
+  <string name="remote_missing_record">El servidor ya no muestra este archivo. ¿Quitar solo el registro local?</string>
+  <string name="remote_unidentified">Se desconoce el nombre original. Elige un nombre para el archivo restaurado.</string>
+  <string name="remote_exclusive">Al cambiar el nombre en este servidor SFTP se podría sobrescribir otro archivo. Guarda una copia en otro lugar.</string>
+  <string name="remote_relink">No se pudo confirmar la carpeta original en la nube. Vuelve a seleccionarla y crea otra solicitud.</string>
+  <string name="cloud_merge">Ambas opciones copian los archivos que faltan. «Combinar carpetas» conserva los conflictos para revisarlos. «Omitir» los descarta. Los archivos existentes no cambian.</string>
+  <string name="backup_source_changed">Se han pausado las copias diarias porque cambió la carpeta de origen. Vuelve a activarlas para iniciar una serie nueva. Se conservarán las versiones anteriores.</string>
+  <string name="device_partial">Puede quedar una copia incompleta con el nombre %1$s. Si falla la verificación, muévela antes de volver a intentarlo.</string>
+  <string name="folder_recheck">Se ha vuelto a montar el almacenamiento. Revisa el contenido actual de la carpeta antes de copiar.</string>
+  <string name="hidden_copy">La selección incluye una carpeta oculta. Muéstrala en FenoX y vuelve a intentarlo o selecciona archivos sueltos.</string>
+</resources>

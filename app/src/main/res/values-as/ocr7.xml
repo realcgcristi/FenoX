@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">লিখনী থকা পৃষ্ঠাৰ ছবিবোৰো স্কেন কৰক</string>
+  <string name="ocr_existing">আগৰে পৰা থকা লিখনী</string>
+  <string name="ocr_overlap">আগৰে পৰা থকা বা ওপৰা-ওপৰি হোৱা OCR স্তৰ</string>
+</resources>

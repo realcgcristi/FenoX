@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">لاحقًا</string>
+  <string name="workflow_visit">الزيارة التالية</string>
+  <string name="workflow_tomorrow">غدًا</string>
+  <string name="workflow_picker">أداة اختيار ملفات Android</string>
+  <string name="workflow_copies">عند إيقاف الوصول، تبقى النسخ المحفوظة في التطبيقات الأخرى.</string>
+  <string name="workflow_attention">يتطلب الانتباه</string>
+  <string name="workflow_reconnect">أعِد الاتصال بالمجلد الأصلي لاستئناف التنزيلات.</string>
+  <string name="workflow_companions">التحقق من الملفات المرافقة</string>
+  <string name="workflow_required">امتدادات الملفات المتوقعة</string>
+</resources>

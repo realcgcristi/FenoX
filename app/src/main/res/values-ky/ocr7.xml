@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">Тексти бар беттердеги сүрөттөрдү да скандоо</string>
+  <string name="ocr_existing">Учурдагы текст</string>
+  <string name="ocr_overlap">Учурдагы же кабатташкан OCR катмары</string>
+</resources>

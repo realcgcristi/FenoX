@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Dividi una pagina doppia</string>
+  <string name="documents_gutter">Posizione della rilegatura</string>
+  <string name="documents_right">Prima la pagina destra</string>
+  <string name="documents_repeated">Le righe e le celle ripetute sono di sola lettura. Una modifica cambierebbe tutte le copie.</string>
+  <string name="documents_csv">Opzioni di importazione e anteprima</string>
+  <string name="documents_auto">Automatico</string>
+  <string name="documents_charset">Codifica caratteri</string>
+  <string name="documents_separator">Separatore di campo</string>
+  <string name="documents_tab">Tabulazione</string>
+  <string name="documents_first">Prima riga da includere</string>
+  <string name="documents_quotes">Delimita i campi con virgolette doppie</string>
+  <string name="documents_annotations">Commenti ed evidenziazioni PDF</string>
+  <string name="documents_import">Importa le nuove annotazioni nelle note</string>
+  <string name="documents_annotate">Salva una copia PDF con le note</string>
+  <string name="documents_partial">Parte del testo evidenziato non è leggibile. Controlla la pagina.</string>
+  <string name="documents_older">Recupera i vecchi taccuini</string>
+  <string name="documents_identify">I vecchi taccuini non riportano il nome del documento. Controlla le note prima di copiarle nel taccuino di questo PDF.</string>
+  <string name="documents_unmatched">Queste note esistono già o rimandano a pagine mancanti.</string>
+  <string name="documents_manual">Trascina sul testo per coprirlo manualmente.</string>
+  <string name="documents_match">Nessuna differenza nel testo estratto o nelle immagini delle pagine a %1$d pixel.</string>
+  <string name="documents_visual">Confronta le immagini delle pagine</string>
+  <string name="documents_no_regions">Nessuna differenza tra pixel a questa risoluzione.</string>
+  <string name="documents_filtered">Nessuna modifica oltre la soglia del rumore.</string>
+  <string name="documents_marks">Mostra o nascondi le aree modificate</string>
+  <string name="documents_align">Allinea B</string>
+  <string name="documents_exact">Includi modifiche lievi</string>
+</resources>

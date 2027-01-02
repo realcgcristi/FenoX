@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Кейінірек</string>
+  <string name="workflow_visit">Келесі кіргенде</string>
+  <string name="workflow_tomorrow">Ертең</string>
+  <string name="workflow_picker">Android файл таңдау құралы</string>
+  <string name="workflow_copies">Қатынасты өшірсеңіз, басқа қолданбаларда сақталған көшірмелер қалады.</string>
+  <string name="workflow_attention">Назар аудару қажет</string>
+  <string name="workflow_reconnect">Жүктеп алуды жалғастыру үшін бастапқы қалтаға қайта қосылыңыз.</string>
+  <string name="workflow_companions">Ілеспе файлдарды тексеру</string>
+  <string name="workflow_required">Күтілетін кеңейтімдер</string>
+</resources>

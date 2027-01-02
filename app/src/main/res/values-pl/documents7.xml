@@ -1,0 +1,28 @@
+<resources>
+  <string name="documents_spread">Podziel rozkładówkę</string>
+  <string name="documents_gutter">Położenie grzbietu</string>
+  <string name="documents_right">Najpierw prawa strona</string>
+  <string name="documents_repeated">Powtarzające się wiersze i komórki są tylko do odczytu. Zmiana dotyczyłaby wszystkich kopii.</string>
+  <string name="documents_csv">Ustawienia importu i podgląd</string>
+  <string name="documents_auto">Automatycznie</string>
+  <string name="documents_charset">Kodowanie znaków</string>
+  <string name="documents_separator">Separator pól</string>
+  <string name="documents_tab">Tabulator</string>
+  <string name="documents_first">Pierwszy uwzględniony wiersz</string>
+  <string name="documents_quotes">Ujmuj pola w podwójne cudzysłowy</string>
+  <string name="documents_annotations">Komentarze i wyróżnienia w PDF</string>
+  <string name="documents_import">Importuj nowe adnotacje do notatek</string>
+  <string name="documents_annotate">Zapisz kopię PDF z notatkami</string>
+  <string name="documents_partial">Nie udało się odczytać części wyróżnionego tekstu. Sprawdź stronę.</string>
+  <string name="documents_older">Odzyskaj starsze notatniki</string>
+  <string name="documents_identify">Starsze notatniki nie zawierają nazwy dokumentu. Sprawdź notatki przed skopiowaniem ich do notatnika tego PDF.</string>
+  <string name="documents_unmatched">Te notatki już istnieją lub odnoszą się do brakujących stron.</string>
+  <string name="documents_manual">Przeciągnij po tekście, aby ręcznie go zasłonić.</string>
+  <string name="documents_match">Nie znaleziono różnic w odczytanym tekście ani obrazach stron przy %1$d pikselach.</string>
+  <string name="documents_visual">Porównaj obrazy stron</string>
+  <string name="documents_no_regions">Brak różnic między pikselami w tej rozdzielczości.</string>
+  <string name="documents_filtered">Brak zmian powyżej progu szumu.</string>
+  <string name="documents_marks">Pokaż lub ukryj zmienione obszary</string>
+  <string name="documents_align">Wyrównaj B</string>
+  <string name="documents_exact">Uwzględnij drobne zmiany</string>
+</resources>

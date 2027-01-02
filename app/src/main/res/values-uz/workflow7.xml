@@ -1,0 +1,11 @@
+<resources>
+  <string name="workflow_later">Keyinroq</string>
+  <string name="workflow_visit">Keyingi tashrifda</string>
+  <string name="workflow_tomorrow">Ertaga</string>
+  <string name="workflow_picker">Android fayl tanlagichi</string>
+  <string name="workflow_copies">Kirish o‘chirilganda boshqa ilovalarda saqlangan nusxalar qoladi.</string>
+  <string name="workflow_attention">E’tibor talab qiladi</string>
+  <string name="workflow_reconnect">Yuklab olishni davom ettirish uchun asl jildga qayta ulaning.</string>
+  <string name="workflow_companions">Tegishli fayllarni tekshirish</string>
+  <string name="workflow_required">Kutilgan kengaytmalar</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+  <string name="ocr_mixed">पाठ भएका पृष्ठका छविहरू पनि स्क्यान गर्नुहोस्</string>
+  <string name="ocr_existing">विद्यमान पाठ</string>
+  <string name="ocr_overlap">पहिल्यै भएको वा खप्टिएको OCR तह</string>
+</resources>
