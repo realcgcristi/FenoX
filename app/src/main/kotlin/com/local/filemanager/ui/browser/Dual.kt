@@ -16,6 +16,17 @@ import com.local.filemanager.ui.theme.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.setProgress
+import org.json.JSONArray
+import org.json.JSONObject
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -122,6 +133,7 @@ private class Pane(
   val list: LazyListState,
   val pages: List<String>,
   val index: Int,
+  val saved: (Int) -> BrowserUiState?,
   val switch: (Int) -> Unit,
   val visit: (String) -> Unit,
 ) {
@@ -134,15 +146,48 @@ private class Pane(
   }
 }
 
+private fun Pane.snapshot(store: SettingsStore): JSONArray {
+  val tabs = JSONArray()
+  for ((at, path) in pages.withIndex()) {
+    if ("/." in path || store.omitted(path)) continue
+    val current = if (index == at) folder else saved(at)
+    val page = JSONObject().put("path", path).put("active", index == at)
+    if (current != null) page.put("query", current.query).put("type", current.filters.type.name)
+      .put("age", current.filters.modified.name).put("sort", current.sort.name)
+    tabs.put(page)
+  }
+  return tabs
+}
+
 @Composable
-private fun pane(start: String): Pane {
+private fun pane(start: String, data: JSONArray?): Pane {
   val context = LocalContext.current.applicationContext
-  var pages by rememberSaveable { mutableStateOf(listOf(start)) }
-  var index by rememberSaveable { mutableStateOf(0) }
+  val store = SettingsStore.get(context)
+  val root = Environment.getExternalStorageDirectory().path
+  val initial = remember {
+    (0 until minOf(data?.length() ?: 0, 12)).mapNotNull { data?.optJSONObject(it) }.filter { item ->
+      val path = item.optString("path")
+      (path == root || path.startsWith("$root/")) && "/." !in path && !store.omitted(path)
+    }
+  }
+  var pages by rememberSaveable { mutableStateOf(initial.map { it.getString("path") }.ifEmpty { listOf(start) }) }
+  var ids by rememberSaveable { mutableStateOf(pages.indices.toList()) }
+  var nextId by rememberSaveable { mutableStateOf(pages.size) }
+  var index by rememberSaveable { mutableStateOf(initial.indexOfFirst { it.optBoolean("active") }.coerceAtLeast(0)) }
   val path = pages[index]
+  val id = ids[index]
   val positions = remember { linkedMapOf<Pair<Int, String>, LazyListState>() }
-  val views = remember { linkedMapOf<Pair<Int, String>, BrowserUiState>() }
-  return key(index, path) {
+  val views = remember {
+    val result = linkedMapOf<Pair<Int, String>, BrowserUiState>()
+    initial.forEachIndexed { at, row ->
+      val type = SearchType.entries.find { it.name == row.optString("type") } ?: SearchType.Any
+      val age = Modified.entries.find { it.name == row.optString("age") } ?: Modified.Anytime
+      val sort = SortOption.entries.find { it.name == row.optString("sort") } ?: SortOption.NameAsc
+      result[at to row.getString("path")] = BrowserUiState(query = row.optString("query"), filters = Filters(type, age), sort = sort)
+    }
+    result
+  }
+  return key(id, path) {
     val owner = remember {
       object : ViewModelStoreOwner {
         override val viewModelStore = ViewModelStore()
@@ -155,7 +200,7 @@ private fun pane(start: String): Pane {
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { model.refresh() }
     LaunchedEffect(model) { TransferService.revision.drop(1).collect { model.refresh() } }
     val state = model.uiState.collectAsStateWithLifecycle()
-    val slot = index to path
+    val slot = id to path
     val list = remember(slot) { positions.getOrPut(slot) { LazyListState() } }
     LaunchedEffect(model) {
       views[slot]?.let { old ->
@@ -166,7 +211,7 @@ private fun pane(start: String): Pane {
     }
     DisposableEffect(model) {
       onDispose {
-        views[slot] = model.uiState.value.let { BrowserUiState(sort = it.sort, filters = it.filters, query = it.query) }
+        if (id in ids) views[slot] = model.uiState.value.let { BrowserUiState(sort = it.sort, filters = it.filters, query = it.query) }
         while (views.size > 64) {
           val first = views.keys.first()
           positions.remove(first)
@@ -175,15 +220,17 @@ private fun pane(start: String): Pane {
       }
     }
     remember(model, pages) {
-      Pane(model, state, list, pages, index, { choice ->
+      Pane(model, state, list, pages, index, { i -> views[ids[i] to pages[i]] }, { choice ->
         when {
           choice == -1 && pages.size < 12 -> {
+            ids = ids + nextId++
             pages = pages + path
             index = pages.lastIndex
           }
           choice == -2 && pages.size > 1 -> {
-            positions.clear()
-            views.clear()
+            positions.keys.removeAll { it.first == id }
+            views.keys.removeAll { it.first == id }
+            ids = ids.toMutableList().apply { removeAt(index) }
             pages = pages.toMutableList().apply { removeAt(index) }
             index = index.coerceAtMost(pages.lastIndex)
           }
@@ -230,18 +277,22 @@ internal fun Dual(
       .getOrNull()?.takeIf { it.optString("source") == path } else null
   }
   fun side(key: String, fallback: String) = saved?.optString(key)?.takeIf {
-    (it == base || it.startsWith("$base/")) && "/." !in it
-  } ?: fallback
-  val left = pane(side("first", path))
-  val right = pane(side("second", base))
+    (it == base || it.startsWith("$base/")) && "/." !in it && !settings.omitted(it)
+  } ?: fallback.takeUnless(settings::omitted) ?: base
+  val omissions by settings.omissions.collectAsStateWithLifecycle()
+  val left = key(omissions) { pane(side("first", path), saved?.optJSONArray("left")) }
+  val right = key(omissions) { pane(side("second", base), saved?.optJSONArray("right")) }
+  var fraction by rememberSaveable { mutableStateOf(saved?.optDouble("ratio", .5)?.toFloat()?.coerceIn(.3f, .7f) ?: .5f) }
   var swapped by rememberSaveable { mutableStateOf(false) }
   val first = if (swapped) right else left
   val second = if (swapped) left else right
   var primary by rememberSaveable { mutableStateOf(saved?.optBoolean("primary", true) ?: true) }
-  LaunchedEffect(first.folder.path, second.folder.path, primary) {
+  fun layout() = JSONObject().put("source", path).put("first", first.folder.path)
+    .put("second", second.folder.path).put("primary", primary).put("ratio", fraction.toDouble())
+  LaunchedEffect(first.folder.path, second.folder.path, primary, fraction) {
+    kotlinx.coroutines.delay(240)
     if (settings.restoreTabs && settings.recording && listOf(path, first.folder.path, second.folder.path).none { "/." in it }) {
-      settings.panes = org.json.JSONObject().put("source", path).put("first", first.folder.path)
-        .put("second", second.folder.path).put("primary", primary).toString()
+      settings.panes = layout().toString()
     }
   }
   val active = if (primary) first else second
@@ -335,8 +386,7 @@ internal fun Dual(
         val tabs = LocalTabs.current
         if (tabs != null && settings.recording && listOf(path, first.folder.path, second.folder.path).none { "/." in it }) {
           IconButton(onClick = {
-            tabs.panes = org.json.JSONObject().put("source", path).put("first", first.folder.path)
-              .put("second", second.folder.path).put("primary", primary)
+            tabs.panes = layout().put("left", first.snapshot(settings)).put("right", second.snapshot(settings))
             tabs.workspaces = true
           }) { Icon(Icons.Rounded.Dashboard, stringResource(R.string.workspaces)) }
         }
@@ -368,12 +418,34 @@ internal fun Dual(
       val fold = LocalFold.current
       val spacing = Arrangement.spacedBy(fold?.gap ?: 0.dp)
       val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-      var fraction by rememberSaveable { mutableStateOf(.5f) }
       @Composable fun divider(vertical: Boolean) {
         val width = if (vertical) frame.width else frame.height
         val region = if (vertical) Modifier.width(24.dp).fillMaxHeight() else Modifier.height(26.dp).fillMaxWidth()
         val flip = stringResource(R.string.dual_flip)
-        Box(region.semantics { contentDescription = flip }.clickable {
+        var sizes by remember { mutableStateOf(false) }
+        fun resize(value: Float) { fraction = value.coerceIn(.3f, .7f) }
+        if (sizes) BrowserSheet(stringResource(R.string.dual_panes), { sizes = false }) {
+          for (n in listOf(30, 50, 70)) PearlButton({
+            resize(n / 100f)
+            sizes = false
+          }, Modifier.fillMaxWidth()) { Text("$n%   /   ${100 - n}%") }
+        }
+        Box(region.semantics {
+          contentDescription = flip
+          progressBarRangeInfo = ProgressBarRangeInfo(fraction, .3f.. .7f)
+          setProgress { resize(it); true }
+        }.onKeyEvent { event ->
+          if (event.type != KeyEventType.KeyDown) return@onKeyEvent false
+          val delta = when (event.key) {
+            Key.DirectionRight -> if (vertical) (if (rtl) -.1f else .1f) else return@onKeyEvent false
+            Key.DirectionLeft -> if (vertical) (if (rtl) .1f else -.1f) else return@onKeyEvent false
+            Key.DirectionUp -> if (!vertical) -.1f else return@onKeyEvent false
+            Key.DirectionDown -> if (!vertical) .1f else return@onKeyEvent false
+            else -> return@onKeyEvent false
+          }
+          resize(fraction + delta)
+          true
+        }.combinedClickable(onLongClick = { sizes = true }, onLongClickLabel = stringResource(R.string.properties_size)) {
           swapped = !swapped
           primary = !primary
         }.pointerInput(vertical, width, rtl) {
@@ -428,6 +500,13 @@ internal fun Dual(
 }
 
 @Composable
+private fun criteria(state: BrowserUiState) = listOfNotNull(
+  state.query.takeIf { it.isNotBlank() },
+  if (state.filters.type != SearchType.Any) stringResource(state.filters.type.label) else null,
+  if (state.filters.modified != Modified.Anytime) stringResource(state.filters.modified.label) else null,
+).joinToString(" · ")
+
+@Composable
 private fun Directory(
   pane: Pane,
   other: Pane,
@@ -457,7 +536,11 @@ private fun Directory(
     }
     Detail(stringResource(R.string.tabs))
     for ((i, page) in pane.pages.withIndex()) PearlButton({ options = false; pane.switch(i) }, Modifier.fillMaxWidth()) {
-      Text((if (pane.index == i) "✓ " else "") + page, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+      val view = if (i == pane.index) state else pane.saved(i)
+      Column {
+        Text((if (pane.index == i) "✓ " else "") + page, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+        if (view?.filtering == true) Detail(criteria(view))
+      }
     }
     Row {
       PearlButton({ options = false; pane.switch(-1) }, Modifier.weight(1f), enabled = pane.pages.size < 12) {
@@ -467,7 +550,7 @@ private fun Directory(
         Text(stringResource(R.string.close_tab))
       }
     }
-    ActionButton({ options = false }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
+    if (!sheetClose) ActionButton({ options = false }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
   }
   val colors = MaterialTheme.colorScheme
   val aqua = LocalAqua.current
@@ -501,11 +584,16 @@ private fun Directory(
         OpenWithGlyph()
       }
     }
+    if (state.filtering) Row(Modifier.fillMaxWidth().padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+      Text(criteria(state), Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodySmall)
+      TextButton(onClick = pane.model::clearSearch) { Text(stringResource(R.string.clear_search)) }
+    }
     val message = when {
       !state.hasAccess -> R.string.permission_denied
       state.error == FolderError.Missing -> R.string.folder_missing
       state.error != null -> R.string.folder_unreadable
       state.loading -> R.string.loading
+      state.entries.isEmpty() && state.filtering -> R.string.search_no_match
       state.entries.isEmpty() -> R.string.empty_folder
       else -> null
     }

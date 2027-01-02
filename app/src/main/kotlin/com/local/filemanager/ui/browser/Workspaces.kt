@@ -27,6 +27,7 @@ internal fun Workspaces(tabs: Tabs, settings: SettingsStore) {
   val app = androidx.compose.ui.platform.LocalContext.current.applicationContext
   var separate by rememberSaveable { mutableStateOf(false) }
   var saved by remember { mutableStateOf(settings.workspaces) }
+  val omissions by settings.omissions.collectAsState()
   val spaces = remember(saved) { runCatching { JSONObject(saved) }.getOrElse { JSONObject() } }
   val names = remember(saved) { spaces.keys().asSequence().sortedWith(String.CASE_INSENSITIVE_ORDER).toList() }
   var name by rememberSaveable { mutableStateOf("") }
@@ -68,13 +69,15 @@ internal fun Workspaces(tabs: Tabs, settings: SettingsStore) {
       val panes = item.optJSONObject("panes")
       val paths = if (panes == null) (0 until rows.length()).map { rows.getJSONObject(it).getString("path") }
         else listOf(panes.getString("first"), panes.getString("second"))
+      val visible = remember(omissions, paths) { paths.filterNot(settings::omitted) }
       val internal = stringResource(R.string.internal_storage)
       Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f)) {
           SheetAction({
             Column {
               Text(key, maxLines = 1, overflow = TextOverflow.Ellipsis)
-              Detail(paths.joinToString(" · ") { if (it == tabs.root) internal else File(it).name })
+              Detail(if (visible.isEmpty()) stringResource(R.string.not_available) else
+                visible.joinToString(" · ") { if (it == tabs.root) internal else File(it).name })
             }
           }, {
             Icon(if (panes == null) Icons.Rounded.Tab else Icons.Rounded.VerticalSplit, null)

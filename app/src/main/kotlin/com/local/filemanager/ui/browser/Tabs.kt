@@ -70,10 +70,10 @@ internal class Tabs(
   val canReopen get() = closed.isNotEmpty()
   fun isPrivate(id: Long) = id < 0L
 
-  private fun valid(path: String) = (path == root || path.startsWith("$root/")) && "/." !in path && path.length < 4096
+  private fun valid(path: String) = (path == root || path.startsWith("$root/")) && "/." !in path && path.length < 4096 && !settings.omitted(path)
   private fun Browser.key() = tab to (path ?: root)
   private fun Browser.folder() = Browser(path, tab)
-  fun suggested(tab: Browser) = !isPrivate(tab.tab) && tab.folder() !in unsaved
+  fun suggested(tab: Browser) = !isPrivate(tab.tab) && tab.folder() !in unsaved && !settings.omitted(tab.path ?: root)
   private fun history(id: Long) = stacks[id].orEmpty().filterNot(unsaved::contains)
 
   private fun reset() {
@@ -218,10 +218,11 @@ internal class Tabs(
   }
 
   fun hide() {
-    val hidden = entries.filter { it.path?.contains("/.") == true }
+    fun excluded(tab: Browser) = tab.path?.let { settings.omitted(it) || !settings.hidden.value && "/." in it } == true
+    val hidden = entries.filter(::excluded)
     hidden.forEach { remove(it.tab) }
-    stacks.replaceAll { _, stack -> stack.filterNot { it.path?.contains("/.") == true } }
-    closed.removeAll { item -> item.stack.any { it.path?.contains("/.") == true } }
+    stacks.replaceAll { _, stack -> stack.filterNot(::excluded) }
+    closed.removeAll { item -> item.stack.any(::excluded) }
     if (hidden.isNotEmpty()) save()
   }
 
@@ -235,7 +236,7 @@ internal class Tabs(
     positions.clear()
     positions.putAll(anchors)
     closed.clear()
-    if (!settings.hidden.value) hide()
+    hide()
     save()
   }
 
