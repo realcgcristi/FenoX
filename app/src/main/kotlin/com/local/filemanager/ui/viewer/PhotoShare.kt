@@ -1,7 +1,6 @@
 package com.local.filemanager.ui.viewer
 
 import android.content.Context
-import android.widget.Toast
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
@@ -31,7 +30,6 @@ import androidx.work.workDataOf
 import com.local.filemanager.R
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.FileRepository
-import com.local.filemanager.data.FileSharing
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.browser.Choice
 import com.local.filemanager.ui.theme.*
@@ -103,7 +101,6 @@ private fun ReviewShare(
   repo: FileRepository, entries: List<FileEntry>, recipe: Recipe, cap: Long, gps: Boolean,
   back: () -> Unit, close: () -> Unit,
 ) {
-  val context = LocalContext.current
   val scope = rememberCoroutineScope()
   var sent by remember { mutableStateOf(false) }
   var sending by remember { mutableStateOf(false) }
@@ -124,6 +121,14 @@ private fun ReviewShare(
     } finally {
       if (!sent) withContext(Dispatchers.IO + NonCancellable) { pending?.deleteRecursively() }
     }
+  }
+  val files = attachments
+  if (sending && files != null) {
+    ReviewCopies(existing = files.map { it.copy }, cap = cap, close = { sending = false }, sent = {
+      sent = true
+      close()
+    })
+    return
   }
   Dialog(back, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
     DialogBars()
@@ -161,23 +166,8 @@ private fun ReviewShare(
             if (items.size > 1) Pages(pager.currentPage, items.size, Modifier, compact = true) {
               scope.launch { pager.scrollToPage(it) }
             }
-            ActionButton({
-              sending = true
-              scope.launch {
-                val intent = withContext(Dispatchers.IO) {
-                  if (items.all { it.copy.matches() } && items.sumOf { it.copy.bytes } <= cap)
-                    FileSharing.buildShareIntent(context, items.map { File(it.copy.path) }) else null
-                }
-                if (intent != null && runCatching { context.startActivity(intent) }.isSuccess) {
-                  sent = true
-                  close()
-                } else {
-                  sending = false
-                  Toast.makeText(context, R.string.share_failed, Toast.LENGTH_SHORT).show()
-                }
-              }
-            }, Modifier.fillMaxWidth(), enabled = !sending) {
-              Text(stringResource(R.string.action_share) + " · " + formatSize(checkNotNull(total)))
+            ActionButton({ sending = true }, Modifier.fillMaxWidth(), enabled = !sending) {
+              Text(stringResource(R.string.review_outputs) + " · " + formatSize(checkNotNull(total)))
             }
           })
         }
