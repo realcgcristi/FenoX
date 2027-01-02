@@ -34,7 +34,7 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private fun Bitmap.codes(): List<Rect> {
+internal fun Bitmap.codes(): List<Rect> {
   val pixels = IntArray(width * height)
   getPixels(pixels, 0, width, 0, 0, width, height)
   val image = BinaryBitmap(HybridBinarizer(RGBLuminanceSource(width, height, pixels)))
