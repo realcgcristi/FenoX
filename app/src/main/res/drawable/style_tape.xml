@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="90dp" android:height="200dp" android:viewportWidth="90" android:viewportHeight="200">
+    <path android:fillColor="#e5e3dd" android:fillType="evenOdd" android:pathData="M0,0h90v200h-90z" />
+    <path android:fillColor="#172125" android:fillType="evenOdd" android:pathData="M2,7h86v51h-86z" />
+    <path android:fillColor="#f9f9e3" android:fillType="evenOdd" android:pathData="M11,30a15,15 0,1 0,30,0a15,15 0,1 0,-30,0zM17,30a9,9 0,1 0,18,0a9,9 0,1 0,-18,0zM49,30a15,15 0,1 0,30,0a15,15 0,1 0,-30,0zM52,30a12,12 0,1 0,24,0a12,12 0,1 0,-24,0z" />
+    <path android:fillColor="#dd6056" android:fillType="evenOdd" android:pathData="M25,49h41v1h-41z" />
+    <path android:fillColor="#f8f6f1" android:fillType="evenOdd" android:pathData="M4,64h18v18h-18z" />
+    <path android:fillColor="#12a9d2" android:fillType="evenOdd" android:pathData="M7,73a6,6 0,1 0,12,0a6,6 0,1 0,-12,0z" />
+    <path android:fillColor="#f8f6f1" android:fillType="evenOdd" android:pathData="M25,64h18v18h-18z" />
+    <path android:fillColor="#55a565" android:fillType="evenOdd" android:pathData="M28,73a6,6 0,1 0,12,0a6,6 0,1 0,-12,0z" />
+    <path android:fillColor="#f8f6f1" android:fillType="evenOdd" android:pathData="M46,64h18v18h-18z" />
+    <path android:fillColor="#de9953" android:fillType="evenOdd" android:pathData="M49,73a6,6 0,1 0,12,0a6,6 0,1 0,-12,0z" />
+    <path android:fillColor="#f8f6f1" android:fillType="evenOdd" android:pathData="M67,64h18v18h-18z" />
+    <path android:fillColor="#ec6138" android:fillType="evenOdd" android:pathData="M70,73a6,6 0,1 0,12,0a6,6 0,1 0,-12,0z" />
+    <path android:fillColor="#faf8f3" android:fillType="evenOdd" android:pathData="M4,90h82v20h-82z" />
+    <path android:fillColor="#172125" android:fillType="evenOdd" android:pathData="M18,98h34v2h-34z" />
+    <path android:fillColor="#12a9d2" android:fillType="evenOdd" android:pathData="M8,96h4v6h-4z" />
+    <path android:fillColor="#faf8f3" android:fillType="evenOdd" android:pathData="M4,111h82v20h-82z" />
+    <path android:fillColor="#172125" android:fillType="evenOdd" android:pathData="M18,119h43v2h-43z" />
+    <path android:fillColor="#55a565" android:fillType="evenOdd" android:pathData="M8,117h4v6h-4z" />
+    <path android:fillColor="#faf8f3" android:fillType="evenOdd" android:pathData="M4,132h82v20h-82z" />
+    <path android:fillColor="#172125" android:fillType="evenOdd" android:pathData="M18,140h34v2h-34z" />
+    <path android:fillColor="#de9953" android:fillType="evenOdd" android:pathData="M8,138h4v6h-4z" />
+    <path android:fillColor="#faf8f3" android:fillType="evenOdd" android:pathData="M4,153h82v20h-82z" />
+    <path android:fillColor="#172125" android:fillType="evenOdd" android:pathData="M18,161h43v2h-43z" />
+    <path android:fillColor="#ec6138" android:fillType="evenOdd" android:pathData="M8,159h4v6h-4z" />
+    <path android:fillColor="#faf8f3" android:fillType="evenOdd" android:pathData="M4,174h82v20h-82z" />
+    <path android:fillColor="#172125" android:fillType="evenOdd" android:pathData="M18,182h34v2h-34z" />
+    <path android:fillColor="#12a9d2" android:fillType="evenOdd" android:pathData="M8,180h4v6h-4z" />
+</vector>
