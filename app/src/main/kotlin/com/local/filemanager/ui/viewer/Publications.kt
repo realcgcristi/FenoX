@@ -345,14 +345,14 @@ internal class Publication(val file: File, val version: String, val pages: List<
   val comic = type == "cbr" || type == "cbz"
   val table = type in setOf("csv", "tsv", "xlsx", "ods")
 
-  suspend fun read(index: Int): DocumentPage = withContext(documentWork) {
+  suspend fun read(index: Int, options: Delimited = Delimited(), preview: Boolean = false): DocumentPage = withContext(documentWork) {
     file.checkVersion(version)
     val part = pages[index]
     val job = currentCoroutineContext().job
     val result = when {
       stories != null -> stories[index]
       comic || isPicture(part.path) -> DocumentPage(listOf(Paragraph(image = part.path)))
-      type == "csv" || type == "tsv" -> DocumentPage(rows = separated(file, type == "tsv", job))
+      type == "csv" || type == "tsv" -> DocumentPage(rows = separated(file, type == "tsv", job, options, preview))
       else -> file.openZip(job) {
         when (type) {
           "xlsx" -> DocumentPage(rows = workbook(part.path), pending = pending)

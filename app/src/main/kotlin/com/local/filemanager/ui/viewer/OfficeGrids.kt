@@ -55,27 +55,43 @@ private class SheetRows {
   }
 }
 
-private fun String.delimiter(): Char {
-  val options = charArrayOf(',', ';', '\t', '|')
-  val counts = IntArray(options.size)
+internal data class Delimited(
+  val encoding: String = "",
+  val separator: Char? = null,
+  val first: Int = 1,
+  val quotes: Boolean = true,
+  val header: Boolean = false,
+) : java.io.Serializable
+
+private fun String.delimiter(options: Delimited): Char {
+  val separators = charArrayOf(',', ';', '\t', '|')
+  val counts = IntArray(separators.size)
   var quoted = false
-  for (char in this) {
-    if (char == '"') quoted = !quoted
+  var record = 1
+  for ((at, char) in withIndex()) {
+    if (options.quotes && char == '"') quoted = !quoted
     if (quoted) continue
-    if (char == '\r' || char == '\n') break
-    val index = options.indexOf(char)
-    if (index >= 0) counts[index]++
+    if (char == '\r' || char == '\n') {
+      if (char == '\n' && getOrNull(at - 1) == '\r') continue
+      if (record >= options.first && counts.any { it > 0 }) break
+      record++
+    } else if (record >= options.first) {
+      val index = separators.indexOf(char)
+      if (index >= 0) counts[index]++
+    }
   }
-  return options[counts.indices.maxBy { counts[it] }]
+  return separators[counts.indices.maxBy { counts[it] }]
 }
 
-internal fun separated(source: File, tsv: Boolean, job: Job): List<List<String>> {
+internal fun separated(
+  source: File, tsv: Boolean, job: Job, options: Delimited = Delimited(), preview: Boolean = false,
+): List<List<String>> {
   bound(source.length() <= 16L * 1024 * 1024)
   val rows = SheetRows()
   PushbackInputStream(source.inputStream().buffered(), 3).use { input ->
     val first = input.read()
     val second = input.read()
-    val charset = when {
+    val detected = when {
       first == 0xff && second == 0xfe -> Charsets.UTF_16LE
       first == 0xfe && second == 0xff -> Charsets.UTF_16BE
       else -> {
@@ -84,6 +100,7 @@ internal fun separated(source: File, tsv: Boolean, job: Job): List<List<String>>
         Charsets.UTF_8
       }
     }
+    val charset = if (options.encoding.isEmpty()) detected else java.nio.charset.Charset.forName(options.encoding)
     val decoder = charset.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
     val reader = PushbackReader(InputStreamReader(input, decoder).buffered(), 8192)
     val probe = CharArray(8192)
@@ -91,13 +108,14 @@ internal fun separated(source: File, tsv: Boolean, job: Job): List<List<String>>
     if (size <= 0) return emptyList()
     val skip = if (probe[0] == '\ufeff') 1 else 0
     reader.unread(probe, skip, size - skip)
-    val delimiter = if (tsv) '\t' else String(probe, skip, size - skip).delimiter()
+    val delimiter = options.separator ?: if (tsv) '\t' else String(probe, skip, size - skip).delimiter(options)
+    var record = 1
     val field = StringBuilder()
     var quoted = false
     var started = false
     var total = 0
     fun finish() {
-      rows.append(field.toString())
+      if (record >= options.first) rows.append(field.toString())
       field.setLength(0)
       started = false
     }
@@ -113,13 +131,14 @@ internal fun separated(source: File, tsv: Boolean, job: Job): List<List<String>>
           quoted = false
           if (peek >= 0) reader.unread(peek)
         }
-      } else if (char == '"' && !started) {
+      } else if (options.quotes && char == '"' && !started) {
         started = true
         quoted = true
       } else if (!quoted && char == delimiter) finish()
       else if (!quoted && (char == '\n' || char == '\r')) {
         finish()
-        rows.finish()
+        if (record++ >= options.first) rows.finish()
+        if (preview && rows.data.size >= 12) return rows.data.take(12)
         if (char == '\r') {
           val peek = reader.read()
           if (peek >= 0 && peek != '\n'.code) reader.unread(peek)
@@ -165,13 +184,12 @@ private fun column(reference: String): Int {
   return result - 1
 }
 
-internal fun DocumentInput.workbook(path: String): List<List<String>> {
-  pending = false
+internal class Workbook(val shared: List<String>, val formats: List<Int>, val epoch: Boolean)
+
+internal fun DocumentInput.styles(): Workbook {
   val shared = mutableListOf<String>()
   val numberFormats = mutableListOf<Int>()
   val value = StringBuilder()
-  val formula = StringBuilder()
-  var calculated = false
   var reading = false
   var epoch = false
   xml("xl/workbook.xml") { type ->
@@ -201,6 +219,16 @@ internal fun DocumentInput.workbook(path: String): List<List<String>> {
       }
     }
   }
+  return Workbook(shared, numberFormats, epoch)
+}
+
+internal fun DocumentInput.workbook(
+  path: String, data: Workbook = styles(), visit: ((String) -> Unit)? = null,
+): List<List<String>> {
+  pending = false
+  val value = StringBuilder()
+  val formula = StringBuilder()
+  var calculated = false
   var row: Int? = null
   var position: Int? = null
   var kind: String? = null
@@ -214,7 +242,7 @@ internal fun DocumentInput.workbook(path: String): List<List<String>> {
         "c" -> {
           position = attribute("r")?.let(::column)
           kind = attribute("t")
-          format = numberFormats.getOrNull(attribute("s")?.toIntOrNull() ?: 0) ?: 0
+          format = data.formats.getOrNull(attribute("s")?.toIntOrNull() ?: 0) ?: 0
           value.clear()
           formula.clear()
           calculated = false
@@ -235,10 +263,10 @@ internal fun DocumentInput.workbook(path: String): List<List<String>> {
           val display = if (value.isEmpty() && calculated) {
             pending = true
             "=" + formula.toString().ifEmpty { "…" }
-          } else value.toString().value(kind, shared, format, epoch)
-          rows.append(display, position = position)
+          } else value.toString().value(kind, data.shared, format, data.epoch)
+          if (visit != null) visit(display) else rows.append(display, position = position)
         }
-        "row" -> rows.finish(index = row)
+        "row" -> if (visit == null) rows.finish(index = row)
       }
     }
   }

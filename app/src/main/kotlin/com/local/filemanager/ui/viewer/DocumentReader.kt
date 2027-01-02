@@ -93,7 +93,7 @@ internal fun DocumentReader(path: String, back: () -> Unit) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
       if (error == 0) Spinner() else Text(stringResource(error), Modifier.padding(24.dp))
     }
-  } else key(source) { ReadingRoom(source, back) }
+  } else key(source.file.path, source.version) { ReadingRoom(source, back) }
 }
 
 @Composable
@@ -103,7 +103,7 @@ private fun ReadingRoom(book: Publication, back: () -> Unit) {
   val paused by store.paused.collectAsStateWithLifecycle()
   val prefs = remember { context.getSharedPreferences("reader", Context.MODE_PRIVATE) }
   val key = remember { UUID.nameUUIDFromBytes((book.file.path + ":" + book.version).toByteArray()).toString() }
-  val persist = !paused && store.recording && "/." !in book.file.path
+  val persist = !paused && store.recording && "/." !in book.file.path && !store.omitted(book.file.path)
   val count = book.pages.size
   val start = remember { if (persist) prefs.getInt(key, 0).coerceIn(0, count - 1) else 0 }
   val pager = rememberPagerState(initialPage = start) { count }
@@ -116,7 +116,9 @@ private fun ReadingRoom(book: Publication, back: () -> Unit) {
   val marked = page in marks
   var text by rememberSaveable { mutableIntStateOf(18) }
   var index by rememberSaveable { mutableStateOf(false) }
-  var editing by remember(page) { mutableStateOf(false) }
+  var editing by rememberSaveable(page) { mutableStateOf(false) }
+  var options by rememberSaveable { mutableStateOf(Delimited()) }
+  var preview by rememberSaveable { mutableStateOf(false) }
   var large by rememberSaveable { mutableStateOf(false) }
   val canRead = !book.comic && !book.table
   val selected = book.pages[page].title
@@ -130,6 +132,9 @@ private fun ReadingRoom(book: Publication, back: () -> Unit) {
   }
   Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).imePadding()) {
     DocumentHeader(selected.ifBlank { book.file.name }, back) {
+      if (book.type == "csv" || book.type == "tsv") ToolButton({ preview = true }) {
+        Icon(Icons.Rounded.Tune, stringResource(R.string.documents_csv))
+      }
       if (book.type in officeTypes) ToolButton({ editing = true }) {
         Icon(Icons.Rounded.Edit, stringResource(R.string.luna_edit))
       }
@@ -153,9 +158,13 @@ private fun ReadingRoom(book: Publication, back: () -> Unit) {
     val bottom = if (count <= 1) Modifier.navigationBarsPadding() else Modifier
     HorizontalPager(pager, Modifier.fillMaxWidth().weight(1f).then(bottom), userScrollEnabled = !book.table && zoom.scale <= 1f) { i ->
       val location = if (persist) "chapter:$key:$i" else null
-      DocumentLeaf(book, i, location, text, if (i == page) zoom else remember { Zoom() })
+      key(options) { DocumentLeaf(book, i, location, text, if (i == page) zoom else remember { Zoom() }, options) }
     }
     if (count > 1) Pages(page, count, Modifier.fillMaxWidth(), onPage = ::move)
+  }
+  if (preview) CsvPreview(book, options, { preview = false }) {
+    options = it
+    preview = false
   }
   if (editing) OfficeEdit(book, book.pages[page]) { editing = false }
   if (index) {
@@ -186,12 +195,12 @@ private fun ReadingRoom(book: Publication, back: () -> Unit) {
 }
 
 @Composable
-private fun DocumentLeaf(book: Publication, index: Int, location: String?, text: Int, zoom: Zoom) {
+private fun DocumentLeaf(book: Publication, index: Int, location: String?, text: Int, zoom: Zoom, options: Delimited) {
   var content by remember(book, index) { mutableStateOf<DocumentPage?>(null) }
   var error by remember(book, index) { mutableIntStateOf(0) }
   LaunchedEffect(book, index) {
     try {
-      content = book.read(index)
+      content = book.read(index, options)
     } catch (e: Exception) {
       error = documentFailure(e)
     }
@@ -201,7 +210,7 @@ private fun DocumentLeaf(book: Publication, index: Int, location: String?, text:
     when {
       error != 0 -> Text(stringResource(error), Modifier.padding(24.dp))
       page == null -> Spinner()
-      page.rows != null -> GridTable(page.rows, page.pending)
+      page.rows != null -> GridTable(page.rows, page.pending, options.header)
       page.text.isEmpty() -> Text(stringResource(R.string.quick_empty))
       book.comic -> Illustration(book, checkNotNull(page.text.first().image), zoom)
       else -> {
@@ -213,7 +222,7 @@ private fun DocumentLeaf(book: Publication, index: Int, location: String?, text:
         val state = rememberLazyListState(start, offset)
         if (location != null) {
           fun save(position: Int, delta: Int) {
-            if (store.recording) prefs.edit().putInt(location, position).putInt("offset:$location", delta).apply()
+            if (store.recording && !store.omitted(book.file.path)) prefs.edit().putInt(location, position).putInt("offset:$location", delta).apply()
           }
           LaunchedEffect(location, state) {
             snapshotFlow { state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset }.collectLatest { (i, y) ->
@@ -304,7 +313,7 @@ private suspend fun order(rows: List<List<String>>, query: String, header: Boole
   }
 
 @Composable
-private fun GridTable(rows: List<List<String>>, pending: Boolean) {
+private fun GridTable(rows: List<List<String>>, pending: Boolean, first: Boolean) {
   if (rows.isEmpty()) {
     Text(stringResource(R.string.quick_empty))
     return
@@ -312,7 +321,7 @@ private fun GridTable(rows: List<List<String>>, pending: Boolean) {
   var query by rememberSaveable { mutableStateOf("") }
   var column by rememberSaveable { mutableIntStateOf(-1) }
   var descending by rememberSaveable { mutableStateOf(false) }
-  var header by rememberSaveable { mutableStateOf(false) }
+  var header by rememberSaveable { mutableStateOf(first) }
   val count = remember(rows) { rows.maxOf { it.size } }
   var result by remember(rows) { mutableStateOf<List<Int>?>(null) }
   val table = rememberLazyListState()
