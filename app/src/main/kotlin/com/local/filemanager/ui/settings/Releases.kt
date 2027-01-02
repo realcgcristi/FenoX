@@ -168,7 +168,27 @@ internal suspend fun Release.fetch(context: Context, progress: (Long) -> Unit) {
   if (!dir.mkdirs() && !dir.isDirectory) throw IOException()
   val temp = File.createTempFile("update", ".part", dir)
   try {
-    downloads.newCall(Request.Builder().url(url).build()).execute().use { response ->
+    val reused = try {
+      reconstruct(File(context.applicationInfo.sourceDir), temp, size, progress) { start, end ->
+        val request = Request.Builder().url(url)
+          .header("Accept-Encoding", "identity").header("Range", "bytes=$start-${end - 1}").build()
+        downloads.newCall(request).execute().use { response ->
+          require(response.code == 206 && response.header("Content-Range") == "bytes $start-${end - 1}/$size")
+          val bytes = ByteArray(end - start)
+          val input = java.io.DataInputStream(response.body.byteStream())
+          input.readFully(bytes)
+          require(input.read() == -1)
+          bytes
+        }
+      }.also { if (it) verify(context, temp) }
+    } catch (cancelled: kotlinx.coroutines.CancellationException) {
+      throw cancelled
+    } catch (_: Exception) {
+      currentCoroutineContext().ensureActive()
+      if (temp.length() != 0L) progress(0)
+      false
+    }
+    if (!reused) downloads.newCall(Request.Builder().url(url).build()).execute().use { response ->
       if (response.code != 200) throw IOException()
       val length = response.body.contentLength()
       require(length < 0 || length == size)
@@ -187,7 +207,7 @@ internal suspend fun Release.fetch(context: Context, progress: (Long) -> Unit) {
         }
       }
     }
-    verify(context, temp)
+    if (!reused) verify(context, temp)
     currentCoroutineContext().ensureActive()
     if (!temp.renameTo(target)) throw IOException()
   } finally {
