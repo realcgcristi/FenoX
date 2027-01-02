@@ -1,5 +1,8 @@
 package com.local.filemanager.ui.browser
 
+import androidx.compose.foundation.background
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardActions
@@ -92,11 +95,12 @@ internal fun Commands(
   val shared = LocalCommands.current
   val bindings = remember(context) { Bindings(context) }
   val needle = query.trim()
-  var index by remember(query) { mutableIntStateOf(0) }
+  var focusItem by remember(query) { mutableStateOf<Pair<String, String>?>(null) }
+  val omissions by settings.omissions.collectAsStateWithLifecycle()
   var results by remember(needle) { mutableStateOf(emptyList<com.local.filemanager.data.FileEntry>()) }
   val paused by settings.paused.collectAsStateWithLifecycle()
   val privateTab = tabs != null && tabs.isPrivate(tabs.active)
-  LaunchedEffect(needle, hidden, paused, privateTab) {
+  LaunchedEffect(needle, hidden, paused, privateTab, omissions) {
     results = emptyList()
     if (needle.length >= 2 && !privateTab && !paused) {
       kotlinx.coroutines.delay(135)
@@ -111,13 +115,14 @@ internal fun Commands(
     actions()
     shared()
     for (file in results) {
+      if (settings.omitted(file.path)) continue
       place(file.name, File(file.path).parent.orEmpty(), if (file.isDirectory) Icons.Rounded.Folder else Icons.Rounded.Description) {
         if (file.isDirectory) open(file.path) else reveal?.invoke(file.path)
       }
     }
     if (tabs != null) {
       for (tab in tabs.entries) {
-        if (tabs.isPrivate(tab.tab)) continue
+        if (!tabs.suggested(tab)) continue
         val path = tab.path ?: tabs.root
         val name = tab.path?.let { File(it).name } ?: resources.getString(R.string.internal_storage)
         place(name, path, Icons.Rounded.Tab) { tabs.switch(tab) }
@@ -132,12 +137,17 @@ internal fun Commands(
   }
   val terms = query.trim().split(' ').filter(String::isNotEmpty)
   val matches = commands.rows.filter { row ->
-    terms.all { row.name.contains(it, true) || row.detail.contains(it, true) }
+    terms.all { row.name.contains(it, true) || row.detail.contains(it, true) ||
+      row.name == resources.getString(R.string.extract) && ("unzip".contains(it, true) || "extract".contains(it, true)) }
   }.distinctBy { it.name to it.detail }.sortedByDescending { it.name.startsWith(needle, true) }.take(46).toMutableList()
   if (needle.isNotBlank() && lookup != null) {
     matches.add(Commands.Item(stringResource(R.string.all_results, needle), "", Icons.Rounded.Search) { lookup(needle) })
   }
-  val cursor = index.coerceAtMost(matches.lastIndex)
+  val cursor = matches.indexOfFirst { (it.name to it.detail) == focusItem }.coerceAtLeast(0)
+  fun point(index: Int) {
+    val row = matches[index.mod(matches.size)]
+    focusItem = row.name to row.detail
+  }
   fun invoke(row: Commands.Item?) {
     if (row == null) return
     dismiss()
@@ -148,8 +158,8 @@ internal fun Commands(
     EntryField(query, { query = it }, Modifier.fillMaxWidth().padding(8.dp).focusRequester(focus)
       .onPreviewKeyEvent {
         if (it.type != KeyEventType.KeyDown || matches.isEmpty()) false else when (it.key) {
-          Key.DirectionDown -> { index = (cursor + 1) % matches.size; true }
-          Key.DirectionUp -> { index = (cursor + matches.lastIndex) % matches.size; true }
+          Key.DirectionDown -> { point(cursor + 1); true }
+          Key.DirectionUp -> { point(cursor - 1); true }
           Key.Enter -> { invoke(matches.getOrNull(cursor)); true }
           else -> false
         }
@@ -159,15 +169,20 @@ internal fun Commands(
       keyboardActions = KeyboardActions(onGo = { invoke(matches.getOrNull(cursor)) }))
     if (matches.isEmpty()) Text(stringResource(R.string.no_search_results, query), Modifier.padding(12.dp))
     matches.forEachIndexed { at, row ->
+      val active = cursor == at
+      val colors = MaterialTheme.colorScheme
+      Box(Modifier.fillMaxWidth().semantics { selected = active }
+        .then(if (active) Modifier.background(colors.primaryContainer) else Modifier)) {
       SheetAction({
         val requester = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
-        LaunchedEffect(cursor) { if (cursor == at && cursor != 0) requester.bringIntoView() }
+        LaunchedEffect(active, row.name, row.detail) { if (active && focusItem != null) requester.bringIntoView() }
         Column(Modifier.bringIntoViewRequester(requester)) {
           Text(row.name, color = if (at == cursor) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
           if (row.detail.isNotEmpty()) Text(row.detail, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
             style = MaterialTheme.typography.bodySmall)
         }
-      }, { Icon(row.icon, null) }) { invoke(row) }
+      }, { Icon(if (active) Icons.Rounded.PlayArrow else row.icon, null) }) { invoke(row) }
+      }
     }
   }
 }

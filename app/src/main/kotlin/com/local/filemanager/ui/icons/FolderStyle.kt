@@ -4,12 +4,14 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Circle
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.*
 import com.local.filemanager.ui.theme.PearlButton as TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.semantics.contentDescription
@@ -72,6 +74,7 @@ internal fun FolderStyle(path: String, dismiss: () -> Unit) {
       settings.inherited(path)?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
       if (path != android.os.Environment.getExternalStorageDirectory().path) {
         com.local.filemanager.ui.browser.Choice(R.string.folder_omit, hidden) { hidden = it }
+        if (hidden) com.local.filemanager.ui.browser.Published(path)
       }
     }
     Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -95,8 +98,13 @@ internal fun Swatches(color: Int, onChange: (Int) -> Unit) {
     colors.forEachIndexed { index, tone ->
       val label = if (index == 0) stringResource(R.string.theme_system)
         else stringResource(hues[index]) + " #" + tone.toArgb().toUInt().toString(16).takeLast(6).uppercase()
-      FilledTonalIconToggleButton(checked = color == index, onCheckedChange = { onChange(index) }) {
-        Icon(Icons.Rounded.Circle, label, tint = tone.takeOrElse { LocalContentColor.current })
+      IconToggleButton(checked = color == index, onCheckedChange = { onChange(index) }) {
+        val fill = tone.takeOrElse { MaterialTheme.colorScheme.onSurface }
+        Box(contentAlignment = Alignment.Center) {
+          Icon(Icons.Rounded.Circle, label, Modifier.size(38.dp), tint = fill)
+          if (color == index) Icon(Icons.Rounded.Check, null, Modifier.size(21.dp),
+            tint = if (fill.luminance() > .179f) Color.Black else Color.White)
+        }
       }
     }
   }
