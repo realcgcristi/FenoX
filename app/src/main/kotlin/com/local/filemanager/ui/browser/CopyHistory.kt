@@ -92,17 +92,21 @@ internal fun CopyHistory(hidden: Boolean, dismiss: () -> Unit) {
   val locale = LocalResources.current.configuration.locales[0]
   val dates = remember(locale) { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, locale) }
   val revision by TransferService.revision.collectAsStateWithLifecycle()
-  var selected by rememberSaveable { mutableStateOf<String?>(null) }
+  val settings = com.local.filemanager.data.SettingsStore.get(context)
+  val omissions by settings.omissions.collectAsStateWithLifecycle()
+  var selected by rememberSaveable(omissions, hidden) { mutableStateOf<String?>(null) }
   var clear by remember { mutableStateOf(false) }
   var busy by remember { mutableStateOf(false) }
-  val history by produceState<Result<List<Receipt>>?>(null, revision, hidden, busy) {
+  val history by produceState<Result<List<Receipt>>?>(null, revision, hidden, busy, omissions) {
+    value = null
     value = withContext(Dispatchers.IO) {
-      runCatching { Schedule.reconcile(context); Receipts.get(context).list(hidden) }
+      runCatching { Schedule.reconcile(context); Receipts.get(context).visible(settings, hidden) }
     }
   }
   val jobs = history?.getOrNull().orEmpty()
   var updates by remember { mutableIntStateOf(0) }
-  val shares by produceState<List<com.local.filemanager.transfer.Imports>>(emptyList(), revision, hidden, updates) {
+  val shares by produceState<List<com.local.filemanager.transfer.Imports>>(emptyList(), revision, hidden, updates, omissions) {
+    value = emptyList()
     value = withContext(Dispatchers.IO) { com.local.filemanager.transfer.Imports.pending(context, hidden) }
   }
   var undo by remember { mutableStateOf(false) }
@@ -111,6 +115,7 @@ internal fun CopyHistory(hidden: Boolean, dismiss: () -> Unit) {
   BrowserSheet(stringResource(R.string.transfer_history), dismiss) {
     VerifyCopies()
     TransferOptions()
+    OfflineQueue(hidden)
     com.local.filemanager.ui.home.InterruptedCopies()
     shares.firstOrNull()?.let { share ->
       Detail(stringResource(R.string.received, share.paths.size, share.total) + " · " + folderLabel(share.folder))
@@ -155,6 +160,7 @@ internal fun CopyHistory(hidden: Boolean, dismiss: () -> Unit) {
                     maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                   val count = job.completed
                   val state = when {
+                    job.cancelled -> stringResource(R.string.transfer_cancelled)
                     job.scheduled -> stringResource(R.string.transfer_scheduled) + " · " + job.remaining
                     job.remaining > 0 -> stringResource(R.string.verify_pending) + " · " + job.remaining
                     job.moving -> pluralStringResource(R.plurals.paste_moved_done, count, count)
@@ -163,6 +169,7 @@ internal fun CopyHistory(hidden: Boolean, dismiss: () -> Unit) {
                   }
                   Text(state + " · " + dates.format(Date(job.time)), style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
+                  Waiting(job)
                 }
               },
             )
@@ -197,12 +204,17 @@ internal fun CopyHistory(hidden: Boolean, dismiss: () -> Unit) {
 }
 
 @Composable
-private fun Report(job: Receipt, hidden: Boolean, close: () -> Unit, dismiss: () -> Unit) {
+internal fun Report(job: Receipt, hidden: Boolean, close: () -> Unit, dismiss: () -> Unit) {
   val context = LocalContext.current
-  val report by produceState<Result<List<CopyRow>>?>(null, job, hidden) {
+  val settings = com.local.filemanager.data.SettingsStore.get(context)
+  val omissions by settings.omissions.collectAsStateWithLifecycle()
+  val report by produceState<Result<List<CopyRow>>?>(null, job, hidden, omissions) {
     value = null
     value = withContext(Dispatchers.IO) {
-      runCatching { Receipts.get(context).rows(job.id).filter { hidden || ("/." !in it.source && "/." !in it.target) } }
+      runCatching { Receipts.get(context).rows(job.id).filter {
+        !settings.omitted(it.source) && !settings.omitted(it.target) && !settings.omitted(it.root) &&
+          (hidden || ("/." !in it.source && "/." !in it.target))
+      } }
     }
   }
   AlertDialog(
@@ -215,6 +227,7 @@ private fun Report(job: Receipt, hidden: Boolean, close: () -> Unit, dismiss: ()
     },
     text = {
       LazyColumn(Modifier.heightIn(max = 380.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (job.remaining > 0) item { Waiting(job, detail = true) }
         if (report == null) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
         if (report?.isFailure == true) item { Text(stringResource(R.string.paste_error_failed)) }
         if (job.review && job.remaining > 0) item {
@@ -304,7 +317,7 @@ internal fun copyRecovery(): Boolean {
       runCatching {
         Schedule.reconcile(context)
         runCatching { com.local.filemanager.data.pruneCardPlans(context) }
-        Receipts.get(context).list(hidden).filter { it.interrupted }.sortedWith(
+        Receipts.get(context).visible(com.local.filemanager.data.SettingsStore.get(context), hidden).filter { it.interrupted }.sortedWith(
           compareByDescending<Receipt> { it.staged || it.completed > 0 }.thenByDescending { it.priority }.thenBy { it.time },
         )
       }.getOrDefault(emptyList())

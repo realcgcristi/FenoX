@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.*
@@ -28,7 +27,6 @@ import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.ui.icons.*
 import com.local.filemanager.ui.icons.Icon
-import com.local.filemanager.ui.theme.crystal
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -91,7 +89,6 @@ internal fun Opened(
         listOf(SearchType.Any, SearchType.Files, SearchType.Folders).forEach { option ->
           FilterChip(
             selected = type == option, onClick = { type = option },
-            modifier = Modifier.crystal(RoundedCornerShape(12.dp), selected = type == option),
             label = { Text(stringResource(if (option == SearchType.Any) R.string.search_all_types else option.label)) },
           )
         }

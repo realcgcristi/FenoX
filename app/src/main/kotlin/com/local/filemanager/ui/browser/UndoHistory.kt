@@ -76,14 +76,18 @@ internal fun UndoHistory(hidden: Boolean, dismiss: () -> Unit) {
   val locale = LocalResources.current.configuration.locales[0]
   val dates = remember(locale) { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, locale) }
   val revision by TransferService.revision.collectAsStateWithLifecycle()
-  val history by produceState<List<Undo.Action>?>(null, revision, hidden) {
+  val settings = com.local.filemanager.data.SettingsStore.get(context)
+  val omissions by settings.omissions.collectAsStateWithLifecycle()
+  val history by produceState<List<Undo.Action>?>(null, revision, hidden, omissions) {
+    value = null
     value = withContext(Dispatchers.IO) {
       Undo.list(context).filter { action ->
-        hidden || action.changes.none { "/." in it.before || "/." in it.after }
+        action.changes.none { settings.omitted(it.before) || settings.omitted(it.after) ||
+          !hidden && ("/." in it.before || "/." in it.after) }
       }
     }
   }
-  var selected by remember { mutableStateOf<Undo.Action?>(null) }
+  var selected by remember(omissions, hidden) { mutableStateOf<Undo.Action?>(null) }
   var busy by remember { mutableStateOf(false) }
   var complete by remember { mutableStateOf<Boolean?>(null) }
   BrowserSheet(stringResource(R.string.undo_history), dismiss) {
