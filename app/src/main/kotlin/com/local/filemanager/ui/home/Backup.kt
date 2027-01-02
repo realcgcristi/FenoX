@@ -65,8 +65,13 @@ private fun records(reload: Int = 0): List<CopyRecord> {
   val context = LocalContext.current
   val revision by TransferService.revision.collectAsStateWithLifecycle()
   val queue by TransferService.queue.collectAsStateWithLifecycle()
-  val entries by produceState(emptyList<CopyRecord>(), reload, revision, queue) {
-    value = withContext(Dispatchers.IO) { runCatching { ServerLedger.get(context).records() }.getOrDefault(emptyList()) }
+  val settings = SettingsStore.get(context)
+  val hidden by settings.hidden.collectAsStateWithLifecycle()
+  val omissions by settings.omissions.collectAsStateWithLifecycle()
+  val paused by settings.paused.collectAsStateWithLifecycle()
+  val entries by produceState(emptyList<CopyRecord>(), reload, revision, queue, hidden, omissions, paused) {
+    value = emptyList()
+    value = withContext(Dispatchers.IO) { runCatching { ServerLedger.get(context).visible(settings, hidden) }.getOrDefault(emptyList()) }
   }
   return entries
 }
@@ -302,6 +307,7 @@ internal fun Backups(initial: Location? = null, close: () -> Unit) {
   var source by remember { mutableStateOf<File?>(null) }
   var target by remember { mutableStateOf(initial) }
   var local by remember { mutableStateOf(false) }
+  var coverage by remember { mutableStateOf(false) }
   var select by remember { mutableStateOf(false) }
   var browser by remember { mutableStateOf<Location?>(null) }
   var reload by remember { mutableIntStateOf(0) }
@@ -322,7 +328,14 @@ internal fun Backups(initial: Location? = null, close: () -> Unit) {
             Icon(Icons.Rounded.FolderOpen, null)
             Text(stringResource(R.string.automation_source), Modifier.padding(start = 8.dp))
           }
-          source?.let { Text(it.path, style = type.bodyMedium) }
+          source?.let { directory ->
+            Text(directory.path, style = type.bodyMedium)
+            if (coverage) Coverage(directory, target as? Location.Server) { coverage = false }
+            PearlButton({ coverage = true }, enabled = !busy) {
+              Icon(Icons.Rounded.FactCheck, null)
+              Text(stringResource(R.string.coverage_check), Modifier.padding(start = 8.dp))
+            }
+          }
           PearlButton({ select = true }, Modifier.fillMaxWidth(), enabled = !busy) {
             Icon(Icons.Rounded.Storage, null)
             Text(stringResource(R.string.backup_target), Modifier.padding(start = 8.dp))
@@ -390,7 +403,7 @@ internal fun Backups(initial: Location? = null, close: () -> Unit) {
 }
 
 @Composable
-private fun BackupFolder(initial: Location, close: () -> Unit, reading: Boolean = false, select: (Location) -> Unit) {
+internal fun BackupFolder(initial: Location, close: () -> Unit, reading: Boolean = false, select: (Location) -> Unit) {
   val scope = rememberCoroutineScope()
   var here by remember { mutableStateOf(initial) }
   var name by remember { mutableStateOf("") }
@@ -475,6 +488,7 @@ private fun Recovery() {
   var destination by remember { mutableStateOf(false) }
   var result by remember { mutableStateOf<File?>(null) }
   var report by remember { mutableStateOf<Health?>(null) }
+  val omitted = remember { mutableStateMapOf<String, Boolean>() }
   var task by remember { mutableStateOf<Job?>(null) }
   var progress by remember { mutableStateOf("") }
   var failed by remember { mutableStateOf(false) }
@@ -487,6 +501,13 @@ private fun Recovery() {
       catch (cancel: CancellationException) { throw cancel }
       catch (_: Exception) { failed = true }
       finally { task = null }
+    }
+  }
+  val issues = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
+    val problems = report?.paths
+    if (uri != null && !problems.isNullOrEmpty()) run {
+      val bytes = problems.joinToString("\n", postfix = "\n").toByteArray()
+      context.contentResolver.export(uri, bytes.inputStream(), bytes.size.toLong(), currentCoroutineContext())
     }
   }
   val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -522,24 +543,51 @@ private fun Recovery() {
       drive = selected
       report = null
       result = null
+      omitted.clear()
       run { report = Backup(context, selected).verify({ progress = it }, list.files) }
     }
   }
   val source = drive ?: return
   Text(source.label(), style = MaterialTheme.typography.bodySmall)
   val health = report ?: return
+  val rejected = remember(health) { health.paths.toHashSet() }
+  val available = list.files.size - rejected.size
   if (health.issues > 0) {
     Text(stringResource(R.string.health_issues, health.damaged, health.missing, health.unreadable),
       color = MaterialTheme.colorScheme.error)
-    Text(health.paths.joinToString("\n"), style = MaterialTheme.typography.bodySmall)
-    return
+    PearlButton({ runCatching { issues.launch("FenoX - " + list.root + ".txt") }.onFailure { failed = true } }) {
+      Text(stringResource(R.string.recovery_issues))
+    }
+    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 220.dp)) {
+      items(list.files, key = { it.path }) { entry ->
+        val enabled = entry.path !in rejected
+        val checked = enabled && entry.path !in omitted
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(checked, enabled, Role.Checkbox) {
+          if (it) omitted.remove(entry.path) else omitted[entry.path] = true
+        }, verticalAlignment = Alignment.CenterVertically) {
+          if (enabled) AquaCheck(checked, null)
+          else Icon(Icons.Rounded.ErrorOutline, stringResource(R.string.verify_failed), tint = MaterialTheme.colorScheme.error)
+          Text(entry.path, Modifier.weight(1f).padding(start = 8.dp), style = MaterialTheme.typography.bodySmall)
+        }
+      }
+    }
+    if (available == 0) return
+    FlowRow {
+      PearlButton({ omitted.clear() }) { Text(stringResource(R.string.select_all)) }
+      PearlButton({ omitted.putAll(list.files.filterNot { it.path in rejected }.associate { it.path to true }) }) {
+        Text(stringResource(R.string.archive_none))
+      }
+    }
+    Text(stringResource(R.string.selected_count, available - omitted.size))
+  } else Text(stringResource(R.string.verify_passed))
+  ActionButton({ destination = true }, enabled = available > omitted.size) {
+    Text(stringResource(if (health.issues > 0) R.string.recovery_verified else R.string.recovery_new))
   }
-  Text(stringResource(R.string.verify_passed))
-  ActionButton({ destination = true }) { Text(stringResource(R.string.recovery_new)) }
   if (destination) Destination(Environment.getExternalStorageDirectory().path, { destination = false }) { path ->
     destination = false
     result = null
-    run { result = Backup(context, source).restore(list, File(path)) { progress = it } }
+    val skip = rejected + omitted.keys
+    run { result = Backup(context, source).restore(list.subset(skip), File(path)) { progress = it } }
   }
   result?.let { Text(stringResource(R.string.trash_restored, it.path)) }
 }

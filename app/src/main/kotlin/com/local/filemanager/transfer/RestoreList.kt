@@ -37,6 +37,17 @@ internal class RestoreList private constructor(
     }
   }
 
+  fun subset(excluded: Set<String>): RestoreList {
+    if (excluded.isEmpty()) return this
+    val kept = files.filterNot { it.path in excluded }
+    val parents = hashSetOf(root)
+    for (entry in kept) {
+      var folder = entry.path.substringBeforeLast('/')
+      while (parents.add(folder)) folder = folder.substringBeforeLast('/')
+    }
+    return RestoreList(root, folders.filter { it in parents }, kept)
+  }
+
   companion object {
     private const val limit = 16 * 1024 * 1024
     private const val format = "FenoX backup 1"

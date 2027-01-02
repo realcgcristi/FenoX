@@ -244,7 +244,7 @@ internal class Backup private constructor(
       } catch (_: Exception) {
         unreadable++
       }
-      if (paths.size < 12) paths.add(entry.path)
+      if (manifest != null || paths.size < 12) paths.add(entry.path)
     }
     proof.unchanged()
     val result = health()
