@@ -2,6 +2,7 @@ package com.local.filemanager.data
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.pdf.PdfRenderer
 import android.os.ParcelFileDescriptor
 import android.system.Os
 import android.util.LruCache
@@ -56,22 +57,49 @@ internal class Recognition(private val context: Context, private val language: S
 
   inner class Reader {
     private var api: TessBaseAPI? = null
+    private var renderer: PdfRenderer? = null
+    private var document: String? = null
+
+    fun releasePdf() {
+      val source = renderer
+      renderer = null
+      document = null
+      source?.close()
+    }
+
+    private fun open(file: File, id: String): PdfRenderer {
+      if (document == id) return checkNotNull(renderer)
+      releasePdf()
+      val descriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
+      return try {
+        PdfRenderer(descriptor).also {
+          renderer = it
+          document = id
+        }
+      } catch (problem: Throwable) {
+        descriptor.close()
+        throw problem
+      }
+    }
 
     fun session() = api ?: engine().also { api = it }
 
     suspend fun read(file: File, page: Int): Page {
       currentCoroutineContext().ensureActive()
-      val key = "$page/${checkNotNull(com.local.filemanager.transfer.version(file))}/${file.path}"
+      val id = "${checkNotNull(com.local.filemanager.transfer.version(file))}/${file.path}"
+      if (document != null && id != document) releasePdf()
+      val key = "$page/$id"
       pages.get(key)?.let { return it }
       val reader = session()
       val (image, count) = if (file.extension.equals("pdf", true)) {
-        ThumbnailLoader.page(ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY), page, 1800)
+        ThumbnailLoader.page(open(file, id), page, 1800)
       } else ThumbnailLoader.image(file, 1800) to 1
       try {
         val bitmap = if (image.config == Bitmap.Config.ARGB_8888) image else image.copy(Bitmap.Config.ARGB_8888, false)
         try {
           reader.setImage(bitmap)
           val result = Page(reader.getUTF8Text().orEmpty().trim(), count)
+          currentCoroutineContext().ensureActive()
           pages.put(key, result)
           return result
         } finally {
@@ -83,7 +111,9 @@ internal class Recognition(private val context: Context, private val language: S
       }
     }
 
-    fun close() { api?.recycle() }
+    fun close() {
+      try { releasePdf() } finally { api?.recycle() }
+    }
   }
 
   suspend fun <T> scan(block: suspend Reader.() -> T): T = withContext(recognition) {

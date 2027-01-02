@@ -24,6 +24,8 @@ import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.PdfCopy
+import com.local.filemanager.data.OcrCounts
+import com.local.filemanager.ui.browser.Choice
 import com.local.filemanager.data.PdfQuality
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.data.preparePdf
@@ -69,7 +71,9 @@ internal fun PdfProcess(file: File, searchable: Boolean, close: () -> Unit, open
   val scope = rememberCoroutineScope()
   var quality by remember { mutableStateOf(PdfQuality.Balanced) }
   val pack = if (searchable) currentOcr() else null
-  var request by remember(pack?.code) { mutableStateOf<File?>(null) }
+  var mixed by remember(file) { mutableStateOf(false) }
+  var request by remember(pack?.code, mixed) { mutableStateOf<File?>(null) }
+  var report by remember(request) { mutableStateOf<OcrCounts?>(null) }
   var copy by remember(request) { mutableStateOf<PdfCopy?>(null) }
   var progress by remember(request) { mutableStateOf(0 to 0) }
   var error by remember(request) { mutableIntStateOf(0) }
@@ -81,10 +85,12 @@ internal fun PdfProcess(file: File, searchable: Boolean, close: () -> Unit, open
     val draft = request ?: return@LaunchedEffect
     try {
       val language = if (searchable) checkNotNull(pack).code else null
-      val output = preparePdf(context, file, draft, quality, language) { index, count -> progress = index to count }
-      if (searchable && output.added < 0) error = R.string.pdf_already
-      else if (searchable && output.added == 0) error = R.string.ocr_none
-      else if (!searchable && output.bytes >= output.original) error = R.string.pdf_smaller
+      val output = preparePdf(context, file, draft, quality, language, mixed) { index, count -> progress = index to count }
+      val stats = output.report
+      report = stats
+      if (stats != null && stats.added == 0) {
+        if (stats.empty == 0 && stats.overlap == 0) error = R.string.pdf_already
+      } else if (!searchable && output.bytes >= output.original) error = R.string.pdf_smaller
       else {
         copy = output
         awaitCancellation()
@@ -104,7 +110,7 @@ internal fun PdfProcess(file: File, searchable: Boolean, close: () -> Unit, open
 
   val done = saved
   val output = copy
-  val working = request != null && output == null && error == 0
+  val working = request != null && output == null && report == null && error == 0
   val base = name.trim().let { if (it.endsWith(".pdf", true)) it.dropLast(4) else it }
   val filename = base + ".pdf"
   val allowed = FileOperations.isValidName(base) && FileOperations.isValidName(filename) && base.none { it.isISOControl() }
@@ -126,7 +132,8 @@ internal fun PdfProcess(file: File, searchable: Boolean, close: () -> Unit, open
           } else LoadingBar(Modifier.fillMaxWidth())
         } else {
           if (done == null && searchable) {
-            Text(stringResource(R.string.pdf_recognize))
+            if (!mixed) Text(stringResource(R.string.pdf_recognize))
+            Choice(R.string.ocr_mixed, mixed) { mixed = it }
             OcrButton(pack)
           } else if (done == null) {
             Text(stringResource(R.string.pdf_reduce))
@@ -137,8 +144,18 @@ internal fun PdfProcess(file: File, searchable: Boolean, close: () -> Unit, open
               }
             }
           }
+          report?.let { stats ->
+            Text(stringResource(R.string.pdf_recognized, stats.added, stats.total))
+            val skipped = stats.total - stats.added
+            if (skipped > 0) Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+              Text(stringResource(R.string.paste_skipped, skipped), style = MaterialTheme.typography.titleSmall)
+              fun label(count: Int) = " · " + count
+              if (stats.existing > 0) Text(stringResource(R.string.ocr_existing) + label(stats.existing))
+              if (stats.overlap > 0) Text(stringResource(R.string.ocr_overlap) + label(stats.overlap))
+              if (stats.empty > 0) Text(stringResource(R.string.ocr_none) + label(stats.empty))
+            }
+          }
           if (output != null) {
-            if (searchable) Text(stringResource(R.string.pdf_recognized, output.added, output.count))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
               Text(formatSize(output.original), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
               Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(18.dp))
