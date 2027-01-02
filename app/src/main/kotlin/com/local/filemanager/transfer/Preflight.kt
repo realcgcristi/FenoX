@@ -23,13 +23,15 @@ internal class Destination(
   private val type by lazy { folder?.let(::filesystem) }
   private val fat by lazy { type in setOf("vfat", "msdos", "fat", "fat32") }
   private val strict by lazy { windows || fat || type == "exfat" }
+  val unknown get() = type == null && (removable || folder == null)
+  val portable get() = strict || unknown || type == "emulated"
+  val limited get() = fat || unknown
   private val legacy = Regex("(?i)(con|prn|aux|nul|com[1-9]|lpt[1-9])")
   var problem: Obstacle? = null
     private set
 
   fun inspect(name: String, size: Long, siblings: MutableSet<String>? = null) {
     if (problem?.blocks == true) return
-    val unknown = removable && type == null
     if (!FileOperations.isValidName(name)) {
       problem = Obstacle(R.string.copy_bad_name, name)
     } else if ((strict || unknown) && (name.endsWith('.') ||

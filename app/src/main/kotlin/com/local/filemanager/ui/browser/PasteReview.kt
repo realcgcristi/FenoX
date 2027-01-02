@@ -2,6 +2,7 @@ package com.local.filemanager.ui.browser
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import com.local.filemanager.ui.theme.AquaWindow
@@ -11,7 +12,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import com.local.filemanager.ui.theme.AquaCheck as Checkbox
 import com.local.filemanager.ui.theme.AquaRadio as RadioButton
@@ -51,7 +51,6 @@ import com.local.filemanager.ui.theme.AeroButton
 import com.local.filemanager.ui.theme.AeroDialog
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.aeroItem
-import com.local.filemanager.ui.theme.crystal
 import java.io.File
 import java.text.DateFormat
 import java.util.Date
@@ -68,6 +67,17 @@ internal fun PasteReview() {
     val plan = sheet.plan
     val action = if (sheet.moving) R.string.move_here else R.string.copy_here
     var skip by remember(sheet) { mutableStateOf(false) }
+    val folder = plan.entries.singleOrNull()?.takeIf {
+      sheet.moving && it.replace == null && plan.skipped.isEmpty() && plan.merged.isEmpty() && it.source.isDirectory
+    }
+    var affected by remember(sheet) { mutableStateOf(false) }
+    if (affected && folder != null) {
+      Affected(folder.source, folder.target, { affected = false }) {
+        com.local.filemanager.data.FileClipboard.discard(folder.target.path)
+        sheet.answer.complete(null)
+      }
+      return@let
+    }
     BrowserSheet(stringResource(R.string.dry_run), { sheet.answer.complete(null) }) {
       Detail(sheet.space.message(LocalContext.current))
       if (sheet.space.blocked) Detail(stringResource(sheet.space.title))
@@ -93,6 +103,7 @@ internal fun PasteReview() {
         itemsIndexed(plan.skipped) { _, path -> Detail(stringResource(R.string.paste_skip) + " · " + path) }
         itemsIndexed(plan.merged.toList()) { _, path -> Detail(stringResource(R.string.paste_merge) + " · " + path) }
       }
+      if (folder != null) TextButton({ affected = true }) { Text(stringResource(R.string.affected_links)) }
       if (sheet.copies.isNotEmpty()) Option(R.string.skip_exact, skip) { skip = it }
       Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
         TextButton({ sheet.answer.complete(null) }) { Text(stringResource(R.string.rename_cancel)) }
@@ -251,8 +262,9 @@ private fun Review(conflict: Conflict) {
   val aero = LocalAero.current
   val body: @Composable ColumnScope.() -> Unit = {
     if (conflict.changed) Detail(stringResource(R.string.transfer_changed))
-    Item(R.string.paste_incoming, conflict.incoming)
-    Item(R.string.paste_existing, conflict.existing)
+    var expanded by remember(conflict) { mutableStateOf(false) }
+    Item(R.string.paste_incoming, conflict.incoming, expanded) { expanded = !expanded }
+    Item(R.string.paste_existing, conflict.existing, expanded) { expanded = !expanded }
     if (conflict.comparable && conflict.matching) Detail(stringResource(R.string.paste_unmatched))
     if (conflict.replace && !conflict.merge) CompareOption(conflict.existing, conflict.incoming, conflict = true)
     if (aero) Column(Modifier.fillMaxWidth().selectableGroup()) {
@@ -274,7 +286,6 @@ private fun Review(conflict: Conflict) {
         FilterChip(
           selected = selected == choice, onClick = { selected = choice; apply = false },
           label = { Text(stringResource(label)) },
-          modifier = Modifier.crystal(RoundedCornerShape(12.dp), selected = selected == choice),
         )
       }
     }
@@ -337,7 +348,7 @@ private fun Option(label: Int, checked: Boolean, change: (Boolean) -> Unit) {
 }
 
 @Composable
-private fun Item(label: Int, file: File) {
+private fun Item(label: Int, file: File, expanded: Boolean, toggle: () -> Unit) {
   val locale = LocalResources.current.configuration.locales[0]
   val dates = remember(locale) { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, locale) }
   val entry by produceState<FileEntry?>(null, file) {
@@ -349,7 +360,7 @@ private fun Item(label: Int, file: File) {
     }
   }
   Row(
-    Modifier.fillMaxWidth().then(if (LocalAqua.current)
+    Modifier.fillMaxWidth().clickable(onClick = toggle).then(if (LocalAqua.current)
       Modifier.background(finderStripe(if (label == R.string.paste_incoming) 0 else 1)) else Modifier)
       .padding(horizontal = 12.dp, vertical = 8.dp),
     horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -362,14 +373,14 @@ private fun Item(label: Int, file: File) {
     else Thumbnail(item, icon)
     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
       Text(stringResource(label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-      Text(file.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+      Text(file.name, style = MaterialTheme.typography.titleMedium, maxLines = if (expanded) Int.MAX_VALUE else 2, overflow = TextOverflow.MiddleEllipsis)
       if (item != null) Text(
         formatSize(item.sizeBytes) + " · " + dates.format(Date(item.lastModified)),
         style = MaterialTheme.typography.bodySmall,
       )
       Text(
         file.parent.orEmpty(), style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+        color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = if (expanded) Int.MAX_VALUE else 1, overflow = TextOverflow.MiddleEllipsis,
       )
     }
   }

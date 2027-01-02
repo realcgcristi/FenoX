@@ -252,6 +252,7 @@ internal class CopySession(
     val failed = result.failed.associate { failure ->
       failure.path to ((problems[failure.path] ?: failure.path) to (reason ?: failure.issue.name))
     }
-    log.finish(id, failed, interrupted && (result.stopped || failed.isNotEmpty()))
+    log.finish(id, failed, interrupted && (result.stopped || failed.isNotEmpty()),
+      cancelled = result.stopped && !interrupted && result.pastedCount < plan.entries.size)
   }
 }
