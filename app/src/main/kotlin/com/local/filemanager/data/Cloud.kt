@@ -18,6 +18,8 @@ internal class Cloud(
   private val service: String, private val token: String, private val client: OkHttpClient,
 ) : RemoteFiles {
   private val ids = ConcurrentHashMap<List<String>, String>()
+  private val bound = ConcurrentHashMap<List<String>, String>()
+  private val identified = service in setOf("google", "box", "onedrive")
   private val host = when (service) {
     "google" -> "www.googleapis.com"
     "onedrive" -> "graph.microsoft.com"
@@ -60,10 +62,33 @@ internal class Cloud(
     for (c in data.toString()) if (c in ' '..'~') append(c) else append("\\u" + c.code.toString(16).padStart(4, '0'))
   }
 
+  fun reference(path: List<String>): String {
+    if (!identified || path.isEmpty()) return ""
+    return bound[path] ?: ids[path] ?: throw RemoteError(409)
+  }
+
+  fun bind(path: List<String>, expected: String) {
+    if (!identified || path.isEmpty()) return
+    if (expected.isBlank() || ids[path]?.let { it != expected } == true ||
+      (bound.putIfAbsent(path, expected) ?: expected) != expected) throw RemoteError(409)
+  }
+
+  fun confirm(path: List<String>) {
+    if (!identified || path.isEmpty()) return
+    val expected = reference(path)
+    for (index in path.indices) {
+      val name = path[index]
+      if (list(path.take(index)).none { it.name == name && it.directory }) throw RemoteError(409)
+    }
+    bind(path, expected)
+  }
+
   private fun id(path: List<String>): String {
     if (path.isEmpty()) return if (service == "box") "0" else "root"
     if (path !in ids.keys) list(path.dropLast(1))
-    return ids[path] ?: throw RemoteError(404)
+    val value = ids[path] ?: throw RemoteError(404)
+    if (bound[path]?.let { it != value } == true) throw RemoteError(409)
+    return value
   }
 
   private fun folder(parent: String) = if (parent == "root") url("v1.0/me/drive/root/children")
@@ -73,9 +98,11 @@ internal class Cloud(
     val result = mutableListOf<RemoteEntry>()
     val seen = hashSetOf<String>()
     val names = hashSetOf<String>()
+    val duplicate = hashSetOf<String>()
     var cursor: String? = null
     require(path.size <= 96)
-    val parent = if (service in setOf("google", "box", "onedrive")) id(path) else ""
+    val parent = if (identified) id(path) else ""
+    if (identified) bind(path, parent)
     fun add(rows: JSONArray, directory: (JSONObject) -> Boolean) {
       require(result.size + rows.length() <= 100_000)
       for (i in 0 until rows.length()) {
@@ -86,6 +113,7 @@ internal class Cloud(
         var name = row.getString("name")
         if (!names.add(name)) {
           require(service == "google" && id.isNotBlank())
+          duplicate.add(name)
           name = "$id $name"
           require(names.add(name))
         }
@@ -153,6 +181,7 @@ internal class Cloud(
       }.takeIf { it.isNotBlank() }
       if (cursor != null) check(seen.add(cursor) && seen.size <= 1000)
     } while (cursor != null)
+    if (duplicate.isNotEmpty()) return result.map { if (it.name in duplicate) it.copy(ambiguous = true) else it }
     return result
   }
 
@@ -203,7 +232,7 @@ internal class Cloud(
   }
 
   override fun mkdir(path: List<String>) {
-    when (service) {
+    val created = when (service) {
       "google" -> json(request(url("drive/v3/files").build()).post(
         metadata(path).put("mimeType", "application/vnd.google-apps.folder").body()))
       "onedrive" -> json(request(folder(id(path.dropLast(1))).build()).post(JSONObject()
@@ -216,6 +245,7 @@ internal class Cloud(
         .put(byteArrayOf().toRequestBody()))
       else -> throw RemoteError(403)
     }
+    if (identified) bind(path, created.getString("id"))
   }
 
   fun put(path: List<String>, input: InputStream, size: Long, revision: String? = null) {

@@ -29,8 +29,11 @@ import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
 
 private fun ByteArray.encoded() = Base64.encodeToString(this, Base64.NO_WRAP)
-private fun Remote.account() = if (address.startsWith("cloud:", true)) account.encoded()
-  else MessageDigest.getInstance("SHA-256").digest(username.toByteArray()).encoded()
+private fun Remote.account() = when {
+  address.startsWith("sftp:", true) -> "key:" + account.encoded()
+  address.startsWith("cloud:", true) -> account.encoded()
+  else -> MessageDigest.getInstance("SHA-256").digest(username.toByteArray()).encoded()
+}
 
 internal data class NasPair(
   val id: String, val local: String, val identity: String, val address: String, val path: List<String>, val user: String,
@@ -40,8 +43,13 @@ internal data class NasPair(
   val target get() = address.trimEnd('/') + "/" + path.joinToString("/")
   val site get() = MessageDigest.getInstance("SHA-256")
     .digest(JSONArray(path).put(address).put(user).toString().toByteArray()).encoded()
+  private val bound by lazy {
+    if (!address.startsWith("sftp:", true) || user.startsWith("key:")) user
+    else if (login.isEmpty()) null
+    else runCatching { (Offline.source(place()) as Location.Server).client.account() }.getOrNull()
+  }
   fun matches(server: Location.Server) =
-    address == server.client.address && path == server.path && user == server.client.account()
+    address == server.client.address && path == server.path && bound == server.client.account()
   fun place() = ConnectedPlace(id, "NAS", address, path, login = login)
 }
 
@@ -112,9 +120,12 @@ internal class Nas private constructor(private val context: Context) {
 
   fun interrupted(server: Location.Server): List<String> {
     val site = NasPair("", "", "", server.client.address, server.path, server.client.account()).site
-    return db.rawQuery("SELECT DISTINCT local FROM replacements WHERE site=?", arrayOf(site)).use { rows ->
-      buildList { while (rows.moveToNext()) add(rows.getString(0)) }
-    }
+    val sites = pairs().filter { it.matches(server) }.mapTo(mutableSetOf(site)) { it.site }
+    return sites.flatMap { key ->
+      db.rawQuery("SELECT DISTINCT local FROM replacements WHERE site=?", arrayOf(key)).use { rows ->
+        buildList { while (rows.moveToNext()) add(rows.getString(0)) }
+      }
+    }.distinct()
   }
 
   private fun pending(pair: NasPair) = db.rawQuery(
@@ -214,7 +225,7 @@ internal class Nas private constructor(private val context: Context) {
     require(hours in listOf(0, 1, 24) && pair.matches(plan.server))
     check(identity(File(pair.local)) == pair.identity && plan.server.writable)
     val login = if (hours == 0) "" else plan.server.client.offline(pair.place())
-    val saved = pair.copy(hours = hours, automatic = auto && hours > 0, charging = charging, login = login,
+    val saved = pair.copy(user = plan.server.client.account(), hours = hours, automatic = auto && hours > 0, charging = charging, login = login,
       last = System.currentTimeMillis(), copied = 0, pending = plan.rows.size, failed = false, reviewed = false)
     synchronized(this) {
       val existing = pairs().firstOrNull { it.local == pair.local && it.matches(plan.server) }
@@ -300,7 +311,7 @@ internal class Nas private constructor(private val context: Context) {
     var tick = 0L
     fun children(location: Location?): List<LinkedItem> {
       val items = location?.listing(context, false)?.items.orEmpty().filterNot {
-        previous.matches(it.name) || location is Location.Server && Remote.stage.matches(it.name)
+        previous.matches(it.name) || location?.excluded(it.name) == true
       }
         .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
       for (i in 1 until items.size) check(!items[i].name.equals(items[i - 1].name, true))
@@ -396,6 +407,7 @@ internal class Nas private constructor(private val context: Context) {
     check(row.can(upload))
     check(plan.server.writable && plan.pair.matches(plan.server))
     val local = Location.Local(File(plan.pair.local))
+    if (upload) check(!SettingsStore.get(context).conceals(File(local.directory, row.relative)))
     val path = row.relative.split('/')
     val from = directory(if (upload) local else plan.server, path, false)
     val to = directory(if (upload) plan.server else local, path, true)

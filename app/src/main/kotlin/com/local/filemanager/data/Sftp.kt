@@ -13,6 +13,8 @@ import java.io.OutputStream
 import java.net.URI
 import java.util.UUID
 
+internal class UnsafeRename : IOException()
+
 internal class VerifyKey(val key: HostKey, val fingerprint: String) : IOException()
 
 internal class Sftp(
@@ -100,16 +102,10 @@ internal class Sftp(
     if (target == null) rm(source)
     else {
       val destination = (file.removeSuffix(path.joinToString("/")) + target.joinToString("/")).literal()
-      vacant(destination)
-      // the posix-rename extension would overwrite a racing destination
-      if (getExtension("hardlink@openssh.com") == "1") {
-        hardlink(source, destination)
+      publish(source, destination) {
         val current = lstat(source)
         check(!current.isLink && current.size == item.size && current.getMTime().toString() == item.revision)
         rm(source)
-      } else {
-        if (getExtension("posix-rename@openssh.com") == "1") throw RemoteError(403)
-        rename(source, destination)
       }
     }
   }
@@ -117,15 +113,27 @@ internal class Sftp(
   override fun upload(path: List<String>, input: InputStream) = open(path) { file ->
     val target = file.literal()
     vacant(target)
+    exclusive()
     val partial = target.substringBeforeLast('/') + "/.fenox-" + UUID.randomUUID()
     try {
       put(input, partial)
-      vacant(target)
-      if (getExtension("hardlink@openssh.com") == "1") hardlink(partial, target)
-      else rename(partial, target)
+      publish(partial, target) {}
     } finally {
       runCatching { rm(partial) }
     }
+  }
+
+  private fun ChannelSftp.exclusive(): Boolean {
+    if (getExtension("hardlink@openssh.com") == "1") return true
+    if (getExtension("posix-rename@openssh.com") == "1") throw UnsafeRename()
+    return false
+  }
+
+  private fun ChannelSftp.publish(source: String, target: String, linked: () -> Unit) {
+    vacant(target)
+    if (!exclusive()) return rename(source, target)
+    hardlink(source, target)
+    linked()
   }
 
   private fun ChannelSftp.vacant(target: String) {

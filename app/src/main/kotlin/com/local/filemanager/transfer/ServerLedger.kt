@@ -56,10 +56,11 @@ internal data class CopyRecord(
     val phone = Location.Local(local)
     val from = if (upload) phone else volume
     val to = if (upload) volume else phone
+    val ledger = ServerLedger.get(context)
+    if (to is Location.Server && to.client.cloud) ledger.bind(id, "", to, false)
     val destination = to.listing(context)
     check(destination.writable)
     val visible = from.listing(context).items.associateBy { it.name }
-    val ledger = ServerLedger.get(context)
     val items = ledger.roots(id).map { (name, value) ->
       visible.getValue(name).also { check(it.proof() == value) }
     }
@@ -83,6 +84,8 @@ internal class ServerLedger private constructor(private val context: Context) {
     execSQL("""CREATE TABLE IF NOT EXISTS nodes (
       job TEXT, path TEXT, signature TEXT, size INTEGER, folder INTEGER, category TEXT, hash TEXT,
       trashed INTEGER DEFAULT 0, PRIMARY KEY(job,path))""")
+    execSQL("CREATE TABLE IF NOT EXISTS queued (job TEXT, path TEXT, version TEXT, digest TEXT, PRIMARY KEY(job,path))")
+    execSQL("CREATE TABLE IF NOT EXISTS destinations (job TEXT, path TEXT, folder TEXT, PRIMARY KEY(job,path))")
     execSQL("CREATE INDEX IF NOT EXISTS originals ON nodes(signature)")
     execSQL("CREATE INDEX IF NOT EXISTS cleanup ON nodes(job) WHERE trashed=2")
     execSQL("CREATE TABLE IF NOT EXISTS stages (job TEXT PRIMARY KEY, parent TEXT, uri TEXT, marker TEXT)")
@@ -107,7 +110,8 @@ internal class ServerLedger private constructor(private val context: Context) {
     }
   }
 
-  fun register(id: String, copy: ServerCopy, manifest: Sequence<Pair<String, LinkedItem>>? = null) {
+  fun register(id: String, copy: ServerCopy, manifest: Sequence<Pair<String, LinkedItem>>? = null,
+    files: Map<String, Pair<String, String>> = emptyMap()) {
     val local = checkNotNull(copy.origin.local() ?: copy.localTarget)
     val upload = copy.localTarget == null
     val volume = if (upload) copy.target else copy.origin
@@ -121,9 +125,41 @@ internal class ServerLedger private constructor(private val context: Context) {
         VALUES(?,?,?,?,?,?,?,?,?)""", arrayOf<Any>(id, local.path, serial, place.address, JSONArray(place.path).toString(),
         account, if (upload) 1 else 0, if (copy.backup) 1 else 0, System.currentTimeMillis()))
       this@ServerLedger.insert(id, manifest ?: copy.items.asSequence().map { it.name to it })
-      if (manifest != null) execSQL("UPDATE jobs SET scanned=1 WHERE id=?", arrayOf(id))
+      if (manifest != null) {
+        this@ServerLedger.bind(id, "", volume as Location.Server, true)
+        compileStatement("INSERT INTO queued VALUES(?,?,?,?)").use { add ->
+          add.bindString(1, id)
+          for ((path, proof) in files) {
+            add.bindString(2, path)
+            add.bindString(3, proof.first)
+            add.bindString(4, proof.second)
+            add.executeInsert()
+          }
+        }
+        execSQL("UPDATE jobs SET scanned=1 WHERE id=?", arrayOf(id))
+      }
     }
   }
+
+  fun bind(id: String, relative: String, server: Location.Server, create: Boolean) {
+    val (client, path) = server
+    if (create) db.execSQL("INSERT OR IGNORE INTO destinations VALUES(?,?,?)",
+      arrayOf(id, relative, client.reference(path)))
+    val reference = db.rawQuery("SELECT folder FROM destinations WHERE job=? AND path=?",
+      arrayOf(id, relative)).use { rows ->
+      if (!rows.moveToFirst()) throw RemoteError(409)
+      rows.getString(0)
+    }
+    client.bind(path, reference)
+  }
+
+  fun bound(id: String, path: String) = db.rawQuery(
+    "SELECT 1 FROM destinations WHERE job=? AND path=?", arrayOf(id, path)).use { it.moveToFirst() }
+
+  fun queued(id: String): Map<String, Pair<String, String>> =
+    db.rawQuery("SELECT path,version,digest FROM queued WHERE job=?", arrayOf(id)).use { rows ->
+      buildMap { while (rows.moveToNext()) put(rows.getString(0), rows.getString(1) to rows.getString(2)) }
+    }
 
   fun pending(hidden: Boolean): List<CopyRecord> {
     val waiting = db.rawQuery("SELECT 1 FROM jobs WHERE verified=0 LIMIT 1", null).use { it.moveToFirst() }
@@ -199,6 +235,10 @@ internal class ServerLedger private constructor(private val context: Context) {
     return result
   }
 
+  fun unverified(id: String, path: String) {
+    db.execSQL("UPDATE nodes SET hash=NULL WHERE job=? AND path=?", arrayOf(id, path))
+  }
+
   fun verified(id: String, path: String, hash: String) {
     db.execSQL("UPDATE nodes SET hash=? WHERE job=? AND path=?", arrayOf(hash, id, path))
   }
@@ -229,6 +269,8 @@ internal class ServerLedger private constructor(private val context: Context) {
       delete("attempts", "job=?", arrayOf(id))
       delete("proofs", "job=?", arrayOf(id))
       delete("stages", "job=?", arrayOf(id))
+      delete("queued", "job=?", arrayOf(id))
+      delete("destinations", "job=?", arrayOf(id))
       delete("nodes", "job=?", arrayOf(id))
       delete("jobs", "id=?", arrayOf(id))
     }
@@ -352,7 +394,7 @@ internal class ServerLedger private constructor(private val context: Context) {
   }
 
   fun progress(id: String): List<Pair<String, Boolean>> = db.rawQuery(
-    "SELECT path,hash IS NOT NULL FROM nodes WHERE job=? AND folder=0 ORDER BY path COLLATE NOCASE",
+    "SELECT path,hash IS NOT NULL FROM nodes WHERE job=? AND folder=0 ORDER BY hash IS NOT NULL,path COLLATE NOCASE",
     arrayOf(id)).use { rows ->
     buildList { while (rows.moveToNext()) add(rows.getString(0) to (rows.getInt(1) != 0)) }
   }
@@ -363,6 +405,7 @@ internal class ServerLedger private constructor(private val context: Context) {
     SELECT n.category, n.size, max(j.time) time FROM jobs j JOIN nodes n ON n.job=j.id
     WHERE j.backup=1 AND j.verified=1 AND n.folder=0 AND n.trashed=0
     AND NOT EXISTS (SELECT 1 FROM health h WHERE h.job=j.id AND h.damaged+h.missing+h.unreadable>0)
+    AND NOT EXISTS (SELECT 1 FROM attempts a WHERE a.job=j.id)
     GROUP BY j.local || '/' || n.path) GROUP BY category""", null).use { rows ->
       buildMap { while (rows.moveToNext()) put(rows.getString(0), rows.getLong(1) to rows.getLong(2)) }
     }

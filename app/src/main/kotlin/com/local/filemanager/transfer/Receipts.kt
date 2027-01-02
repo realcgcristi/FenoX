@@ -299,6 +299,25 @@ internal class Receipts private constructor(context: Context) {
     return ready.values.toList()
   }
 
+  suspend fun preview(context: Context, job: Receipt): Boolean {
+    val paths = withContext(Dispatchers.IO) {
+      runCatching {
+        val settings = SettingsStore.get(context)
+        check(!job.active && !job.review && !job.staged && job in list(settings.hidden.value))
+        check(job.folder.available(root) && !settings.omitted(job.folder.path))
+        val mount = checkNotNull(mapping(job))
+        val steps = pending(job.id, mount)
+        check(steps.isNotEmpty() && steps.any { it.snapshot != null })
+        steps.map { step ->
+          check(step.source.startsWith(root) && step.source.canonicalFile == step.source &&
+            step.source.exists() && !settings.omitted(step.source.path) && step.target.parentFile == job.folder)
+          step.source.path
+        }
+      }.getOrNull()
+    } ?: return false
+    return Paste.request(context, FileClipboardState(ClipboardMode.Copy, paths), job.folder, simulate = true) != null
+  }
+
   fun progress(job: Receipt, cancelled: () -> Boolean): Progress {
     val steps = remaining(job)
     val first = steps.first()
@@ -315,6 +334,8 @@ internal class Receipts private constructor(context: Context) {
         check(FileRepository(context).hasStorageAccess() && !job.active && job in list(SettingsStore.get(context).hidden.value))
         val steps = remaining(job, item)
         check(steps.isNotEmpty())
+        if (item == null && steps.size != job.remaining && !job.review && !job.staged && mapping(job) != null)
+          check(pending(job.id).none { it.snapshot != null })
         PastePlan(steps, emptyList(), emptySet(), job).apply {
           budget = Volume(job.folder).measure(steps, job.moving) { false }
         }

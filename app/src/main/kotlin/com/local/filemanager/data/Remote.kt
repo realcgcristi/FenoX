@@ -31,9 +31,39 @@ import org.xmlpull.v1.XmlPullParser
 class RemoteError(val status: Int) : IOException()
 internal class PendingUpload(val name: String, failure: Exception) : IOException(failure)
 
+private class Upload(input: InputStream, private val expected: Long) : java.io.FilterInputStream(input) {
+  var sent = 0L
+    private set
+
+  init {
+    if (expected == 0L) finish()
+  }
+
+  private fun finish() {
+    if (super.read() >= 0) throw java.io.EOFException()
+  }
+
+  private fun count(n: Int) {
+    if (n > 0) sent = Math.addExact(sent, n.toLong())
+    if (expected < 0) return
+    if (sent > expected || n < 0 && sent != expected) throw java.io.EOFException()
+    // check eof before the server can accept the final bytes
+    if (n > 0 && sent == expected) finish()
+  }
+
+  override fun read(): Int =
+    if (sent == expected) -1 else super.read().also { count(if (it < 0) -1 else 1) }
+
+  override fun read(bytes: ByteArray, offset: Int, length: Int): Int = when {
+    length == 0 -> 0
+    sent == expected -> -1
+    else -> super.read(bytes, offset, length).also(::count)
+  }
+}
+
 data class RemoteEntry(
   val name: String, val directory: Boolean, val size: Long, val revision: String? = null,
-  val canMove: Boolean = true, val canDelete: Boolean = canMove, val modified: Long = 0L,
+  val canMove: Boolean = true, val canDelete: Boolean = canMove, val modified: Long = 0L, val ambiguous: Boolean = false,
 )
 
 internal fun remoteTime(value: String): Long {
@@ -117,7 +147,17 @@ class Remote(
 
   internal fun offline(place: ConnectedPlace): String {
     require(place.address == address && streams)
-    return Offline.seal(place, username, password, trusted, identity, region, cloudScope)
+    return Offline.seal(place, username, password, trusted, identity, region, cloudScope, reference(place.path))
+  }
+
+  internal fun reference(path: List<String>) = (files as? Cloud)?.reference(path).orEmpty()
+
+  internal fun confirm(path: List<String>) {
+    (files as? Cloud)?.confirm(path)
+  }
+
+  internal fun bind(path: List<String>, expected: String) {
+    (files as? Cloud)?.bind(path, expected)
   }
 
   internal val cloud get() = files is Cloud
@@ -191,7 +231,8 @@ class Remote(
     }
   }
 
-  internal fun replace(path: List<String>, item: RemoteEntry, previous: ByteArray, updated: ByteArray) {
+  internal suspend fun replace(context: android.content.Context, path: List<String>, item: RemoteEntry,
+    previous: ByteArray, updated: ByteArray) {
     require(item.revision != null && !item.directory && valid(item.name) && path.all(::valid))
     val target = path + item.name
     check(list(path).single { it.name == item.name } == item && contents(target, previous.size).contentEquals(previous))
@@ -204,33 +245,8 @@ class Remote(
         http.newCall(request).execute().use { if (!it.isSuccessful) throw RemoteError(it.code) }
       }
       files is Sftp || files is Smb -> {
-        val stage = ".fenox-" + java.util.UUID.randomUUID()
-        val backup = "FenoX-" + java.util.UUID.randomUUID() + ".bak"
-        upload(path + stage, updated.inputStream(), updated.size.toLong())
-        val pending = list(path).single { it.name == stage }
-        try {
-          check(contents(path + stage, updated.size).contentEquals(updated))
-          edit(path, item, path + backup)
-          var saved = item.copy(name = backup)
-          try {
-            saved = list(path).single { it.name == backup }
-            check(contents(path + backup, previous.size).contentEquals(previous))
-            edit(path, pending, target)
-            check(contents(target, updated.size).contentEquals(updated))
-          } catch (failure: Exception) {
-            runCatching { edit(path, saved, target) }
-            throw failure
-          }
-          runCatching {
-            if (contents(path + backup, previous.size).contentEquals(previous)) edit(path, saved, null)
-          }
-          return
-        } catch (failure: Exception) {
-          runCatching {
-            if (contents(path + stage, updated.size).contentEquals(updated)) edit(path, pending, null)
-          }
-          throw failure
-        }
+        RemoteTrash(context, Location.Server(this, path, true)).replace(item, previous, updated)
+        return
       }
       else -> throw RemoteError(403)
     }
@@ -261,6 +277,12 @@ class Remote(
 
   fun upload(path: List<String>, input: InputStream, size: Long = -1L) {
     require(path.isNotEmpty() && path.all(::valid))
+    val checked = Upload(input, size)
+    send(path, checked, size)
+    check(size < 0 || checked.sent == size)
+  }
+
+  private fun send(path: List<String>, input: Upload, size: Long) {
     if (files is Bucket) return files.put(root + path, input, size)
     if (files is Cloud) return files.put(path, input, size)
     files?.let { return it.upload(root + path, input) }
@@ -268,6 +290,7 @@ class Remote(
       val body = object : RequestBody() {
         override fun contentType() = "application/octet-stream".toMediaType()
         override fun isOneShot() = true
+        override fun contentLength() = size
         override fun writeTo(sink: BufferedSink) {
           input.copyTo(sink.outputStream())
         }
@@ -281,18 +304,12 @@ class Remote(
         val name = path.last()
         val temp = "FenoX-${java.util.UUID.randomUUID()}.part"
         if (entries(true).any { it.name.equals(name, true) || it.name.equals(temp, true) }) throw RemoteError(553)
-        var sent = 0L
-        val counted = object : java.io.FilterInputStream(input) {
-          override fun read(): Int = super.read().also { if (it >= 0) sent++ }
-          override fun read(bytes: ByteArray, offset: Int, length: Int): Int =
-            super.read(bytes, offset, length).also { if (it > 0) sent += it }
-        }
         try {
-          verify(storeFile(temp, counted))
-          check(size < 0 || sent == size)
+          verify(storeFile(temp, input))
+          check(size < 0 || input.sent == size)
           synchronized(publication) {
             val staged = entries(true)
-            check(staged.single { it.name == temp && !it.directory }.size == sent)
+            check(staged.single { it.name == temp && !it.directory }.size == input.sent)
             if (staged.any { it.name.equals(name, true) }) throw RemoteError(553)
             verify(rename(temp, name))
           }

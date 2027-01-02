@@ -10,11 +10,44 @@ import com.local.filemanager.R
 import com.local.filemanager.data.*
 import java.io.Closeable
 import java.io.File
+import java.io.FileInputStream
 import java.io.FilterInputStream
 import java.io.InputStream
 import java.security.MessageDigest
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
+
+private fun Location.Device.backupUri(path: String): Uri {
+  val root = DocumentsContract.getDocumentId(folder)
+  return DocumentsContract.buildDocumentUriUsingTree(folder, root + (if (root.endsWith(':')) "" else "/") + path)
+}
+
+internal fun Location.Device.missingBackup(
+  paths: Sequence<Pair<String, Boolean>>, list: (Location.Device) -> Listing,
+): Set<String> {
+  check(archiveDrive())
+  val missing = hashSetOf<String>()
+  val folders = hashMapOf("" to this)
+  for ((parent, entries) in paths.groupBy { it.first.substringBeforeLast('/', "") }) {
+    if (parent in missing) {
+      entries.mapTo(missing) { it.first }
+      continue
+    }
+    val directory = folders.getValue(parent)
+    val children = list(directory).items.groupBy { it.name.lowercase() }
+    for ((path, folder) in entries) {
+      val name = path.substringAfterLast('/')
+      val item = children[name.lowercase()]?.single()
+      if (item == null) {
+        missing += path
+      } else {
+        check(item.name == name && item.folder == folder && item.grant?.uri == backupUri(path))
+        if (folder) folders[path] = directory.child(item) as Location.Device
+      }
+    }
+  }
+  return missing
+}
 
 // only the live queue holds the server sessions
 internal class ServerCopy(
@@ -25,6 +58,7 @@ internal class ServerCopy(
   val backup: Boolean = false,
   restored: String? = null,
   val conflicts: List<LinkedItem> = emptyList(),
+  val request: String? = null, private val verified: (() -> Unit)? = null,
 ) {
   @Volatile var ticket: String? = restored
     private set
@@ -47,7 +81,7 @@ internal class ServerCopy(
   }
 
   fun enqueue(context: Context, skipConflicts: Boolean? = null): Boolean {
-    if (items.isEmpty() || origin.same(target)) return false
+    if (items.isEmpty() || origin.same(target) || target is Location.Server && items.any { reserved(it.name) }) return false
     if (conflicts.isNotEmpty() && skipConflicts == null) return false
     skip = skipConflicts == true
     val volume = if (origin.local() != null) target else if (localTarget != null) origin else null
@@ -59,6 +93,19 @@ internal class ServerCopy(
       localTarget ?: File(label), server = this)
   }
 
+  internal class HiddenSelection : IllegalStateException()
+
+  private fun visible(context: Context) {
+    val source = origin.onPhone() ?: return
+    if (localTarget != null) return
+    val settings = SettingsStore.get(context)
+    if (items.any { settings.conceals(File(source, it.name)) }) {
+      val error = HiddenSelection()
+      failure = error
+      throw error
+    }
+  }
+
   fun hold(context: Context, cancelled: () -> Boolean) {
     check(cloudUpload && ticket == null && items.isNotEmpty())
     ticket = UUID.randomUUID().toString()
@@ -67,15 +114,18 @@ internal class ServerCopy(
   }
 
   fun record(context: Context, cancelled: () -> Boolean = { false }) {
+    visible(context)
     if (backup) checkNotNull(ticket)
     if (!retry) ticket?.let {
-      val manifest = if (cloudUpload) Session(context, cancelled) {}.capture() else null
-      ServerLedger.get(context).register(it, this, manifest)
+      val files = mutableMapOf<String, Pair<String, String>>()
+      val manifest = if (cloudUpload) Session(context, cancelled) {}.capture(files) else null
+      ServerLedger.get(context).register(it, this, manifest, files)
     }
   }
 
   fun finish(context: Context, result: PasteResult) {
     ticket?.let { ServerLedger.get(context).finish(it, result, backup, interrupted) }
+    if (result.verified && !result.stopped && !interrupted) verified?.invoke()
   }
 
   fun cancel() {
@@ -86,15 +136,21 @@ internal class ServerCopy(
   fun notice(context: Context, result: PasteResult) {
     val label = when {
       result.stopped -> context.getString(R.string.transfer_cancelled)
+      failure is UnsafeRename -> context.getString(R.string.remote_exclusive)
+      failure is HiddenSelection -> context.getString(R.string.hidden_copy)
       cloudUpload && result.failed.isNotEmpty() -> context.getString(R.string.transfer_interrupted)
       else -> context.getString(R.string.connected_finished, result.pastedCount, result.skipped.size, result.failed.size)
     }
-    Toast.makeText(context, label, Toast.LENGTH_LONG).show()
+    val conflict = if (cloudUpload && !result.stopped && SettingsStore.get(context).recording)
+      result.failed.firstOrNull { it.issue == PasteIssue.Changed && !it.path.startsWith('.') && "/." !in it.path } else null
+    Toast.makeText(context, if (conflict == null) label else label + "\n" + conflict.path, Toast.LENGTH_LONG).show()
   }
 
+  private class Conflict : Exception()
   private data class Step(val location: Location, val item: LinkedItem, val path: String)
 
   fun execute(context: Context, cancelled: () -> Boolean, report: (Progress) -> Unit): PasteResult {
+    visible(context)
     val session = Session(context, cancelled, report)
     return session.run()
   }
@@ -102,8 +158,11 @@ internal class ServerCopy(
   private inner class Session(
     val context: Context, val cancelled: () -> Boolean, val report: (Progress) -> Unit,
   ) {
+    private val queuedCloud = cloudUpload && ticket != null
     private val ledger by lazy { ServerLedger.get(context) }
     private var prior = emptyMap<String, String?>()
+    private var missing = emptySet<String>()
+    private var queued = emptyMap<String, Pair<String, String>>()
     private var done = 0L
     private var cached = false
     private var total = 0L
@@ -119,10 +178,11 @@ internal class ServerCopy(
     private val skipped = mutableListOf<String>()
     private val failed = mutableListOf<PasteFailure>()
     private val plan = linkedMapOf<LinkedItem, List<Step>>()
+    private val chunk by lazy { ByteArray(1024 * 1024) }
 
     private fun ready() = check(!cancelled())
 
-    fun capture(): Sequence<Pair<String, LinkedItem>> {
+    fun capture(files: MutableMap<String, Pair<String, String>>): Sequence<Pair<String, LinkedItem>> {
       val current = page(origin).items.toHashSet()
       val names = hashSetOf<String>()
       val steps = mutableListOf<Step>()
@@ -130,14 +190,29 @@ internal class ServerCopy(
         check(item in current && names.add(item.name.lowercase()))
         scan(origin, item, steps)
       }
+      for (step in steps) if (!step.item.folder) {
+        ready()
+        val file = File(checkNotNull(step.location.local()), step.item.name)
+        val before = checkNotNull(version(file))
+        val hash = step.location.read(context, step.item) { digest(it, step.item).serial() }
+        check(version(file) == before)
+        files[step.path] = before to hash
+      }
       return steps.asSequence().map { ready(); it.path to it.item }
     }
 
     private fun clean(target: Location.Device, id: String) {
+      val steps = plan.values.asSequence().flatten()
+      missing = target.missingBackup(steps.filter { it.item.folder || prior[it.path] != null }
+        .map { it.path to it.item.folder }, ::page)
       val (parent, uri, marker) = ledger.partial(id) ?: return
-      check(parent.authority == target.folder.authority && DocumentsContract.getTreeDocumentId(parent) == target.tree)
-      val entry = page(Location.Device(listOf(parent))).items.singleOrNull { it.grant?.uri == uri } ?: return
-      if (entry.name != marker || !marker.startsWith(".fenox-$id-")) return
+      val path = steps.single { it.item.folder && target.backupUri(it.path) == parent }.path
+      check(marker.startsWith(".fenox-$id-") && staged(marker) && target.backupUri("$path/$marker") == uri)
+      if (path in missing) return
+      val matches = page(Location.Device(listOf(parent))).items.filter { it.grant?.uri == uri || it.name.equals(marker, true) }
+      if (matches.isEmpty()) return
+      val entry = matches.single()
+      check(entry.grant?.uri == uri && entry.name == marker)
       check(!entry.folder && entry.supports(Document.FLAG_SUPPORTS_DELETE))
       ready()
       check(DocumentsContract.deleteDocument(context.contentResolver, uri))
@@ -155,8 +230,10 @@ internal class ServerCopy(
       val child = location.child(item)
       check(!child.same(target))
       val children = page(child).items.filterNot { child.excluded(it.name) }
-      if (backup && child is Location.Local) {
-        val listed = checkNotNull(child.directory.list()).filterNot { it.startsWith('.') }
+      if (child is Location.Local) {
+        val listed = checkNotNull(child.directory.listFiles()).filterNot {
+          backup && it.isHidden || child.excluded(it.name) || Trash.reserved(it.path) || FileOperations.staging(it.path)
+        }.map { it.name }
         check(listed.toSet() == children.mapTo(hashSetOf()) { it.name })
       }
       val siblings = HashSet<String>()
@@ -242,6 +319,64 @@ internal class ServerCopy(
       }
     }
 
+    private fun <T> read(step: Step, block: (InputStream) -> T): T {
+      val (source, item) = step
+      return source.read(context, item) stream@{ input ->
+        if (!queuedCloud) return@stream block(input)
+        val file = File(checkNotNull(source.local()), item.name)
+        val (captured, hash) = queued.getValue(step.path)
+        check(input is FileInputStream && version(file) == captured)
+        val proof = MessageDigest.getInstance("SHA-256")
+        val part = MessageDigest.getInstance("SHA-256")
+        val chunks = ArrayDeque<ByteArray>()
+        val data = java.io.DataInputStream(input)
+        var remaining = item.bytes
+        fun next(): Int {
+          ready()
+          val size = minOf(remaining, chunk.size.toLong()).toInt()
+          data.readFully(chunk, 0, size)
+          part.update(chunk, 0, size)
+          remaining -= size
+          return size
+        }
+        while (remaining > 0) {
+          val size = next()
+          proof.update(chunk, 0, size)
+          chunks.addLast(part.digest())
+          publish(item, true)
+        }
+        check(input.read() < 0 && proof.digest().serial() == hash && version(file) == captured)
+        input.channel.position(0)
+        remaining = item.bytes
+        // check every block again before it can leave the phone
+        block(object : InputStream() {
+          var offset = 0
+          var end = 0
+
+          override fun read(): Int {
+            val one = ByteArray(1)
+            return if (read(one, 0, 1) < 0) -1 else one[0].toInt() and 255
+          }
+
+          override fun read(bytes: ByteArray, start: Int, length: Int): Int {
+            if (length == 0) return 0
+            if (offset == end) {
+              if (remaining == 0L) return -1
+              end = next()
+              check(part.digest().contentEquals(chunks.removeFirst()))
+              offset = 0
+            }
+            val count = minOf(length, end - offset)
+            chunk.copyInto(bytes, start, offset, offset + count)
+            offset += count
+            return count
+          }
+
+          override fun close() = input.close()
+        })
+      }
+    }
+
     private fun copy(step: Step, folder: Location) {
       val start = done
       var retries = 0
@@ -267,15 +402,17 @@ internal class ServerCopy(
       source.current(context, item)
       val collisions = listing.items.filter { it.name.equals(item.name, true) }
       if (collisions.isNotEmpty()) {
-        val existing = collisions.single()
-        check(step.path in prior && existing.name == item.name && !existing.folder)
+        val existing = collisions.singleOrNull() ?: throw Conflict()
+        check(step.path in prior)
+        if (existing.name != item.name || existing.folder || existing.remote?.ambiguous == true) throw Conflict()
         publish(item, true, true)
         val saved = prior[step.path]
         val guaranteed = source is Location.Server && source.client.address.startsWith("https:", true) &&
           item.remote?.revision != null
-        val expected = if (guaranteed && saved != null) saved else source.read(context, item) { digest(it, item).serial() }
+        val expected = if (guaranteed && saved != null) saved else read(step) { digest(it, item).serial() }
         check(saved == null || saved == expected)
-        check(folder.read(context, existing) { digest(it, existing).serial() } == expected)
+        if (item.bytes >= 0 && existing.bytes >= 0 && item.bytes != existing.bytes ||
+          folder.read(context, existing) { digest(it, existing).serial() } != expected) throw Conflict()
         source.current(context, item)
         folder.current(context, existing)
         ledger.verified(checkNotNull(ticket), step.path, expected)
@@ -283,9 +420,13 @@ internal class ServerCopy(
         publish(item, true, true)
         return
       }
-      check(prior[step.path] == null)
       var document: Uri? = null
       val staging = backup && folder is Location.Device
+      val saved = prior[step.path]
+      if (saved != null) {
+        check(staging && step.path in missing)
+        check(read(step) { digest(it, item).serial() } == saved)
+      }
       val name = if (staging) ".fenox-${checkNotNull(ticket)}-${UUID.randomUUID()}.part" else item.name
       try {
         fun write(input: InputStream) = when (folder) {
@@ -325,7 +466,9 @@ internal class ServerCopy(
           } finally {
             cached = false
           }
-        } else source.read(context, item, ::write)
+        } else read(step, ::write)
+        if (saved != null) check(expected.serial() == saved)
+        if (queuedCloud) check(expected.serial() == queued.getValue(step.path).second)
         if (folder !is Location.Local) {
           publish(item, true, true)
           val entry = folder.listing(context).items.single {
@@ -371,11 +514,12 @@ internal class ServerCopy(
     }
 
     fun run(): PasteResult {
+      if (queuedCloud && target is Location.Server) target.client.confirm(target.path)
       val destination = page(target)
       check(destination.writable && !origin.same(target))
       val names = destination.items.associateTo(hashMapOf()) { it.name.lowercase() to it.name }
       val reviewed = conflicts.mapTo(hashSetOf()) { it.name.lowercase() }
-      if (cloudUpload) {
+      if (queuedCloud) {
         val roots = items.mapTo(hashSetOf()) { it.name.lowercase() }
         check(destination.items.filter { it.name.lowercase() in roots } == conflicts)
       }
@@ -385,7 +529,7 @@ internal class ServerCopy(
         if (cancelled()) break
         val existing = names.put(item.name.lowercase(), item.name)
         if (existing != null) {
-          if (existing != item.name && !skip) {
+          if (!queuedCloud && existing != item.name && !skip) {
             shortage = Space(0L, 0L, null, false, Obstacle(R.string.copy_case, item.name))
             return PasteResult(failed = items.map { PasteFailure(it.name, PasteIssue.Failed) })
           }
@@ -410,10 +554,17 @@ internal class ServerCopy(
         }
         prior = ledger.manifest(id, checkNotNull(origin.local() ?: localTarget),
           plan.values.asSequence().flatten().map { it.path to it.item })
+        if (queuedCloud) {
+          queued = ledger.queued(id)
+          for (steps in plan.values) for (step in steps) if (!step.item.folder) {
+            val file = File(checkNotNull(step.location.local()), step.item.name)
+            check(version(file) == queued.getValue(step.path).first)
+          }
+        }
         if (resuming && backup && target is Location.Device) clean(target, id)
       }
       for (steps in plan.values) for (step in steps) {
-        if (prior[step.path] == null) volume.add(step.item.bytes, step.item.folder)
+        if (prior[step.path] == null || step.path in missing) volume.add(step.item.bytes, step.item.folder)
       }
       if (target !is Location.Server || volume.budget().problem != null) {
         val cost = volume.budget()
@@ -428,27 +579,60 @@ internal class ServerCopy(
       val before = localTarget?.let { checkNotNull(stamp(it.path, true)) }
       for ((root, steps) in plan) {
         if (cancelled()) break
-        if (skip && root.name.lowercase() in reviewed) {
-          skipped += root.name
-          continue
-        }
         index++
         try {
           val directories = hashMapOf(origin to target)
+          var unresolved = false
+          fun conflict(path: String) {
+            if (prior[path] != null) ledger.unverified(checkNotNull(ticket), path)
+            unresolved = true
+            if (skip) skipped += path else failed += PasteFailure(path, PasteIssue.Changed)
+          }
           for (step in steps) {
             ready()
             if (localTarget != null) check(stamp(localTarget.path, true) == before)
-            val directory = directories.getValue(step.location)
+            val directory = directories[step.location]
+            if (directory == null) {
+              check(queuedCloud && unresolved)
+              continue
+            }
             if (step.item.folder) {
               step.location.current(context, step.item)
-              val existing = if (step.path in prior && (!cloudUpload || root.name.lowercase() in reviewed))
-                page(directory).items.singleOrNull { it.name == step.item.name } else null
+              val matches = if (step.path in prior && (!queuedCloud || root.name.lowercase() in reviewed))
+                page(directory).items.filter { it.name.equals(step.item.name, true) } else emptyList()
+              if (step.path in missing) check(matches.isEmpty())
+              val existing = matches.singleOrNull()
+              if (matches.size > 1 || existing != null && (!existing.folder || existing.name != step.item.name ||
+                  existing.remote?.ambiguous == true) ||
+                queuedCloud && existing == null && ledger.bound(checkNotNull(ticket), step.path)) {
+                if (!queuedCloud) throw Conflict()
+                conflict(step.path)
+                continue
+              }
               val next = if (existing == null) directory.create(context, step.item.name) else directory.child(existing)
+              if (queuedCloud && next is Location.Server) {
+                if (existing == null) check(page(directory).items.any {
+                  it.folder && it.name == step.item.name && it.remote?.ambiguous != true
+                })
+                ledger.bind(checkNotNull(ticket), step.path, next, true)
+              }
               if (backup && next is Location.Device) {
                 check(page(directory).items.single { it.grant?.uri == next.folder }.name == step.item.name)
               }
               directories[step.location.child(step.item)] = next
-            } else copy(step, directory)
+            } else try {
+              copy(step, directory)
+            } catch (different: Conflict) {
+              if (!queuedCloud) throw different
+              conflict(step.path)
+            }
+          }
+          if (unresolved) continue
+          if (backup) {
+            val checked = mutableListOf<Step>()
+            origin.current(context, root)
+            Session(context, cancelled, report).scan(origin, root, checked)
+            check(steps == checked)
           }
           completed += root.name
           if (localTarget != null) destinations += File(localTarget, root.name).path
