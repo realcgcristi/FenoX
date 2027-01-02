@@ -11,19 +11,31 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    outputs:
+      draft: ${{ steps.draft.outputs.url }}
     permissions:
       contents: write
     steps:
       - name: read the draft asset
+        id: draft
         uses: actions/github-script@v8
         env:
           ASSET: ${{ inputs.asset }}
         with:
           script: |
+            if (!/^\d+$/.test(process.env.ASSET)) throw Error('Invalid asset ID')
+            const {owner, repo} = context.repo
+            const releases = await github.paginate(github.rest.repos.listReleases, {owner, repo, per_page: 100})
+            const draft = releases.find(r => r.draft && r.assets.some(a => String(a.id) === process.env.ASSET))
+            if (!draft) throw Error('Select the APK from an unpublished draft')
+            const target = await github.rest.repos.getCommit({owner, repo, ref: draft.target_commitish})
+            if (target.data.sha !== context.sha) throw Error('Draft and verification commits differ')
+            core.setOutput('url', draft.html_url)
             const response = await github.rest.repos.getReleaseAsset({
               ...context.repo,
               asset_id: Number(process.env.ASSET),
@@ -118,3 +130,34 @@ jobs:
         with:
           name: review-${{ matrix.flow }}
           path: '*.png'
+
+  review:
+    needs: [fetch, emulator]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: check readiness
+        uses: actions/github-script@v8
+        env:
+          DRAFT: ${{ needs.fetch.outputs.draft }}
+          SIGNED: ${{ needs.emulator.result }}
+          SHA256: ${{ inputs.sha256 }}
+        with:
+          script: |
+            const {owner, repo} = context.repo
+            const {data} = await github.rest.actions.listWorkflowRuns({
+              owner, repo, workflow_id: 'build.yml', head_sha: context.sha, per_page: 20
+            })
+            const run = data.workflow_runs.find(r => ['push', 'workflow_dispatch'].includes(r.event))
+            const result = run?.conclusion || run?.status || 'missing'
+            const checked = process.env.SIGNED
+            const report = core.summary.addHeading('Release review')
+              .addCodeBlock(context.sha)
+              .addTable([['Check', 'Status'], ['Build, lint, unit and device tests', result],
+                ['Signed upgrade and transfers', checked]])
+            if (process.env.DRAFT) report.addLink('Review draft', process.env.DRAFT)
+            if (run) report.addBreak().addLink('Build checks', run.html_url)
+            if (/^[0-9a-f]{64}$/.test(process.env.SHA256)) report.addCodeBlock(process.env.SHA256)
+            await report.write()
+            if (result !== 'success' || checked !== 'success' || !process.env.DRAFT)
+              core.setFailed('Keep this release in draft until every check passes')
