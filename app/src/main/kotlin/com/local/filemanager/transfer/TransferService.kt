@@ -21,6 +21,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.isActive
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.local.filemanager.MainActivity
@@ -34,6 +35,7 @@ import com.local.filemanager.data.formatSize
 import com.local.filemanager.data.PasteFailure
 import com.local.filemanager.data.PasteIssue
 import com.local.filemanager.data.PasteResult
+import com.local.filemanager.data.Location
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.Tags
 import com.local.filemanager.data.Undo
@@ -56,6 +58,33 @@ import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
+
+internal object DeviceUse {
+  private val counts = MutableStateFlow(emptyMap<String, Int>())
+  val active = counts.asStateFlow()
+
+  private fun volume(uri: Uri?) = uri?.takeIf { it.authority == "com.android.externalstorage.documents" }
+    ?.let { android.provider.DocumentsContract.getTreeDocumentId(it).substringBefore(':').lowercase() }
+
+  private fun Location?.volume() = volume((this as? Location.Device)?.folder)
+
+  fun busy(uri: Uri, queue: List<Transfer> = TransferService.queue.value, ongoing: Map<String, Int> = active.value): Boolean {
+    val key = volume(uri) ?: return false
+    return key in ongoing || queue.any { job ->
+      volume(job.device?.provider) == key || job.server?.origin.volume() == key || job.server?.target.volume() == key
+    }
+  }
+
+  inline fun <T> use(location: Location, action: () -> T): T {
+    val key = location.volume() ?: return action()
+    counts.update { it + (key to (it.getOrDefault(key, 0) + 1)) }
+    try {
+      return action()
+    } finally {
+      counts.update { if (it.getValue(key) == 1) it - key else it + (key to (it.getValue(key) - 1)) }
+    }
+  }
+}
 
 internal data class Progress(
   val index: Int = 0,
@@ -117,7 +146,7 @@ internal class Transfer(
 
   private val originals = CoroutineScope(Dispatchers.IO).async {
     if (server != null) {
-      server.record(context)
+      server.record(context) { !isActive || state.value.stopping }
       return@async null to emptyMap<String, String?>()
     }
     val target = if (device != null) null else recovery?.id ?: stamp(destination.path, true)
@@ -284,7 +313,7 @@ internal class Transfer(
           else checkNotNull(item.text).byteInputStream()
         },
         length = { incoming[it].bytes }, imports = imports,
-      ).also { undo = imports.finish() }
+      ).also { undo = imports.finish(destinationToken) }
     }
     val recorder = Undo.Recorder(if (cut) Undo.Kind.Move else Undo.Kind.Copy)
     val parallel = canParallel.value && independent()
@@ -407,6 +436,7 @@ class TransferService : Service() {
       if (server == null && device == null && plan == null && incoming == null && recovery == null)
         return Paste.request(context, clipboard, destination) != null
       val current = pending.value
+      if (server?.request != null && current.any { it.server?.request == server.request }) return false
       if (server?.ticket != null && current.any { it.server?.ticket == server.ticket }) return false
       if (plan?.retry != null && current.any { it.plan?.retry?.id == plan.retry.id }) return false
       if (current.firstOrNull()?.scheduled == true && clipboard.paths.any(::inUse)) return false

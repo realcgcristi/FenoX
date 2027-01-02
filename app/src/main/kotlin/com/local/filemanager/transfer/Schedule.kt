@@ -51,18 +51,35 @@ internal class Schedule(val time: Long, val charging: Boolean) {
       .build()
     val key = request.id.toString()
     val log = Receipts.get(context)
-    log.start(key, destination, checkNotNull(stamp(destination.path, true)), plan, Receipts.verify(context),
-      moving = false, queued = time, scheduled = true)
+    registering.add(key)
     try {
+      log.start(key, destination, checkNotNull(stamp(destination.path, true)), plan, Receipts.verify(context),
+        moving = false, queued = time, scheduled = true)
       WorkManager.getInstance(context).enqueue(request).result.get()
       TransferService.changed()
     } catch (error: Exception) {
       log.unschedule(key, failed = false)
       throw error
+    } finally {
+      registering.remove(key)
     }
   }
 
   companion object {
+    private val registering = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+
+    fun reconcile(context: Context, key: String? = null) {
+      val log = Receipts.get(context)
+      for (job in log.list()) {
+        if (!job.scheduled || key != null && job.id != key || job.id in registering) continue
+        val state = try {
+          WorkManager.getInstance(context).getWorkInfoById(UUID.fromString(job.id)).get()?.state
+        } catch (_: Exception) { continue }
+        if (state == null || state.isFinished)
+          log.unschedule(job.id, failed = state != androidx.work.WorkInfo.State.CANCELLED)
+      }
+    }
+
     suspend fun cancel(context: Context, job: Receipt) = withContext(Dispatchers.IO) {
       check(job.scheduled)
       Receipts.get(context).unschedule(job.id, failed = false)
@@ -92,6 +109,7 @@ class CopyWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
         return@withContext Result.retry()
       }
       val plan = log.planned(job)
+      currentCoroutineContext().ensureActive()
       val defaults = CopyLimits.defaults(context)
       plan.limits = CopyLimits(inputData.getInt("limit", defaults.rate), inputData.getInt("workers", defaults.workers))
       withContext(NonCancellable + Dispatchers.Main.immediate) {
@@ -119,6 +137,7 @@ class CopyWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
       if (outcome.stopped || outcome.failed.isNotEmpty()) Result.failure() else Result.success()
     } catch (error: CancellationException) {
       running?.stop(interrupted = true)
+      if (running == null) withContext(NonCancellable) { runCatching { Schedule.reconcile(context, key) } }
       throw error
     } catch (_: Exception) {
       if (running == null) log.unschedule(key, failed = true)

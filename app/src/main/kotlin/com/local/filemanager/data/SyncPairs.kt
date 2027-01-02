@@ -261,7 +261,7 @@ internal class SyncPairs private constructor(private val context: Context) {
     }
     val engine = FolderSync(File(pair.first), File(pair.second), pair.hidden, TransferService::inUse, baseline,
       pair.exclusions, pair.minimum, pair.maximum, pair.days)
-    return engine to engine.compare(progress)
+    return engine to engine.compare(pair.budget > 0, progress)
   }
 
   suspend fun preview(pair: SyncPair, progress: (Int) -> Unit) = gate.withLock {
@@ -275,7 +275,8 @@ internal class SyncPairs private constructor(private val context: Context) {
     val completed = mutableListOf<SyncChange>()
     try {
       if (pair.id.isNotEmpty()) check(pair in list(true) && pair.serial == identity(pair))
-      if (pair.budget > 0 && (plan.skipped > 0 || plan.projected(selected) > pair.budget || selected.any { !it.forward })) {
+      if (pair.budget > 0 && (plan.skipped > 0 || selected.any { !it.forward } ||
+          plan.projected(selected, engine.footprint()) > pair.budget)) {
         throw OverBudget()
       }
       if (pair.retention > 0 && selected.any { it.previous != null }) {

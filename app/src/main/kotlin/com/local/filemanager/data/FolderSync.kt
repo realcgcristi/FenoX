@@ -61,8 +61,8 @@ internal class SyncPlan(
   val matches: MutableMap<String, SyncMatch>, val size: Long,
   val filtered: List<String> = emptyList(),
 ) {
-  fun projected(rows: List<SyncChange>) =
-    size + rows.sumOf {
+  fun projected(rows: List<SyncChange>, current: Long = size) =
+    current + rows.sumOf {
       when {
         it.moved != null -> 0L
         it.forward && it.keep -> it.source.bytes
@@ -193,7 +193,24 @@ internal class FolderSync(
     return rows.filterNot { it.path in replaced }.map { paired[it.path] ?: it }
   }
 
-  suspend fun compare(progress: (Int) -> Unit): SyncPlan {
+  suspend fun footprint(): Long {
+    val task = currentCoroutineContext()
+    val pending = ArrayDeque<File>()
+    pending.add(second)
+    var bytes = 0L
+    while (pending.isNotEmpty()) {
+      task.ensureActive()
+      val item = inspect(pending.removeLast())
+      if (item.folder) {
+        val files = checkNotNull(item.file.listFiles())
+        verify(item)
+        pending.addAll(files)
+      } else bytes = Math.addExact(bytes, item.bytes)
+    }
+    return bytes
+  }
+
+  suspend fun compare(budgeted: Boolean = false, progress: (Int) -> Unit): SyncPlan {
     val job = currentCoroutineContext()
     val a = inspect(first)
     val b = inspect(second)
@@ -216,7 +233,7 @@ internal class FolderSync(
       if (folder == null) return emptySet()
       verify(folder)
       return checkNotNull(folder.file.list()).filterTo(HashSet()) {
-        (hidden || !it.startsWith('.')) && !it.startsWith(".fenox-sync-")
+        (hidden || !it.startsWith('.')) && !staged(it)
       }
     }
 
@@ -294,7 +311,7 @@ internal class FolderSync(
         }
       }
     }
-    return SyncPlan(moves(changes), skipped, matches, size, filtered)
+    return SyncPlan(moves(changes), skipped, matches, if (budgeted) footprint() else size, filtered)
   }
 
   private suspend fun copy(change: SyncChange, target: File, parent: SyncFile, repository: FileRepository,
