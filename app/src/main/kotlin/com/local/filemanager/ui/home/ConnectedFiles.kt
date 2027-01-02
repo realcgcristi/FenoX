@@ -140,6 +140,10 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
     var expanded by remember { mutableStateOf(false) }
     var finding by remember { mutableStateOf(false) }
     var mark by remember { mutableStateOf<DriveSelection?>(null) }
+    var checking by remember { mutableStateOf<DeviceCopy?>(null) }
+    checking?.let { job ->
+      com.local.filemanager.ui.browser.DeviceReview(job, { checking = null }) { checking = null; mark = null }
+    }
     var preview by remember { mutableStateOf<DriveSample?>(null) }
     var rememberFolder by remember { mutableStateOf<Boolean?>(null) }
     var backup by remember { mutableStateOf(false) }
@@ -282,6 +286,11 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
       }
       if (request.move) {
         action(DriveUpdate(source, files, R.string.move_here, destination), "")
+        return
+      }
+      if (files.size == 1 && source.local() != null && destination is Location.Device) {
+        val item = files.single()
+        checking = DeviceCopy(Uri.fromFile(File(source.local(), item.name)), destination.folder, item.name, request.title)
         return
       }
       val transfers = files.filter { item ->
