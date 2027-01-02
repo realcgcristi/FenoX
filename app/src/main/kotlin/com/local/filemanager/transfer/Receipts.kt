@@ -4,6 +4,7 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.os.Environment
 import android.provider.Settings
+import com.local.filemanager.data.conceals
 import com.local.filemanager.data.ClipboardMode
 import com.local.filemanager.data.FileClipboardState
 import com.local.filemanager.data.FileOperations
@@ -35,7 +36,8 @@ internal data class Receipt(
 ) {
   val scheduled get() = owner == "scheduled"
   val active get() = owner == process || scheduled
-  val interrupted get() = owner.isNotEmpty() && !active && remaining > 0
+  val cancelled get() = owner == "cancelled"
+  val interrupted get() = owner.isNotEmpty() && !active && !cancelled && remaining > 0
   val review get() = moving || replacements > 0
 }
 
@@ -64,6 +66,8 @@ internal class Receipts private constructor(context: Context) {
       PRIMARY KEY(job,source))""")
     execSQL("CREATE TABLE IF NOT EXISTS files (job TEXT, source TEXT, relative TEXT, PRIMARY KEY(job,source,relative))")
     execSQL("CREATE TABLE IF NOT EXISTS mounts (job TEXT PRIMARY KEY, boot INTEGER, root TEXT)")
+    execSQL("CREATE INDEX IF NOT EXISTS steps_source ON steps(source,job)")
+    execSQL("CREATE INDEX IF NOT EXISTS steps_target ON steps(target,job)")
     if (version < 1) {
       beginTransactionNonExclusive()
       try {
@@ -151,6 +155,21 @@ internal class Receipts private constructor(context: Context) {
     else delete(id)
   }
 
+  fun checkedCopies(folder: File): Map<String, String> {
+    val prefix = folder.path + "/"
+    return db.rawQuery("""SELECT s.source,s.target,s.original,s.landed FROM steps s JOIN jobs j ON s.job=j.id
+      WHERE j.moving=0 AND j.verify=1 AND s.state='done' AND s.landed IS NOT NULL
+      AND (s.source=? OR substr(s.source,1,length(?))=?) ORDER BY j.time""", arrayOf(folder.path, prefix, prefix)).use { rows ->
+      buildMap {
+        while (rows.moveToNext()) {
+          val target = File(rows.getString(1))
+          if (target.isFile && version(target) == rows.getString(3))
+            put(rows.getString(0), rows.getString(2))
+        }
+      }
+    }
+  }
+
   fun backups(): Set<String> = db.rawQuery(
     "SELECT backup FROM steps WHERE backup IS NOT NULL AND state!='done'", null,
   ).use { rows -> buildSet { while (rows.moveToNext()) add(rows.getString(0)) } }
@@ -204,12 +223,17 @@ internal class Receipts private constructor(context: Context) {
       arrayOf(version(target), id, source.path))
   }
 
-  fun finish(id: String, failed: Map<String, Pair<String, String>> = emptyMap(), interrupted: Boolean = false) = transaction {
+  fun finish(id: String, failed: Map<String, Pair<String, String>> = emptyMap(), interrupted: Boolean = false, cancelled: Boolean = false) = transaction {
     for ((source, problem) in failed) {
       db.execSQL("UPDATE steps SET state='failed', issue=?, reason=? WHERE job=? AND source=? AND state!='done'",
         arrayOf(problem.first, problem.second, id, source))
     }
-    db.execSQL("UPDATE jobs SET owner=? WHERE id=?", arrayOf(if (interrupted) "interrupted" else "", id))
+    val owner = when {
+      interrupted -> "interrupted"
+      cancelled -> "cancelled"
+      else -> ""
+    }
+    db.execSQL("UPDATE jobs SET owner=? WHERE id=?", arrayOf(owner, id))
   }
 
   fun list(hidden: Boolean = true): List<Receipt> = db.rawQuery("""SELECT j.id, j.folder, j.directoryId, j.time, j.verify, j.owner,
@@ -224,6 +248,56 @@ internal class Receipts private constructor(context: Context) {
         rows.getInt(4) == 1, rows.getString(5), rows.getInt(6), rows.getInt(7),
         rows.getInt(8) != 0, rows.getInt(9), rows.getLong(10), rows.getInt(11) != 0,
       ))
+    }
+  }
+
+  fun visible(settings: SettingsStore, hidden: Boolean): List<Receipt> {
+    if (!settings.recording) return emptyList()
+    val restricted = hashSetOf<String>()
+    if (settings.omissions.value.isNotEmpty()) {
+      db.rawQuery("SELECT job,source,target,issue FROM steps", null).use { rows ->
+        while (rows.moveToNext()) {
+          if ((1..3).any { !rows.isNull(it) && settings.conceals(File(rows.getString(it))) }) restricted.add(rows.getString(0))
+        }
+      }
+    }
+    if (!hidden) db.rawQuery("SELECT DISTINCT job FROM files WHERE instr(relative,'/.')>0", null).use { rows ->
+      while (rows.moveToNext()) restricted.add(rows.getString(0))
+    }
+    return list(hidden).filter { it.id !in restricted && !settings.omitted(it.folder.path) }
+  }
+
+  fun changed(job: Receipt): Boolean = db.rawQuery(
+    "SELECT source,original FROM steps WHERE job=? AND state IN ('pending','failed')", arrayOf(job.id),
+  ).use { rows ->
+    while (rows.moveToNext()) if (version(File(rows.getString(0))) != rows.getString(1)) return@use true
+    false
+  }
+
+  internal data class Match(val time: Long, val moving: Boolean, val source: String, val target: String)
+
+  fun matches(path: String, limit: Int, accept: (Match) -> Boolean): List<Match> {
+    val roots = generateSequence(File(path)) { it.parentFile }.map { it.path }.toList()
+    val marks = roots.joinToString(",") { "?" }
+    val query = """SELECT j.time, j.moving, s.source, s.target, j.id
+      FROM steps s JOIN jobs j ON s.job = j.id
+      WHERE s.state = 'done' AND (s.source IN ($marks) OR s.target IN ($marks))
+      ORDER BY j.time DESC"""
+    return db.rawQuery(query, (roots + roots).toTypedArray()).use { rows ->
+      buildList {
+        while (size < limit && rows.moveToNext()) {
+          val from = rows.getString(2)
+          val to = rows.getString(3) ?: continue
+          val relative = path.removePrefix(if (from in roots) from else to)
+          val exists = relative.isEmpty() || db.rawQuery(
+            "SELECT 1 FROM files WHERE job=? AND source=? AND relative=?", arrayOf(rows.getString(4), from, relative)
+          ).use { it.moveToFirst() }
+          if (exists) {
+            val row = Match(rows.getLong(0), rows.getInt(1) != 0, from + relative, to + relative)
+            if (accept(row)) add(row)
+          }
+        }
+      }
     }
   }
 
@@ -331,7 +405,8 @@ internal class Receipts private constructor(context: Context) {
   suspend fun retry(context: Context, job: Receipt, item: String? = null): Boolean {
     val plan = withContext(Dispatchers.IO) {
       runCatching {
-        check(FileRepository(context).hasStorageAccess() && !job.active && job in list(SettingsStore.get(context).hidden.value))
+        val settings = SettingsStore.get(context)
+        check(FileRepository(context).hasStorageAccess() && !job.active && job in visible(settings, settings.hidden.value))
         val steps = remaining(job, item)
         check(steps.isNotEmpty())
         if (item == null && steps.size != job.remaining && !job.review && !job.staged && mapping(job) != null)
