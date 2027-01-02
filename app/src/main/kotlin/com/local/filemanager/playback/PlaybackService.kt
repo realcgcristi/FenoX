@@ -143,11 +143,15 @@ class PlaybackService : MediaSessionService() {
     val album = runCatching {
       contentResolver.query(
         MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
-        arrayOf(MediaStore.Audio.AudioColumns.ALBUM_ID),
+        arrayOf(MediaStore.Audio.AudioColumns.ALBUM_ID, MediaStore.Audio.AudioColumns.ALBUM, MediaStore.Audio.AudioColumns.ARTIST),
         "${MediaStore.MediaColumns.DATA} = ?",
         arrayOf(path),
         null,
-      )?.use { if (it.moveToFirst()) it.getLong(0) else null }
+      )?.use {
+        val folder = path.substringBeforeLast('/').substringAfterLast('/')
+        if (it.moveToFirst() && com.local.filemanager.data.taggedAlbum(it.getString(1), it.getString(2), folder)) it.getLong(0)
+        else null
+      }
     }.getOrNull() ?: return null
     if (album <= 0L) return null
     return ContentUris.withAppendedId(Uri.parse("content://media/external/audio/albumart"), album)

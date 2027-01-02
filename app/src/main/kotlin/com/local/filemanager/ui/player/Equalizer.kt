@@ -24,6 +24,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.data.Peaks
+import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.playback.mediaRevision
 import com.local.filemanager.data.Style
 import com.local.filemanager.data.waveform
 import com.local.filemanager.playback.AudioPlayback
@@ -35,16 +37,27 @@ import com.local.filemanager.ui.theme.*
 import kotlinx.coroutines.*
 import kotlin.math.roundToInt
 
-
+private data class WaveKey(val uri: Uri, val revision: String, val track: Int, val range: LongRange?)
+private val waves = android.util.LruCache<WaveKey, Peaks>(16)
 
 @Composable
-internal fun peaks(uri: Uri?): Peaks? {
+internal fun peaks(uri: Uri?, track: Int = 0, range: LongRange? = null): Peaks? {
   val context = LocalContext.current.applicationContext
-  var result by remember(uri) { mutableStateOf<Peaks?>(null) }
-  LaunchedEffect(uri) {
+  var result by remember(uri, track, range) { mutableStateOf<Peaks?>(null) }
+  LaunchedEffect(uri, track, range) {
     if (uri != null && uri.scheme in listOf("file", "content")) {
-      result = try { withContext(Dispatchers.IO) { waveform(context, uri) } }
-      catch (e: CancellationException) { throw e }
+      result = try {
+        withContext(Dispatchers.IO) {
+          val settings = SettingsStore.get(context)
+          val revision = mediaRevision(context, uri)
+          val key = revision?.takeIf { settings.recording }?.let { WaveKey(uri, it, track, range) }
+          if (key != null) waves.get(key)?.let { return@withContext it }
+          val wave = waveform(context, uri, track, range)
+          if (revision != null) check(mediaRevision(context, uri) == revision)
+          if (key != null && settings.recording) waves.put(key, wave)
+          wave
+        }
+      } catch (e: CancellationException) { throw e }
       catch (_: Exception) { Peaks(FloatArray(0), 0) }
     }
   }
@@ -61,20 +74,21 @@ internal fun Waveform(wave: Peaks, time: Long, a: Long? = null, b: Long? = null,
   val label = stringResource(R.string.waveform)
   val colors = MaterialTheme.colorScheme
   val length = wave.length.coerceAtLeast(1)
-  val value = (time.toFloat() / length).coerceIn(0f, 1f)
+  val value = ((time - wave.start).toFloat() / length).coerceIn(0f, 1f)
   val latest by rememberUpdatedState(seek)
   Canvas(Modifier.fillMaxWidth().height(78.dp).background(colors.surfaceContainer)
     .semantics {
       contentDescription = label
       progressBarRangeInfo = ProgressBarRangeInfo(value, 0f..1f)
-      setProgress { latest((it.coerceIn(0f, 1f) * length).toLong()); true }
-    }.pointerInput(length) {
-      fun move(x: Float) = latest((length * (x / size.width).coerceIn(0f, 1f)).toLong())
+      setProgress { latest(wave.start + (it.coerceIn(0f, 1f) * length).toLong()); true }
+    }.pointerInput(length, wave.start) {
+      fun move(x: Float) = latest(wave.start + (length * (x / size.width).coerceIn(0f, 1f)).toLong())
       detectTapGestures(onTap = { move(it.x) })
     }) {
     val width = size.width / bars.size
     if (a != null && b != null && b > a) drawRect(colors.primary.copy(.17f),
-      Offset(size.width * a / length, 0f), androidx.compose.ui.geometry.Size(size.width * (b - a) / length, size.height))
+      Offset(size.width * (a - wave.start).coerceIn(0L, length) / length, 0f),
+      androidx.compose.ui.geometry.Size(size.width * (minOf(b, wave.start + length) - maxOf(a, wave.start)).coerceAtLeast(0L) / length, size.height))
     bars.forEachIndexed { index, amplitude ->
       val x = index * width
       val dy = maxOf(1f, amplitude * size.height * .44f)
@@ -97,6 +111,7 @@ internal fun EqualizerPanel(dismiss: () -> Unit) {
   val normalize by Mixer.replay.collectAsStateWithLifecycle()
   val gain by Mixer.gain.collectAsStateWithLifecycle()
   val loop by Mixer.loop.collectAsStateWithLifecycle()
+  val speech by Mixer.speech.collectAsStateWithLifecycle()
   val style = LocalConsole.current
   val wave = peaks(uri)
   val playing = loop
@@ -128,6 +143,9 @@ internal fun EqualizerPanel(dismiss: () -> Unit) {
         PreferenceSwitch(on, null)
       }
     }
+    if (uri != null && uri?.scheme in listOf("file", "content") && playing?.b == null) {
+      choice(stringResource(R.string.play_silence), speech == uri) { Mixer.speech.value = if (it) uri else null }
+    }
     choice(stringResource(R.string.gain_reduce) + (gain?.let { " · %.1f dB".format(it) } ?: ""), normalize, Mixer::normalize)
     if (rows.isEmpty()) Detail(stringResource(R.string.eq_none))
     else {
@@ -150,6 +168,6 @@ internal fun EqualizerPanel(dismiss: () -> Unit) {
       }
       ToolButton({ rows.indices.forEach { Mixer.level(it, 0f) } }) { Text("0 dB") }
     }
-    PearlButton(dismiss, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
+    com.local.filemanager.ui.browser.SheetDone(dismiss)
   }
 }

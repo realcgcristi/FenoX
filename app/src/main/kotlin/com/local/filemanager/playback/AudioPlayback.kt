@@ -321,7 +321,9 @@ object AudioPlayback {
         title = metadata.title?.toString()?.takeIf { t -> t.isNotBlank() },
         artist = metadata.artist?.toString()?.takeIf { a -> a.isNotBlank() },
         album = metadata.albumTitle?.toString()?.takeIf { a -> a.isNotBlank() },
-        artworkUri = metadata.artworkUri?.toString(),
+        artworkUri = metadata.artworkUri?.toString() ?: c.currentMediaItem?.mediaId?.takeIf {
+          metadata.artworkData != null && (it.startsWith("file:///") || it.startsWith("content://media/") && "/audio/media/" in it)
+        },
         queue = if (queueChanged || previous.queue.size != count) List(count, c::getMediaItemAt) else previous.queue,
         currentIndex = c.currentMediaItemIndex,
         shuffle = c.shuffleModeEnabled,

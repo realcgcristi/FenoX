@@ -16,6 +16,7 @@ internal data class Band(val hz: Int, val db: Float)
 internal data class Loop(val a: Long, val b: Long? = null)
 internal object Mixer {
   val loop = MutableStateFlow<Loop?>(null)
+  val speech = MutableStateFlow<Uri?>(null)
   val source = MutableStateFlow<Uri?>(null)
   val bands = MutableStateFlow(emptyList<Band>())
   val enabled = MutableStateFlow(false)
@@ -103,6 +104,7 @@ internal object Mixer {
       override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
         loop.value = null
         source.value = mediaItem?.localConfiguration?.uri
+        if (speech.value != source.value) speech.value = null
       }
     })
     attach(player.audioSessionId)
@@ -120,6 +122,11 @@ internal object Mixer {
       }
     }
     scope.launch {
+      kotlinx.coroutines.flow.combine(speech, source, loop) { selected, track, segment ->
+        selected != null && selected == track && segment?.b == null
+      }.collectLatest { active -> player.setSkipSilenceEnabled(active) }
+    }
+    scope.launch {
       loop.collectLatest { segment ->
         val end = segment?.b ?: return@collectLatest
         while (isActive) {
@@ -135,6 +142,7 @@ internal object Mixer {
   fun close() {
     loop.value = null
     source.value = null
+    speech.value = null
     gain.value = null
     release()
     save = null
