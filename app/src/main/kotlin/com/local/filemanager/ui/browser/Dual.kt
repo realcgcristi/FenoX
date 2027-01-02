@@ -50,6 +50,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Dashboard
+import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.LinkOff
 import androidx.compose.material.icons.rounded.Sync
 import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import com.local.filemanager.ui.icons.Icon
@@ -141,9 +143,6 @@ private class Pane(
   var bounds by mutableStateOf(Rect.Zero)
   val options = mutableStateOf(false)
 
-  fun up() {
-    if (!folder.isRoot) File(folder.path).parent?.let(visit)
-  }
 }
 
 private fun Pane.snapshot(store: SettingsStore): JSONArray {
@@ -307,6 +306,24 @@ internal fun Dual(
 
   fun warn(message: Int) = Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
 
+  var links by rememberSaveable(path, workspace) { mutableStateOf(emptyList<String>()) }
+  fun visit(pane: Pane, next: String) {
+    if (links.size == 2) {
+      val other = if (pane === left) right else left
+      val from = links[if (pane === left) 0 else 1]
+      val to = links[if (pane === left) 1 else 0]
+      if (next == from || next.startsWith("$from/")) {
+        val target = to + next.removePrefix(from)
+        if (settings.omitted(target) || !hidden && "/." in target) {
+          warn(R.string.folder_unreadable)
+          return
+        }
+        other.visit(target)
+      } else links = emptyList()
+    }
+    pane.visit(next)
+  }
+
   fun offer(drop: Drop) {
     val error = drop.error()
     if (error == null) pending = drop else warn(error)
@@ -317,7 +334,7 @@ internal fun Dual(
       drag != null -> drag = null
       source != null -> source.model.clearSelection()
       active.folder.isRoot -> onClose()
-      else -> active.up()
+      else -> File(active.folder.path).parent?.let { visit(active, it) }
     }
   }
 
@@ -359,6 +376,10 @@ internal fun Dual(
   }
 
   val aqua = LocalAqua.current
+  val display = androidx.compose.ui.platform.LocalWindowInfo.current.containerSize
+  val compact = with(androidx.compose.ui.platform.LocalDensity.current) {
+    display.width.toDp() < 450.dp * fontScale.coerceAtLeast(1f)
+  }
   Column(Modifier.fillMaxSize().background(if (aqua) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surface)
     .safeDrawingPadding().padding(if (aqua) 0.dp else 10.dp)) {
     if (aqua) AquaTitle(stringResource(R.string.dual_panes))
@@ -368,13 +389,17 @@ internal fun Dual(
         onClick = { if (source != null) source.model.clearSelection() else onClose() },
         modifier = Modifier.crystal().label(if (source != null) R.string.rename_cancel else R.string.properties_close),
       ) { CloseGlyph() }
-      Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
+      Column(Modifier.weight(1f).padding(horizontal = if (compact) 2.dp else 10.dp)) {
         if (source != null || !aqua) Text(
           if (source == null) stringResource(R.string.dual_panes)
           else stringResource(R.string.selected_count, source.folder.selectedPaths.size),
-          style = if (aqua) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis,
+          style = when {
+            aqua -> MaterialTheme.typography.titleSmall
+            compact -> MaterialTheme.typography.titleMedium
+            else -> MaterialTheme.typography.titleLarge
+          }, maxLines = if (compact) 2 else 1, overflow = TextOverflow.Ellipsis,
         )
-        if (source == null) {
+        if (source == null && !compact) {
           Text(stringResource(R.string.dual_hint), style = MaterialTheme.typography.bodySmall, color = FmTextSecondary)
         }
       }
@@ -390,6 +415,12 @@ internal fun Dual(
             tabs.workspaces = true
           }) { Icon(Icons.Rounded.Dashboard, stringResource(R.string.workspaces)) }
         }
+        IconButton(onClick = {
+          links = if (links.isNotEmpty()) emptyList() else listOf(left.folder.path, right.folder.path)
+        }, enabled = links.isNotEmpty() || listOf(left, right).all { it.folder.hasAccess && !it.folder.loading && it.folder.error == null }) {
+          if (links.isEmpty()) Icon(Icons.Rounded.Link, stringResource(R.string.linked_panes))
+          else Icon(Icons.Rounded.LinkOff, stringResource(R.string.unlinked_panes), tint = FmPrimary)
+        }
         com.local.filemanager.ui.home.ConnectedButton(active.folder.path)
         IconButton(
           modifier = Modifier.crystal(),
@@ -399,6 +430,10 @@ internal fun Dual(
       }
     }
 
+    if (source == null && compact) {
+      Text(stringResource(R.string.dual_hint), Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp),
+        style = MaterialTheme.typography.bodySmall, color = FmTextSecondary)
+    }
     var frame by remember { mutableStateOf(Rect.Zero) }
     BoxWithConstraints(Modifier.fillMaxSize().onGloballyPositioned { frame = it.boundsInRoot() }) {
       @Composable
@@ -406,6 +441,8 @@ internal fun Dual(
         val hovered = drag?.let { it.target === pane && it.hovering } == true
         Directory(
           pane, other, hidden, modifier, hovered, onBrowse, onOpen,
+          visit = { visit(pane, it) },
+          switch = { links = emptyList(); pane.switch(it) },
           focus = { primary = pane === first },
           move = { drag = it },
           release = {
@@ -515,11 +552,14 @@ private fun Directory(
   hovered: Boolean,
   onBrowse: (String) -> Unit,
   onOpen: (FileEntry, List<FileEntry>) -> Unit,
+  visit: (String) -> Unit,
+  switch: (Int) -> Unit,
   focus: () -> Unit,
   move: (Drop?) -> Unit,
   release: (Drop) -> Unit,
 ) {
   val state = pane.folder
+  val captions = labels(state.entries)
   var options by pane.options
   if (options) BrowserSheet(stringResource(R.string.dual_panes), { options = false }) {
     Detail(state.path)
@@ -535,7 +575,7 @@ private fun Directory(
       }
     }
     Detail(stringResource(R.string.tabs))
-    for ((i, page) in pane.pages.withIndex()) PearlButton({ options = false; pane.switch(i) }, Modifier.fillMaxWidth()) {
+    for ((i, page) in pane.pages.withIndex()) PearlButton({ options = false; switch(i) }, Modifier.fillMaxWidth()) {
       val view = if (i == pane.index) state else pane.saved(i)
       Column {
         Text((if (pane.index == i) "✓ " else "") + page, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
@@ -543,10 +583,10 @@ private fun Directory(
       }
     }
     Row {
-      PearlButton({ options = false; pane.switch(-1) }, Modifier.weight(1f), enabled = pane.pages.size < 12) {
+      PearlButton({ options = false; switch(-1) }, Modifier.weight(1f), enabled = pane.pages.size < 12) {
         Text(stringResource(R.string.new_tab))
       }
-      PearlButton({ options = false; pane.switch(-2) }, Modifier.weight(1f), enabled = pane.pages.size > 1) {
+      PearlButton({ options = false; switch(-2) }, Modifier.weight(1f), enabled = pane.pages.size > 1) {
         Text(stringResource(R.string.close_tab))
       }
     }
@@ -572,7 +612,7 @@ private fun Directory(
         enabled = !state.isRoot,
         onClick = {
           focus()
-          pane.up()
+          File(state.path).parent?.let(visit)
         },
       ) { Icon(Icons.Rounded.ArrowUpward, stringResource(R.string.navigate_up)) }
       Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
@@ -624,7 +664,7 @@ private fun Directory(
               if (state.selectedPaths.isNotEmpty()) toggle()
               else {
                 focus()
-                if (entry.isDirectory) pane.visit(entry.path) else onOpen(entry, state.entries)
+                if (entry.isDirectory) visit(entry.path) else onOpen(entry, state.entries)
               }
             }
             .onGloballyPositioned { origin = it.positionInRoot() }
@@ -655,7 +695,9 @@ private fun Directory(
           }
           else Thumbnail(entry, Modifier.size(40.dp))
           Column(Modifier.weight(1f).padding(start = 10.dp)) {
-            Text(entry.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+            val short = captions[entry.path]
+            Text(short ?: entry.name, if (short == null) Modifier else Modifier.semantics { contentDescription = entry.name },
+              style = MaterialTheme.typography.titleSmall, maxLines = if (short == null) 1 else 2, overflow = TextOverflow.MiddleEllipsis)
             val detail = if (folder == null) formatSize(entry.sizeBytes)
               else folder.count?.let { pluralStringResource(R.plurals.items_count, it, it) }
                 ?: stringResource(R.string.properties_type_folder)
