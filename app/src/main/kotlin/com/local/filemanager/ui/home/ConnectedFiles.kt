@@ -59,6 +59,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -96,7 +97,9 @@ private class DriveTab(initial: Location, val title: String, focus: String? = nu
 private data class DriveSelection(val drive: DriveTab, val source: Location, val files: List<LinkedItem>)
 private data class DriveTransfer(val selection: DriveSelection, val target: Location, val title: String, val move: Boolean,
   val deferred: Boolean = false)
-private data class DriveUpdate(val origin: Location, val items: List<LinkedItem>, val action: Int, val target: Location? = null)
+private data class DriveUpdate(val origin: Location, val items: List<LinkedItem>, val action: Int,
+  val target: Location? = null, val excluded: Int = 0)
+private data class Reading(val name: String, val size: Long, val bytes: Long = 0)
 internal data class DriveSample(
   val origin: Location, val item: LinkedItem, val album: List<LinkedItem> = emptyList(),
   val page: Int = 0, val line: Int = 0,
@@ -150,7 +153,11 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
     var busy by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val revision by TransferService.revision.collectAsStateWithLifecycle()
-    val hidden by SettingsStore.get(context).hidden.collectAsStateWithLifecycle()
+    val settings = SettingsStore.get(context)
+    val hidden by settings.hidden.collectAsStateWithLifecycle()
+    val omissions by settings.omissions.collectAsStateWithLifecycle()
+    var reading by remember { mutableStateOf<Reading?>(null) }
+    var running by remember { mutableStateOf<Job?>(null) }
     val selected = mark
     val page = active.page
     val here = active.location
@@ -205,23 +212,38 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
       if (busy) return
       busy = true
       change = null
-      scope.launch {
+      running = scope.launch {
         try {
-          val count = withContext(Dispatchers.IO + NonCancellable) {
+          val count = withContext(Dispatchers.IO) {
             if (action.items.isEmpty()) {
               if (runCatching { action.origin.create(context, name) }.isSuccess) 1 else 0
             } else action.items.count { item ->
-              runCatching {
-                if (action.action == R.string.remote_trash) RemoteTrash(context, action.origin as Location.Server).move(item)
-                else action.origin.change(context, item, action.target, name.ifEmpty { item.name })
-              }.isSuccess
+              ensureActive()
+              try {
+                if (action.action == R.string.remote_trash) {
+                  reading = Reading(item.name, item.bytes)
+                  RemoteTrash(context, action.origin as Location.Server).move(item) {
+                    reading = Reading(item.name, item.bytes, it)
+                  }
+                } else withContext(NonCancellable) {
+                  action.origin.change(context, item, action.target, name.ifEmpty { item.name })
+                }
+                true
+              } catch (cancel: CancellationException) {
+                throw cancel
+              } catch (_: Exception) { false }
             }
           }
           val expected = action.items.size.coerceAtLeast(1)
           Toast.makeText(context, resources.getString(R.string.connected_partial, count, expected - count), Toast.LENGTH_LONG).show()
+        } catch (cancel: CancellationException) {
+          Toast.makeText(context, R.string.transfer_cancelled, Toast.LENGTH_SHORT).show()
+          throw cancel
+        } finally {
+          reading = null
+          running = null
           mark = null
           tabs.forEach { it.revision++ }
-        } finally {
           busy = false
         }
       }
@@ -241,6 +263,8 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
             Toast.makeText(context, R.string.connected_progress, Toast.LENGTH_SHORT).show()
           } catch (cancelled: CancellationException) {
             throw cancelled
+          } catch (_: ServerCopy.HiddenSelection) {
+            Toast.makeText(context, R.string.hidden_copy, Toast.LENGTH_LONG).show()
           } catch (_: Exception) {
             Toast.makeText(context, R.string.transfer_changed, Toast.LENGTH_LONG).show()
           } finally {
@@ -280,11 +304,16 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
     for (drive in tabs) key(drive) {
       val location = drive.location
       val visible = drive == active || drive == second
-      LaunchedEffect(location, drive.revision, revision, hidden, visible) {
+      LaunchedEffect(location, drive.revision, revision, hidden, omissions, visible) {
+        if (location.onPhone()?.let { settings.omitted(it.path) } == true) {
+          if (mark?.drive == drive) mark = null
+          drive.open(Location.Local(root))
+          return@LaunchedEffect
+        }
         if (!visible) return@LaunchedEffect
         drive.loading = true
         try {
-          val result = withContext(Dispatchers.IO) { location.listing(context, hidden) }
+          val result = withContext(Dispatchers.IO) { location.browser(context, hidden) }
           drive.page = result
           val current = mark
           if (current != null && current.drive == drive && !busy) {
@@ -386,7 +415,8 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
       }
       if (here is Location.Server) InterruptedCopies(here)
       else if (upload != null) InterruptedCopies(upload.first.copy(writable = false))
-      if (busy) LoadingBar(Modifier.fillMaxWidth())
+      if (busy && reading == null) LoadingBar(Modifier.fillMaxWidth())
+      reading?.let { Verification(it) { running?.cancel() } }
       BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
         @Composable
         fun pane(drive: DriveTab, modifier: Modifier) {
@@ -450,8 +480,9 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
             }
           if (canChange && files.all { it.supports(Document.FLAG_SUPPORTS_DELETE) })
             ToolButton({
-              val action = if (RemoteTrash.supports(source, files)) R.string.remote_trash else R.string.action_delete
-              change = DriveUpdate(source, files, action)
+              val safe = files.filter { RemoteTrash.supports(source, listOf(it)) }
+              change = if (safe.isEmpty()) DriveUpdate(source, files, R.string.action_delete)
+                else DriveUpdate(source, safe, R.string.remote_trash, excluded = files.size - safe.size)
             }) {
               Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.action_delete))
             }
@@ -622,6 +653,11 @@ private fun DriveChange(request: DriveUpdate, close: () -> Unit, run: (String) -
           local -> stringResource(R.string.delete_message_multiple, request.items.size)
           else -> stringResource(R.string.connected_permanent)
         })
+        if (recycle) {
+          val size = if (request.items.any { it.bytes < 0 }) -1L else request.items.sumOf { it.bytes }
+          Text(readCost(size))
+          if (request.excluded > 0) Text(stringResource(R.string.remote_separate))
+        }
         for (item in request.items.take(12)) Text(item.name, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
         if (request.items.size > 12) Text(stringResource(R.string.selected_count, request.items.size))
       } else EntryField(name, { name = it }, Modifier.fillMaxWidth(), singleLine = true,
@@ -630,7 +666,8 @@ private fun DriveChange(request: DriveUpdate, close: () -> Unit, run: (String) -
     dismissButton = { PearlButton(close) { Text(stringResource(R.string.delete_cancel)) } },
     confirmButton = {
       ActionButton({ run(if (deleting) "" else name) },
-        enabled = deleting || FileOperations.isValidName(name) && name != request.items.singleOrNull()?.name) {
+        enabled = deleting || FileOperations.isValidName(name) && name != request.items.singleOrNull()?.name &&
+          (request.origin !is Location.Server || !reserved(name))) {
         Text(stringResource(if (deleting) request.action else R.string.rename_confirm))
       }
     },
@@ -638,52 +675,110 @@ private fun DriveChange(request: DriveUpdate, close: () -> Unit, run: (String) -
 }
 
 @Composable
-private fun RemoteBin(server: Location.Server, close: () -> Unit) {
+private fun readable(bytes: Long) = if (bytes < 0) stringResource(R.string.unknown) else formatSize(bytes)
+
+@Composable
+private fun readCost(bytes: Long) = if (bytes < 0) stringResource(R.string.remote_read_unknown)
+  else stringResource(R.string.remote_read_size, formatSize(bytes))
+
+@Composable
+private fun Verification(progress: Reading, cancel: () -> Unit) {
+  Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+    Column(Modifier.weight(1f)) {
+      Text(progress.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+      Text(stringResource(R.string.verify_checking) + " " + formatSize(progress.bytes) + " / " + readable(progress.size))
+    }
+    PearlButton(cancel) { Text(stringResource(R.string.rename_cancel)) }
+  }
+}
+
+@Composable
+internal fun RemoteBin(server: Location.Server, close: () -> Unit) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
   val resources = LocalResources.current
   val store = remember(server) { RemoteTrash(context.applicationContext, server) }
   var refresh by remember { mutableIntStateOf(0) }
-  val entries by produceState<List<RemoteRemoval>?>(null, refresh) {
-    value = withContext(Dispatchers.IO) { store.list() }
+  var unavailable by remember { mutableStateOf(false) }
+  val entries by produceState<List<RemoteRemoval>?>(null, store, refresh) {
+    value = null
+    unavailable = false
+    value = withContext(Dispatchers.IO) { store.review { unavailable = true } }
   }
-  var busy by remember { mutableStateOf(false) }
+  var running by remember { mutableStateOf<Job?>(null) }
+  val busy = running != null
+  var reading by remember { mutableStateOf<Reading?>(null) }
   var failed by remember { mutableStateOf(false) }
-  var pending by remember { mutableStateOf<RemoteRemoval?>(null) }
-  fun finish(row: RemoteRemoval, remove: Boolean) {
+  var pending by remember { mutableStateOf<Pair<RemoteRemoval, Boolean>?>(null) }
+  fun finish(row: RemoteRemoval, remove: Boolean, name: String) {
     if (busy) return
-    busy = true
     failed = false
-    scope.launch {
+    running = scope.launch {
       try {
-        val result = withContext(Dispatchers.IO) { store.finish(row, remove) }
-        if (!remove) Toast.makeText(context, resources.getString(R.string.trash_restored, result), Toast.LENGTH_LONG).show()
+        val result = withContext(Dispatchers.IO) {
+          store.finish(row, remove, name) { reading = Reading(name, row.bytes, it) }
+        }
+        if (!remove && result.isNotEmpty())
+          Toast.makeText(context, resources.getString(R.string.trash_restored, result), Toast.LENGTH_LONG).show()
       } catch (cancel: CancellationException) {
+        Toast.makeText(context, R.string.transfer_cancelled, Toast.LENGTH_SHORT).show()
         throw cancel
       } catch (_: Exception) { failed = true }
-      finally { busy = false; refresh++ }
+      finally { reading = null; running = null; refresh++ }
     }
   }
   com.local.filemanager.ui.viewer.Inspect(stringResource(R.string.remote_trash), server.client.address,
-    { if (!busy) close() }, { refresh++ }) {
+    { if (!busy) close() }, { if (!busy) refresh++ }) {
     if (busy || entries == null) LoadingBar(Modifier.fillMaxWidth())
+    reading?.let { Verification(it) { running?.cancel() } }
     if (!server.writable) Text(stringResource(R.string.connected_readonly))
     if (failed) Text(stringResource(R.string.transfer_changed), color = MaterialTheme.colorScheme.error)
-    if (entries?.isEmpty() == true) Text(stringResource(R.string.empty_folder))
+    if (unavailable) Text(stringResource(R.string.skip_unreadable), color = MaterialTheme.colorScheme.error)
+    else if (entries?.isEmpty() == true) Text(stringResource(R.string.empty_folder))
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp)) {
-      items(entries.orEmpty(), key = { it.id }) { row ->
+      items(entries.orEmpty(), key = { (it.path + it.marker).joinToString("/") }) { row ->
         Text((row.path + row.name).joinToString("/"))
-        Text(formatDate(row.time) + " · " + row.marker, style = MaterialTheme.typography.bodySmall)
-        Row {
-          PearlButton({ finish(row, false) }, enabled = !busy && server.writable) { Text(stringResource(R.string.restore)) }
-          PearlButton({ pending = row }, enabled = !busy && server.writable) { Text(stringResource(R.string.trash_permanent)) }
+        Text(listOfNotNull(if (row.time > 0) formatDate(row.time) else null, row.marker).joinToString(" · "),
+          style = MaterialTheme.typography.bodySmall)
+        if (!trashMarker.matches(row.marker)) Text(stringResource(
+          if (row.marker.endsWith(".bak")) R.string.remote_old_text else R.string.remote_new_text))
+        FlowRow {
+          PearlButton({ pending = row to false }, enabled = !busy && (server.writable || row.missing)) {
+            Text(stringResource(if (row.missing) R.string.recent_remove else R.string.restore))
+          }
+          if (!row.unknown && !row.missing) PearlButton({ pending = row to true }, enabled = !busy && server.writable) {
+            Text(stringResource(R.string.trash_permanent))
+          }
         }
       }
     }
-    pending?.let { row ->
-      WindowPrompt({ pending = null }, title = { Text(stringResource(R.string.connected_delete)) },
-        text = { Text(row.name + "\n" + stringResource(R.string.connected_permanent)) },
-        confirmButton = { ActionButton({ pending = null; finish(row, true) }) { Text(stringResource(R.string.trash_permanent)) } },
+    pending?.let { (row, remove) ->
+      var name by remember(row) { mutableStateOf(row.name) }
+      val action = when {
+        row.missing -> R.string.recent_remove
+        remove -> R.string.trash_permanent
+        else -> R.string.restore
+      }
+      WindowPrompt({ pending = null }, title = { Text(stringResource(action)) },
+        text = {
+          Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text((row.path + row.name).joinToString("/"))
+            if (row.missing) Text(stringResource(R.string.remote_missing_record))
+            else {
+              if (remove) Text(stringResource(R.string.connected_permanent))
+              if (row.unknown) {
+                Text(stringResource(R.string.remote_unidentified))
+                EntryField(name, { name = it }, Modifier.fillMaxWidth(), singleLine = true,
+                  label = { Text(stringResource(R.string.rename_label)) })
+              }
+              Text(readCost(row.bytes))
+            }
+          }
+        },
+        confirmButton = {
+          ActionButton({ pending = null; finish(row, remove, name) },
+            enabled = !row.unknown || FileOperations.isValidName(name) && !reserved(name)) { Text(stringResource(action)) }
+        },
         dismissButton = { PearlButton({ pending = null }) { Text(stringResource(R.string.delete_cancel)) } })
     }
   }
