@@ -141,7 +141,7 @@ internal fun PickerSwitch(key: String, name: String, paths: () -> List<String>) 
 }
 
 @Composable
-internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> Unit, temporary: Temporary? = null) {
+internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> Unit, temporary: Temporary? = null, choose: Boolean = false) {
   val context = LocalContext.current
   val app = context.applicationContext
   val scope = rememberCoroutineScope()
@@ -162,7 +162,8 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
   var locate by remember { mutableStateOf<String?>(null) }
   var sharing by remember { mutableStateOf<List<FileEntry>?>(null) }
   var audit by remember { mutableStateOf<List<FileEntry>?>(null) }
-  fun update(remove: String? = null, additions: List<String> = emptyList()) {
+  var offline by remember { mutableStateOf(false) }
+  fun update(remove: String? = null, additions: List<String> = emptyList(), first: Boolean = false) {
     busy = true
     failed = false
     scope.launch {
@@ -186,13 +187,13 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
         temporary?.files = all
         raw = all
         loaded = available
-        selected = if (temporary != null && additions.isNotEmpty()) available.keys else (selected + additions).intersect(available.keys)
+        selected = if (first && choose || temporary != null && additions.isNotEmpty()) available.keys else (selected + additions).intersect(available.keys)
       } catch (e: CancellationException) { throw e }
       catch (_: Exception) { failed = true }
       finally { busy = false }
     }
   }
-  LaunchedEffect(key) { update(additions = add) }
+  LaunchedEffect(key) { update(additions = add, first = true) }
   val picks = remember(saved, selected) { saved.keys.filter { it in selected } }
   val zip = picks.any { valid[it]?.isDirectory == true }
   fun use(cut: Boolean, share: Boolean = false) {
@@ -222,6 +223,10 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
       }
       close()
     }
+  }
+  if (offline) {
+    Offline(if (picks.isEmpty()) saved else saved.filterKeys { it in selected }) { offline = false }
+    return
   }
   audit?.let { entries ->
     CompanionAudit({ audit = null }, reveal?.let { open -> { path -> close(); open(path) } }, entries)
@@ -299,6 +304,7 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
           }
         }
       }
+      if (saved.isNotEmpty()) Option(R.string.offline_check, Icons.Rounded.OfflinePin) { offline = true }
       if (valid.isNotEmpty()) Option(R.string.workflow_companions, Icons.Rounded.Search) {
         audit = if (picks.isEmpty()) valid.values.toList() else picks.mapNotNull(valid::get)
       }

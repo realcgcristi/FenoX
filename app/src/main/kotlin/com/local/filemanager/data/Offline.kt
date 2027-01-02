@@ -93,12 +93,16 @@ internal object Offline {
 
   fun seal(place: ConnectedPlace, username: String, password: String, trusted: HostKey?, identity: ByteArray?,
     region: String, cloudScope: String? = null, folder: String = ""): String {
-    val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-    cipher.init(Cipher.ENCRYPT_MODE, key())
-    cipher.updateAAD(binding(place))
     val bytes = JSONArray().put(username).put(password).put(trusted?.host.orEmpty()).put(trusted?.key.orEmpty())
       .put(identity?.let { Base64.encodeToString(it, Base64.NO_WRAP) }.orEmpty()).put(region)
       .put(cloudScope.orEmpty()).put(folder).toString().toByteArray()
+    return protect(binding(place), bytes)
+  }
+
+  fun protect(scope: ByteArray, bytes: ByteArray): String {
+    val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+    cipher.init(Cipher.ENCRYPT_MODE, key())
+    cipher.updateAAD(scope)
     return try {
       check(cipher.iv.size == 12)
       Base64.encodeToString(cipher.iv + cipher.doFinal(bytes), Base64.NO_WRAP)
@@ -107,13 +111,17 @@ internal object Offline {
     }
   }
 
-  fun source(place: ConnectedPlace): Location {
-    if (!place.server) return place.device()
-    val sealed = Base64.decode(place.login, Base64.NO_WRAP)
+  fun unseal(scope: ByteArray, value: String): ByteArray {
+    val sealed = Base64.decode(value, Base64.NO_WRAP)
     val cipher = Cipher.getInstance("AES/GCM/NoPadding")
     cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, sealed, 0, 12))
-    cipher.updateAAD(binding(place))
-    val bytes = cipher.doFinal(sealed, 12, sealed.size - 12)
+    cipher.updateAAD(scope)
+    return cipher.doFinal(sealed, 12, sealed.size - 12)
+  }
+
+  fun source(place: ConnectedPlace): Location {
+    if (!place.server) return place.device()
+    val bytes = unseal(binding(place), place.login)
     return try {
       val fields = JSONArray(bytes.toString(Charsets.UTF_8))
       val host = fields.getString(2).takeIf { it.isNotEmpty() }?.let {
