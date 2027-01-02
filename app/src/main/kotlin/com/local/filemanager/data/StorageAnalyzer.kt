@@ -168,6 +168,9 @@ class StorageAnalyzer(private val context: Context) {
     return result
   }
 
+  private fun working(file: File): Boolean = file.parentFile == context.cacheDir &&
+    (file.name in retained || file.name.startsWith("edit-"))
+
   private fun dirSize(dir: File): Long {
     if (!dir.exists()) return 0L
     var total = 0L
@@ -181,6 +184,7 @@ class StorageAnalyzer(private val context: Context) {
         null
       } ?: continue
       for (child in children) {
+        if (working(child)) continue
         try {
           if (child.isDirectory) {
             // Do not follow symlinks inside cache dirs.
@@ -209,6 +213,7 @@ class StorageAnalyzer(private val context: Context) {
       null
     } ?: return 0L
     for (child in children) {
+      if (working(child)) continue
       try {
         if (child.isDirectory) {
           freed += deleteRecursively(child)
@@ -224,6 +229,7 @@ class StorageAnalyzer(private val context: Context) {
 
   private fun deleteRecursively(target: File): Long {
     var freed = 0L
+    if (android.system.OsConstants.S_ISLNK(android.system.Os.lstat(target.path).st_mode)) return 0L
     if (target.isDirectory) {
       val children = try {
         target.listFiles()
@@ -243,6 +249,7 @@ class StorageAnalyzer(private val context: Context) {
   }
 
   companion object {
+    private val retained = setOf("receiving", "updates", "edit", "scans", "photo-shares", "attachments", "redacted")
     const val LARGE_FILE_THRESHOLD = 10L * 1024L * 1024L
   }
 }

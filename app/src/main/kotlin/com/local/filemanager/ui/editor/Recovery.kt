@@ -315,7 +315,8 @@ internal class Session(val original: File, directory: File?) : ViewModel() {
     }
   }
 
-  fun save(copy: Boolean = false) {
+  fun save(copy: Boolean = false, destination: File? = null) {
+    require(destination == null || copy && local)
     val recovered = recovery?.draft
     val source = recovered?.source ?: document ?: return
     if (busy || (recovered != null && !copy)) return
@@ -326,7 +327,7 @@ internal class Session(val original: File, directory: File?) : ViewModel() {
     conflict = false
     viewModelScope.launch {
       try {
-        val updated = withContext(Dispatchers.IO) { source.write(value, copy, format) }
+        val updated = withContext(Dispatchers.IO) { source.write(value, copy, format, destination) }
         if (recovered == null) {
           input?.saved(updated.text)
           document = updated
