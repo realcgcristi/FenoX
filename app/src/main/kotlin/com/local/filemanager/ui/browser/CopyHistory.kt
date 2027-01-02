@@ -37,6 +37,7 @@ import com.local.filemanager.ui.home.PendingCopy
 import com.local.filemanager.transfer.Progress
 import com.local.filemanager.transfer.Receipt
 import com.local.filemanager.transfer.Receipts
+import com.local.filemanager.transfer.Schedule
 import com.local.filemanager.transfer.Transfer
 import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.icons.CopyGlyph
@@ -95,7 +96,9 @@ internal fun CopyHistory(hidden: Boolean, dismiss: () -> Unit) {
   var clear by remember { mutableStateOf(false) }
   var busy by remember { mutableStateOf(false) }
   val history by produceState<Result<List<Receipt>>?>(null, revision, hidden, busy) {
-    value = withContext(Dispatchers.IO) { runCatching { Receipts.get(context).list(hidden) } }
+    value = withContext(Dispatchers.IO) {
+      runCatching { Schedule.reconcile(context); Receipts.get(context).list(hidden) }
+    }
   }
   val jobs = history?.getOrNull().orEmpty()
   var updates by remember { mutableIntStateOf(0) }
@@ -299,6 +302,8 @@ internal fun copyRecovery(): Boolean {
   LaunchedEffect(hidden) {
     jobs = withContext(Dispatchers.IO) {
       runCatching {
+        Schedule.reconcile(context)
+        runCatching { com.local.filemanager.data.pruneCardPlans(context) }
         Receipts.get(context).list(hidden).filter { it.interrupted }.sortedWith(
           compareByDescending<Receipt> { it.staged || it.completed > 0 }.thenByDescending { it.priority }.thenBy { it.time },
         )
@@ -380,7 +385,12 @@ private fun Retry(job: Receipt, dismiss: () -> Unit, source: String? = null) {
     val retry = {
       busy = true
       scope.launch {
-        failed = !Receipts.get(context).retry(context, job, source)
+        val store = Receipts.get(context)
+        failed = !store.retry(context, job, source)
+        if (failed && source == null && store.preview(context, job)) {
+          android.widget.Toast.makeText(context, R.string.folder_recheck, android.widget.Toast.LENGTH_LONG).show()
+          failed = false
+        }
         if (!failed) dismiss()
         busy = false
       }
