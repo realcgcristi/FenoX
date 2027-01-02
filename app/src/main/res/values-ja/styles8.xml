@@ -1,0 +1,5 @@
+<resources>
+  <string name="styles_compare">スタイルを比較</string>
+  <string name="styles_demo">サンプルファイル</string>
+  <string name="styles_age">日数</string>
+</resources>

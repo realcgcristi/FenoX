@@ -1,0 +1,5 @@
+<resources>
+  <string name="styles_compare">比较样式</string>
+  <string name="styles_demo">示例文件</string>
+  <string name="styles_age">天数</string>
+</resources>

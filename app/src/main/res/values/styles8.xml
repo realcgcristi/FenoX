@@ -1,0 +1,5 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="styles_compare">Compare styles</string>
+    <string name="styles_demo">Sample files</string>
+    <string name="styles_age">Days</string>
+</resources>

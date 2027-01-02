@@ -9,6 +9,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.MotionDurationScale
@@ -152,9 +153,19 @@ fun FileManagerTheme(
     LocalAero provides aero, LocalTint provides tint,
     LocalWindowAlpha provides if (aero) 1f - transparency.coerceIn(0, 25) / 100f else 1f,
   ) {
+    val style = console ?: when {
+      aqua -> Style.Aqua
+      xmb -> Style.Xmb
+      aero -> Style.Aero
+      metro -> Style.Metro
+      dots -> Style.Dots
+      glass -> Style.Glass
+      else -> Style.Material
+    }
+    val scale = if (console != null) consoleType(console) else if (aqua) AquaType else if (xmb) MetroType else if (aero) AeroType else if (metro) MetroType else if (dots) DotType else if (glass) glassType else Typography
     MaterialExpressiveTheme(
       colorScheme = colors, shapes = if (xmb) XmbShapes else if (aero || aqua || console != null) AeroShapes else if (metro) MetroShapes else null,
-      typography = if (console != null) consoleType(console) else if (aqua) AquaType else if (xmb) MetroType else if (aero) AeroType else if (metro) MetroType else if (dots) DotType else if (glass) glassType else Typography, content = content,
+      typography = remember(style, scale) { type(style, scale) }, content = content,
     )
   }
 }

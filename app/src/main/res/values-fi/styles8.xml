@@ -1,0 +1,5 @@
+<resources>
+  <string name="styles_compare">Vertaa tyylejä</string>
+  <string name="styles_demo">Esimerkkitiedostot</string>
+  <string name="styles_age">Päivät</string>
+</resources>
