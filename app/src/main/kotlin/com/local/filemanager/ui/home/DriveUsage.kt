@@ -49,7 +49,7 @@ private class Usage {
     currentCoroutineContext().ensureActive()
     val page = try {
       check(depth < 75)
-      location.listing(context, hidden)
+      location.browser(context, hidden)
     } catch (cancelled: CancellationException) {
       throw cancelled
     } catch (_: Exception) {

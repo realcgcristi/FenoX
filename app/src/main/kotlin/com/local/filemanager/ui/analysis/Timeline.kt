@@ -65,8 +65,11 @@ internal fun GrowthWarning(open: (() -> Unit)? = null) {
   val paused by settings.paused.collectAsStateWithLifecycle()
   if (paused || !settings.recording) return
   val revision by FindIndex.revision.collectAsStateWithLifecycle()
-  val current by produceState<GrowthAlert?>(null, revision) {
-    value = withContext(Dispatchers.IO) { runCatching { FindIndex.alert(context) }.getOrNull() }
+  val omissions by settings.omissions.collectAsStateWithLifecycle()
+  val current by key(omissions) {
+    produceState<GrowthAlert?>(null, revision) {
+      value = withContext(Dispatchers.IO) { runCatching { FindIndex.alert(context) }.getOrNull() }
+    }
   }
   val alert = current ?: return
   val scope = rememberCoroutineScope()
@@ -216,6 +219,13 @@ internal fun StorageHistory(index: IndexedDrive, timeline: () -> Unit) {
 internal fun Timeline(
   index: IndexedDrive, available: Boolean, close: () -> Unit, open: (FileDelta) -> Unit,
 ) {
+  val context = LocalContext.current
+  val omissions by SettingsStore.get(context).omissions.collectAsStateWithLifecycle()
+  key(omissions) { Dates(index, available, close, open) }
+}
+
+@Composable
+private fun Dates(index: IndexedDrive, available: Boolean, close: () -> Unit, open: (FileDelta) -> Unit) {
   val context = LocalContext.current
   val format = remember { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM) }
   val stamp = remember { DateFormat.getTimeInstance(DateFormat.SHORT) }

@@ -41,13 +41,13 @@ import com.local.filemanager.ui.theme.LocalMotion
 import java.io.File
 import kotlin.math.abs
 
-internal class Trail {
+internal class Trail(private val omitted: (String) -> Boolean = { false }) {
   val forward = mutableStateListOf<String>()
   val visits = mutableStateListOf<String>()
 
   private var hidden = false
 
-  private fun visible(path: String) = hidden || !path.contains("/.")
+  private fun visible(path: String) = !omitted(path) && (hidden || !path.contains("/."))
 
   fun remap(move: (String) -> String) {
     for (paths in listOf(forward, visits)) {
@@ -61,10 +61,8 @@ internal class Trail {
 
   fun hidden(show: Boolean) {
     hidden = show
-    if (!show) {
-      forward.removeAll { !visible(it) }
-      visits.removeAll { !visible(it) }
-    }
+    forward.removeAll { !visible(it) }
+    visits.removeAll { !visible(it) }
   }
 
   fun leave(path: String) {

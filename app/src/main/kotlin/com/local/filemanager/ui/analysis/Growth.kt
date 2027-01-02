@@ -48,6 +48,14 @@ private fun delta(bytes: Long) = (if (bytes > 0) "+" else if (bytes < 0) "−" e
 internal fun Growth(
   state: AnalysisUiState, viewModel: AnalysisViewModel, back: () -> Unit, browse: (String) -> Unit, modifier: Modifier,
 ) {
+  val omissions by SettingsStore.get(LocalContext.current).omissions.collectAsStateWithLifecycle()
+  key(omissions) { GrowthPanel(state, viewModel, back, browse, modifier) }
+}
+
+@Composable
+private fun GrowthPanel(
+  state: AnalysisUiState, viewModel: AnalysisViewModel, back: () -> Unit, browse: (String) -> Unit, modifier: Modifier,
+) {
   val context = LocalContext.current
   val settings = SettingsStore.get(context)
   val paused by settings.paused.collectAsStateWithLifecycle()

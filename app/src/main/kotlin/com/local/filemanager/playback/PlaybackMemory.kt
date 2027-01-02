@@ -4,6 +4,9 @@ import android.content.Context
 import android.net.Uri
 import android.provider.MediaStore
 import android.util.AtomicFile
+import android.system.Os
+import android.system.OsConstants
+import com.local.filemanager.data.stamp
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import java.io.File
@@ -35,7 +38,18 @@ internal data class Session(
   val speed: Float,
 )
 
-internal data class VideoMark(val position: Long = 0L, val delay: Int = 0)
+internal data class VideoMark(val position: Long = 0L, val delay: Int = 0, val revision: String? = null)
+
+internal fun mediaRevision(context: Context, uri: Uri): String? = runCatching {
+  require(localMedia(uri))
+  val stat = if (uri.scheme == "file") {
+    val file = File(checkNotNull(uri.path))
+    require(file.canonicalFile == file && file.canRead())
+    Os.lstat(file.path)
+  } else checkNotNull(context.contentResolver.openFileDescriptor(uri, "r")).use { Os.fstat(it.fileDescriptor) }
+  require(OsConstants.S_ISREG(stat.st_mode))
+  stat.stamp()
+}.getOrNull()
 
 internal class PlaybackMemory private constructor(private val context: Context) {
   companion object {
@@ -160,25 +174,27 @@ internal class PlaybackMemory private constructor(private val context: Context) 
   private fun history() = runCatching { JSONArray(String(videos.readFully())) }.getOrElse { JSONArray() }
 
   suspend fun mark(uri: Uri): VideoMark = withContext(dispatcher) {
-    if (!enabled.value || !localMedia(uri)) return@withContext VideoMark()
+    val revision = mediaRevision(context, uri) ?: return@withContext VideoMark()
+    if (!enabled.value) return@withContext VideoMark(revision = revision)
     val list = history()
     for (i in 0 until list.length()) {
       val item = list.optJSONObject(i) ?: continue
-      if (item.optString("uri") == uri.toString()) {
-        return@withContext VideoMark(item.optLong("position").coerceAtLeast(0), item.optInt("delay").coerceIn(-10000, 10000))
+      if (item.optString("uri") == uri.toString() && item.optString("revision") == revision) {
+        return@withContext VideoMark(item.optLong("position").coerceAtLeast(0), item.optInt("delay").coerceIn(-10000, 10000), revision)
       }
     }
-    VideoMark()
+    VideoMark(revision = revision)
   }
 
-  fun mark(uri: Uri, position: Long, delay: Int) {
-    if (!enabled.value || !localMedia(uri)) return
+  fun mark(uri: Uri, position: Long, delay: Int, revision: String?) {
+    if (!enabled.value || revision == null || !localMedia(uri)) return
     scope.launch {
       runCatching {
+        if (!enabled.value || mediaRevision(context, uri) != revision) return@launch
         val old = history()
         val list = JSONArray()
         if (position > 0L || delay != 0) {
-          list.put(JSONObject().put("uri", uri.toString()).put("position", position).put("delay", delay))
+          list.put(JSONObject().put("uri", uri.toString()).put("revision", revision).put("position", position).put("delay", delay))
         }
         for (i in 0 until old.length()) {
           if (list.length() >= 64) break

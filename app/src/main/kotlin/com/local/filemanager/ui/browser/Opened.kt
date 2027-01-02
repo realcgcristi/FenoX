@@ -50,6 +50,7 @@ internal fun Opened(
   val scope = rememberCoroutineScope()
   val paused by settings.paused.collectAsState()
   val destinations by settings.destinations.collectAsState()
+  val deliveries by settings.deliveries.entries.collectAsState()
   val visible = !paused && settings.recording
   val removed = remember { mutableStateListOf<String>() }
   fun forget(path: String, name: String) {
@@ -136,7 +137,7 @@ internal fun Opened(
       }
     }
     TextButton(onClick = { settings.clearOpened(); dismiss() },
-      enabled = settings.opened.isNotEmpty() || settings.hasPositions || destinations.isNotEmpty()) {
+      enabled = settings.opened.isNotEmpty() || settings.hasPositions || destinations.isNotEmpty() || deliveries.isNotEmpty()) {
       Text(stringResource(R.string.clear_history))
     }
   }

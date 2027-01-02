@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
+import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.ui.icons.Icon
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.crystal
@@ -78,18 +79,21 @@ internal suspend fun readPdf(context: Context, file: File, requested: Int, attac
     val identity = "${file.path}:${file.length()}:${file.lastModified()}"
     val key = attachment ?: UUID.nameUUIDFromBytes(identity.toByteArray()).toString()
     val prefs = context.getSharedPreferences("reader", Context.MODE_PRIVATE)
+    val store = SettingsStore.get(context)
+    fun allowed() = store.recording && "/." !in file.path && !store.omitted(file.path)
+    val persist = allowed()
     context.forReading(file, password).use { descriptor ->
       val renderer = if (password != null && android.os.Build.VERSION.SDK_INT >= 35) {
         PdfRenderer(descriptor, android.graphics.pdf.LoadParams.Builder().setPassword(password).build())
       } else PdfRenderer(descriptor)
       renderer.use { pdf ->
         require(pdf.pageCount > 0)
-        val start = (if (requested >= 0) requested else prefs.getInt(key, 0)).coerceIn(0, pdf.pageCount - 1)
+        val start = (if (requested >= 0) requested else if (persist) prefs.getInt(key, 0) else 0).coerceIn(0, pdf.pageCount - 1)
         val ratio = pdf.openPage(start).use { it.width.toFloat() / it.height }
-        val offset = if (requested >= 0) 0f else prefs.getFloat("offset:$key", 0f)
+        val offset = if (requested >= 0 || !persist) 0f else prefs.getFloat("offset:$key", 0f)
         val info = PdfInfo(context.applicationContext, file, password)
         try {
-          val reader = Reader(pdf, prefs, key, start, ratio, offset, info)
+          val reader = Reader(pdf, prefs, key, start, ratio, offset, info) { persist && allowed() }
           withContext(Dispatchers.Main.immediate) { ready(reader) }
           awaitCancellation()
         } finally {
@@ -108,6 +112,7 @@ internal class Reader(
   val ratio: Float,
   val offset: Float,
   val info: PdfInfo,
+  private val keep: () -> Boolean,
 ) {
   val count = pdf.pageCount
   val list = LazyListState(start)
@@ -118,7 +123,7 @@ internal class Reader(
     if (near) info.visibleItemsInfo.getOrNull(1)?.index ?: list.firstVisibleItemIndex else list.firstVisibleItemIndex
   }
   var marks by mutableStateOf(
-    prefs.getStringSet("marks:$key", null).orEmpty().mapNotNull { it.toIntOrNull() }.filter { it in 0 until count }.sorted(),
+    prefs.takeIf { keep() }?.getStringSet("marks:$key", null).orEmpty().mapNotNull { it.toIntOrNull() }.filter { it in 0 until count }.sorted(),
   )
     private set
   var scale by mutableFloatStateOf(1f)
@@ -136,7 +141,7 @@ internal class Reader(
 
   fun toggle(index: Int) {
     marks = if (index in marks) marks - index else (marks + index).sorted()
-    prefs.edit().putStringSet("marks:$key", marks.mapTo(mutableSetOf()) { it.toString() }).apply()
+    if (keep()) prefs.edit().putStringSet("marks:$key", marks.mapTo(mutableSetOf()) { it.toString() }).apply()
   }
 
   fun position(): Pair<Int, Float>? {
@@ -146,7 +151,7 @@ internal class Reader(
   }
 
   fun save(point: Pair<Int, Float>?) {
-    if (point == null) return
+    if (point == null || !keep()) return
     prefs.edit().putInt(key, point.first).putFloat("offset:$key", point.second).apply()
   }
 
