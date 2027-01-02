@@ -183,8 +183,7 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
   val document = session.document
   val file = document?.file ?: session.original
   val input = session.input ?: remember(session) { Draft("") }
-  var pending by remember { mutableStateOf(false) }
-  val dirty = session.dirty || pending
+  val dirty = session.dirty || session.pending
   var field by remember(input) { mutableStateOf<CodeField?>(null) }
   val prefs = remember { SettingsStore.get(context) }
   var colorful by remember { mutableStateOf(prefs.syntaxColors) }
@@ -238,7 +237,7 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
     session.saved = null
     if (onSaved != null) {
       afterSave = false
-      pending = true
+      session.pending = true
       if (!input.dirty) onSaved(saved)
     } else {
       FileRepository(context).notifyFilesChanged(listOf(saved.path))

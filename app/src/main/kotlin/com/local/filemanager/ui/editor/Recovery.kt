@@ -34,10 +34,33 @@ internal class Recovery(val draft: Checkpoint, val disk: Document?) {
 private val serial = Mutex()
 private const val version = 1
 
+private val occupied = mutableSetOf<File>()
+
 private class Journal(private val folder: File) {
-  private fun slot(file: File): AtomicFile {
-    val key = UUID.nameUUIDFromBytes(file.absolutePath.encodeToByteArray())
-    return AtomicFile(File(folder, key.toString()))
+  private val slots = mutableMapOf<File, File>()
+  private var closed = false
+
+  private fun slot(file: File, recover: Boolean = false): AtomicFile = synchronized(occupied) {
+    if (closed) throw CancellationException()
+    val path = slots.getOrPut(file) {
+      val key = UUID.nameUUIDFromBytes(file.absolutePath.encodeToByteArray()).toString()
+      val legacy = File(folder, key)
+      val prior = if (!recover) null else folder.listFiles().orEmpty().asSequence()
+        .filter { it.name == key || it.name == "$key.bak" || it.name.startsWith("$key-") }
+        .filter { !it.name.endsWith(".new") && File(folder, it.name.removeSuffix(".bak")) !in occupied }
+        .maxByOrNull { it.lastModified() }?.let { File(folder, it.name.removeSuffix(".bak")) }
+      val path = prior ?: if (legacy !in occupied && !legacy.exists() && !File(folder, "$key.bak").exists())
+        legacy else File(folder, "$key-${UUID.randomUUID()}")
+      occupied.add(path)
+      path
+    }
+    AtomicFile(path)
+  }
+
+  fun close() = synchronized(occupied) {
+    closed = true
+    occupied.removeAll(slots.values.toSet())
+    slots.clear()
   }
 
   suspend fun remove(file: File) = serial.withLock {
@@ -74,7 +97,7 @@ private class Journal(private val folder: File) {
   }
 
   suspend fun read(file: File): Checkpoint? = serial.withLock {
-    val record = slot(file)
+    val record = slot(file, recover = true)
     val stream = try {
       record.openRead()
     } catch (error: FileNotFoundException) {
@@ -104,8 +127,13 @@ private class Journal(private val folder: File) {
 
 internal class Session(val original: File, directory: File?) : ViewModel() {
   private val journal = directory?.let(::Journal)
+  override fun onCleared() {
+    journal?.close()
+  }
+
   private var started = false
   private var checkpoint: Job? = null
+  var pending by mutableStateOf(false)
   var staged by mutableStateOf(false)
     private set
 
