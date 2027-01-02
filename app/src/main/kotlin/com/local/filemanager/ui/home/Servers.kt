@@ -313,7 +313,10 @@ internal fun SavedServers(state: Connection) {
       scope.launch {
         val saved = withContext(Dispatchers.IO) { runCatching { Profiles.open(context, profile) } }
         saved.onSuccess { upload = it.copy(writable = true) to profile.name }
-          .onFailure { state.message = R.string.remote_credentials }
+          .onFailure {
+            state.message = if (it is com.local.filemanager.data.RemoteError && it.status == 409)
+              R.string.remote_relink else R.string.remote_credentials
+          }
       }
     }) {
       Icon(Icons.Rounded.Upload, stringResource(R.string.remote_upload) + " · " + profile.name)

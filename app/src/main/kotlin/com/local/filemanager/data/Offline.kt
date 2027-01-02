@@ -92,13 +92,13 @@ internal object Offline {
     .put(JSONArray(place.path)).toString().toByteArray()
 
   fun seal(place: ConnectedPlace, username: String, password: String, trusted: HostKey?, identity: ByteArray?,
-    region: String, cloudScope: String? = null): String {
+    region: String, cloudScope: String? = null, folder: String = ""): String {
     val cipher = Cipher.getInstance("AES/GCM/NoPadding")
     cipher.init(Cipher.ENCRYPT_MODE, key())
     cipher.updateAAD(binding(place))
     val bytes = JSONArray().put(username).put(password).put(trusted?.host.orEmpty()).put(trusted?.key.orEmpty())
       .put(identity?.let { Base64.encodeToString(it, Base64.NO_WRAP) }.orEmpty()).put(region)
-      .put(cloudScope.orEmpty()).toString().toByteArray()
+      .put(cloudScope.orEmpty()).put(folder).toString().toByteArray()
     return try {
       check(cipher.iv.size == 12)
       Base64.encodeToString(cipher.iv + cipher.doFinal(bytes), Base64.NO_WRAP)
@@ -123,6 +123,7 @@ internal object Offline {
       val client = Remote(place.address, fields.getString(0), fields.getString(1), host, privateKey, fields.optString(5),
         fields.optString(6).takeIf { it.isNotBlank() })
       check(place.owner.isEmpty() || place.owner == client.account.serial())
+      client.bind(place.path, fields.optString(7))
       Location.Server(client, place.path, false)
     } finally {
       bytes.fill(0)

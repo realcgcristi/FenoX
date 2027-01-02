@@ -20,9 +20,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.data.*
 import com.local.filemanager.transfer.ServerCopy
+import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.icons.Icon
 import com.local.filemanager.ui.theme.*
 import java.io.File
@@ -113,10 +115,12 @@ internal fun FetchRequests(manual: Boolean = false, close: () -> Unit = {}) {
     ContextCompat.registerReceiver(app, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
     onPauseOrDispose { app.unregisterReceiver(receiver) }
   }
-  LaunchedEffect(revision) {
-    if (!SettingsStore.get(app).recording) return@LaunchedEffect
-    val requests = Fetch.all(app)
-    if (requests.isEmpty()) { entries = emptyList(); return@LaunchedEffect }
+  val queue by TransferService.queue.collectAsStateWithLifecycle()
+  val recording = SettingsStore.get(app).recording
+  LaunchedEffect(revision, queue, recording) {
+    val active = queue.mapNotNull { it.server?.request }.toSet()
+    val requests = if (recording) Fetch.all(app).filterNot { it.id in active } else emptyList()
+    if (requests.isEmpty()) { entries = emptyList(); review = null; return@LaunchedEffect }
     drives = withContext(Dispatchers.IO) { DriveScanner.locations(app).filter { it.available && it.root is Location.Device } }
     entries = requests.filter { request -> manual || drives.any { it.key == request.key } }
     if (review?.file !in entries) review = null
@@ -142,8 +146,9 @@ internal fun FetchRequests(manual: Boolean = false, close: () -> Unit = {}) {
             target.available(FileRepository(app).root) && target.usableSpace > fresh.item.bytes &&
               !File(target, fresh.item.name).exists()
           })
-          check(ServerCopy(fresh.parent, Location.Local(target), listOf(fresh.item), target.name).enqueue(app))
-          file.forget(app)
+          check(ServerCopy(fresh.parent, Location.Local(target), listOf(fresh.item), target.name, request = file.id) {
+            if (file in Fetch.all(app)) file.forget(app)
+          }.enqueue(app))
           Toast.makeText(app, R.string.connected_progress, Toast.LENGTH_SHORT).show()
           dismiss()
         }

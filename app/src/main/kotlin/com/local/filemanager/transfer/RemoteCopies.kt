@@ -21,6 +21,17 @@ internal class RemoteCopies(context: Context, private val source: Location.Serve
     private const val block = 4 * 1024 * 1024
     private val active = ConcurrentHashMap.newKeySet<File>()
 
+    fun unfinished(context: Context): Int {
+      val directory = File(context.cacheDir, "receiving")
+      val key = Regex("[0-9a-f]{64}")
+      val stale = System.currentTimeMillis() - 7L * 24 * 3600 * 1000
+      return directory.listFiles().orEmpty().count { file ->
+        val hashes = File(directory, file.name + ".sha")
+        file !in active && key.matches(file.name) && file.isFile && file.lastModified() >= stale &&
+          file.length() > 0 && hashes.isFile && hashes.lastModified() >= stale && hashes.length() >= 32
+      }
+    }
+
     fun transient(error: Exception): Boolean = when (error) {
       is com.local.filemanager.data.PendingUpload -> (error.cause as? Exception)?.let { transient(it) } == true
       is SSLException, is com.local.filemanager.data.VerifyKey -> false

@@ -44,6 +44,7 @@ import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CreateNewFolder
 import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
@@ -96,6 +97,7 @@ import com.local.filemanager.data.Remote
 import com.local.filemanager.data.Offline
 import com.local.filemanager.data.Profiles
 import com.local.filemanager.data.RemoteEntry
+import com.local.filemanager.data.reserved
 import com.local.filemanager.transfer.RemoteCopies
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -192,8 +194,13 @@ internal class Connection : ViewModel() {
   fun restore(context: Context, profile: ConnectedPlace) {
     disconnect()
     execute {
-      val source = withContext(Dispatchers.IO) { Profiles.open(context, profile) }
-      entries = children(source.client, source.path)
+      val source = try {
+        withContext(Dispatchers.IO) { Profiles.open(context, profile) }.also { entries = children(it.client, it.path) }
+      } catch (error: RemoteError) {
+        if (error.status != 409 || !profile.address.startsWith("cloud:", true)) throw error
+        message = R.string.remote_relink
+        return@execute
+      }
       bookmark = profile
       address = source.client.address
       username = source.client.username
@@ -241,6 +248,7 @@ internal class Connection : ViewModel() {
       } catch (error: Exception) {
         message = when (error) {
           is IncompleteExport -> R.string.export_incomplete
+          is com.local.filemanager.data.UnsafeRename -> R.string.remote_exclusive
           is com.local.filemanager.data.PendingUpload -> {
             staged = error.name
             R.string.remote_failed
@@ -251,6 +259,7 @@ internal class Connection : ViewModel() {
           is IllegalArgumentException -> if (server == null) R.string.remote_address_error else R.string.remote_failed
           is RemoteError -> when (error.status) {
             401, 530 -> R.string.remote_credentials
+            409 -> if (address.startsWith("cloud:", true)) R.string.remote_relink else R.string.transfer_changed
             412, 553 -> R.string.remote_duplicate
             403, 550 -> R.string.remote_denied
             495 -> R.string.remote_changed
@@ -265,7 +274,7 @@ internal class Connection : ViewModel() {
   }
 
   private suspend fun children(client: Remote, target: List<String>) = withContext(Dispatchers.IO) {
-    client.list(target).sortedWith(compareByDescending<RemoteEntry> { it.directory }.thenBy { it.name.lowercase() })
+    client.list(target).filterNot { reserved(it.name) }.sortedWith(compareByDescending<RemoteEntry> { it.directory }.thenBy { it.name.lowercase() })
   }
 
   fun browse(target: List<String> = if (server == null) bookmark?.path ?: path else path, verified: VerifyKey? = null,
@@ -341,7 +350,7 @@ internal class Connection : ViewModel() {
     }
   }
 
-  fun create(name: String) = change { it.mkdir(path + name) }
+  fun create(name: String) = change { require(!reserved(name)); it.mkdir(path + name) }
 
   fun upload(resolver: ContentResolver, uri: Uri) = change { client ->
     val column = OpenableColumns.DISPLAY_NAME
@@ -349,8 +358,10 @@ internal class Connection : ViewModel() {
       check(it.moveToFirst())
       it.getString(0) to if (it.isNull(1)) -1L else it.getLong(1)
     }
-    require(!name.isNullOrBlank() && FileOperations.isValidName(name))
+    require(!name.isNullOrBlank() && FileOperations.isValidName(name) && !reserved(name))
     requireNotNull(resolver.openInputStream(uri)).use { client.upload(path + name, it, size) }
+    val saved = client.list(path).single { !it.directory && it.name == name }
+    check(size < 0 || saved.size < 0 || saved.size == size)
   }
 
   private fun change(action: (Remote) -> Unit) = execute {
@@ -395,6 +406,7 @@ internal fun RemoteScreen(
   var saving by remember { mutableStateOf(false) }
   var catalog by remember { mutableStateOf(false) }
   var pairing by remember { mutableStateOf(false) }
+  var trash by remember { mutableStateOf(false) }
   var profile by remember { mutableStateOf(false) }
   var analysis by remember { mutableStateOf(false) }
   var editing by remember { mutableStateOf<RemoteEntry?>(null) }
@@ -403,6 +415,7 @@ internal fun RemoteScreen(
   if (current != null) {
     image?.let { NetworkGallery(current, state.entries, it) { image = null } }
     if (analysis) DriveUsage(current) { analysis = false; state.browse() }
+    if (trash) RemoteBin(current) { trash = false; state.browse() }
     editing?.let { item -> ServerEditor(current, item) { editing = null; state.browse() } }
     if (profile) SaveServer(current) { profile = false }
     if (workspace) ConnectedFiles(current, choose = false) { workspace = false; state.browse() }
@@ -580,6 +593,9 @@ internal fun RemoteScreen(
               }
               TextButton({ catalog = true }, Modifier.crystal()) { Text(stringResource(R.string.drive_catalog)) }
               if (current.client.canMove) TextButton({ pairing = true }, Modifier.crystal()) { Text(stringResource(R.string.sync_folders)) }
+              if (current.client.canMove) IconButton({ trash = true }) {
+                Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.remote_trash))
+              }
               IconButton({ analysis = true }) { Icon(Icons.Rounded.PieChart, stringResource(R.string.cat_storage_analysis)) }
               IconButton({ profile = true }) { Icon(Icons.Rounded.Lock, stringResource(R.string.remote_login)) }
               IconButton({ saving = true }) {
@@ -659,7 +675,7 @@ internal fun RemoteScreen(
       confirmButton = {
         TextButton(
           modifier = Modifier.crystal(),
-          enabled = FileOperations.isValidName(name),
+          enabled = FileOperations.isValidName(name) && !reserved(name),
           onClick = {
             creating = false
             state.create(name)

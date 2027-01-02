@@ -26,9 +26,39 @@ import org.json.JSONObject
 internal data class OfflineReview(val files: Int, val folders: Int, val paths: List<String>)
 
 private const val uuid = "[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}"
-private val internalName = Regex("""\.fenox-(?:(?:trash-)?$uuid|(?:$uuid(?:-(?:$uuid|\d+))?|\d+)\.part)""")
+internal val trashMarker = Regex("""\.fenox-trash-$uuid""")
+private val internalName = Regex("""\.fenox-(?:(?:sync-)?$uuid|(?:$uuid(?:-(?:$uuid|\d+))?|\d+)\.part|\d{10,19}\.zip)""")
+internal val previousEdit = Regex("""FenoX-$uuid\.bak""")
 
-internal fun Location.excluded(name: String) = internalName.matches(name) || this is Location.Server && Remote.stage.matches(name)
+internal fun staged(name: String) = internalName.matches(name) || trashMarker.matches(name)
+internal fun reserved(name: String) = staged(name) || previousEdit.matches(name) || Remote.stage.matches(name)
+internal fun Location.excluded(name: String) = if (this is Location.Server) reserved(name) else staged(name)
+
+internal fun SettingsStore.conceals(file: File) =
+  omitted(file.path) || omissions.value.any { it.startsWith(file.path + "/") }
+
+internal fun Location.onPhone(): File? {
+  if (this !is Location.Device || folder.authority != "com.android.externalstorage.documents") return local()
+  val id = DocumentsContract.getDocumentId(folder)
+  val root = android.os.Environment.getExternalStorageDirectory()
+  val base = when (id.substringBefore(':')) {
+    "primary" -> root
+    "home" -> File(root, android.os.Environment.DIRECTORY_DOCUMENTS)
+    else -> return null
+  }
+  return File(base, id.substringAfter(':', "")).normalize().takeIf { it.startsWith(root) }
+}
+
+internal fun Location.browser(context: Context, hidden: Boolean): Listing {
+  val local = onPhone()
+  val settings = SettingsStore.get(context)
+  if (local != null) check(!settings.omitted(local.path))
+  val page = listing(context, hidden)
+  return page.copy(items = page.items.filterNot { item ->
+    this is Location.Server && excluded(item.name) ||
+      local != null && settings.omitted(File(local, item.name).path)
+  })
+}
 
 internal data class ConnectedPlace(
   val id: String,
@@ -322,7 +352,7 @@ internal object ConnectedPlaces {
         }
         check(location.listing(context).items == original.items)
       }
-      copy(source, stage, 0)
+      com.local.filemanager.transfer.DeviceUse.use(source) { copy(source, stage, 0) }
       job.ensureActive()
       val missing = if (place.pinned) removals(context, place, stage).takeIf { it.paths.isNotEmpty() } else null
       if (missing != null && !background && !confirm(missing)) return false
