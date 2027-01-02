@@ -23,6 +23,9 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.local.filemanager.R
+import com.local.filemanager.transfer.ServerLedger
+import com.local.filemanager.transfer.TransferService
+import com.local.filemanager.transfer.independent
 import com.local.filemanager.transfer.serial
 import com.local.filemanager.transfer.stamp
 import com.local.filemanager.ui.browser.available
@@ -37,6 +40,8 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
+import org.json.JSONObject
 import java.util.zip.CRC32
 import java.util.zip.CheckedInputStream
 import java.util.zip.CheckedOutputStream
@@ -107,6 +112,7 @@ internal data class CardMatch(val file: File, val token: String, val digest: Str
 private fun File.group() = File(parentFile, CameraOriginal(Uri.EMPTY, name, 0, 0).stem.lowercase())
 
 private val plans = Any()
+private val mirrors = ConcurrentHashMap<UUID, Location.Server>()
 
 internal class CardPlan(
   val folder: File, val parent: String, val targets: List<Pair<CameraOriginal, File>>, val skipped: Int,
@@ -115,9 +121,37 @@ internal class CardPlan(
   val bytes = targets.sumOf { it.first.size }
   val free = folder.usableSpace
 
-  fun enqueue(context: Context, card: CameraCard): UUID = synchronized(plans) {
+  fun enqueue(context: Context, card: CameraCard, second: Location? = null): UUID = synchronized(plans) {
+    if (second == null) return@synchronized schedule(context, card, null)
+    val settings = SettingsStore.get(context)
+    check(settings.recording && !settings.conceals(folder) && "/." !in folder.path && skipped == 0)
+    check(folder.canonicalFile == folder && stamp(folder.path, true) == parent)
+    check(second !is Location.Device || !second.tree.substringBefore(':').equals(card.volume, true))
+    check(second !is Location.Server || second.writable)
+    val destination = File(folder, "Camera ${LocalDate.now()} ${UUID.randomUUID().toString().take(6)}")
+    independent(context, destination, second)
+    val page = second.listing(context)
+    check(page.writable && page.items.none { it.name.equals(destination.name, true) })
+    val isolated = targets.map { (item, file) ->
+      val copy = File(destination, file.relativeTo(folder).path)
+      check(copy.startsWith(destination) && copy.canonicalFile == copy && !settings.omitted(copy.path))
+      item to copy
+    }
+    check(destination.mkdir())
+    try {
+      val marker = checkNotNull(stamp(destination.path, true))
+      CardPlan(destination, marker, isolated, 0).schedule(context, card, second)
+    } catch (failure: Throwable) {
+      if (destination.list()?.isEmpty() == true) destination.delete()
+      throw failure
+    }
+  }
+
+  private fun schedule(context: Context, card: CameraCard, second: Location?): UUID {
     val token = SettingsStore.get(context).destinationToken ?: -1
-    val request = OneTimeWorkRequestBuilder<CardWorker>().setInputData(workDataOf("record" to token)).build()
+    val destination = second?.let { ConnectedPlace.from("FenoX", it).json().toString() }
+    val request = OneTimeWorkRequestBuilder<CardWorker>().setInputData(workDataOf("record" to token,
+      "mirror" to destination)).build()
     val record = planFile(context, request.id)
     val raw = record.startWrite()
     try {
@@ -150,10 +184,12 @@ internal class CardPlan(
     }
     try {
       val manager = WorkManager.getInstance(context)
+      if (second is Location.Server) mirrors[request.id] = second
       manager.enqueueUniqueWork(card.work, ExistingWorkPolicy.KEEP, request).result.get()
       check(manager.getWorkInfoById(request.id).get() != null)
-      request.id
+      return request.id
     } catch (error: Exception) {
+      mirrors.remove(request.id)
       record.delete()
       throw error
     }
@@ -168,7 +204,10 @@ internal fun pruneCardPlans(context: Context) = synchronized(plans) {
     if (!file.name.startsWith("camera-")) continue
     val id = runCatching { UUID.fromString(file.name.removePrefix("camera-").removeSuffix(".new")) }.getOrNull() ?: continue
     if (file != planFile(context, id).baseFile && file.name != "camera-$id.new") continue
-    if (manager.getWorkInfoById(id).get()?.state?.isFinished != false) planFile(context, id).delete()
+    if (manager.getWorkInfoById(id).get()?.state?.isFinished != false) {
+      mirrors.remove(id)
+      planFile(context, id).delete()
+    }
   }
 }
 
@@ -274,7 +313,7 @@ internal class CameraImport(private val context: Context) {
       .toLocalDate().toString() else LocalDate.now().toString()
   }
 
-  suspend fun plan(uri: Uri, folder: File, dated: Boolean, fresh: Boolean): CardPlan {
+  suspend fun plan(uri: Uri, folder: File, dated: Boolean, fresh: Boolean, isolated: Boolean = false): CardPlan {
     require(CameraCard.find(context, uri) != null && folder.available(root))
     val original = checkNotNull(stamp(folder.path, true))
     val targets = ArrayList<Pair<CameraOriginal, File>>()
@@ -315,7 +354,7 @@ internal class CameraImport(private val context: Context) {
           val names = endings.map { File(directory, base + it) }
           require(names.all { FileOperations.isValidName(it.name) })
           if (names.any { it.path.lowercase() in reserved }) continue
-          val existing = names.indices.filter { names[it].exists() }
+          val existing = if (isolated) emptyList() else names.indices.filter { names[it].exists() }
           val matched = mutableListOf<CardMatch>()
           if (existing.isNotEmpty() && (!fresh || existing.any { !same(group[it], names[it], matched) })) continue
           skipped += existing.size
@@ -339,15 +378,16 @@ internal class CameraImport(private val context: Context) {
     return CardPlan(folder, original, targets, skipped, conflicts, preview, matches)
   }
 
-  private suspend fun copy(source: CameraOriginal, target: File, marker: AtomicFile, matches: List<CardMatch>) {
+  private suspend fun copy(source: CameraOriginal, target: File, marker: AtomicFile, matches: List<CardMatch>): CardMatch {
     val directory = checkNotNull(target.parentFile)
     if (!directory.exists()) check(directory.mkdir())
     check(directory.available(root) && target.canonicalFile == target)
     val parent = checkNotNull(stamp(directory.path, true))
     unchanged(source)
     if (target.exists()) {
-      check(same(source, target))
-      return
+      val found = mutableListOf<CardMatch>()
+      check(same(source, target, found))
+      return found.single()
     }
     check(directory.usableSpace >= source.size)
     val stage = File(directory, ".fenox-" + UUID.randomUUID() + ".part")
@@ -385,13 +425,21 @@ internal class CameraImport(private val context: Context) {
         directory.available(root) && parent == stamp(directory.path, true) && stamp(stage.path, true) == id &&
           matches.all { stamp(it.file.path) == it.token }
       }
+      check(target.canonicalFile == target)
+      val landed = checkNotNull(stamp(target.path))
+      if (stamp(target.path, true) != id) {
+        check(target.inputStream().use { digest(it, source.size) }.contentEquals(verified))
+        check(stamp(target.path) == landed)
+      }
+      return CardMatch(target, landed, verified.serial())
     } finally {
       if (stamp(stage.path, true) == id) stage.delete()
       marker.delete()
     }
   }
 
-  suspend fun run(id: UUID, plan: CardPlan, progress: suspend (Int, Int) -> Unit) {
+  suspend fun run(id: UUID, plan: CardPlan, save: Boolean, progress: suspend (Int, Int) -> Unit): List<CardMatch> {
+    val copies = mutableListOf<CardMatch>()
     val marker = AtomicFile(File(context.noBackupFilesDir, "camera-$id.part"))
     if (marker.baseFile.isFile) {
       DataInputStream(marker.openRead()).use {
@@ -414,7 +462,8 @@ internal class CameraImport(private val context: Context) {
         val directory = checkNotNull(target.parentFile)
         check(directory == plan.folder || directory.parentFile == plan.folder && LocalDate.parse(directory.name).toString() == directory.name)
         progress(i, plan.targets.size)
-        copy(item, target, marker, matches[target.group()].orEmpty())
+        val verified = copy(item, target, marker, matches[target.group()].orEmpty())
+        if (save) copies.add(verified)
         changed.add(target.path)
         if (changed.size == 100) {
           repo.notifyFilesChanged(changed.toList())
@@ -424,6 +473,7 @@ internal class CameraImport(private val context: Context) {
     } finally {
       if (changed.isNotEmpty()) repo.notifyFilesChanged(changed)
     }
+    return copies
   }
 }
 
@@ -442,7 +492,8 @@ class CardWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
       val notice = NotificationCompat.Builder(app, channel).setSmallIcon(android.R.drawable.stat_sys_download)
         .setContentTitle(app.getString(R.string.card_import)).setOngoing(true).setOnlyAlertOnce(true).setSilent(true)
       var last = 0L
-      CameraImport(app).run(id, plan) { done, total ->
+      val destination = inputData.getString("mirror")
+      val copies = CameraImport(app).run(id, plan, destination != null) { done, total ->
         val now = android.os.SystemClock.elapsedRealtime()
         if (done == 0 || done + 1 == total || now - last >= 500) {
           last = now
@@ -456,18 +507,39 @@ class CardWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
         }
       }
       currentCoroutineContext().ensureActive()
-      if (inputData.getInt("record", -1) == SettingsStore.get(app).destinationToken) {
+      val recorded = inputData.getInt("record", -1) == SettingsStore.get(app).destinationToken
+      if (recorded) {
         val volume = DocumentsContract.getDocumentId(plan.targets.first().first.uri).substringBefore(':').lowercase()
         app.getSharedPreferences("card-verification", Context.MODE_PRIVATE).edit()
           .putLong(volume, System.currentTimeMillis()).putInt("$volume-count", plan.targets.size).apply()
       }
+      val secondary = when {
+        destination == null -> 0
+        !recorded -> 3
+        else -> runCatching {
+          val obj = JSONObject(destination)
+          val paths = obj.getJSONArray("path")
+          val place = ConnectedPlace(obj.getString("id"), "FenoX", obj.getString("address"),
+            List(paths.length()) { paths.getString(it) }, owner = obj.getString("owner"))
+          val ledger = ServerLedger.get(app)
+          ledger.imported(id.toString(), plan.folder, place, copies)
+          TransferService.changed()
+          val queued = runCatching {
+            val receipt = ledger.records().single { it.id == id.toString() }
+            receipt.retry(app, mirrors[id]).enqueue(app)
+          }.getOrDefault(false)
+          if (queued) 1 else 2
+        }.getOrDefault(3)
+      }
       record.delete()
-      Result.success(workDataOf("count" to plan.targets.size, "skipped" to plan.skipped))
+      Result.success(workDataOf("count" to plan.targets.size, "skipped" to plan.skipped, "mirror" to secondary))
     } catch (cancelled: CancellationException) {
       throw cancelled
     } catch (_: Exception) {
       record.delete()
       Result.failure()
+    } finally {
+      mirrors.remove(id)
     }
   }
 }

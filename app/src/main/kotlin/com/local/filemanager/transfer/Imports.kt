@@ -113,6 +113,8 @@ internal class Imports private constructor(private val context: Context, private
               log.put("finished", true)
               receipt.persist()
             }
+            val settings = com.local.filemanager.data.SettingsStore.get(context)
+            if (settings.omitted(receipt.folder.path) || receipt.paths.any(settings::omitted)) return@runCatching null
             if (!hidden && ("/." in receipt.folder.path || receipt.paths.any { "/." in it })) return@runCatching null
             receipt
           }.getOrNull()

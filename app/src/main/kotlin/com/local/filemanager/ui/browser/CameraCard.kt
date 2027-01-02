@@ -33,6 +33,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import com.local.filemanager.R
+import com.local.filemanager.data.Location
+import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.transfer.archiveDrive
+import com.local.filemanager.ui.home.LocationPicker
+import com.local.filemanager.ui.home.BackupFolder
+import com.local.filemanager.ui.home.Backups
 import com.local.filemanager.data.CameraCard
 import com.local.filemanager.data.CameraImport
 import com.local.filemanager.data.CardPlan
@@ -69,6 +75,7 @@ internal fun CardActions(folder: Uri, occupied: Boolean) {
   val active = jobs.firstOrNull { !it.state.isFinished }
   var waiting by rememberSaveable(source.work) { mutableStateOf("") }
   var browse by rememberSaveable { mutableStateOf(false) }
+  var backups by remember { mutableStateOf(false) }
   var target by rememberSaveable { mutableStateOf<File?>(null) }
   var eject by remember { mutableStateOf(false) }
   var busy by remember { mutableStateOf(false) }
@@ -83,7 +90,17 @@ internal fun CardActions(folder: Uri, occupied: Boolean) {
     if (active != null) waiting = active.id.toString()
     else if (job != null && job.state.isFinished) {
       val message = when (job.state) {
-        WorkInfo.State.SUCCEEDED -> resources.getString(R.string.card_done, job.outputData.getInt("count", 0))
+        WorkInfo.State.SUCCEEDED -> {
+          val local = resources.getString(R.string.card_done, job.outputData.getInt("count", 0))
+          val second = when (job.outputData.getInt("mirror", 0)) {
+            1 -> R.string.connected_progress
+            2 -> R.string.waiting_folder
+            3 -> R.string.action_problem
+            else -> null
+          }
+          if (second == null) local else local + "\n" + resources.getString(R.string.safe_backup) + " · " +
+            resources.getString(second)
+        }
         WorkInfo.State.CANCELLED -> resources.getString(R.string.transfer_cancelled)
         else -> resources.getString(R.string.device_retry)
       }
@@ -113,6 +130,7 @@ internal fun CardActions(folder: Uri, occupied: Boolean) {
       receipt?.let { (time, count) ->
         Text(java.text.DateFormat.getDateTimeInstance().format(java.util.Date(time)) +
           " · " + stringResource(R.string.card_done, count), style = MaterialTheme.typography.bodyMedium)
+        Option(R.string.safe_backup, Icons.Rounded.Storage) { backups = true }
         PearlButton({ source.clear(context); revision++ }) { Text(stringResource(R.string.clear_history)) }
       }
       if (!occupied) {
@@ -148,6 +166,7 @@ internal fun CardActions(folder: Uri, occupied: Boolean) {
     },
     dismissButton = { PearlButton({ eject = false }) { Text(stringResource(R.string.delete_cancel)) } },
   )
+  if (backups) Backups { backups = false }
   if (browse) {
     val home = remember { Environment.getExternalStorageDirectory() }
     val pictures = remember { File(home, Environment.DIRECTORY_PICTURES).takeIf { it.isDirectory } ?: home }
@@ -156,11 +175,11 @@ internal fun CardActions(folder: Uri, occupied: Boolean) {
       browse = false
     }
   } else target?.let { destination ->
-    ImportReview(folder, source, destination, busy, { target = null }, { browse = true }) { plan ->
+    ImportReview(folder, source, destination, busy, { target = null }, { browse = true }) { plan, secondary ->
       busy = true
       scope.launch {
         try {
-          waiting = withContext(Dispatchers.IO) { plan.enqueue(context, source).toString() }
+          waiting = withContext(Dispatchers.IO) { plan.enqueue(context, source, secondary).toString() }
           target = null
         } catch (cancelled: CancellationException) {
           throw cancelled
@@ -177,16 +196,39 @@ internal fun CardActions(folder: Uri, occupied: Boolean) {
 @Composable
 private fun ImportReview(
   folder: Uri, card: CameraCard, destination: File, busy: Boolean, close: () -> Unit, choose: () -> Unit,
-  start: (CardPlan) -> Unit,
+  start: (CardPlan, Location?) -> Unit,
 ) {
   val context = LocalContext.current
   var dated by rememberSaveable { mutableStateOf(true) }
   var fresh by rememberSaveable { mutableStateOf(true) }
-  val preview by produceState<Result<CardPlan>?>(null, folder, destination, dated, fresh) {
+  var enabled by remember { mutableStateOf(false) }
+  var selecting by remember { mutableStateOf(false) }
+  var second by remember { mutableStateOf<Location?>(null) }
+  var browsing by remember { mutableStateOf<Location?>(null) }
+  var rejected by remember { mutableStateOf(false) }
+  val drive = second
+  val current = browsing
+  if (selecting) {
+    LocationPicker({ selecting = false }, { location, _ ->
+      selecting = false
+      rejected = !location.archiveDrive() || location is Location.Device &&
+        location.tree.substringBefore(':').equals(card.volume, true)
+      if (!rejected) browsing = location
+    }, backup = true)
+    return
+  }
+  if (current != null) {
+    BackupFolder(current, { browsing = null }) {
+      second = it
+      browsing = null
+    }
+    return
+  }
+  val preview by produceState<Result<CardPlan>?>(null, folder, destination, dated, fresh, enabled) {
     value = null
     value = withContext(Dispatchers.IO) {
       try {
-        Result.success(CameraImport(context).plan(folder, destination, dated, fresh))
+        Result.success(CameraImport(context).plan(folder, destination, dated, fresh, enabled))
       } catch (cancelled: CancellationException) {
         throw cancelled
       } catch (error: Exception) {
@@ -204,7 +246,27 @@ private fun ImportReview(
         PearlButton(choose, Modifier.fillMaxWidth(), enabled = !busy) {
           Text(folderLabel(destination), maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
         }
-        Choice(R.string.card_new, fresh, !busy) { fresh = it }
+        if (!enabled) Choice(R.string.card_new, fresh, !busy) { fresh = it }
+        if (SettingsStore.get(context).recording && "/." !in destination.path) {
+          Choice(R.string.camera_second, enabled, !busy) {
+            enabled = it
+            if (it && second == null) selecting = true
+          }
+        }
+        if (enabled) {
+          Text(stringResource(R.string.camera_separate), style = MaterialTheme.typography.bodySmall)
+          PearlButton({ selecting = true }, Modifier.fillMaxWidth(), enabled = !busy) {
+            Text(when (drive) {
+              is Location.Server -> drive.client.address.trimEnd('/') + "/" + drive.path.joinToString("/")
+              is Location.Device -> DocumentsContract.getDocumentId(drive.folder)
+              else -> stringResource(R.string.backup_target)
+            }, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+          }
+          if (drive is Location.Server) Choice(R.string.connected_writes, drive.writable, !busy) {
+            second = drive.copy(writable = it)
+          }
+          if (rejected) Text(stringResource(R.string.dual_same), color = MaterialTheme.colorScheme.error)
+        }
         Choice(R.string.card_dated, dated, !busy) { dated = it }
         Text(stringResource(R.string.card_companions), style = MaterialTheme.typography.bodyMedium)
         Spacer(Modifier.height(12.dp))
@@ -231,7 +293,9 @@ private fun ImportReview(
       }
     },
     confirmButton = {
-      ActionButton({ plan?.let(start) }, enabled = !busy && plan != null && plan.targets.isNotEmpty() && plan.free >= plan.bytes) {
+      val ready = !enabled || drive != null && (drive !is Location.Server || drive.writable)
+      ActionButton({ if (plan != null) start(plan, if (enabled) drive else null) },
+        enabled = ready && !busy && plan != null && plan.targets.isNotEmpty() && plan.free >= plan.bytes) {
         Text(stringResource(R.string.action_copy))
       }
     },
