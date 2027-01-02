@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
   <string name="play_silence">Skip silence in this track</string>
   <string name="play_secondary">Second subtitles</string>
 </resources>

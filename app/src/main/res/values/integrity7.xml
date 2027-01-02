@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
   <string name="remote_read_size">Verification will read %1$s over the network.</string>
   <string name="remote_read_unknown">Verification will read the full contents over the network. The size is unknown.</string>
   <string name="remote_separate">Select the other files separately to delete them permanently.</string>

@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
   <string name="documents_spread">Split a book spread</string>
   <string name="documents_gutter">Book binding position</string>
   <string name="documents_right">Right page first</string>

@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
   <string name="workflow_later">Later</string>
   <string name="workflow_visit">Next visit</string>
   <string name="workflow_tomorrow">Tomorrow</string>
