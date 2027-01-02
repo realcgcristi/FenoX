@@ -57,7 +57,9 @@ internal class ScanBatch(private val context: Context, val folder: File) {
   val manager = WorkManager.getInstance(context)
   private val key = UUID.nameUUIDFromBytes(folder.absolutePath.encodeToByteArray())
   val workspace = File(context.noBackupFilesDir, "scans/$key")
-  val camera = File(context.cacheDir, "scans/$key/camera.jpg")
+  val camera = File(context.filesDir, "scan-captures/$key.jpg")
+  private val legacy = File(context.cacheDir, "scans/$key/camera.jpg")
+  private val capture = File(workspace, "capture.jpg")
   private val record = AtomicFile(File(workspace, "batch"))
   private val resolver = context.contentResolver
 
@@ -153,9 +155,11 @@ internal class ScanBatch(private val context: Context, val folder: File) {
 
   fun discard(draft: ScanDraft) = synchronized(writes) {
     check(read().revision == draft.revision)
+    check(photo() == null || draft.pending.any(String::isEmpty))
     clearStage(draft)
     release(draft.owned)
     camera.delete()
+    legacy.delete()
     workspace.deleteRecursively()
     Unit
   }
@@ -171,8 +175,36 @@ internal class ScanBatch(private val context: Context, val folder: File) {
     return save(draft.copy(worker = "", output = "", stage = "", identity = ""))
   }
 
+  private fun photo() = listOf(capture, camera, legacy).firstOrNull { it.isFile && it.length() > 0L }
+
+  fun prepare(draft: ScanDraft): ScanDraft = synchronized(writes) {
+    check(draft.worker.isEmpty() && draft.pending.isEmpty() && read().revision == draft.revision)
+    check(photo() == null && (draft.volume.isEmpty() || stamp(folder.path, true) == draft.volume))
+    val path = checkNotNull(camera.parentFile)
+    check(path.isDirectory || path.mkdirs())
+    check(camera.createNewFile() || camera.isFile && camera.length() == 0L)
+    save(draft.copy(name = "", pending = listOf(""))).also { check(read().revision == it.revision) }
+  }
+
+  fun recover(): ScanDraft = synchronized(writes) {
+    val draft = read()
+    if (draft.worker.isNotEmpty()) return@synchronized draft
+    val pending = draft.pending.any(String::isEmpty)
+    val available = photo() != null
+    when {
+      !pending && available -> draft.copy(name = "", pending = draft.pending + "")
+      pending && !available -> draft.copy(pending = draft.pending.filter(String::isNotEmpty))
+      else -> draft
+    }
+  }
+
   fun launch(draft: ScanDraft, images: List<Uri?> = emptyList()): ScanDraft {
     check(draft.worker.isEmpty() && (draft.volume.isEmpty() || stamp(folder.path, true) == draft.volume))
+    val reserved = draft.pending.any(String::isEmpty)
+    val received = images.any { it == null }
+    if (reserved || received) synchronized(writes) {
+      check(read().revision == draft.revision && photo() != null)
+    }
     val request = OneTimeWorkRequestBuilder<ScanWorker>()
       .setInputData(workDataOf("folder" to folder.absolutePath)).build()
     val held = resolver.persistedUriPermissions.filter { it.isReadPermission }.map { it.uri }.toSet()
@@ -182,7 +214,8 @@ internal class ScanBatch(private val context: Context, val folder: File) {
     val next = try {
       save(draft.copy(
         worker = request.id.toString(),
-        pending = draft.pending + images.map { it?.toString().orEmpty() },
+        pending = draft.pending + images.filterNotNull().map(Uri::toString) +
+          if (received && !reserved) listOf("") else emptyList(),
         owned = draft.owned + grants,
       ))
     } catch (error: Throwable) {
@@ -194,9 +227,9 @@ internal class ScanBatch(private val context: Context, val folder: File) {
   }
 
   fun abandon(draft: ScanDraft): ScanDraft {
+    check(draft.pending.none(String::isEmpty))
     val result = save(draft.copy(pending = emptyList(), owned = emptyList(), worker = ""))
     release(draft.owned)
-    camera.delete()
     return result
   }
 
@@ -208,11 +241,13 @@ internal class ScanBatch(private val context: Context, val folder: File) {
       currentCoroutineContext().ensureActive()
       progress(total - draft.pending.size, total)
       val item = draft.pending.first()
+      val source = if (item.isEmpty()) checkNotNull(photo()) else camera
       val page = try {
-        importPage(context, workspace, item.takeIf(String::isNotEmpty)?.let(Uri::parse), camera)
+        importPage(context, workspace, item.takeIf(String::isNotEmpty)?.let(Uri::parse), source)
       } catch (cancelled: CancellationException) {
         throw cancelled
-      } catch (_: Exception) {
+      } catch (error: Exception) {
+        if (item.isEmpty()) throw error
         failure = true
         null
       }
@@ -222,7 +257,10 @@ internal class ScanBatch(private val context: Context, val folder: File) {
         index = if (page != null && draft.pages.size == input.pages.size) input.pages.size else draft.index,
         pending = draft.pending.drop(1),
       ))
-      if (item.isEmpty()) camera.delete()
+      if (item.isEmpty()) synchronized(writes) {
+        check(read().revision == draft.revision)
+        source.delete()
+      }
     }
     abandon(draft)
     return !failure

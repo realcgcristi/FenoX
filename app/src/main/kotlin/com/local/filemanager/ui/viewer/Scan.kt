@@ -121,6 +121,8 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
   var resume by remember(batch) { mutableStateOf(false) }
   var pending by remember(batch) { mutableStateOf<List<Uri?>>(emptyList()) }
   var crop by remember { mutableStateOf<FloatArray?>(null) }
+  var fold by remember { mutableStateOf<Float?>(null) }
+  var reverse by rememberSaveable { mutableStateOf(false) }
   var cleanup by remember(page) { mutableStateOf<ScanPage?>(null) }
   var task by remember { mutableStateOf<Job?>(null) }
   val slow by produceState(false, task) {
@@ -138,7 +140,7 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
 
   LaunchedEffect(batch) {
     try {
-      draft = withContext(Dispatchers.IO) { batch.read() }
+      draft = withContext(Dispatchers.IO) { batch.recover() }
       resume = draft.worker.isEmpty() && (draft.pages.isNotEmpty() || draft.pending.isNotEmpty())
     } catch (cancelled: CancellationException) {
       throw cancelled
@@ -170,14 +172,15 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
           }
           stored.worker == worker -> {
             val stopped = batch.stopped(stored)
-            (if (cancelled) batch.abandon(stopped) else stopped) to null
+            (if (cancelled && stopped.pending.none(String::isEmpty)) batch.abandon(stopped) else stopped) to null
           }
           else -> stored to info?.outputData?.getString("result")?.let(::File)
         }
       }
       draft = current
       if (result != null) saved(result)
-      else if (!cancelled && info?.state != WorkInfo.State.SUCCEEDED) {
+      else if (cancelled) resume = current.pending.isNotEmpty()
+      else if (info?.state != WorkInfo.State.SUCCEEDED) {
         resume = current.pending.isNotEmpty()
         failure = if (current.name.isEmpty()) R.string.editor_read else R.string.scan_failed
       }
@@ -199,7 +202,10 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
         throw cancelled
       } catch (_: Exception) {
         failure = error
-        withContext(Dispatchers.IO) { runCatching { batch.read() }.getOrNull() }?.let { draft = it }
+        withContext(Dispatchers.IO) { runCatching { batch.recover() }.getOrNull() }?.let {
+          draft = it
+          resume = it.worker.isEmpty() && it.pending.isNotEmpty()
+        }
       } finally {
         task = null
       }
@@ -219,17 +225,20 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
       task != null -> return
       loading || locked || worker.isNotEmpty() -> close()
       cleanup != null -> cleanup = null
-      crop != null -> crop = null
+      crop != null -> { crop = null; fold = null }
       pages.isNotEmpty() || draft.pending.isNotEmpty() -> leaving = true
       else -> discard()
     }
   }
   fun start(next: ScanDraft, images: List<Uri?> = emptyList()) = run(R.string.scan_failed) {
-    progress = 0 to (next.total + images.size)
+    progress = 0 to (next.total + images.count { it != null || next.pending.none(String::isEmpty) })
     draft = withContext(Dispatchers.IO) { batch.launch(next, images) }
   }
   val photo = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { received ->
-    if (received) pending = listOf(null) else scope.launch(Dispatchers.IO) { camera.delete() }
+    if (received) pending = listOf(null) else run(R.string.scan_camera_failed) {
+      draft = withContext(Dispatchers.IO) { batch.recover() }
+      resume = draft.pending.isNotEmpty()
+    }
   }
   val images = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) {
     if (it.isNotEmpty()) pending = it
@@ -242,13 +251,8 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
     }
   }
   fun capture() = run(R.string.scan_camera_failed) {
-    val uri = withContext(Dispatchers.IO) {
-      checkNotNull(camera.parentFile).mkdirs()
-      camera.delete()
-      check(camera.createNewFile())
-      FileProvider.getUriForFile(context, context.packageName + ".fileprovider", camera)
-    }
-    photo.launch(uri)
+    draft = withContext(Dispatchers.IO) { batch.prepare(draft) }
+    photo.launch(FileProvider.getUriForFile(context, context.packageName + ".fileprovider", camera))
   }
   fun choose() {
     try {
@@ -268,6 +272,7 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
           title = {
             val label = when {
               cleanup != null -> stringResource(R.string.scan_cleanup)
+              fold != null -> stringResource(R.string.documents_spread)
               crop != null -> stringResource(R.string.scan_crop)
               page == null -> stringResource(R.string.scan_document)
               else -> stringResource(R.string.viewer_page, index + 1, pages.size)
@@ -325,7 +330,7 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
               when {
                 image == null -> CircularProgressIndicator()
                 image.isFailure -> Text(stringResource(R.string.viewer_failed))
-                editing -> Crop(image.getOrThrow(), crop ?: page.crop) { crop = it }
+                editing -> Crop(image.getOrThrow(), crop ?: page.crop, fold) { crop = it }
                 else -> Picture(image.getOrThrow(), stringResource(R.string.viewer_page, index + 1, pages.size), remember(cleanup ?: page) { Zoom() })
               }
             },
@@ -345,6 +350,17 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
                   cleanup = null
                 }
               } else if (points != null) {
+                val binding = fold
+                if (binding != null) {
+                  val description = stringResource(R.string.documents_gutter)
+                  AquaSlider(binding, { fold = it }, Modifier.fillMaxWidth().semantics { contentDescription = description },
+                    valueRange = 0.15f..0.85f)
+                  Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).toggleable(reverse, role = Role.Checkbox) { reverse = it },
+                    verticalAlignment = Alignment.CenterVertically) {
+                    AquaCheck(reverse, null)
+                    Text(stringResource(R.string.documents_right), Modifier.padding(start = 9.dp))
+                  }
+                }
                 Text(stringResource(R.string.scan_corners), style = MaterialTheme.typography.bodyMedium)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                   IconButton(onClick = { crop = corners() }, modifier = Modifier.crystal()) {
@@ -353,15 +369,25 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
                   ActionButton({
                     run(R.string.scan_failed) {
                       draft = withContext(Dispatchers.IO) {
-                        val item = page.copy(crop = points, angle = 0f).straighten()
-                        batch.save(draft.copy(pages = ArrayList(pages).apply { set(index, item) }))
+                        val parts = if (binding == null) listOf(points) else points.split(binding).let {
+                          if (reverse) it.asReversed() else it
+                        }
+                        val result = parts.map {
+                          require(it.convex())
+                          page.copy(crop = it, angle = 0f).straighten()
+                        }
+                        batch.save(draft.copy(pages = ArrayList(pages).apply {
+                          removeAt(index)
+                          addAll(index, result)
+                        }))
                       }
                       crop = null
+                      fold = null
                     }
                   }, Modifier.weight(1f).heightIn(min = 48.dp)) { Text(stringResource(R.string.review_done)) }
                 }
               } else {
-                PageStrip(pages, index, { it.file.name }, { preview(it, 180)?.getOrNull() }) {
+                PageStrip(pages, index, { pages.indexOf(it) }, { preview(it, 180)?.getOrNull() }) {
                   draft = draft.copy(index = it)
                 }
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.SpaceEvenly) {
@@ -370,6 +396,14 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
                   }
                   IconButton(onClick = { crop = page.crop }, modifier = Modifier.crystal()) {
                     Icon(Icons.Rounded.Crop, stringResource(R.string.scan_crop))
+                  }
+                  IconButton(onClick = {
+                    fold = .5f
+                    val c = page.crop
+                    // auto-crop can lock onto just one page of a spread
+                    crop = if (c[0] + c[6] > .7f || c[2] + c[4] < 1.3f) corners() else c
+                  }, enabled = pages.size < 10000, modifier = Modifier.crystal()) {
+                    Icon(Icons.Rounded.MenuBook, stringResource(R.string.documents_spread))
                   }
                   IconButton(onClick = { cleanup = page }, modifier = Modifier.crystal()) {
                     Icon(Icons.Rounded.Tune, stringResource(R.string.scan_cleanup))
@@ -382,7 +416,7 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
                       val remaining = ArrayList(pages).apply { removeAt(index) }
                       val next = draft.copy(pages = remaining, index = index.coerceIn(0, remaining.lastIndex.coerceAtLeast(0)))
                       draft = withContext(Dispatchers.IO) {
-                        batch.save(next).also { page.file.delete() }
+                        batch.save(next).also { if (remaining.none { it.file == page.file }) page.file.delete() }
                       }
                     }
                   }, modifier = Modifier.crystal()) {
@@ -661,8 +695,19 @@ private fun FloatArray.convex() = (0..6 step 2).all { i ->
   (this[a] - this[i]) * (this[b + 1] - this[i + 1]) - (this[b] - this[i]) * (this[a + 1] - this[i + 1]) > 0.005f
 }
 
+private fun FloatArray.split(fold: Float): List<FloatArray> {
+  val left = copyOf()
+  val right = copyOf()
+  for (i in listOf(0, 1, 6, 7)) {
+    val j = if (i < 2) i + 2 else i - 2
+    left[j] = this[i] + (this[j] - this[i]) * fold
+    right[i] = left[j]
+  }
+  return listOf(left, right)
+}
+
 @Composable
-private fun Crop(image: ImageBitmap, crop: FloatArray, set: (FloatArray) -> Unit) {
+private fun Crop(image: ImageBitmap, crop: FloatArray, fold: Float?, set: (FloatArray) -> Unit) {
   val current by rememberUpdatedState(crop)
   Box(Modifier.fillMaxSize().padding(14.dp), contentAlignment = Alignment.Center) {
     Box(Modifier.aspectRatio(image.width.toFloat() / image.height)) {
@@ -696,6 +741,12 @@ private fun Crop(image: ImageBitmap, crop: FloatArray, set: (FloatArray) -> Unit
         }, Color.Black.copy(alpha = 0.56f))
         drawPath(outline, Color.Black, style = Stroke(3.dp.toPx()))
         drawPath(outline, Color.White, style = Stroke(1.5.dp.toPx()))
+        if (fold != null) {
+          val top = points[0] + (points[1] - points[0]) * fold
+          val bottom = points[3] + (points[2] - points[3]) * fold
+          drawLine(Color.Black, top, bottom, 4.dp.toPx())
+          drawLine(Color.Yellow, top, bottom, 2.dp.toPx())
+        }
         for (point in points) {
           drawCircle(Color.Black, 10.dp.toPx(), point)
           drawCircle(Color.White, 8.dp.toPx(), point)

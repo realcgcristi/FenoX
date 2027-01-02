@@ -257,8 +257,6 @@ internal fun ScanNames(files: List<FileEntry>, close: () -> Unit) {
         PearlButton({ rows = null }) { Text(stringResource(R.string.player_back)) }
       }
     }
-    if (!applying) PearlButton(::dismiss, Modifier.fillMaxWidth()) {
-      Text(stringResource(if (done == null) R.string.rename_cancel else R.string.review_done))
-    }
+    if (!applying) com.local.filemanager.ui.browser.SheetDone(::dismiss, done == null)
   }
 }
