@@ -75,7 +75,7 @@ private object Copies {
   fun add(context: Context, paths: List<String>, text: Boolean) {
     val app = context.applicationContext
     if (!SettingsStore.get(app).recording || paths.size !in 1..512) return
-    if (paths.sumOf { it.length } > 16000 || paths.any { !it.startsWith('/') || it.contains("/.") }) return
+    if (paths.sumOf { it.length } > 16000 || paths.any { !it.startsWith('/') || it.contains("/.") || SettingsStore.get(app).omitted(it) }) return
     val time = System.currentTimeMillis()
     scope.launch {
       if (app.getSharedPreferences("copy_history", 0).getBoolean("enabled", true) && SettingsStore.get(app).recording)
@@ -96,6 +96,8 @@ internal fun rememberCopy(context: Context, files: List<String>, text: Boolean =
 internal fun ClipHistory(close: () -> Unit) {
   val app = LocalContext.current.applicationContext
   val prefs = remember { app.getSharedPreferences("copy_history", 0) }
+  val settings = SettingsStore.get(app)
+  val omissions by settings.omissions.collectAsState()
   var enabled by remember { mutableStateOf(prefs.getBoolean("enabled", true)) }
   var clips by remember { mutableStateOf(emptyList<Clip>()) }
   val date = remember { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT) }
@@ -116,12 +118,14 @@ internal fun ClipHistory(close: () -> Unit) {
       prefs.edit { putBoolean("enabled", enabled) }
     }
     Text(stringResource(R.string.clips_info), style = MaterialTheme.typography.bodyMedium)
+    val visible = remember(clips, omissions) { clips.filter { it.files.isNotEmpty() && it.files.none(settings::omitted) } }
     LazyColumn(Modifier.fillMaxWidth().heightIn(max = 374.dp)) {
-      items(clips) { clip ->
+      items(visible) { clip ->
         val files = clip.files
         val label = File(files.first()).name
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
           Column(Modifier.weight(1f).clickable {
+            if (files.any(settings::omitted) || !settings.recording) return@clickable
             if (clip.text) {
               app.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(
                 ClipData.newPlainText(app.getString(R.string.properties_path), files.first()))
