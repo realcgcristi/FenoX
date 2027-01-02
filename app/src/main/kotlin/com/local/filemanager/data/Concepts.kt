@@ -90,6 +90,36 @@ private val meanings by lazy {
   buildMap<String, Int> { terms.forEachIndexed { index, group -> words(group).forEach { putIfAbsent(it, index + 1) } } }
 }
 
+// a specific name can match a broader search without making every species a synonym
+private val subjects by lazy {
+  buildMap {
+    fun group(topic: String, examples: String) {
+      for (word in words(examples)) {
+        put(word, topic)
+        val plural = when {
+          word.endsWith("y") && word.length > 1 && word[word.length - 2] !in "aeiou" -> word.dropLast(1) + "ies"
+          word.endsWith("ch") || word.endsWith("sh") || word.endsWith("s") -> word + "es"
+          else -> word + "s"
+        }
+        put(plural, topic)
+      }
+    }
+    group("flower", "blossom bloom bouquet rose tulip lily orchid sunflower poppy daisy marigold lavender daffodil " +
+      "azalea dandelion peony petunia carnation hydrangea hibiscus magnolia lotus iris chrysanthemum")
+    group("landscape", "valley meadow hill mountain cliff summit canyon ravine glacier volcano waterfall field prairie")
+    group("beach", "shore seashore coastline dune")
+    group("tree", "woodland forest pine birch maple oak palm fir redwood spruce willow")
+    group("bird", "sparrow eagle hawk pigeon duck seagull parrot robin owl hummingbird swan flamingo")
+    group("dog", "retriever labrador terrier shepherd dachshund corgi beagle collie poodle husky spaniel puppy")
+    group("cat", "tabby kitten persian siamese")
+    group("food", "pizza burger sandwich sushi bread pasta dessert salad soup pastry pancake taco")
+    group("building", "cathedral church museum castle monument tower courthouse palace skyscraper temple bridge")
+    group("car", "sedan taxi minivan pickup convertible suv automobile")
+    group("music", "violin piano trumpet saxophone ukulele cello drum guitar")
+    group("travel", "itinerary boarding airport luggage suitcase")
+  }
+}
+
 private const val limit = 10000
 private val indexing = Mutex()
 
@@ -124,7 +154,7 @@ private class Labeler(private val context: Context) : Closeable {
   private val input = buffer(pixels.size * 3)
   private val output = buffer(labels.size)
 
-  fun classify(image: Bitmap): String {
+  fun classify(image: Bitmap, name: String): String {
     val scaled = Bitmap.createScaledBitmap(image, side, side, true)
     try { scaled.getPixels(pixels, 0, side, 0, 0, side, side) }
     finally { if (scaled !== image) scaled.recycle() }
@@ -140,9 +170,10 @@ private class Labeler(private val context: Context) : Closeable {
     val logits = DoubleArray(labels.size) { ((output.get(it).toInt() and 255) - zero) * scale.toDouble() }
     val top = logits.max()
     val total = logits.sumOf { exp(it - top) }
-    val hits = (1 until labels.size).filter { exp(logits[it] - top) >= .055 * total }
-      .sortedByDescending { logits[it] }.take(4)
-    val terms = linkedSetOf<String>()
+    val terms = words(name).mapNotNull { subjects[it] }.toCollection(linkedSetOf())
+    val threshold = if (terms.isEmpty()) .24 else .85
+    val hits = (1 until labels.size).filter { exp(logits[it] - top) >= threshold * total }
+      .sortedByDescending { logits[it] }.take(2)
     for (index in hits) {
       terms.add(labels[index].substringBefore(','))
       when (index) {
@@ -152,7 +183,7 @@ private class Labeler(private val context: Context) : Closeable {
         971, 973, 980 -> terms.add("mountain")
         976 -> terms.add("lake")
         979 -> terms.add("beach")
-        986, 990 -> terms.add("flower")
+        985, 986, 987 -> terms.add("flower")
       }
     }
     return terms.joinToString(" · ")
@@ -252,6 +283,8 @@ private fun File.text(context: Context): String {
   return if (count < 1) "" else String(bytes, 0, count, Charsets.UTF_8).takeUnless { '\u0000' in it }.orEmpty()
 }
 
+private const val model = "4435e68d0cf8b869:b8aaeb5630c62626:2"
+
 internal class ConceptIndex(private val context: Context) {
   private val language by lazy { Vocabulary(context) }
   private val store = AtomicFile(File(context.noBackupFilesDir, "topics.bin"))
@@ -267,7 +300,8 @@ internal class ConceptIndex(private val context: Context) {
     try {
       DataInputStream(store.openRead().buffered()).use { input ->
         val format = input.readInt()
-        check(format in 2..3)
+        check(format in 2..4)
+        val current = format >= 4 && input.readUTF() == model
         val folder = File(input.readUTF())
         check(allowed(folder) && folder.isDirectory)
         val skipped = input.readBoolean()
@@ -280,7 +314,8 @@ internal class ConceptIndex(private val context: Context) {
             IntArray(input.readInt().also { check(it in 0..384) }) { input.readInt() },
             ByteArray(Vocabulary.width).also(input::readFully), if (format >= 3) input.readInt() else 0)
         }
-        Concepts(folder.path, rows, skipped, truncated, language, settings)
+        val compatible = if (current) rows else rows.filter { File(it.path).extension.lowercase() in documents }
+        Concepts(folder.path, compatible, skipped || compatible.size != count, truncated, language, settings)
       }
     } catch (_: IOException) { null } catch (_: IllegalStateException) { null }
   }
@@ -289,7 +324,8 @@ internal class ConceptIndex(private val context: Context) {
     val file = store.startWrite()
     try {
       val out = DataOutputStream(file.buffered())
-      out.writeInt(3)
+      out.writeInt(4)
+      out.writeUTF(model)
       out.writeUTF(index.folder)
       out.writeBoolean(index.skipped)
       out.writeBoolean(index.truncated)
@@ -348,7 +384,7 @@ internal class ConceptIndex(private val context: Context) {
             val bitmap = ThumbnailLoader.image(file, 448)
             try {
               palette = bitmap.palette()
-              checkNotNull(classifier.value).classify(bitmap)
+              checkNotNull(classifier.value).classify(bitmap, file.nameWithoutExtension)
             } finally { bitmap.recycle() }
           }
           val body = if (image) labels else file.text(context)

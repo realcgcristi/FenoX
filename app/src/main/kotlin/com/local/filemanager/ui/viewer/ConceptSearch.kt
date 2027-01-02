@@ -35,6 +35,12 @@ import kotlinx.coroutines.*
 
 @Composable
 internal fun ConceptSearch(close: () -> Unit, reveal: (String) -> Unit) {
+  val omissions by SettingsStore.get(LocalContext.current).omissions.collectAsStateWithLifecycle()
+  key(omissions) { ConceptsPanel(close, reveal) }
+}
+
+@Composable
+private fun ConceptsPanel(close: () -> Unit, reveal: (String) -> Unit) {
   val context = LocalContext.current.applicationContext
   val repo = remember { FileRepository(context) }
   val settings = remember { SettingsStore.get(context) }
@@ -176,6 +182,6 @@ internal fun ConceptSearch(close: () -> Unit, reveal: (String) -> Unit) {
         ActionButton({ picker = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.concept_index)) }
       }
     }
-    PearlButton(close, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
+    com.local.filemanager.ui.browser.SheetDone(close)
   }
 }
