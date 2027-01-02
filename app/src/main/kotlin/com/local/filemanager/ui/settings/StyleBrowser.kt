@@ -80,6 +80,16 @@ private fun StylesBrowser(prefs: SettingsStore, sample: (Int) -> Unit, close: ()
   var query by remember { mutableStateOf("") }
   var starred by remember { mutableStateOf(false) }
   val trial = LocalTrial.current
+  var comparison by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Style?>(null) }
+  comparison?.let { other ->
+    CompareStyles(prefs, active, other, { comparison = null }) { style, scale ->
+      trial(null)
+      comparison = null
+      prefs.style(style)
+      if (scale != null) prefs.typeScale(scale)
+      close()
+    }
+  }
   val choices = remember(query, stars, starred) {
     val term = query.trim()
     styles.filter { (style, _) ->
@@ -147,6 +157,9 @@ private fun StylesBrowser(prefs: SettingsStore, sample: (Int) -> Unit, close: ()
               BorderButton({ trial(null); prefs.style(style); close() }, enabled = !current) {
                 if (current) Icon(Icons.Rounded.Check, null, Modifier.size(18.dp))
                 Text(stringResource(R.string.select_item))
+              }
+              IconButton({ comparison = style }) {
+                Icon(Icons.Rounded.Compare, stringResource(R.string.styles_compare) + " · " + style.title)
               }
               val label = stringResource(R.string.launcher_icon) + " · " + style.title
               if (!original) IconButton({ prefs.icon(if (locked) null else style) }) {

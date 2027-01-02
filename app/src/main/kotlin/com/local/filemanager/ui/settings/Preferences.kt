@@ -441,7 +441,8 @@ internal fun Preferences(
                 ),
               )
               when (console) {
-                Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim -> StudioPrefs(requireNotNull(console), sections)
+                Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim,
+                Style.Kin, Style.Fsn, Style.Timescape, Style.Arena, Style.Pebble, Style.Risc, Style.Courier -> StudioPrefs(requireNotNull(console), sections)
                 Style.Mobile65 -> {
                   com.local.filemanager.ui.home.Mobile65Grid(
                     sections.flatMap { it.second }.map { DeskItem(stringResource(it.title), it.icon, run = it.open) },

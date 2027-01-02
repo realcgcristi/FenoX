@@ -469,6 +469,13 @@ internal val styles = listOf(
   Style.Gear to R.drawable.style_gear,
   Style.Vim to R.drawable.style_vim,
   Style.S60 to R.drawable.style_s60,
+  Style.Kin to R.drawable.style_kin,
+  Style.Fsn to R.drawable.style_fsn,
+  Style.Timescape to R.drawable.style_timescape,
+  Style.Arena to R.drawable.style_arena,
+  Style.Pebble to R.drawable.style_pebble,
+  Style.Risc to R.drawable.style_risc,
+  Style.Courier to R.drawable.style_courier,
 )
 
 @Composable
