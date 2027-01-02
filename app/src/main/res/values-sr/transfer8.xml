@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Врати изабране проверене датотеке</string>
+  <string name="recovery_issues">Сачувај списак датотека које нису прошле проверу</string>
+  <string name="coverage_check">Провери које датотеке имају резервну копију</string>
+  <string name="coverage_hint">Последња провера. Пре брисања се поново повежите и проверите копију.</string>
+  <string name="coverage_never">Нема проверене резервне копије</string>
+  <string name="coverage_changed">Измењено после копирања</string>
+  <string name="coverage_away">Диск са копијом није повезан</string>
+  <string name="coverage_local">Копија само на овом телефону</string>
+  <string name="coverage_ok">Проверено на другом диску</string>
+  <string name="coverage_bytes">Преостало за копирање · %1$s</string>
+  <string name="camera_second">Сачувај копију увоза на другом диску</string>
+  <string name="camera_separate">Изаберите други диск или NAS. У нову фасциклу иде само овај увоз. FenoX чува приватни списак за поновни покушај.</string>
+  <string name="resume_record">Повежите се поново ради провере сачуваних блокова. Ако претходно одредиште није доступно, изаберите друго.</string>
+  <string name="resume_reset">Сачувани делови су истекли или избрисани. Поново преузмите са сервера.</string>
+  <string name="resume_compare">Сервер ће можда морати да пошаље датотеку испочетка ради провере података.</string>
+  <string name="remote_date_kept">Задржан датум измене</string>
+  <string name="remote_date_assigned">Сервер је поставио други датум</string>
+  <string name="remote_browse">Прикажи фасциклу у бирачу датотека за Android</string>
+  <string name="remote_browse_hint">Само за читање до прекида везе. Апликације могу да задрже копије изабраних датотека.</string>
+  <string name="remote_unpublish">Уклони из бирача датотека за Android</string>
+  <string name="nfs_readonly">NFSv3 · Само за читање. Користите поуздану мрежу и дељени ресурс са анонимним приступом. Подаци нису шифровани.</string>
+  <string name="localsend_address">IP или назив хоста примаоца</string>
+  <string name="localsend_check">Пре слања проверите назив, адресу и отисак уређаја. Прималац бира које датотеке прихвата.</string>
+  <string name="localsend_declined">Прималац је одбио пренос.</string>
+  <string name="localsend_wait">Чека се прималац</string>
+  <string name="localsend_pin">PIN примаоца (опционално)</string>
+  <string name="waiting_charging">Чека се пуњење</string>
+  <string name="waiting_unmetered">Чека се мрежа без ограничења података</string>
+  <string name="waiting_folder">Поново повежите диск или дозволите приступ фасцикли</string>
+</resources>

@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Seçilen doğrulanmış dosyaları geri yükle</string>
+  <string name="recovery_issues">Doğrulamayı geçemeyen dosyaların listesini kaydet</string>
+  <string name="coverage_check">Hangi dosyaların yedeklendiğini kontrol et</string>
+  <string name="coverage_hint">Son kontrol sonuçları. Silmeden önce yeniden bağlanıp yedeği doğrulayın.</string>
+  <string name="coverage_never">Doğrulanmış yedek yok</string>
+  <string name="coverage_changed">Yedeklemeden sonra değişti</string>
+  <string name="coverage_away">Yedekleme konumu bağlı değil</string>
+  <string name="coverage_local">Kopya yalnızca bu telefonda</string>
+  <string name="coverage_ok">Başka bir sürücüde doğrulandı</string>
+  <string name="coverage_bytes">Yedeklenmesi gereken · %1$s</string>
+  <string name="camera_second">İçe aktarılanları ikinci bir sürücüye yedekle</string>
+  <string name="camera_separate">Başka bir sürücü veya NAS seçin. Yeni klasöre yalnızca bu kez içe aktarılanlar kaydedilir. FenoX yeniden denemek için özel bir liste tutar.</string>
+  <string name="resume_record">Kaydedilen blokları doğrulamak için yeniden bağlanın. Eski hedef kullanılamıyorsa yenisini seçin.</string>
+  <string name="resume_reset">Kaydedilen parçaların süresi doldu veya parçalar silindi. Sunucudan yeniden indirin.</string>
+  <string name="resume_compare">Sunucunun kayıtlı verileri doğrulamak için dosyayı baştan göndermesi gerekebilir.</string>
+  <string name="remote_date_kept">Değiştirme tarihi korundu</string>
+  <string name="remote_date_assigned">Sunucu farklı bir tarih atadı</string>
+  <string name="remote_browse">Klasörü Android dosya seçicide göster</string>
+  <string name="remote_browse_hint">Bağlantı kesilene dek salt okunur. Uygulamalar seçilen dosyaların kopyalarını tutabilir.</string>
+  <string name="remote_unpublish">Android dosya seçiciden kaldır</string>
+  <string name="nfs_readonly">NFSv3 · Salt okunur. Güvenilir bir ağ ve anonim erişime açık bir paylaşım kullanın. Veriler şifrelenmez.</string>
+  <string name="localsend_address">Alıcının IP adresi veya ana makine adı</string>
+  <string name="localsend_check">Göndermeden önce cihaz adını, adresini ve parmak izini kontrol edin. Alıcı hangi dosyaları kabul edeceğini seçer.</string>
+  <string name="localsend_declined">Alıcı aktarımı reddetti.</string>
+  <string name="localsend_wait">Alıcı bekleniyor</string>
+  <string name="localsend_pin">Alıcı PIN’i (isteğe bağlı)</string>
+  <string name="waiting_charging">Şarj bekleniyor</string>
+  <string name="waiting_unmetered">Kotasız ağ bekleniyor</string>
+  <string name="waiting_folder">Sürücüyü yeniden bağlayın veya bu klasöre erişim izni verin</string>
+</resources>

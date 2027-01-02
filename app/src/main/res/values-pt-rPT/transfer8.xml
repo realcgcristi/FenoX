@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Restaurar ficheiros verificados selecionados</string>
+  <string name="recovery_issues">Guardar lista de ficheiros que falharam na verificação</string>
+  <string name="coverage_check">Verificar que ficheiros têm cópia de segurança</string>
+  <string name="coverage_hint">Resultado da última verificação. Volte a ligar e verifique a cópia antes de eliminar algo.</string>
+  <string name="coverage_never">Sem cópia de segurança verificada</string>
+  <string name="coverage_changed">Alterados após a cópia de segurança</string>
+  <string name="coverage_away">Unidade de cópia desligada</string>
+  <string name="coverage_local">Cópia apenas neste telemóvel</string>
+  <string name="coverage_ok">Verificados noutra unidade</string>
+  <string name="coverage_bytes">Por copiar · %1$s</string>
+  <string name="camera_second">Guardar esta importação numa segunda unidade</string>
+  <string name="camera_separate">Escolha outra unidade ou um NAS. Só esta importação será guardada numa pasta nova. O FenoX guarda uma lista privada para tentar novamente.</string>
+  <string name="resume_record">Volte a ligar para verificar os blocos guardados. Se o destino anterior não estiver disponível, escolha outro.</string>
+  <string name="resume_reset">As partes guardadas expiraram ou foram apagadas. Transfira novamente do servidor.</string>
+  <string name="resume_compare">O servidor poderá ter de reenviar o ficheiro desde o início para verificar os dados guardados.</string>
+  <string name="remote_date_kept">Data de modificação mantida</string>
+  <string name="remote_date_assigned">O servidor atribuiu outra data</string>
+  <string name="remote_browse">Mostrar esta pasta no seletor de ficheiros do Android</string>
+  <string name="remote_browse_hint">Só de leitura até desligar. As aplicações podem guardar cópias dos ficheiros escolhidos.</string>
+  <string name="remote_unpublish">Remover do seletor de ficheiros do Android</string>
+  <string name="nfs_readonly">NFSv3 · Só de leitura. Use uma rede de confiança e uma partilha com acesso anónimo. Os dados não estão encriptados.</string>
+  <string name="localsend_address">IP ou nome do anfitrião do destinatário</string>
+  <string name="localsend_check">Confirme o nome, endereço e impressão digital do dispositivo antes de enviar. O destinatário escolhe que ficheiros aceitar.</string>
+  <string name="localsend_declined">O destinatário recusou a transferência.</string>
+  <string name="localsend_wait">A aguardar o destinatário</string>
+  <string name="localsend_pin">PIN do destinatário (opcional)</string>
+  <string name="waiting_charging">A aguardar o início do carregamento</string>
+  <string name="waiting_unmetered">A aguardar uma rede sem limite de dados</string>
+  <string name="waiting_folder">Volte a ligar a unidade ou permita o acesso à pasta</string>
+</resources>

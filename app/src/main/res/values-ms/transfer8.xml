@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Pulihkan fail disahkan yang dipilih</string>
+  <string name="recovery_issues">Simpan senarai fail yang gagal disahkan</string>
+  <string name="coverage_check">Semak fail yang telah disandarkan</string>
+  <string name="coverage_hint">Hasil semakan terakhir. Sambung semula dan sahkan sandaran sebelum memadam apa-apa.</string>
+  <string name="coverage_never">Tiada sandaran yang disahkan</string>
+  <string name="coverage_changed">Berubah sejak disandarkan</string>
+  <string name="coverage_away">Lokasi sandaran terputus</string>
+  <string name="coverage_local">Salinan pada telefon ini sahaja</string>
+  <string name="coverage_ok">Disahkan pada pemacu lain</string>
+  <string name="coverage_bytes">Belum disandarkan · %1$s</string>
+  <string name="camera_second">Sandarkan import ini ke pemacu kedua</string>
+  <string name="camera_separate">Pilih pemacu lain atau NAS. Hanya import ini akan disimpan dalam folder baharu. FenoX menyimpan senarai peribadi untuk percubaan semula.</string>
+  <string name="resume_record">Sambung semula untuk mengesahkan blok yang disimpan. Pilih destinasi baharu jika yang lama tidak tersedia.</string>
+  <string name="resume_reset">Bahagian yang disimpan telah tamat tempoh atau dipadam. Muat turun semula daripada pelayan.</string>
+  <string name="resume_compare">Pelayan mungkin perlu menghantar semula fail dari awal untuk menyemak data tersimpan.</string>
+  <string name="remote_date_kept">Tarikh pengubahsuaian dikekalkan</string>
+  <string name="remote_date_assigned">Pelayan menetapkan tarikh lain</string>
+  <string name="remote_browse">Tunjukkan folder ini dalam pemilih fail Android</string>
+  <string name="remote_browse_hint">Baca sahaja sehingga sambungan diputuskan. Apl boleh menyimpan salinan fail yang dipilih.</string>
+  <string name="remote_unpublish">Alih keluar daripada pemilih fail Android</string>
+  <string name="nfs_readonly">NFSv3 · Baca sahaja. Gunakan rangkaian dipercayai dan folder kongsi dengan akses tanpa nama. Data tidak disulitkan.</string>
+  <string name="localsend_address">IP atau nama hos penerima</string>
+  <string name="localsend_check">Semak nama, alamat dan cap jari peranti sebelum menghantar. Penerima memilih fail yang diterima.</string>
+  <string name="localsend_declined">Penerima menolak pemindahan.</string>
+  <string name="localsend_wait">Menunggu penerima</string>
+  <string name="localsend_pin">PIN penerima (pilihan)</string>
+  <string name="waiting_charging">Menunggu pengecasan</string>
+  <string name="waiting_unmetered">Menunggu rangkaian tanpa had data</string>
+  <string name="waiting_folder">Sambung semula pemacu atau benarkan akses kepada folder ini</string>
+</resources>

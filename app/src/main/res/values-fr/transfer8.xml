@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Restaurer les fichiers vérifiés sélectionnés</string>
+  <string name="recovery_issues">Enregistrer la liste des fichiers ayant échoué au contrôle</string>
+  <string name="coverage_check">Vérifier les fichiers sauvegardés</string>
+  <string name="coverage_hint">Résultats du dernier contrôle. Reconnectez-vous et vérifiez la sauvegarde avant toute suppression.</string>
+  <string name="coverage_never">Aucune sauvegarde vérifiée</string>
+  <string name="coverage_changed">Modifiés depuis la sauvegarde</string>
+  <string name="coverage_away">Support de sauvegarde déconnecté</string>
+  <string name="coverage_local">Copie sur ce téléphone uniquement</string>
+  <string name="coverage_ok">Vérifiés sur un autre disque</string>
+  <string name="coverage_bytes">Reste à sauvegarder · %1$s</string>
+  <string name="camera_second">Sauvegarder cet import sur un second disque</string>
+  <string name="camera_separate">Choisissez un autre disque ou un NAS. Seul cet import ira dans un nouveau dossier. FenoX garde une liste privée pour réessayer.</string>
+  <string name="resume_record">Reconnectez-vous pour vérifier les blocs enregistrés. Choisissez une autre destination si la précédente est indisponible.</string>
+  <string name="resume_reset">Les parties enregistrées ont expiré ou ont été effacées. Relancez le téléchargement depuis le serveur.</string>
+  <string name="resume_compare">Le serveur devra peut-être renvoyer le fichier depuis le début pour vérifier les données.</string>
+  <string name="remote_date_kept">Date de modification conservée</string>
+  <string name="remote_date_assigned">Le serveur a attribué une autre date</string>
+  <string name="remote_browse">Afficher ce dossier dans le sélecteur de fichiers Android</string>
+  <string name="remote_browse_hint">Lecture seule jusqu’à la déconnexion. Les applis peuvent garder une copie des fichiers choisis.</string>
+  <string name="remote_unpublish">Retirer du sélecteur de fichiers Android</string>
+  <string name="nfs_readonly">NFSv3 · Lecture seule. Utilisez un réseau fiable et un partage autorisant les accès anonymes. Données non chiffrées.</string>
+  <string name="localsend_address">IP ou nom d’hôte du destinataire</string>
+  <string name="localsend_check">Vérifiez le nom, l’adresse et l’empreinte de l’appareil avant l’envoi. Le destinataire choisit les fichiers à accepter.</string>
+  <string name="localsend_declined">Le destinataire a refusé le transfert.</string>
+  <string name="localsend_wait">En attente du destinataire</string>
+  <string name="localsend_pin">Code PIN du destinataire (facultatif)</string>
+  <string name="waiting_charging">En attente de la mise en charge</string>
+  <string name="waiting_unmetered">En attente d’un réseau sans limite de données</string>
+  <string name="waiting_folder">Reconnectez le disque ou autorisez l’accès à ce dossier</string>
+</resources>

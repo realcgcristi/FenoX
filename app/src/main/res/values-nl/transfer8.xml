@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Geselecteerde gecontroleerde bestanden herstellen</string>
+  <string name="recovery_issues">Lijst met afgekeurde bestanden opslaan</string>
+  <string name="coverage_check">Controleren welke bestanden een back-up hebben</string>
+  <string name="coverage_hint">Resultaat van de laatste controle. Maak opnieuw verbinding en controleer de back-up voor je iets wist.</string>
+  <string name="coverage_never">Geen gecontroleerde back-up</string>
+  <string name="coverage_changed">Gewijzigd sinds de back-up</string>
+  <string name="coverage_away">Back-uplocatie niet verbonden</string>
+  <string name="coverage_local">Kopie alleen op deze telefoon</string>
+  <string name="coverage_ok">Gecontroleerd op een andere schijf</string>
+  <string name="coverage_bytes">Nog te kopiëren · %1$s</string>
+  <string name="camera_second">Maak een back-up van deze import op een tweede schijf</string>
+  <string name="camera_separate">Kies een andere schijf of NAS. Alleen deze import komt in een nieuwe map. FenoX bewaart een privélijst voor een nieuwe poging.</string>
+  <string name="resume_record">Maak opnieuw verbinding om de opgeslagen blokken te controleren. Kies zo nodig een andere bestemming.</string>
+  <string name="resume_reset">Opgeslagen delen zijn verlopen of gewist. Download opnieuw van de server.</string>
+  <string name="resume_compare">De server moet het bestand mogelijk vanaf het begin opnieuw verzenden om de gegevens te controleren.</string>
+  <string name="remote_date_kept">Wijzigingsdatum behouden</string>
+  <string name="remote_date_assigned">De server heeft een andere datum toegekend</string>
+  <string name="remote_browse">Map tonen in de Android-bestandskiezer</string>
+  <string name="remote_browse_hint">Alleen lezen tot je de verbinding verbreekt. Apps kunnen kopieën van gekozen bestanden bewaren.</string>
+  <string name="remote_unpublish">Uit de Android-bestandskiezer verwijderen</string>
+  <string name="nfs_readonly">NFSv3 · Alleen lezen. Gebruik een vertrouwd netwerk en een gedeelde map met anonieme toegang. Gegevens zijn niet versleuteld.</string>
+  <string name="localsend_address">IP of hostnaam van de ontvanger</string>
+  <string name="localsend_check">Controleer de apparaatnaam, het adres en de vingerafdruk voordat je verzendt. De ontvanger kiest welke bestanden worden geaccepteerd.</string>
+  <string name="localsend_declined">De ontvanger heeft de overdracht geweigerd.</string>
+  <string name="localsend_wait">Wachten op de ontvanger</string>
+  <string name="localsend_pin">Pincode van ontvanger (optioneel)</string>
+  <string name="waiting_charging">Wachten op opladen</string>
+  <string name="waiting_unmetered">Wachten op netwerk zonder datalimiet</string>
+  <string name="waiting_folder">Sluit de schijf opnieuw aan of geef toegang tot de map</string>
+</resources>

@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Тандалган текшерилген файлдарды калыбына келтирүү</string>
+  <string name="recovery_issues">Текшерүүдөн өтпөгөн файлдардын тизмесин сактоо</string>
+  <string name="coverage_check">Кайсы файлдардын камдык көчүрмөсү барын текшерүү</string>
+  <string name="coverage_hint">Акыркы текшерүүнүн жыйынтыгы. Өчүрөрдөн мурун кайра туташып, көчүрмөнү текшериңиз.</string>
+  <string name="coverage_never">Текшерилген камдык көчүрмө жок</string>
+  <string name="coverage_changed">Көчүрмөдөн кийин өзгөргөн</string>
+  <string name="coverage_away">Камдык көчүрмө диски ажыратылган</string>
+  <string name="coverage_local">Көчүрмө ушул телефондо гана</string>
+  <string name="coverage_ok">Башка дискте текшерилген</string>
+  <string name="coverage_bytes">Көчүрмөсүн түзүү керек · %1$s</string>
+  <string name="camera_second">Импорттолгон файлдардын көчүрмөсүн экинчи дискке сактоо</string>
+  <string name="camera_separate">Башка дискти же NAS тандаңыз. Жаңы папкага бул жолу импорттолгон файлдар гана жазылат. FenoX кайталап көрүү үчүн купуя тизме сактайт.</string>
+  <string name="resume_record">Сакталган блокторду текшерүү үчүн кайра туташыңыз. Мурунку жер жеткиликсиз болсо, жаңысын тандаңыз.</string>
+  <string name="resume_reset">Сакталган бөлүктөрдүн мөөнөтү өттү же алар өчүрүлдү. Серверден кайра жүктөп алыңыз.</string>
+  <string name="resume_compare">Маалыматты текшерүү үчүн сервер файлды башынан кайра жөнөтүшү мүмкүн.</string>
+  <string name="remote_date_kept">Өзгөртүү күнү сакталды</string>
+  <string name="remote_date_assigned">Сервер башка күндү койду</string>
+  <string name="remote_browse">Папканы Android файл тандоочусунда көрсөтүү</string>
+  <string name="remote_browse_hint">Ажыратканга чейин окуу үчүн гана. Колдонмолор тандалган файлдардын көчүрмөлөрүн сактай алышат.</string>
+  <string name="remote_unpublish">Android файл тандоочусунан алып салуу</string>
+  <string name="nfs_readonly">NFSv3 · Окуу үчүн гана. Ишенимдүү тармакты жана анонимдүү кирүүгө уруксат берген жалпы папканы колдонуңуз. Маалымат шифрленбейт.</string>
+  <string name="localsend_address">Алуучунун IP дареги же хост аты</string>
+  <string name="localsend_check">Жөнөтүүдөн мурун түзмөктүн атын, дарегин жана изин текшериңиз. Алуучу кабыл ала турган файлдарды тандайт.</string>
+  <string name="localsend_declined">Алуучу өткөрүп берүүдөн баш тартты.</string>
+  <string name="localsend_wait">Алуучу күтүлүүдө</string>
+  <string name="localsend_pin">Алуучунун PIN коду (милдеттүү эмес)</string>
+  <string name="waiting_charging">Кубаттоо күтүлүүдө</string>
+  <string name="waiting_unmetered">Трафик чеги жок тармак күтүлүүдө</string>
+  <string name="waiting_folder">Дискти кайра туташтырыңыз же папкага кирүүгө уруксат бериңиз</string>
+</resources>

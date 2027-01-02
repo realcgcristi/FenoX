@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">ఎంచుకున్న ధృవీకరించిన ఫైళ్లను పునరుద్ధరించండి</string>
+  <string name="recovery_issues">ధృవీకరణ విఫలమైన ఫైళ్ల జాబితాను సేవ్ చేయండి</string>
+  <string name="coverage_check">ఏ ఫైళ్లకు బ్యాకప్ ఉందో చూడండి</string>
+  <string name="coverage_hint">చివరి తనిఖీ ఫలితాలు. తొలగించే ముందు మళ్లీ కనెక్ట్ చేసి బ్యాకప్‌ను తనిఖీ చేయండి.</string>
+  <string name="coverage_never">ధృవీకరించిన బ్యాకప్ లేదు</string>
+  <string name="coverage_changed">బ్యాకప్ తర్వాత మారాయి</string>
+  <string name="coverage_away">బ్యాకప్ డ్రైవ్ కనెక్షన్ తెగింది</string>
+  <string name="coverage_local">కాపీ ఈ ఫోన్‌లో మాత్రమే ఉంది</string>
+  <string name="coverage_ok">మరో డ్రైవ్‌లో ధృవీకరించబడింది</string>
+  <string name="coverage_bytes">బ్యాకప్ చేయాల్సినవి · %1$s</string>
+  <string name="camera_second">దిగుమతి చేసిన ఫైళ్లను రెండో డ్రైవ్‌లో బ్యాకప్ చేయండి</string>
+  <string name="camera_separate">వేరే డ్రైవ్ లేదా NAS ఎంచుకోండి. కొత్త ఫోల్డర్‌లో ఈసారి దిగుమతి చేసిన ఫైళ్లు మాత్రమే ఉంటాయి. మళ్లీ ప్రయత్నించడానికి FenoX ప్రైవేట్ జాబితా ఉంచుతుంది.</string>
+  <string name="resume_record">సేవ్ చేసిన బ్లాక్‌లను తనిఖీ చేయడానికి మళ్లీ కనెక్ట్ చేయండి. పాత స్థానం అందుబాటులో లేకపోతే కొత్తది ఎంచుకోండి.</string>
+  <string name="resume_reset">సేవ్ చేసిన భాగాల గడువు ముగిసింది లేదా వాటిని తొలగించారు. సర్వర్ నుండి మళ్లీ డౌన్‌లోడ్ చేయండి.</string>
+  <string name="resume_compare">డేటాను తనిఖీ చేయడానికి సర్వర్ ఫైల్‌ను మొదటి నుండి మళ్లీ పంపాల్సి రావచ్చు.</string>
+  <string name="remote_date_kept">మార్పు తేదీ అలాగే ఉంది</string>
+  <string name="remote_date_assigned">సర్వర్ వేరే తేదీని కేటాయించింది</string>
+  <string name="remote_browse">Android ఫైల్ పికర్‌లో ఈ ఫోల్డర్‌ను చూపండి</string>
+  <string name="remote_browse_hint">కనెక్షన్ తెగేవరకు చదవడానికి మాత్రమే. యాప్‌లు ఎంచుకున్న ఫైళ్ల కాపీలను ఉంచుకోవచ్చు.</string>
+  <string name="remote_unpublish">Android ఫైల్ పికర్ నుండి తీసివేయండి</string>
+  <string name="nfs_readonly">NFSv3 · చదవడానికి మాత్రమే. విశ్వసనీయ నెట్‌వర్క్ మరియు అజ్ఞాత యాక్సెస్ ఉన్న షేర్ ఉపయోగించండి. డేటా ఎన్‌క్రిప్ట్ కాదు.</string>
+  <string name="localsend_address">స్వీకర్త IP లేదా హోస్ట్ పేరు</string>
+  <string name="localsend_check">పంపే ముందు పరికరం పేరు, చిరునామా, వేలిముద్రను తనిఖీ చేయండి. స్వీకర్త ఏ ఫైళ్లను అంగీకరించాలో ఎంచుకుంటారు.</string>
+  <string name="localsend_declined">స్వీకర్త బదిలీని తిరస్కరించారు.</string>
+  <string name="localsend_wait">స్వీకర్త కోసం వేచి ఉంది</string>
+  <string name="localsend_pin">స్వీకర్త PIN (ఐచ్ఛికం)</string>
+  <string name="waiting_charging">ఛార్జింగ్ కోసం వేచి ఉంది</string>
+  <string name="waiting_unmetered">డేటా పరిమితి లేని నెట్‌వర్క్ కోసం వేచి ఉంది</string>
+  <string name="waiting_folder">డ్రైవ్‌ను మళ్లీ కనెక్ట్ చేయండి లేదా ఈ ఫోల్డర్‌కి యాక్సెస్ ఇవ్వండి</string>
+</resources>

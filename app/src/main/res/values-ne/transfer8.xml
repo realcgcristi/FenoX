@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">छानिएका प्रमाणित फाइल पुनर्स्थापना गर्नुहोस्</string>
+  <string name="recovery_issues">प्रमाणीकरण असफल भएका फाइलको सूची सेभ गर्नुहोस्</string>
+  <string name="coverage_check">कुन फाइलको ब्याकअप छ हेर्नुहोस्</string>
+  <string name="coverage_hint">अन्तिम जाँचको नतिजा। मेट्नुअघि फेरि जडान गरी ब्याकअप जाँच्नुहोस्।</string>
+  <string name="coverage_never">प्रमाणित ब्याकअप छैन</string>
+  <string name="coverage_changed">ब्याकअपपछि बदलिएको</string>
+  <string name="coverage_away">ब्याकअप ड्राइभ छुट्टिएको छ</string>
+  <string name="coverage_local">प्रतिलिपि यही फोनमा मात्र छ</string>
+  <string name="coverage_ok">अर्को ड्राइभमा प्रमाणित</string>
+  <string name="coverage_bytes">ब्याकअप बाँकी · %1$s</string>
+  <string name="camera_second">आयात गरिएका फाइलको अर्को ड्राइभमा ब्याकअप लिनुहोस्</string>
+  <string name="camera_separate">अर्को ड्राइभ वा NAS छान्नुहोस्। नयाँ फोल्डरमा यस पटकका फाइल मात्र जान्छन्। फेरि प्रयास गर्न FenoX ले निजी सूची राख्छ।</string>
+  <string name="resume_record">सेभ गरिएका ब्लक जाँच्न फेरि जडान गर्नुहोस्। पुरानो गन्तव्य उपलब्ध नभए नयाँ छान्नुहोस्।</string>
+  <string name="resume_reset">सेभ गरिएका भागको म्याद सकियो वा ती मेटिए। सर्भरबाट फेरि डाउनलोड गर्नुहोस्।</string>
+  <string name="resume_compare">डाटा जाँच्न सर्भरले फाइल सुरुबाट फेरि पठाउनुपर्ने हुन सक्छ।</string>
+  <string name="remote_date_kept">परिमार्जन मिति राखियो</string>
+  <string name="remote_date_assigned">सर्भरले फरक मिति तोक्यो</string>
+  <string name="remote_browse">Android फाइल छनोटमा यो फोल्डर देखाउनुहोस्</string>
+  <string name="remote_browse_hint">जडान नछुटेसम्म पढ्न मात्र मिल्छ। एपले छानिएका फाइलका प्रतिलिपि राख्न सक्छन्।</string>
+  <string name="remote_unpublish">Android फाइल छनोटबाट हटाउनुहोस्</string>
+  <string name="nfs_readonly">NFSv3 · पढ्न मात्र मिल्छ। भरपर्दो नेटवर्क र परिचयबिना पहुँच दिने साझा फोल्डर प्रयोग गर्नुहोस्। डाटा इन्क्रिप्ट हुँदैन।</string>
+  <string name="localsend_address">प्राप्तकर्ताको IP वा होस्ट नाम</string>
+  <string name="localsend_check">पठाउनुअघि डिभाइसको नाम, ठेगाना र फिङ्गरप्रिन्ट जाँच्नुहोस्। प्राप्तकर्ताले कुन फाइल लिने छान्छन्।</string>
+  <string name="localsend_declined">प्राप्तकर्ताले स्थानान्तरण अस्वीकार गरे।</string>
+  <string name="localsend_wait">प्राप्तकर्ताको प्रतीक्षा गर्दै</string>
+  <string name="localsend_pin">प्राप्तकर्ताको PIN (ऐच्छिक)</string>
+  <string name="waiting_charging">चार्ज हुन पर्खँदै</string>
+  <string name="waiting_unmetered">डाटा सीमा नभएको नेटवर्क पर्खँदै</string>
+  <string name="waiting_folder">ड्राइभ फेरि जडान गर्नुहोस् वा फोल्डरको पहुँच दिनुहोस्</string>
+</resources>

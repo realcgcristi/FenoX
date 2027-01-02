@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Ibalik ang mga napiling na-verify na file</string>
+  <string name="recovery_issues">I-save ang listahan ng mga file na hindi na-verify</string>
+  <string name="coverage_check">Tingnan kung aling mga file ang may backup</string>
+  <string name="coverage_hint">Resulta ng huling pagsusuri. Kumonekta muli at i-verify ang backup bago magbura.</string>
+  <string name="coverage_never">Walang na-verify na backup</string>
+  <string name="coverage_changed">Nabago mula nang i-backup</string>
+  <string name="coverage_away">Nadiskonekta ang backup drive</string>
+  <string name="coverage_local">Kopya sa teleponong ito lang</string>
+  <string name="coverage_ok">Na-verify sa ibang drive</string>
+  <string name="coverage_bytes">Kailangan pang i-backup · %1$s</string>
+  <string name="camera_second">I-backup ang import na ito sa ikalawang drive</string>
+  <string name="camera_separate">Pumili ng ibang drive o NAS. Ang import na ito lang ang mapupunta sa bagong folder. Magtatago ang FenoX ng pribadong listahan para sa muling pagsubok.</string>
+  <string name="resume_record">Kumonekta muli para suriin ang mga naka-save na block. Pumili ng bagong lokasyon kung hindi magamit ang dati.</string>
+  <string name="resume_reset">Nag-expire o nabura ang mga naka-save na bahagi. I-download muli mula sa server.</string>
+  <string name="resume_compare">Maaaring kailangang ipadala muli ng server ang file mula sa simula para suriin ang data.</string>
+  <string name="remote_date_kept">Napanatili ang petsa ng pagbabago</string>
+  <string name="remote_date_assigned">Nagtakda ng ibang petsa ang server</string>
+  <string name="remote_browse">Ipakita ang folder sa tagapili ng file ng Android</string>
+  <string name="remote_browse_hint">Mababasa lang hanggang madiskonekta. Puwedeng magtago ang mga app ng kopya ng piniling file.</string>
+  <string name="remote_unpublish">Alisin sa tagapili ng file ng Android</string>
+  <string name="nfs_readonly">NFSv3 · Mababasa lang. Gumamit ng pinagkakatiwalaang network at shared folder na may anonymous na access. Hindi naka-encrypt ang data.</string>
+  <string name="localsend_address">IP o hostname ng tatanggap</string>
+  <string name="localsend_check">Suriin ang pangalan, address at fingerprint ng device bago ipadala. Pipili ang tatanggap kung aling mga file ang tatanggapin.</string>
+  <string name="localsend_declined">Tinanggihan ang paglilipat.</string>
+  <string name="localsend_wait">Hinihintay ang tatanggap</string>
+  <string name="localsend_pin">PIN ng tatanggap (opsyonal)</string>
+  <string name="waiting_charging">Hinihintay ang pag-charge</string>
+  <string name="waiting_unmetered">Hinihintay ang network na walang limitasyon sa data</string>
+  <string name="waiting_folder">Ikonekta muli ang drive o payagan ang access sa folder</string>
+</resources>

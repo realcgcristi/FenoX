@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">चुनी हुई सत्यापित फ़ाइलें वापस लाएँ</string>
+  <string name="recovery_issues">जिन फ़ाइलों का सत्यापन नहीं हुआ उनकी सूची सहेजें</string>
+  <string name="coverage_check">फ़ाइलों के बैकअप की जाँच करें</string>
+  <string name="coverage_hint">पिछली जाँच के नतीजे। कुछ हटाने से पहले फिर से जुड़ें और बैकअप जाँचें।</string>
+  <string name="coverage_never">कोई सत्यापित बैकअप नहीं</string>
+  <string name="coverage_changed">बैकअप के बाद बदलाव हुआ</string>
+  <string name="coverage_away">बैकअप ड्राइव का कनेक्शन टूट गया</string>
+  <string name="coverage_local">कॉपी सिर्फ़ इस फ़ोन पर है</string>
+  <string name="coverage_ok">दूसरी ड्राइव पर सत्यापित</string>
+  <string name="coverage_bytes">बैकअप लेना बाकी है · %1$s</string>
+  <string name="camera_second">इंपोर्ट की गई फ़ाइलों का दूसरी ड्राइव पर बैकअप लें</string>
+  <string name="camera_separate">दूसरी ड्राइव या NAS चुनें। नए फ़ोल्डर में सिर्फ़ इस बार इंपोर्ट की गई फ़ाइलें होंगी। दोबारा कोशिश के लिए FenoX एक निजी सूची रखता है।</string>
+  <string name="resume_record">सहेजे गए ब्लॉक जाँचने के लिए फिर से जुड़ें। पिछली जगह उपलब्ध न हो तो नई जगह चुनें।</string>
+  <string name="resume_reset">सहेजे गए हिस्सों की अवधि खत्म हो गई या वे मिट गए। सर्वर से फिर डाउनलोड करें।</string>
+  <string name="resume_compare">सहेजे गए डेटा की जाँच के लिए सर्वर को फ़ाइल शुरू से फिर भेजनी पड़ सकती है।</string>
+  <string name="remote_date_kept">बदलाव की तारीख बरकरार है</string>
+  <string name="remote_date_assigned">सर्वर ने दूसरी तारीख तय की</string>
+  <string name="remote_browse">Android फ़ाइल पिकर में यह फ़ोल्डर दिखाएँ</string>
+  <string name="remote_browse_hint">कनेक्शन टूटने तक सिर्फ़ पढ़ सकते हैं। ऐप्लिकेशन चुनी हुई फ़ाइलों की कॉपी रख सकते हैं।</string>
+  <string name="remote_unpublish">Android फ़ाइल पिकर से हटाएँ</string>
+  <string name="nfs_readonly">NFSv3 · सिर्फ़ पढ़ने के लिए। भरोसेमंद नेटवर्क और बिना पहचान के ऐक्सेस वाला शेयर इस्तेमाल करें। डेटा एन्क्रिप्ट नहीं होता।</string>
+  <string name="localsend_address">पाने वाले का IP या होस्ट नाम</string>
+  <string name="localsend_check">भेजने से पहले डिवाइस का नाम, पता और फ़िंगरप्रिंट जाँचें। पाने वाला चुनता है कि कौन सी फ़ाइलें लेनी हैं।</string>
+  <string name="localsend_declined">पाने वाले ने ट्रांसफ़र अस्वीकार किया।</string>
+  <string name="localsend_wait">पाने वाले का इंतज़ार है</string>
+  <string name="localsend_pin">पाने वाले का पिन (वैकल्पिक)</string>
+  <string name="waiting_charging">चार्जिंग शुरू होने का इंतज़ार है</string>
+  <string name="waiting_unmetered">बिना डेटा सीमा वाले नेटवर्क का इंतज़ार है</string>
+  <string name="waiting_folder">ड्राइव फिर से जोड़ें या इस फ़ोल्डर का ऐक्सेस दें</string>
+</resources>

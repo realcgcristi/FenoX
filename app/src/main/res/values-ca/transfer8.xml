@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Restaura els fitxers verificats seleccionats</string>
+  <string name="recovery_issues">Desa la llista de fitxers que no han passat la verificació</string>
+  <string name="coverage_check">Comprova quins fitxers tenen còpia</string>
+  <string name="coverage_hint">Resultats de la darrera comprovació. Torna a connectar-te i verifica la còpia abans de suprimir res.</string>
+  <string name="coverage_never">Sense còpia de seguretat verificada</string>
+  <string name="coverage_changed">Modificats després de la còpia</string>
+  <string name="coverage_away">Destinació de la còpia desconnectada</string>
+  <string name="coverage_local">Còpia només en aquest telèfon</string>
+  <string name="coverage_ok">Verificats en una altra unitat</string>
+  <string name="coverage_bytes">Pendent de còpia · %1$s</string>
+  <string name="camera_second">Desa aquesta importació en una segona unitat</string>
+  <string name="camera_separate">Tria una altra unitat o un NAS. Només aquesta importació anirà en una carpeta nova. El FenoX desa una llista privada per tornar-ho a provar.</string>
+  <string name="resume_record">Torna a connectar-te per verificar els blocs desats. Tria una altra destinació si l’anterior no està disponible.</string>
+  <string name="resume_reset">Les parts desades han caducat o s’han esborrat. Torna a baixar-les del servidor.</string>
+  <string name="resume_compare">Pot ser que el servidor hagi de reenviar el fitxer des del principi per verificar les dades.</string>
+  <string name="remote_date_kept">S’ha conservat la data de modificació</string>
+  <string name="remote_date_assigned">El servidor ha assignat una altra data</string>
+  <string name="remote_browse">Mostra la carpeta al selector de fitxers d’Android</string>
+  <string name="remote_browse_hint">Només lectura fins que et desconnectis. Les aplicacions poden desar còpies dels fitxers triats.</string>
+  <string name="remote_unpublish">Treu del selector de fitxers d’Android</string>
+  <string name="nfs_readonly">NFSv3 · Només lectura. Utilitza una xarxa de confiança i un recurs compartit amb accés anònim. Dades sense xifrar.</string>
+  <string name="localsend_address">IP o nom de l’amfitrió del destinatari</string>
+  <string name="localsend_check">Comprova el nom, l’adreça i l’empremta del dispositiu abans d’enviar. El destinatari tria els fitxers que accepta.</string>
+  <string name="localsend_declined">El destinatari ha rebutjat la transferència.</string>
+  <string name="localsend_wait">S’espera el destinatari</string>
+  <string name="localsend_pin">PIN del destinatari (opcional)</string>
+  <string name="waiting_charging">S’espera que comenci la càrrega</string>
+  <string name="waiting_unmetered">S’espera una xarxa sense límit de dades</string>
+  <string name="waiting_folder">Torna a connectar la unitat o permet l’accés a la carpeta</string>
+</resources>

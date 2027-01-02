@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">বাছনি কৰা সত্যাপিত ফাইল পুনৰুদ্ধাৰ কৰক</string>
+  <string name="recovery_issues">সত্যাপনত বিফল ফাইলৰ তালিকা সংৰক্ষণ কৰক</string>
+  <string name="coverage_check">কোনবোৰ ফাইলৰ বেকআপ আছে চাওক</string>
+  <string name="coverage_hint">শেষ পৰীক্ষাৰ ফল। মচাৰ আগতে পুনৰ সংযোগ কৰি বেকআপ পৰীক্ষা কৰক।</string>
+  <string name="coverage_never">সত্যাপিত বেকআপ নাই</string>
+  <string name="coverage_changed">বেকআপৰ পিছত সলনি হৈছে</string>
+  <string name="coverage_away">বেকআপ ড্ৰাইভ বিচ্ছিন্ন</string>
+  <string name="coverage_local">কেৱল এই ফোনত কপি আছে</string>
+  <string name="coverage_ok">অন্য ড্ৰাইভত সত্যাপিত</string>
+  <string name="coverage_bytes">বেকআপ বাকী আছে · %1$s</string>
+  <string name="camera_second">আমদানি কৰা ফাইলৰ বেকআপ দ্বিতীয় ড্ৰাইভত ৰাখক</string>
+  <string name="camera_separate">অন্য ড্ৰাইভ বা NAS বাছক। নতুন ফ’ল্ডাৰত কেৱল এইবাৰৰ ফাইল থাকিব। পুনৰ চেষ্টাৰ বাবে FenoX-এ ব্যক্তিগত তালিকা ৰাখে।</string>
+  <string name="resume_record">সংৰক্ষিত ব্লক পৰীক্ষা কৰিবলৈ পুনৰ সংযোগ কৰক। আগৰ গন্তব্য উপলব্ধ নহ’লে আন এটা বাছক।</string>
+  <string name="resume_reset">সংৰক্ষিত অংশৰ ম্যাদ উকলিছে বা মচা হৈছে। ছাৰ্ভাৰৰ পৰা পুনৰ ডাউনল’ড কৰক।</string>
+  <string name="resume_compare">ডেটা পৰীক্ষা কৰিবলৈ ছাৰ্ভাৰে ফাইলটো আৰম্ভণিৰ পৰা পুনৰ পঠাবলগীয়া হ’ব পাৰে।</string>
+  <string name="remote_date_kept">সলনিৰ তাৰিখ ৰখা হৈছে</string>
+  <string name="remote_date_assigned">ছাৰ্ভাৰে বেলেগ তাৰিখ দিছে</string>
+  <string name="remote_browse">Android ফাইল বাছনিত এই ফ’ল্ডাৰ দেখুৱাওক</string>
+  <string name="remote_browse_hint">সংযোগ বিচ্ছিন্ন নোহোৱালৈকে কেৱল পঢ়িব পাৰি। এপে বাছনি কৰা ফাইলৰ কপি ৰাখিব পাৰে।</string>
+  <string name="remote_unpublish">Android ফাইল বাছনিৰ পৰা আঁতৰাওক</string>
+  <string name="nfs_readonly">NFSv3 · কেৱল পঢ়িব পাৰি। বিশ্বাসযোগ্য নেটৱৰ্ক আৰু পৰিচয় অবিহনে প্ৰৱেশৰ অনুমতি থকা শ্বেয়াৰ ব্যৱহাৰ কৰক। ডেটা এনক্ৰিপ্ট কৰা নহয়।</string>
+  <string name="localsend_address">প্ৰাপকৰ IP বা হ’ষ্টৰ নাম</string>
+  <string name="localsend_check">পঠোৱাৰ আগতে ডিভাইচৰ নাম, ঠিকনা আৰু ফিংগাৰপ্ৰিণ্ট পৰীক্ষা কৰক। প্ৰাপকে গ্ৰহণ কৰিবলগীয়া ফাইল বাছে।</string>
+  <string name="localsend_declined">প্ৰাপকে স্থানান্তৰ নাকচ কৰিলে।</string>
+  <string name="localsend_wait">প্ৰাপকৰ বাবে অপেক্ষা কৰি আছে</string>
+  <string name="localsend_pin">প্ৰাপকৰ পিন (ঐচ্ছিক)</string>
+  <string name="waiting_charging">চাৰ্জ আৰম্ভ হোৱালৈ অপেক্ষা</string>
+  <string name="waiting_unmetered">ডেটাৰ সীমা নথকা নেটৱৰ্কৰ বাবে অপেক্ষা</string>
+  <string name="waiting_folder">ড্ৰাইভ পুনৰ সংযোগ কৰক বা ফ’ল্ডাৰত প্ৰৱেশৰ অনুমতি দিয়ক</string>
+</resources>

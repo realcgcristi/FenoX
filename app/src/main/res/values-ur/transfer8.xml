@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">منتخب تصدیق شدہ فائلیں بحال کریں</string>
+  <string name="recovery_issues">تصدیق میں ناکام فائلوں کی فہرست محفوظ کریں</string>
+  <string name="coverage_check">بیک اپ کی صورت حال دیکھیں</string>
+  <string name="coverage_hint">آخری جانچ کے نتائج۔ کچھ حذف کرنے سے پہلے دوبارہ جڑیں اور بیک اپ کی تصدیق کریں۔</string>
+  <string name="coverage_never">کوئی تصدیق شدہ بیک اپ نہیں</string>
+  <string name="coverage_changed">بیک اپ کے بعد تبدیل ہوئیں</string>
+  <string name="coverage_away">بیک اپ کی جگہ سے رابطہ منقطع ہے</string>
+  <string name="coverage_local">نقل صرف اس فون پر ہے</string>
+  <string name="coverage_ok">دوسری ڈرائیو پر تصدیق ہو گئی</string>
+  <string name="coverage_bytes">ابھی بیک اپ درکار ہے · %1$s</string>
+  <string name="camera_second">درآمد کردہ فائلوں کا دوسری ڈرائیو پر بیک اپ لیں</string>
+  <string name="camera_separate">دوسری ڈرائیو یا NAS منتخب کریں۔ نئے فولڈر میں صرف اس بار درآمد شدہ فائلیں جائیں گی۔ FenoX دوبارہ کوشش کے لیے نجی فہرست رکھتا ہے۔</string>
+  <string name="resume_record">محفوظ بلاکس کی تصدیق کے لیے دوبارہ جڑیں۔ اگر پچھلی منزل دستیاب نہ ہو تو نئی منزل چنیں۔</string>
+  <string name="resume_reset">محفوظ حصوں کی میعاد ختم ہو گئی یا وہ مٹا دیے گئے۔ سرور سے دوبارہ ڈاؤن لوڈ کریں۔</string>
+  <string name="resume_compare">محفوظ ڈیٹا کی تصدیق کے لیے سرور کو فائل شروع سے دوبارہ بھیجنا پڑ سکتی ہے۔</string>
+  <string name="remote_date_kept">تبدیلی کی تاریخ برقرار ہے</string>
+  <string name="remote_date_assigned">سرور نے دوسری تاریخ مقرر کی</string>
+  <string name="remote_browse">یہ فولڈر Android کے فائل چننے والے میں دکھائیں</string>
+  <string name="remote_browse_hint">رابطہ منقطع ہونے تک صرف پڑھنے کے لیے۔ ایپس منتخب فائلوں کی نقول رکھ سکتی ہیں۔</string>
+  <string name="remote_unpublish">Android کے فائل چننے والے سے ہٹائیں</string>
+  <string name="nfs_readonly">NFSv3 · صرف پڑھنے کے لیے۔ قابل اعتماد نیٹ ورک اور گمنام رسائی والا مشترکہ فولڈر استعمال کریں۔ ڈیٹا کی خفیہ کاری نہیں ہوتی۔</string>
+  <string name="localsend_address">وصول کنندہ کا IP یا میزبان نام</string>
+  <string name="localsend_check">بھیجنے سے پہلے آلے کا نام، پتا اور فنگر پرنٹ دیکھیں۔ وصول کنندہ منتخب کرتا ہے کہ کون سی فائلیں قبول کرے۔</string>
+  <string name="localsend_declined">وصول کنندہ نے منتقلی مسترد کر دی۔</string>
+  <string name="localsend_wait">وصول کنندہ کا انتظار ہے</string>
+  <string name="localsend_pin">وصول کنندہ کا PIN (اختیاری)</string>
+  <string name="waiting_charging">چارجنگ کا انتظار ہے</string>
+  <string name="waiting_unmetered">بغیر ڈیٹا حد والے نیٹ ورک کا انتظار ہے</string>
+  <string name="waiting_folder">ڈرائیو دوبارہ جوڑیں یا اس فولڈر تک رسائی دیں</string>
+</resources>

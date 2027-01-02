@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Atjaunot atlasītos pārbaudītos failus</string>
+  <string name="recovery_issues">Saglabāt pārbaudi neizturējušo failu sarakstu</string>
+  <string name="coverage_check">Pārbaudīt, kuriem failiem ir dublējums</string>
+  <string name="coverage_hint">Pēdējās pārbaudes rezultāti. Pirms dzēšanas izveidojiet savienojumu vēlreiz un pārbaudiet dublējumu.</string>
+  <string name="coverage_never">Nav pārbaudīta dublējuma</string>
+  <string name="coverage_changed">Mainīti pēc dublēšanas</string>
+  <string name="coverage_away">Dublējuma disks atvienots</string>
+  <string name="coverage_local">Kopija tikai šajā tālrunī</string>
+  <string name="coverage_ok">Pārbaudīti citā diskā</string>
+  <string name="coverage_bytes">Vēl jādublē · %1$s</string>
+  <string name="camera_second">Dublēt importētos failus otrā diskā</string>
+  <string name="camera_separate">Izvēlieties citu disku vai NAS. Jaunajā mapē nonāks tikai šī importa faili. FenoX saglabā privātu sarakstu atkārtotam mēģinājumam.</string>
+  <string name="resume_record">Lai pārbaudītu saglabātos blokus, izveidojiet savienojumu vēlreiz. Ja iepriekšējais mērķis nav pieejams, izvēlieties citu.</string>
+  <string name="resume_reset">Saglabāto daļu termiņš beidzies vai tās izdzēstas. Lejupielādējiet vēlreiz no servera.</string>
+  <string name="resume_compare">Lai pārbaudītu datus, serverim var būt jāsūta fails no sākuma.</string>
+  <string name="remote_date_kept">Saglabāts izmaiņu datums</string>
+  <string name="remote_date_assigned">Serveris piešķīra citu datumu</string>
+  <string name="remote_browse">Rādīt mapi Android failu atlasītājā</string>
+  <string name="remote_browse_hint">Tikai lasīšanai līdz atvienošanai. Lietotnes var paturēt atlasīto failu kopijas.</string>
+  <string name="remote_unpublish">Noņemt no Android failu atlasītāja</string>
+  <string name="nfs_readonly">NFSv3 · Tikai lasīšanai. Izmantojiet uzticamu tīklu un koplietojumu ar anonīmu piekļuvi. Dati nav šifrēti.</string>
+  <string name="localsend_address">Saņēmēja IP vai resursdatora nosaukums</string>
+  <string name="localsend_check">Pirms sūtīšanas pārbaudiet ierīces nosaukumu, adresi un ciparnospiedumu. Saņēmējs izvēlas pieņemamos failus.</string>
+  <string name="localsend_declined">Saņēmējs noraidīja pārsūtīšanu.</string>
+  <string name="localsend_wait">Gaida saņēmēju</string>
+  <string name="localsend_pin">Saņēmēja PIN (neobligāti)</string>
+  <string name="waiting_charging">Gaida uzlādi</string>
+  <string name="waiting_unmetered">Gaida tīklu bez datu ierobežojuma</string>
+  <string name="waiting_folder">Atkārtoti pievienojiet disku vai atļaujiet piekļuvi mapei</string>
+</resources>

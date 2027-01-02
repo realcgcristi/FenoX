@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Gjenopprett valgte bekreftede filer</string>
+  <string name="recovery_issues">Lagre listen over filer som ikke besto kontrollen</string>
+  <string name="coverage_check">Se hvilke filer som er sikkerhetskopiert</string>
+  <string name="coverage_hint">Siste kontroll. Koble til på nytt og sjekk sikkerhetskopien før du sletter noe.</string>
+  <string name="coverage_never">Ingen bekreftet sikkerhetskopi</string>
+  <string name="coverage_changed">Endret siden sikkerhetskopieringen</string>
+  <string name="coverage_away">Stasjonen med kopien er frakoblet</string>
+  <string name="coverage_local">Kopi bare på denne telefonen</string>
+  <string name="coverage_ok">Bekreftet på en annen stasjon</string>
+  <string name="coverage_bytes">Gjenstår å sikkerhetskopiere · %1$s</string>
+  <string name="camera_second">Sikkerhetskopier importen til en annen stasjon</string>
+  <string name="camera_separate">Velg en annen stasjon eller en NAS. Bare denne importen lagres i en ny mappe. FenoX lagrer en privat liste for nye forsøk.</string>
+  <string name="resume_record">Koble til igjen for å sjekke lagrede blokker. Velg et nytt mål hvis det gamle er utilgjengelig.</string>
+  <string name="resume_reset">Lagrede deler er utløpt eller slettet. Last ned på nytt fra serveren.</string>
+  <string name="resume_compare">Serveren må kanskje sende filen fra starten for å sjekke lagrede data.</string>
+  <string name="remote_date_kept">Endringsdato beholdt</string>
+  <string name="remote_date_assigned">Serveren tildelte en annen dato</string>
+  <string name="remote_browse">Vis mappen i filvelgeren på Android</string>
+  <string name="remote_browse_hint">Skrivebeskyttet til du kobler fra. Apper kan beholde kopier av valgte filer.</string>
+  <string name="remote_unpublish">Fjern fra filvelgeren på Android</string>
+  <string name="nfs_readonly">NFSv3 · Kun lesing. Bruk et pålitelig nettverk og en delt mappe med anonym tilgang. Dataene er ukrypterte.</string>
+  <string name="localsend_address">Mottakerens IP eller vertsnavn</string>
+  <string name="localsend_check">Sjekk enhetsnavn, adresse og fingeravtrykk før sending. Mottakeren velger hvilke filer som godtas.</string>
+  <string name="localsend_declined">Mottakeren avslo overføringen.</string>
+  <string name="localsend_wait">Venter på mottakeren</string>
+  <string name="localsend_pin">Mottakerens PIN-kode (valgfri)</string>
+  <string name="waiting_charging">Venter på lading</string>
+  <string name="waiting_unmetered">Venter på nettverk uten datagrense</string>
+  <string name="waiting_folder">Koble til stasjonen igjen eller gi tilgang til mappen</string>
+</resources>

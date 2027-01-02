@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">שחזור הקבצים המאומתים שנבחרו</string>
+  <string name="recovery_issues">שמירת רשימת הקבצים שלא עברו אימות</string>
+  <string name="coverage_check">בדיקת מצב הגיבוי</string>
+  <string name="coverage_hint">תוצאות הבדיקה האחרונה. לפני מחיקה יש להתחבר מחדש ולאמת את הגיבוי.</string>
+  <string name="coverage_never">אין גיבוי מאומת</string>
+  <string name="coverage_changed">השתנו מאז הגיבוי</string>
+  <string name="coverage_away">מיקום הגיבוי מנותק</string>
+  <string name="coverage_local">עותק בטלפון הזה בלבד</string>
+  <string name="coverage_ok">אומתו בכונן אחר</string>
+  <string name="coverage_bytes">נותר לגבות · %1$s</string>
+  <string name="camera_second">גיבוי הייבוא הזה לכונן נוסף</string>
+  <string name="camera_separate">יש לבחור כונן אחר או NAS. בתיקייה חדשה יישמרו רק קובצי הייבוא הזה. FenoX שומר רשימה פרטית לניסיון חוזר.</string>
+  <string name="resume_record">יש להתחבר מחדש לאימות המקטעים שנשמרו. אם היעד הקודם לא זמין, יש לבחור יעד אחר.</string>
+  <string name="resume_reset">תוקף החלקים שנשמרו פג או שהם נמחקו. יש להוריד שוב מהשרת.</string>
+  <string name="resume_compare">ייתכן שהשרת יצטרך לשלוח את הקובץ מההתחלה כדי לאמת את הנתונים.</string>
+  <string name="remote_date_kept">תאריך השינוי נשמר</string>
+  <string name="remote_date_assigned">השרת קבע תאריך אחר</string>
+  <string name="remote_browse">הצגת התיקייה בבורר הקבצים של Android</string>
+  <string name="remote_browse_hint">לקריאה בלבד עד הניתוק. אפליקציות יכולות לשמור עותקים מהקבצים שנבחרו.</string>
+  <string name="remote_unpublish">הסרה מבורר הקבצים של Android</string>
+  <string name="nfs_readonly">NFSv3 · לקריאה בלבד. יש להשתמש ברשת מהימנה ובשיתוף המאפשר גישה אנונימית. הנתונים אינם מוצפנים.</string>
+  <string name="localsend_address">כתובת IP או שם המארח של הנמען</string>
+  <string name="localsend_check">לפני השליחה יש לבדוק את שם המכשיר, הכתובת וטביעת האצבע. הנמען בוחר אילו קבצים לקבל.</string>
+  <string name="localsend_declined">הנמען דחה את ההעברה.</string>
+  <string name="localsend_wait">בהמתנה לנמען</string>
+  <string name="localsend_pin">קוד PIN של הנמען (אופציונלי)</string>
+  <string name="waiting_charging">בהמתנה לתחילת טעינה</string>
+  <string name="waiting_unmetered">בהמתנה לרשת ללא הגבלת נתונים</string>
+  <string name="waiting_folder">יש לחבר מחדש את הכונן או להעניק גישה לתיקייה</string>
+</resources>

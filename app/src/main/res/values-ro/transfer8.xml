@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Restaurează fișierele verificate selectate</string>
+  <string name="recovery_issues">Salvează lista fișierelor care nu au trecut verificarea</string>
+  <string name="coverage_check">Vezi ce fișiere au copii de siguranță</string>
+  <string name="coverage_hint">Rezultatele ultimei verificări. Reconectează unitatea și verifică din nou copia înainte de a șterge ceva.</string>
+  <string name="coverage_never">Fără copie de siguranță verificată</string>
+  <string name="coverage_changed">Modificate după ultima copie</string>
+  <string name="coverage_away">Unitatea cu copia e deconectată</string>
+  <string name="coverage_local">Copie doar pe acest telefon</string>
+  <string name="coverage_ok">Verificate pe altă unitate</string>
+  <string name="coverage_bytes">De salvat · %1$s</string>
+  <string name="camera_second">Salvează acest import și pe o a doua unitate</string>
+  <string name="camera_separate">Alege altă unitate sau un NAS. Doar acest import va fi salvat într-un dosar nou. FenoX păstrează o listă privată pentru reîncercare.</string>
+  <string name="resume_record">Reconectează-te pentru a verifica blocurile salvate. Alege altă destinație dacă cea inițială nu e disponibilă.</string>
+  <string name="resume_reset">Părțile salvate au expirat sau au fost șterse. Reia descărcarea de pe server.</string>
+  <string name="resume_compare">Pentru verificare, serverul poate trimite din nou fișierul de la început.</string>
+  <string name="remote_date_kept">Data modificării a fost păstrată</string>
+  <string name="remote_date_assigned">Serverul a atribuit altă dată</string>
+  <string name="remote_browse">Arată dosarul în selectorul de fișiere Android</string>
+  <string name="remote_browse_hint">Doar citire până la deconectare. Aplicațiile pot păstra copii ale fișierelor alese.</string>
+  <string name="remote_unpublish">Elimină din selectorul de fișiere Android</string>
+  <string name="nfs_readonly">NFSv3 · Doar citire. Folosește o rețea de încredere și un director exportat cu acces anonim. Datele nu sunt criptate.</string>
+  <string name="localsend_address">IP-ul sau numele gazdei destinatarului</string>
+  <string name="localsend_check">Verifică numele, adresa și amprenta dispozitivului înainte de trimitere. Destinatarul alege ce fișiere acceptă.</string>
+  <string name="localsend_declined">Destinatarul a refuzat transferul.</string>
+  <string name="localsend_wait">Se așteaptă răspunsul destinatarului</string>
+  <string name="localsend_pin">PIN-ul destinatarului (opțional)</string>
+  <string name="waiting_charging">Se așteaptă conectarea la încărcător</string>
+  <string name="waiting_unmetered">Se așteaptă o rețea fără limită de date</string>
+  <string name="waiting_folder">Reconectează unitatea sau acordă acces la dosar</string>
+</resources>

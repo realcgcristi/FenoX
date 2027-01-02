@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Leheneratu hautatutako fitxategi egiaztatuak</string>
+  <string name="recovery_issues">Gorde egiaztapena gainditu ez duten fitxategien zerrenda</string>
+  <string name="coverage_check">Begiratu zer fitxategik duten babeskopia</string>
+  <string name="coverage_hint">Azken egiaztapenaren emaitzak. Ezabatu aurretik, konektatu berriro eta egiaztatu babeskopia.</string>
+  <string name="coverage_never">Ez dago egiaztatutako babeskopiarik</string>
+  <string name="coverage_changed">Babeskopia egin ondoren aldatuak</string>
+  <string name="coverage_away">Babeskopiaren unitatea deskonektatuta</string>
+  <string name="coverage_local">Kopia telefono honetan soilik</string>
+  <string name="coverage_ok">Beste unitate batean egiaztatuak</string>
+  <string name="coverage_bytes">Babeskopia egiteko · %1$s</string>
+  <string name="camera_second">Egin inportazio honen babeskopia beste unitate batean</string>
+  <string name="camera_separate">Hautatu beste unitate bat edo NAS bat. Inportazio hau soilik gordeko da karpeta berri batean. FenoXek zerrenda pribatu bat gordeko du berriro saiatzeko.</string>
+  <string name="resume_record">Konektatu berriro gordetako blokeak egiaztatzeko. Aurreko helburua ez badago erabilgarri, hautatu beste bat.</string>
+  <string name="resume_reset">Gordetako zatiak iraungi edo ezabatu dira. Deskargatu berriro zerbitzaritik.</string>
+  <string name="resume_compare">Datuak egiaztatzeko, baliteke zerbitzariak fitxategia hasieratik berriz bidali behar izatea.</string>
+  <string name="remote_date_kept">Aldaketa-data mantendu da</string>
+  <string name="remote_date_assigned">Zerbitzariak beste data bat ezarri du</string>
+  <string name="remote_browse">Erakutsi karpeta Androiden fitxategi-hautatzailean</string>
+  <string name="remote_browse_hint">Irakurtzeko soilik deskonektatu arte. Aplikazioek hautatutako fitxategien kopiak gorde ditzakete.</string>
+  <string name="remote_unpublish">Kendu Androiden fitxategi-hautatzailetik</string>
+  <string name="nfs_readonly">NFSv3 · Irakurtzeko soilik. Erabili sare fidagarri bat eta sarbide anonimoa duen partekatze bat. Datuak zifratu gabe daude.</string>
+  <string name="localsend_address">Hartzailearen IPa edo ostalari-izena</string>
+  <string name="localsend_check">Bidali aurretik egiaztatu gailuaren izena, helbidea eta hatz-marka. Hartzaileak aukeratzen du zer fitxategi onartu.</string>
+  <string name="localsend_declined">Hartzaileak transferentzia baztertu du.</string>
+  <string name="localsend_wait">Hartzailearen zain</string>
+  <string name="localsend_pin">Hartzailearen PINa (aukerakoa)</string>
+  <string name="waiting_charging">Kargatzen hasteko zain</string>
+  <string name="waiting_unmetered">Datu-mugarik gabeko sare baten zain</string>
+  <string name="waiting_folder">Konektatu berriro unitatea edo eman karpetara sartzeko baimena</string>
+</resources>

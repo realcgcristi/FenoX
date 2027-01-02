@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Restaurar arquivos verificados selecionados</string>
+  <string name="recovery_issues">Salvar lista de arquivos que falharam na verificação</string>
+  <string name="coverage_check">Verificar quais arquivos têm backup</string>
+  <string name="coverage_hint">Resultado da última verificação. Reconecte e verifique o backup antes de excluir algo.</string>
+  <string name="coverage_never">Sem backup verificado</string>
+  <string name="coverage_changed">Alterados após o backup</string>
+  <string name="coverage_away">Unidade de backup desconectada</string>
+  <string name="coverage_local">Cópia só neste celular</string>
+  <string name="coverage_ok">Verificados em outra unidade</string>
+  <string name="coverage_bytes">Falta fazer backup · %1$s</string>
+  <string name="camera_second">Fazer backup desta importação em outra unidade</string>
+  <string name="camera_separate">Escolha outra unidade ou um NAS. Só esta importação vai para uma nova pasta. O FenoX guarda uma lista privada para tentar novamente.</string>
+  <string name="resume_record">Reconecte para verificar os blocos salvos. Se o destino anterior estiver indisponível, escolha outro.</string>
+  <string name="resume_reset">As partes salvas expiraram ou foram apagadas. Baixe de novo do servidor.</string>
+  <string name="resume_compare">O servidor pode precisar reenviar o arquivo desde o início para verificar os dados salvos.</string>
+  <string name="remote_date_kept">Data de modificação mantida</string>
+  <string name="remote_date_assigned">O servidor atribuiu outra data</string>
+  <string name="remote_browse">Mostrar esta pasta no seletor de arquivos do Android</string>
+  <string name="remote_browse_hint">Somente leitura até desconectar. Os apps podem guardar cópias dos arquivos escolhidos.</string>
+  <string name="remote_unpublish">Remover do seletor de arquivos do Android</string>
+  <string name="nfs_readonly">NFSv3 · Somente leitura. Use uma rede confiável e um compartilhamento com acesso anônimo. Dados sem criptografia.</string>
+  <string name="localsend_address">IP ou nome do host do destinatário</string>
+  <string name="localsend_check">Confira o nome, o endereço e a impressão digital do dispositivo antes do envio. O destinatário escolhe quais arquivos aceitar.</string>
+  <string name="localsend_declined">O destinatário recusou a transferência.</string>
+  <string name="localsend_wait">Aguardando o destinatário</string>
+  <string name="localsend_pin">PIN do destinatário (opcional)</string>
+  <string name="waiting_charging">Aguardando o início da carga</string>
+  <string name="waiting_unmetered">Aguardando uma rede sem limite de dados</string>
+  <string name="waiting_folder">Reconecte a unidade ou permita o acesso a esta pasta</string>
+</resources>

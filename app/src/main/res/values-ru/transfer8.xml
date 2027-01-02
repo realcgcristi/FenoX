@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Восстановить выбранные проверенные файлы</string>
+  <string name="recovery_issues">Сохранить список файлов, не прошедших проверку</string>
+  <string name="coverage_check">Проверить наличие резервных копий</string>
+  <string name="coverage_hint">Данные последней проверки. Перед удалением подключитесь снова и проверьте копию.</string>
+  <string name="coverage_never">Нет проверенной резервной копии</string>
+  <string name="coverage_changed">Изменены после создания копии</string>
+  <string name="coverage_away">Носитель с копией отключён</string>
+  <string name="coverage_local">Копия только на этом телефоне</string>
+  <string name="coverage_ok">Проверены на другом диске</string>
+  <string name="coverage_bytes">Осталось скопировать · %1$s</string>
+  <string name="camera_second">Сохранить копию импорта на втором диске</string>
+  <string name="camera_separate">Выберите другой диск или NAS. В новой папке будут только файлы этого импорта. FenoX сохранит закрытый список для повторной попытки.</string>
+  <string name="resume_record">Подключитесь снова для проверки сохранённых блоков. Если прежняя папка недоступна, выберите другую.</string>
+  <string name="resume_reset">Срок хранения частей истёк или они удалены. Скачайте файл с сервера заново.</string>
+  <string name="resume_compare">Для проверки данных серверу может потребоваться отправить файл с начала.</string>
+  <string name="remote_date_kept">Дата изменения сохранена</string>
+  <string name="remote_date_assigned">Сервер назначил другую дату</string>
+  <string name="remote_browse">Показать папку в окне выбора файлов Android</string>
+  <string name="remote_browse_hint">Только чтение до отключения. Приложения могут сохранять копии выбранных файлов.</string>
+  <string name="remote_unpublish">Убрать из окна выбора файлов Android</string>
+  <string name="nfs_readonly">NFSv3 · Только чтение. Используйте доверенную сеть и ресурс с анонимным доступом. Данные не шифруются.</string>
+  <string name="localsend_address">IP или имя узла получателя</string>
+  <string name="localsend_check">Перед отправкой проверьте имя, адрес и отпечаток устройства. Получатель выбирает файлы для приёма.</string>
+  <string name="localsend_declined">Получатель отклонил передачу.</string>
+  <string name="localsend_wait">Ожидание получателя</string>
+  <string name="localsend_pin">PIN получателя (необязательно)</string>
+  <string name="waiting_charging">Ожидание зарядки</string>
+  <string name="waiting_unmetered">Ожидание сети без лимита трафика</string>
+  <string name="waiting_folder">Подключите диск снова или разрешите доступ к папке</string>
+</resources>

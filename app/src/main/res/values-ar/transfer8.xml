@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">استعادة الملفات المحددة التي اجتازت التحقق</string>
+  <string name="recovery_issues">حفظ قائمة الملفات التي لم تجتز التحقق</string>
+  <string name="coverage_check">التحقق من تغطية النسخ الاحتياطي</string>
+  <string name="coverage_hint">نتائج آخر فحص. أعد الاتصال وتحقّق من النسخة الاحتياطية قبل الحذف.</string>
+  <string name="coverage_never">لا توجد نسخة احتياطية تم التحقق منها</string>
+  <string name="coverage_changed">تغيّرت بعد النسخ الاحتياطي</string>
+  <string name="coverage_away">انقطع الاتصال بموقع النسخة الاحتياطية</string>
+  <string name="coverage_local">نسخة على هذا الهاتف فقط</string>
+  <string name="coverage_ok">تم التحقق على محرك آخر</string>
+  <string name="coverage_bytes">المتبقي للنسخ الاحتياطي · %1$s</string>
+  <string name="camera_second">نسخ الملفات المستوردة احتياطيًا إلى محرك ثانٍ</string>
+  <string name="camera_separate">اختر محركًا آخر أو جهاز NAS. سيضم المجلد الجديد ملفات هذا الاستيراد فقط. يحتفظ FenoX بقائمة خاصة لإعادة المحاولة.</string>
+  <string name="resume_record">أعد الاتصال للتحقق من الأجزاء المحفوظة. اختر وجهة أخرى إذا لم تتوفر الوجهة السابقة.</string>
+  <string name="resume_reset">انتهت صلاحية الأجزاء المحفوظة أو حُذفت. أعد التنزيل من الخادم.</string>
+  <string name="resume_compare">قد يحتاج الخادم إلى إعادة إرسال الملف من البداية للتحقق من البيانات المحفوظة.</string>
+  <string name="remote_date_kept">تم الاحتفاظ بتاريخ التعديل</string>
+  <string name="remote_date_assigned">حدّد الخادم تاريخًا مختلفًا</string>
+  <string name="remote_browse">عرض هذا المجلد في منتقي ملفات Android</string>
+  <string name="remote_browse_hint">للقراءة فقط حتى قطع الاتصال. يمكن للتطبيقات الاحتفاظ بنسخ من الملفات التي تختارها.</string>
+  <string name="remote_unpublish">إزالة من منتقي ملفات Android</string>
+  <string name="nfs_readonly">NFSv3 · للقراءة فقط. استخدم شبكة موثوقة ومجلدًا مشتركًا يتيح الوصول المجهول. البيانات غير مشفّرة.</string>
+  <string name="localsend_address">عنوان IP أو اسم مضيف المستلِم</string>
+  <string name="localsend_check">تحقّق من اسم الجهاز وعنوانه وبصمته قبل الإرسال. يختار المستلِم الملفات التي يقبلها.</string>
+  <string name="localsend_declined">رفض المستلِم عملية النقل.</string>
+  <string name="localsend_wait">بانتظار المستلِم</string>
+  <string name="localsend_pin">رمز PIN للمستلِم (اختياري)</string>
+  <string name="waiting_charging">بانتظار بدء الشحن</string>
+  <string name="waiting_unmetered">بانتظار شبكة غير محدودة البيانات</string>
+  <string name="waiting_folder">أعد توصيل محرك الأقراص أو امنح إذن الوصول إلى المجلد</string>
+</resources>

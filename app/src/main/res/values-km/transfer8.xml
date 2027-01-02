@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">ស្ដារឯកសារដែលបានជ្រើសរើស និងផ្ទៀងផ្ទាត់</string>
+  <string name="recovery_issues">រក្សាទុកបញ្ជីឯកសារដែលផ្ទៀងផ្ទាត់មិនបាន</string>
+  <string name="coverage_check">ពិនិត្យឯកសារដែលមានច្បាប់ចម្លងបម្រុង</string>
+  <string name="coverage_hint">លទ្ធផលពិនិត្យចុងក្រោយ។ ភ្ជាប់ម្ដងទៀត និងផ្ទៀងផ្ទាត់ច្បាប់ចម្លងមុនពេលលុប។</string>
+  <string name="coverage_never">គ្មានច្បាប់ចម្លងបម្រុងដែលបានផ្ទៀងផ្ទាត់</string>
+  <string name="coverage_changed">បានប្ដូរក្រោយការបម្រុងទុក</string>
+  <string name="coverage_away">ថាសបម្រុងទុកបានផ្ដាច់</string>
+  <string name="coverage_local">មានច្បាប់ចម្លងតែលើទូរសព្ទនេះ</string>
+  <string name="coverage_ok">បានផ្ទៀងផ្ទាត់លើថាសផ្សេង</string>
+  <string name="coverage_bytes">នៅត្រូវបម្រុងទុក · %1$s</string>
+  <string name="camera_second">បម្រុងទុកឯកសារដែលបាននាំចូលលើថាសទីពីរ</string>
+  <string name="camera_separate">ជ្រើសថាសផ្សេង ឬ NAS។ ថតថ្មីមានតែឯកសារនាំចូលលើកនេះ។ FenoX រក្សាបញ្ជីឯកជនសម្រាប់ព្យាយាមម្ដងទៀត។</string>
+  <string name="resume_record">ភ្ជាប់ម្ដងទៀតដើម្បីពិនិត្យប្លុកដែលបានរក្សាទុក។ បើទីតាំងចាស់មិនអាចប្រើបាន សូមជ្រើសទីតាំងថ្មី។</string>
+  <string name="resume_reset">ផ្នែកដែលរក្សាទុកបានផុតកំណត់ ឬត្រូវបានលុប។ ទាញយកពីម៉ាស៊ីនមេម្ដងទៀត។</string>
+  <string name="resume_compare">ម៉ាស៊ីនមេអាចត្រូវផ្ញើឯកសារពីដើមដើម្បីផ្ទៀងផ្ទាត់ទិន្នន័យ។</string>
+  <string name="remote_date_kept">បានរក្សាកាលបរិច្ឆេទកែប្រែ</string>
+  <string name="remote_date_assigned">ម៉ាស៊ីនមេបានកំណត់កាលបរិច្ឆេទផ្សេង</string>
+  <string name="remote_browse">បង្ហាញថតនេះក្នុងកម្មវិធីជ្រើសឯកសារ Android</string>
+  <string name="remote_browse_hint">អានបានតែប៉ុណ្ណោះរហូតដល់ផ្ដាច់។ កម្មវិធីអាចរក្សាច្បាប់ចម្លងនៃឯកសារដែលបានជ្រើស។</string>
+  <string name="remote_unpublish">ដកចេញពីកម្មវិធីជ្រើសឯកសារ Android</string>
+  <string name="nfs_readonly">NFSv3 · សម្រាប់អានប៉ុណ្ណោះ។ ប្រើបណ្ដាញដែលទុកចិត្ត និងថតចែករំលែកដែលអនុញ្ញាតឱ្យចូលដោយអនាមិក។ ទិន្នន័យមិនបានអ៊ិនគ្រីបទេ។</string>
+  <string name="localsend_address">IP ឬឈ្មោះម៉ាស៊ីនអ្នកទទួល</string>
+  <string name="localsend_check">ពិនិត្យឈ្មោះ អាសយដ្ឋាន និងស្នាមម្រាមដៃឧបករណ៍មុនពេលផ្ញើ។ អ្នកទទួលជ្រើសឯកសារដែលត្រូវទទួល។</string>
+  <string name="localsend_declined">អ្នកទទួលបានបដិសេធការផ្ទេរ។</string>
+  <string name="localsend_wait">កំពុងរង់ចាំអ្នកទទួល</string>
+  <string name="localsend_pin">PIN អ្នកទទួល (ស្រេចចិត្ត)</string>
+  <string name="waiting_charging">កំពុងរង់ចាំការសាកថ្ម</string>
+  <string name="waiting_unmetered">កំពុងរង់ចាំបណ្ដាញគ្មានដែនកំណត់ទិន្នន័យ</string>
+  <string name="waiting_folder">ភ្ជាប់ថាសម្ដងទៀត ឬអនុញ្ញាតឱ្យចូលថតនេះ</string>
+</resources>

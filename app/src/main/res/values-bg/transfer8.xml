@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Възстановяване на избраните проверени файлове</string>
+  <string name="recovery_issues">Запазване на списък с файловете, които не са преминали проверката</string>
+  <string name="coverage_check">Проверка за резервни копия</string>
+  <string name="coverage_hint">Последна проверка. Преди изтриване се свържете отново и проверете копието.</string>
+  <string name="coverage_never">Няма проверено резервно копие</string>
+  <string name="coverage_changed">Променени след архивирането</string>
+  <string name="coverage_away">Дискът с копието е изключен</string>
+  <string name="coverage_local">Копие само на този телефон</string>
+  <string name="coverage_ok">Проверени на друг диск</string>
+  <string name="coverage_bytes">Остава за архивиране · %1$s</string>
+  <string name="camera_second">Запазване на копие от импортирането на втори диск</string>
+  <string name="camera_separate">Изберете друг диск или NAS. Само този импорт ще се запази в нова папка. FenoX пази личен списък за повторен опит.</string>
+  <string name="resume_record">Свържете се отново за проверка на записаните блокове. Ако предишното местоназначение е недостъпно, изберете друго.</string>
+  <string name="resume_reset">Записаните части са изтекли или изтрити. Изтеглете отново от сървъра.</string>
+  <string name="resume_compare">За проверката може да се наложи сървърът да изпрати файла отначало.</string>
+  <string name="remote_date_kept">Датата на промяна е запазена</string>
+  <string name="remote_date_assigned">Сървърът зададе друга дата</string>
+  <string name="remote_browse">Показване на папката в прозореца за избор на файлове на Android</string>
+  <string name="remote_browse_hint">Само за четене до прекъсване на връзката. Приложенията могат да запазят копия на избраните файлове.</string>
+  <string name="remote_unpublish">Премахване от прозореца за избор на файлове на Android</string>
+  <string name="nfs_readonly">NFSv3 · Само за четене. Използвайте надеждна мрежа и споделен ресурс с анонимен достъп. Данните не са шифровани.</string>
+  <string name="localsend_address">IP или име на хоста на получателя</string>
+  <string name="localsend_check">Преди изпращане проверете името, адреса и отпечатъка на устройството. Получателят избира кои файлове да приеме.</string>
+  <string name="localsend_declined">Получателят отказа прехвърлянето.</string>
+  <string name="localsend_wait">Изчаква се получателят</string>
+  <string name="localsend_pin">ПИН на получателя (по избор)</string>
+  <string name="waiting_charging">Изчаква се зареждане</string>
+  <string name="waiting_unmetered">Изчаква се мрежа без лимит на данните</string>
+  <string name="waiting_folder">Свържете отново диска или разрешете достъп до папката</string>
+</resources>

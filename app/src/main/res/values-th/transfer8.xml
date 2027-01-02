@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">กู้คืนไฟล์ที่เลือกซึ่งผ่านการตรวจสอบ</string>
+  <string name="recovery_issues">บันทึกรายชื่อไฟล์ที่ไม่ผ่านการตรวจสอบ</string>
+  <string name="coverage_check">ตรวจสอบว่าไฟล์ใดมีข้อมูลสำรอง</string>
+  <string name="coverage_hint">ผลการตรวจสอบล่าสุด เชื่อมต่อและตรวจสอบข้อมูลสำรองอีกครั้งก่อนลบ</string>
+  <string name="coverage_never">ไม่มีข้อมูลสำรองที่ยืนยันแล้ว</string>
+  <string name="coverage_changed">เปลี่ยนแปลงหลังสำรองข้อมูล</string>
+  <string name="coverage_away">ไดรฟ์สำรองไม่ได้เชื่อมต่อ</string>
+  <string name="coverage_local">มีสำเนาในโทรศัพท์นี้เท่านั้น</string>
+  <string name="coverage_ok">ยืนยันแล้วในไดรฟ์อื่น</string>
+  <string name="coverage_bytes">ยังต้องสำรองข้อมูล · %1$s</string>
+  <string name="camera_second">สำรองไฟล์ที่นำเข้าครั้งนี้ไว้ในไดรฟ์ที่สอง</string>
+  <string name="camera_separate">เลือกไดรฟ์อื่นหรือ NAS เฉพาะไฟล์ที่นำเข้าครั้งนี้จะอยู่ในโฟลเดอร์ใหม่ FenoX เก็บรายการส่วนตัวไว้ลองอีกครั้ง</string>
+  <string name="resume_record">เชื่อมต่ออีกครั้งเพื่อตรวจสอบบล็อกที่บันทึกไว้ เลือกปลายทางใหม่หากใช้ที่เดิมไม่ได้</string>
+  <string name="resume_reset">ส่วนที่บันทึกไว้หมดอายุหรือถูกลบ โปรดดาวน์โหลดจากเซิร์ฟเวอร์ใหม่</string>
+  <string name="resume_compare">เซิร์ฟเวอร์อาจต้องส่งไฟล์ใหม่ตั้งแต่ต้นเพื่อตรวจสอบข้อมูล</string>
+  <string name="remote_date_kept">เก็บวันที่แก้ไขไว้แล้ว</string>
+  <string name="remote_date_assigned">เซิร์ฟเวอร์กำหนดวันที่อื่น</string>
+  <string name="remote_browse">แสดงโฟลเดอร์นี้ในตัวเลือกไฟล์ Android</string>
+  <string name="remote_browse_hint">อ่านได้อย่างเดียวจนกว่าจะตัดการเชื่อมต่อ แอปอาจเก็บสำเนาไฟล์ที่คุณเลือก</string>
+  <string name="remote_unpublish">นำออกจากตัวเลือกไฟล์ Android</string>
+  <string name="nfs_readonly">NFSv3 · อ่านอย่างเดียว ใช้เครือข่ายที่เชื่อถือได้และโฟลเดอร์แชร์ที่อนุญาตให้เข้าถึงโดยไม่ระบุตัวตน ข้อมูลจะไม่ถูกเข้ารหัส</string>
+  <string name="localsend_address">IP หรือชื่อโฮสต์ของผู้รับ</string>
+  <string name="localsend_check">ตรวจสอบชื่อ ที่อยู่ และลายนิ้วมือของอุปกรณ์ก่อนส่ง ผู้รับเลือกไฟล์ที่จะรับได้</string>
+  <string name="localsend_declined">ผู้รับปฏิเสธการโอน</string>
+  <string name="localsend_wait">กำลังรอผู้รับ</string>
+  <string name="localsend_pin">PIN ของผู้รับ (ไม่บังคับ)</string>
+  <string name="waiting_charging">กำลังรอการชาร์จ</string>
+  <string name="waiting_unmetered">กำลังรอเครือข่ายที่ไม่จำกัดข้อมูล</string>
+  <string name="waiting_folder">เชื่อมต่อไดรฟ์ใหม่หรืออนุญาตให้เข้าถึงโฟลเดอร์นี้</string>
+</resources>

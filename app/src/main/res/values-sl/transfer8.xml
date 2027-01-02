@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Obnovi izbrane preverjene datoteke</string>
+  <string name="recovery_issues">Shrani seznam datotek, ki niso prestale preverjanja</string>
+  <string name="coverage_check">Preveri pokritost varnostnih kopij</string>
+  <string name="coverage_hint">Rezultat zadnjega preverjanja. Pred brisanjem se znova povežite in preverite kopijo.</string>
+  <string name="coverage_never">Ni preverjene varnostne kopije</string>
+  <string name="coverage_changed">Spremenjeno po kopiranju</string>
+  <string name="coverage_away">Pogon s kopijo ni povezan</string>
+  <string name="coverage_local">Kopija samo v tem telefonu</string>
+  <string name="coverage_ok">Preverjeno na drugem pogonu</string>
+  <string name="coverage_bytes">Še za varnostno kopiranje · %1$s</string>
+  <string name="camera_second">Shrani kopijo uvoza na drugi pogon</string>
+  <string name="camera_separate">Izberite drug pogon ali NAS. V novo mapo bo shranjen le ta uvoz. FenoX hrani zasebni seznam za ponovni poskus.</string>
+  <string name="resume_record">Znova se povežite in preverite shranjene bloke. Če prejšnji cilj ni na voljo, izberite drugega.</string>
+  <string name="resume_reset">Shranjeni deli so potekli ali izbrisani. Znova prenesite s strežnika.</string>
+  <string name="resume_compare">Strežnik bo za preverjanje podatkov morda moral poslati datoteko od začetka.</string>
+  <string name="remote_date_kept">Datum spremembe ohranjen</string>
+  <string name="remote_date_assigned">Strežnik je določil drug datum</string>
+  <string name="remote_browse">Pokaži mapo v izbirniku datotek Android</string>
+  <string name="remote_browse_hint">Do prekinitve samo za branje. Aplikacije lahko obdržijo kopije izbranih datotek.</string>
+  <string name="remote_unpublish">Odstrani iz izbirnika datotek Android</string>
+  <string name="nfs_readonly">NFSv3 · Samo za branje. Uporabite zaupanja vredno omrežje in mapo v skupni rabi z anonimnim dostopom. Podatki niso šifrirani.</string>
+  <string name="localsend_address">IP ali ime gostitelja prejemnika</string>
+  <string name="localsend_check">Pred pošiljanjem preverite ime, naslov in prstni odtis naprave. Prejemnik izbere, katere datoteke sprejme.</string>
+  <string name="localsend_declined">Prejemnik je zavrnil prenos.</string>
+  <string name="localsend_wait">Čakanje na prejemnika</string>
+  <string name="localsend_pin">PIN prejemnika (izbirno)</string>
+  <string name="waiting_charging">Čakanje na polnjenje</string>
+  <string name="waiting_unmetered">Čakanje na omrežje brez omejitve podatkov</string>
+  <string name="waiting_folder">Znova priključite pogon ali dovolite dostop do mape</string>
+</resources>

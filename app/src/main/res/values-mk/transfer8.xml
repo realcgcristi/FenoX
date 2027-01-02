@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Врати ги избраните проверени датотеки</string>
+  <string name="recovery_issues">Зачувај список на датотеки што не ја поминаа проверката</string>
+  <string name="coverage_check">Провери кои датотеки имаат резервна копија</string>
+  <string name="coverage_hint">Резултати од последната проверка. Пред бришење поврзете се повторно и проверете ја копијата.</string>
+  <string name="coverage_never">Нема проверена резервна копија</string>
+  <string name="coverage_changed">Изменети по копирањето</string>
+  <string name="coverage_away">Дискот со копијата е исклучен</string>
+  <string name="coverage_local">Копија само на телефонов</string>
+  <string name="coverage_ok">Проверени на друг диск</string>
+  <string name="coverage_bytes">Останува за копирање · %1$s</string>
+  <string name="camera_second">Зачувај копија од увозот на втор диск</string>
+  <string name="camera_separate">Изберете друг диск или NAS. Во новата папка ќе биде само овој увоз. FenoX чува приватен список за повторен обид.</string>
+  <string name="resume_record">Поврзете се повторно за да ги проверите зачуваните блокови. Ако старата цел е недостапна, изберете друга.</string>
+  <string name="resume_reset">Зачуваните делови истекоа или се избришани. Преземете повторно од серверот.</string>
+  <string name="resume_compare">За проверка на податоците серверот може да ја испрати датотеката од почеток.</string>
+  <string name="remote_date_kept">Датумот на измена е зачуван</string>
+  <string name="remote_date_assigned">Серверот одреди друг датум</string>
+  <string name="remote_browse">Прикажи ја папката во избирачот на датотеки на Android</string>
+  <string name="remote_browse_hint">Само за читање до исклучување. Апликациите може да зачуваат копии од избраните датотеки.</string>
+  <string name="remote_unpublish">Отстрани од избирачот на датотеки на Android</string>
+  <string name="nfs_readonly">NFSv3 · Само за читање. Користете доверлива мрежа и споделена папка со анонимен пристап. Податоците не се шифрирани.</string>
+  <string name="localsend_address">IP или име на домаќинот на примачот</string>
+  <string name="localsend_check">Проверете ги името, адресата и отпечатокот на уредот пред праќање. Примачот избира кои датотеки ќе ги прифати.</string>
+  <string name="localsend_declined">Примачот го одби преносот.</string>
+  <string name="localsend_wait">Се чека примачот</string>
+  <string name="localsend_pin">PIN на примачот (незадолжително)</string>
+  <string name="waiting_charging">Се чека полнење</string>
+  <string name="waiting_unmetered">Се чека мрежа без ограничување на податоци</string>
+  <string name="waiting_folder">Поврзете го дискот повторно или дозволете пристап до папката</string>
+</resources>

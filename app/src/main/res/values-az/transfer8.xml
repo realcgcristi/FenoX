@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Seçilmiş təsdiqlənmiş faylları bərpa et</string>
+  <string name="recovery_issues">Yoxlamadan keçməyən faylların siyahısını saxla</string>
+  <string name="coverage_check">Hansı faylların ehtiyat nüsxəsi olduğunu yoxla</string>
+  <string name="coverage_hint">Son yoxlamanın nəticəsi. Silməzdən əvvəl yenidən qoşulub ehtiyat nüsxəni yoxlayın.</string>
+  <string name="coverage_never">Təsdiqlənmiş ehtiyat nüsxə yoxdur</string>
+  <string name="coverage_changed">Nüsxə yaradıldıqdan sonra dəyişib</string>
+  <string name="coverage_away">Ehtiyat diski qoşulmayıb</string>
+  <string name="coverage_local">Nüsxə yalnız bu telefondadır</string>
+  <string name="coverage_ok">Başqa diskdə təsdiqlənib</string>
+  <string name="coverage_bytes">Nüsxəsi yaradılmalıdır · %1$s</string>
+  <string name="camera_second">İdxal edilmiş faylların nüsxəsini ikinci diskə yaz</string>
+  <string name="camera_separate">Başqa disk və ya NAS seçin. Yeni qovluğa yalnız bu dəfə idxal olunanlar yazılacaq. FenoX təkrar cəhd üçün şəxsi siyahı saxlayır.</string>
+  <string name="resume_record">Saxlanmış blokları yoxlamaq üçün yenidən qoşulun. Əvvəlki yer əlçatan deyilsə, yenisini seçin.</string>
+  <string name="resume_reset">Saxlanmış hissələrin vaxtı bitib və ya silinib. Serverdən yenidən endirin.</string>
+  <string name="resume_compare">Məlumatları yoxlamaq üçün server faylı əvvəldən göndərməli ola bilər.</string>
+  <string name="remote_date_kept">Dəyişiklik tarixi saxlanıldı</string>
+  <string name="remote_date_assigned">Server başqa tarix təyin etdi</string>
+  <string name="remote_browse">Qovluğu Android fayl seçicisində göstər</string>
+  <string name="remote_browse_hint">Bağlantı kəsilənədək yalnız oxumaq olar. Tətbiqlər seçilmiş faylların nüsxələrini saxlaya bilər.</string>
+  <string name="remote_unpublish">Android fayl seçicisindən çıxar</string>
+  <string name="nfs_readonly">NFSv3 · Yalnız oxumaq üçün. Etibarlı şəbəkə və anonim girişli paylaşım istifadə edin. Məlumatlar şifrələnmir.</string>
+  <string name="localsend_address">Alıcının IP ünvanı və ya host adı</string>
+  <string name="localsend_check">Göndərməzdən əvvəl cihazın adını, ünvanını və barmaq izini yoxlayın. Alıcı hansı faylları qəbul edəcəyini seçir.</string>
+  <string name="localsend_declined">Alıcı ötürməni rədd etdi.</string>
+  <string name="localsend_wait">Alıcı gözlənilir</string>
+  <string name="localsend_pin">Alıcının PIN kodu (istəyə bağlı)</string>
+  <string name="waiting_charging">Enerji yığılması gözlənilir</string>
+  <string name="waiting_unmetered">Limitsiz şəbəkə gözlənilir</string>
+  <string name="waiting_folder">Diski yenidən qoşun və ya qovluğa giriş icazəsi verin</string>
+</resources>

@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Endurheimta valdar staðfestar skrár</string>
+  <string name="recovery_issues">Vista lista yfir skrár sem stóðust ekki prófun</string>
+  <string name="coverage_check">Athuga afritunarstöðu skráa</string>
+  <string name="coverage_hint">Niðurstaða síðustu athugunar. Tengstu aftur og staðfestu afritið áður en þú eyðir nokkru.</string>
+  <string name="coverage_never">Ekkert staðfest öryggisafrit</string>
+  <string name="coverage_changed">Breytt eftir afritun</string>
+  <string name="coverage_away">Afritunardrif aftengt</string>
+  <string name="coverage_local">Afrit aðeins í þessum síma</string>
+  <string name="coverage_ok">Staðfest á öðru drifi</string>
+  <string name="coverage_bytes">Eftir að afrita · %1$s</string>
+  <string name="camera_second">Afrita innfluttar skrár á annað drif</string>
+  <string name="camera_separate">Veldu annað drif eða NAS. Aðeins skrárnar úr þessum innflutningi fara í nýja möppu. FenoX geymir einkalista til að reyna aftur.</string>
+  <string name="resume_record">Tengstu aftur til að staðfesta vistaða hluta. Veldu nýjan áfangastað ef sá fyrri er ekki tiltækur.</string>
+  <string name="resume_reset">Vistaðir hlutar eru útrunnir eða þeim var eytt. Sæktu aftur af þjóni.</string>
+  <string name="resume_compare">Þjónninn gæti þurft að senda skrána frá byrjun til að staðfesta gögnin.</string>
+  <string name="remote_date_kept">Breytingardagsetningu haldið</string>
+  <string name="remote_date_assigned">Þjónninn úthlutaði annarri dagsetningu</string>
+  <string name="remote_browse">Sýna möppuna í skráavali Android</string>
+  <string name="remote_browse_hint">Skrifvarið þar til tenging rofnar. Forrit geta geymt afrit af völdum skrám.</string>
+  <string name="remote_unpublish">Fjarlægja úr skráavali Android</string>
+  <string name="nfs_readonly">NFSv3 · Skrifvarið. Notaðu traust net og sameiginlega möppu með nafnlausum aðgangi. Gögn eru ódulkóðuð.</string>
+  <string name="localsend_address">IP-tala eða vélarheiti viðtakanda</string>
+  <string name="localsend_check">Athugaðu heiti tækis, vistfang og fingrafar fyrir sendingu. Viðtakandinn velur hvaða skrám er tekið við.</string>
+  <string name="localsend_declined">Viðtakandi hafnaði flutningi.</string>
+  <string name="localsend_wait">Bíð eftir viðtakanda</string>
+  <string name="localsend_pin">PIN viðtakanda (valfrjálst)</string>
+  <string name="waiting_charging">Bíð eftir hleðslu</string>
+  <string name="waiting_unmetered">Bíð eftir neti án gagnatakmarkana</string>
+  <string name="waiting_folder">Tengdu drifið aftur eða veittu aðgang að möppunni</string>
+</resources>

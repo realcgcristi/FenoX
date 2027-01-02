@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Rejesha faili zilizochaguliwa na kuthibitishwa</string>
+  <string name="recovery_issues">Hifadhi orodha ya faili zilizoshindwa kuthibitishwa</string>
+  <string name="coverage_check">Angalia faili zilizo na nakala rudufu</string>
+  <string name="coverage_hint">Matokeo ya ukaguzi wa mwisho. Unganisha tena na uthibitishe nakala kabla ya kufuta chochote.</string>
+  <string name="coverage_never">Hakuna nakala rudufu iliyothibitishwa</string>
+  <string name="coverage_changed">Zilibadilika baada ya kuhifadhi nakala</string>
+  <string name="coverage_away">Hifadhi ya nakala imetenganishwa</string>
+  <string name="coverage_local">Nakala kwenye simu hii pekee</string>
+  <string name="coverage_ok">Zimethibitishwa kwenye diski nyingine</string>
+  <string name="coverage_bytes">Bado zinahitaji nakala · %1$s</string>
+  <string name="camera_second">Hifadhi nakala ya faili hizi kwenye diski ya pili</string>
+  <string name="camera_separate">Chagua diski nyingine au NAS. Faili zilizoletwa sasa pekee zitawekwa katika folda mpya. FenoX huhifadhi orodha binafsi ya kujaribu tena.</string>
+  <string name="resume_record">Unganisha tena ili kuthibitisha sehemu zilizohifadhiwa. Chagua mahali pengine ikiwa pa awali hapapatikani.</string>
+  <string name="resume_reset">Muda wa sehemu zilizohifadhiwa umeisha au zimefutwa. Pakua tena kutoka kwenye seva.</string>
+  <string name="resume_compare">Huenda seva ikahitaji kutuma faili upya kuanzia mwanzo ili kukagua data.</string>
+  <string name="remote_date_kept">Tarehe ya marekebisho imehifadhiwa</string>
+  <string name="remote_date_assigned">Seva imeweka tarehe nyingine</string>
+  <string name="remote_browse">Onyesha folda hii kwenye kiteua faili cha Android</string>
+  <string name="remote_browse_hint">Kusoma pekee hadi utenganishe. Programu zinaweza kubaki na nakala za faili utakazochagua.</string>
+  <string name="remote_unpublish">Ondoa kwenye kiteua faili cha Android</string>
+  <string name="nfs_readonly">NFSv3 · Kusoma pekee. Tumia mtandao unaoaminika na folda inayoruhusu ufikiaji bila utambulisho. Data haijasimbwa kwa njia fiche.</string>
+  <string name="localsend_address">IP au jina la seva pangishi la mpokeaji</string>
+  <string name="localsend_check">Kagua jina, anwani na alama ya kifaa kabla ya kutuma. Mpokeaji huchagua faili za kukubali.</string>
+  <string name="localsend_declined">Mpokeaji amekataa uhamishaji.</string>
+  <string name="localsend_wait">Inasubiri mpokeaji</string>
+  <string name="localsend_pin">PIN ya mpokeaji (si lazima)</string>
+  <string name="waiting_charging">Inasubiri kuchaji</string>
+  <string name="waiting_unmetered">Inasubiri mtandao usio na kikomo cha data</string>
+  <string name="waiting_folder">Unganisha tena diski au ruhusu ufikiaji wa folda hii</string>
+</resources>

@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">የተመረጡ የተረጋገጡ ፋይሎችን መልስ</string>
+  <string name="recovery_issues">ማረጋገጥ ያልተቻለውን የፋይሎች ዝርዝር አስቀምጥ</string>
+  <string name="coverage_check">የትኞቹ ፋይሎች ምትኬ እንዳላቸው ፈትሽ</string>
+  <string name="coverage_hint">የመጨረሻው ፍተሻ ውጤት። ከመሰረዝዎ በፊት እንደገና ይገናኙና ምትኬውን ያረጋግጡ።</string>
+  <string name="coverage_never">የተረጋገጠ ምትኬ የለም</string>
+  <string name="coverage_changed">ከምትኬ በኋላ የተቀየሩ</string>
+  <string name="coverage_away">የምትኬው ድራይቭ ተለያይቷል</string>
+  <string name="coverage_local">ቅጂው በዚህ ስልክ ብቻ ነው</string>
+  <string name="coverage_ok">በሌላ ድራይቭ ላይ ተረጋግጧል</string>
+  <string name="coverage_bytes">ምትኬ የሚያስፈልገው · %1$s</string>
+  <string name="camera_second">የገቡትን ፋይሎች በሁለተኛ ድራይቭ ላይ ምትኬ አስቀምጥ</string>
+  <string name="camera_separate">ሌላ ድራይቭ ወይም NAS ይምረጡ። አዲሱ አቃፊ አሁን የገቡትን ፋይሎች ብቻ ይይዛል። FenoX ለድጋሚ ሙከራ የግል ዝርዝር ያስቀምጣል።</string>
+  <string name="resume_record">የተቀመጡትን ክፍሎች ለማረጋገጥ እንደገና ይገናኙ። የቀድሞው መድረሻ ከሌለ አዲስ ይምረጡ።</string>
+  <string name="resume_reset">የተቀመጡት ክፍሎች ጊዜ አልፎባቸዋል ወይም ተሰርዘዋል። ከአገልጋዩ እንደገና ያውርዱ።</string>
+  <string name="resume_compare">ውሂቡን ለማረጋገጥ አገልጋዩ ፋይሉን ከመጀመሪያው ሊልክ ይችላል።</string>
+  <string name="remote_date_kept">የለውጥ ቀን ተጠብቋል</string>
+  <string name="remote_date_assigned">አገልጋዩ ሌላ ቀን መድቧል</string>
+  <string name="remote_browse">አቃፊውን በAndroid ፋይል መምረጫ አሳይ</string>
+  <string name="remote_browse_hint">እስኪቋረጥ ድረስ ለንባብ ብቻ። መተግበሪያዎች የመረጧቸውን ፋይሎች ቅጂ ሊያስቀምጡ ይችላሉ።</string>
+  <string name="remote_unpublish">ከAndroid ፋይል መምረጫ አስወግድ</string>
+  <string name="nfs_readonly">NFSv3 · ለንባብ ብቻ። የታመነ አውታረ መረብና ያለ መለያ መድረስ የሚፈቅድ የጋራ አቃፊ ይጠቀሙ። ውሂቡ አልተመሰጠረም።</string>
+  <string name="localsend_address">የተቀባዩ IP ወይም የአስተናጋጅ ስም</string>
+  <string name="localsend_check">ከመላክዎ በፊት የመሣሪያውን ስም፣ አድራሻና አሻራ ያረጋግጡ። ተቀባዩ የሚቀበላቸውን ፋይሎች ይመርጣል።</string>
+  <string name="localsend_declined">ተቀባዩ ዝውውሩን አልተቀበለም።</string>
+  <string name="localsend_wait">ተቀባዩን በመጠበቅ ላይ</string>
+  <string name="localsend_pin">የተቀባዩ ፒን (አማራጭ)</string>
+  <string name="waiting_charging">ኃይል መሙላትን በመጠበቅ ላይ</string>
+  <string name="waiting_unmetered">ያልተገደበ አውታረ መረብ በመጠበቅ ላይ</string>
+  <string name="waiting_folder">ድራይቩን እንደገና ያገናኙ ወይም ለአቃፊው መዳረሻ ይስጡ</string>
+</resources>

@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Buyisela amafayela akhethiwe aqinisekisiwe</string>
+  <string name="recovery_issues">Londoloza uhlu lwamafayela angaphumelelanga ukuqinisekiswa</string>
+  <string name="coverage_check">Hlola ukuthi imaphi amafayela anamakhophi ayisipele</string>
+  <string name="coverage_hint">Imiphumela yokuhlola kokugcina. Xhuma futhi uqinisekise ikhophi ngaphambi kokususa okuthile.</string>
+  <string name="coverage_never">Ayikho ikhophi eyisipele eqinisekisiwe</string>
+  <string name="coverage_changed">Kushintshile ngemva kokukopisha</string>
+  <string name="coverage_away">Idrayivu yesipele inqanyuliwe</string>
+  <string name="coverage_local">Ikhophi ikule foni kuphela</string>
+  <string name="coverage_ok">Kuqinisekiswe kwenye idrayivu</string>
+  <string name="coverage_bytes">Kusadinga ikhophi eyisipele · %1$s</string>
+  <string name="camera_second">Yenza ikhophi yalokhu okungenisiwe kudrayivu yesibili</string>
+  <string name="camera_separate">Khetha enye idrayivu noma i-NAS. Yilokhu okungenisiwe kuphela okuzofakwa kufolda entsha. I-FenoX igcina uhlu oluyimfihlo ukuze uphinde uzame.</string>
+  <string name="resume_record">Xhuma futhi ukuze uhlole izingxenye ezilondoloziwe. Khetha enye indawo uma eyangaphambili ingatholakali.</string>
+  <string name="resume_reset">Izingxenye ezilondoloziwe ziphelelwe isikhathi noma zisuliwe. Landa futhi kuseva.</string>
+  <string name="resume_compare">Iseva ingase idinge ukuthumela ifayela kabusha kusukela ekuqaleni ukuze ihlole idatha.</string>
+  <string name="remote_date_kept">Idethi yokushintsha igciniwe</string>
+  <string name="remote_date_assigned">Iseva ibeke enye idethi</string>
+  <string name="remote_browse">Bonisa ifolda kusikhethi samafayela se-Android</string>
+  <string name="remote_browse_hint">Funda kuphela uze unqamule. Izinhlelo zokusebenza zingagcina amakhophi wamafayela owakhethile.</string>
+  <string name="remote_unpublish">Susa kusikhethi samafayela se-Android</string>
+  <string name="nfs_readonly">NFSv3 · Funda kuphela. Sebenzisa inethiwekhi ethembekile nefolda evumela ukufinyelela ngaphandle kwegama. Idatha ayibethelwe.</string>
+  <string name="localsend_address">I-IP noma igama lomsingathi womamukeli</string>
+  <string name="localsend_check">Hlola igama, ikheli nesigxivizo sedivayisi ngaphambi kokuthumela. Umamukeli ukhetha amafayela azokwamukela.</string>
+  <string name="localsend_declined">Umamukeli wenqabile ukudlulisa.</string>
+  <string name="localsend_wait">Ilinde umamukeli</string>
+  <string name="localsend_pin">I-PIN yomamukeli (akuphoqelekile)</string>
+  <string name="waiting_charging">Ilinde ukushajwa</string>
+  <string name="waiting_unmetered">Ilinde inethiwekhi engenamkhawulo wedatha</string>
+  <string name="waiting_folder">Xhuma idrayivu futhi noma uvumele ukufinyelela kufolda</string>
+</resources>

@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">選択した検証済みファイルを復元</string>
+  <string name="recovery_issues">検証に失敗したファイルの一覧を保存</string>
+  <string name="coverage_check">バックアップの状況を確認</string>
+  <string name="coverage_hint">前回の確認結果です。削除する前に再接続してバックアップを検証してください。</string>
+  <string name="coverage_never">検証済みのバックアップなし</string>
+  <string name="coverage_changed">バックアップ後に変更あり</string>
+  <string name="coverage_away">バックアップ先が未接続</string>
+  <string name="coverage_local">この端末にのみコピーあり</string>
+  <string name="coverage_ok">別のドライブで検証済み</string>
+  <string name="coverage_bytes">バックアップが必要 · %1$s</string>
+  <string name="camera_second">今回の取り込み内容を別のドライブにも保存</string>
+  <string name="camera_separate">別のドライブか NAS を選択してください。新しいフォルダには今回取り込んだファイルだけが入ります。FenoX は再試行用の非公開リストを保存します。</string>
+  <string name="resume_record">再接続して保存済みブロックを検証してください。以前の保存先が使えない場合は別の場所を選択してください。</string>
+  <string name="resume_reset">保存済みの部分は期限切れか削除済みです。サーバーから再度ダウンロードしてください。</string>
+  <string name="resume_compare">保存済みデータの検証のため、サーバーがファイルを最初から再送する場合があります。</string>
+  <string name="remote_date_kept">更新日を保持しました</string>
+  <string name="remote_date_assigned">サーバーが別の日付を設定しました</string>
+  <string name="remote_browse">このフォルダを Android のファイル選択画面に表示</string>
+  <string name="remote_browse_hint">切断するまで読み取り専用で利用できます。アプリは選択したファイルのコピーを保持できます。</string>
+  <string name="remote_unpublish">Android のファイル選択画面から削除</string>
+  <string name="nfs_readonly">NFSv3 · 読み取り専用。信頼できるネットワークと匿名アクセス可能な共有を使用してください。データは暗号化されません。</string>
+  <string name="localsend_address">受信側の IP またはホスト名</string>
+  <string name="localsend_check">送信前にデバイス名、アドレス、フィンガープリントを確認してください。受信側は受け取るファイルを選べます。</string>
+  <string name="localsend_declined">受信側が転送を拒否しました。</string>
+  <string name="localsend_wait">受信側の応答待ち</string>
+  <string name="localsend_pin">受信側の PIN（任意）</string>
+  <string name="waiting_charging">充電開始待ち</string>
+  <string name="waiting_unmetered">従量制でないネットワークを待機中</string>
+  <string name="waiting_folder">ドライブを再接続するか、このフォルダへのアクセスを許可してください</string>
+</resources>

@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Ausgewählte geprüfte Dateien wiederherstellen</string>
+  <string name="recovery_issues">Liste der Dateien mit fehlgeschlagener Prüfung speichern</string>
+  <string name="coverage_check">Sicherungsstand prüfen</string>
+  <string name="coverage_hint">Stand der letzten Prüfung. Vor dem Löschen erneut verbinden und die Sicherung prüfen.</string>
+  <string name="coverage_never">Keine geprüfte Sicherung</string>
+  <string name="coverage_changed">Seit der Sicherung geändert</string>
+  <string name="coverage_away">Sicherungsziel getrennt</string>
+  <string name="coverage_local">Kopie nur auf diesem Gerät</string>
+  <string name="coverage_ok">Auf anderem Laufwerk geprüft</string>
+  <string name="coverage_bytes">Noch zu sichern · %1$s</string>
+  <string name="camera_second">Import auf zweitem Laufwerk sichern</string>
+  <string name="camera_separate">Anderes Laufwerk oder NAS wählen. Nur dieser Import landet in einem neuen Ordner. FenoX speichert für erneute Versuche eine private Liste.</string>
+  <string name="resume_record">Zum Prüfen gespeicherter Blöcke erneut verbinden. Ist das bisherige Ziel nicht verfügbar, ein neues wählen.</string>
+  <string name="resume_reset">Gespeicherte Teile sind abgelaufen oder wurden gelöscht. Erneut vom Server laden.</string>
+  <string name="resume_compare">Zum Prüfen muss der Server die Datei eventuell von Anfang an senden.</string>
+  <string name="remote_date_kept">Änderungsdatum beibehalten</string>
+  <string name="remote_date_assigned">Server hat ein anderes Datum vergeben</string>
+  <string name="remote_browse">Ordner in der Android-Dateiauswahl anzeigen</string>
+  <string name="remote_browse_hint">Bis zur Trennung nur lesbar. Apps können Kopien ausgewählter Dateien behalten.</string>
+  <string name="remote_unpublish">Aus der Android-Dateiauswahl entfernen</string>
+  <string name="nfs_readonly">NFSv3 · Nur lesbar. Vertrauenswürdiges Netzwerk und Freigabe mit anonymem Zugriff verwenden. Daten sind unverschlüsselt.</string>
+  <string name="localsend_address">IP oder Hostname des Empfängers</string>
+  <string name="localsend_check">Vor dem Senden Gerätenamen, Adresse und Fingerabdruck prüfen. Der Empfänger wählt, welche Dateien er annimmt.</string>
+  <string name="localsend_declined">Der Empfänger hat die Übertragung abgelehnt.</string>
+  <string name="localsend_wait">Warten auf Empfänger</string>
+  <string name="localsend_pin">Empfänger-PIN (optional)</string>
+  <string name="waiting_charging">Warten auf Ladebeginn</string>
+  <string name="waiting_unmetered">Warten auf ein Netzwerk ohne Datenlimit</string>
+  <string name="waiting_folder">Laufwerk erneut verbinden oder Ordnerzugriff gewähren</string>
+</resources>

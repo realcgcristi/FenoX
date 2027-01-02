@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">தேர்ந்தெடுத்த சரிபார்க்கப்பட்ட கோப்புகளை மீட்டெடு</string>
+  <string name="recovery_issues">சரிபார்ப்பில் தோல்வியடைந்த கோப்புகளின் பட்டியலைச் சேமி</string>
+  <string name="coverage_check">எந்தக் கோப்புகளுக்கு காப்புப்பிரதி உள்ளது எனப் பார்</string>
+  <string name="coverage_hint">கடைசிச் சோதனை முடிவுகள். நீக்கும் முன் மீண்டும் இணைந்து காப்புப்பிரதியைச் சரிபார்க்கவும்.</string>
+  <string name="coverage_never">சரிபார்க்கப்பட்ட காப்புப்பிரதி இல்லை</string>
+  <string name="coverage_changed">காப்புப்பிரதிக்குப் பின் மாறியவை</string>
+  <string name="coverage_away">காப்புப்பிரதி இயக்ககம் துண்டிக்கப்பட்டது</string>
+  <string name="coverage_local">இந்த மொபைலில் மட்டுமே நகல் உள்ளது</string>
+  <string name="coverage_ok">வேறு இயக்ககத்தில் சரிபார்க்கப்பட்டது</string>
+  <string name="coverage_bytes">காப்பெடுக்க வேண்டியவை · %1$s</string>
+  <string name="camera_second">இறக்குமதி செய்தவற்றை இரண்டாவது இயக்ககத்தில் காப்பெடு</string>
+  <string name="camera_separate">வேறு இயக்ககம் அல்லது NAS தேர்வு செய்யவும். புதிய கோப்புறையில் இப்போது இறக்குமதி செய்தவை மட்டுமே இருக்கும். மீண்டும் முயல FenoX தனிப்பட்ட பட்டியலை வைத்திருக்கும்.</string>
+  <string name="resume_record">சேமித்த பகுதிகளைச் சரிபார்க்க மீண்டும் இணைக்கவும். பழைய இடம் கிடைக்காவிட்டால் வேறு இடத்தைத் தேர்வு செய்யவும்.</string>
+  <string name="resume_reset">சேமித்த பகுதிகள் காலாவதியாகின அல்லது நீக்கப்பட்டன. சேவையகத்திலிருந்து மீண்டும் பதிவிறக்கவும்.</string>
+  <string name="resume_compare">தரவைச் சரிபார்க்கச் சேவையகம் தொடக்கத்திலிருந்து மீண்டும் கோப்பை அனுப்ப நேரிடலாம்.</string>
+  <string name="remote_date_kept">மாற்றிய தேதி தக்கவைக்கப்பட்டது</string>
+  <string name="remote_date_assigned">சேவையகம் வேறு தேதியை அமைத்தது</string>
+  <string name="remote_browse">Android கோப்புத் தேர்வியில் இந்தக் கோப்புறையைக் காட்டு</string>
+  <string name="remote_browse_hint">இணைப்பைத் துண்டிக்கும் வரை படிக்க மட்டும். தேர்ந்தெடுத்த கோப்புகளின் நகல்களை ஆப்ஸ் வைத்திருக்கலாம்.</string>
+  <string name="remote_unpublish">Android கோப்புத் தேர்வியிலிருந்து அகற்று</string>
+  <string name="nfs_readonly">NFSv3 · படிக்க மட்டும். நம்பகமான நெட்வொர்க்கையும் அடையாளமில்லா அணுகலை அனுமதிக்கும் பகிர்வையும் பயன்படுத்தவும். தரவு என்கிரிப்ட் செய்யப்படாது.</string>
+  <string name="localsend_address">பெறுநரின் IP அல்லது ஹோஸ்ட் பெயர்</string>
+  <string name="localsend_check">அனுப்பும் முன் சாதனப் பெயர், முகவரி, கைரேகையைச் சரிபார்க்கவும். பெறுநர் ஏற்கும் கோப்புகளைத் தேர்ந்தெடுப்பார்.</string>
+  <string name="localsend_declined">பெறுநர் பரிமாற்றத்தை மறுத்தார்.</string>
+  <string name="localsend_wait">பெறுநருக்காகக் காத்திருக்கிறது</string>
+  <string name="localsend_pin">பெறுநரின் PIN (விருப்பம்)</string>
+  <string name="waiting_charging">சார்ஜ் ஆகக் காத்திருக்கிறது</string>
+  <string name="waiting_unmetered">தரவு வரம்பில்லா நெட்வொர்க்குக்காகக் காத்திருக்கிறது</string>
+  <string name="waiting_folder">இயக்ககத்தை மீண்டும் இணைக்கவும் அல்லது கோப்புறை அணுகலை அனுமதிக்கவும்</string>
+</resources>

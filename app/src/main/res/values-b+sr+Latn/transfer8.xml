@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Vrati izabrane proverene datoteke</string>
+  <string name="recovery_issues">Sačuvaj spisak datoteka koje nisu prošle proveru</string>
+  <string name="coverage_check">Proveri koje datoteke imaju rezervnu kopiju</string>
+  <string name="coverage_hint">Poslednja provera. Pre brisanja se ponovo povežite i proverite kopiju.</string>
+  <string name="coverage_never">Nema proverene rezervne kopije</string>
+  <string name="coverage_changed">Izmenjeno posle kopiranja</string>
+  <string name="coverage_away">Disk sa kopijom nije povezan</string>
+  <string name="coverage_local">Kopija samo na ovom telefonu</string>
+  <string name="coverage_ok">Provereno na drugom disku</string>
+  <string name="coverage_bytes">Preostalo za kopiranje · %1$s</string>
+  <string name="camera_second">Sačuvaj kopiju uvoza na drugom disku</string>
+  <string name="camera_separate">Izaberite drugi disk ili NAS. U novu fasciklu ide samo ovaj uvoz. FenoX čuva privatni spisak za ponovni pokušaj.</string>
+  <string name="resume_record">Povežite se ponovo radi provere sačuvanih blokova. Ako prethodno odredište nije dostupno, izaberite drugo.</string>
+  <string name="resume_reset">Sačuvani delovi su istekli ili izbrisani. Ponovo preuzmite sa servera.</string>
+  <string name="resume_compare">Server će možda morati da pošalje datoteku ispočetka radi provere podataka.</string>
+  <string name="remote_date_kept">Zadržan datum izmene</string>
+  <string name="remote_date_assigned">Server je postavio drugi datum</string>
+  <string name="remote_browse">Prikaži fasciklu u biraču datoteka za Android</string>
+  <string name="remote_browse_hint">Samo za čitanje do prekida veze. Aplikacije mogu da zadrže kopije izabranih datoteka.</string>
+  <string name="remote_unpublish">Ukloni iz birača datoteka za Android</string>
+  <string name="nfs_readonly">NFSv3 · Samo za čitanje. Koristite pouzdanu mrežu i deljeni resurs sa anonimnim pristupom. Podaci nisu šifrovani.</string>
+  <string name="localsend_address">IP ili naziv hosta primaoca</string>
+  <string name="localsend_check">Pre slanja proverite naziv, adresu i otisak uređaja. Primalac bira koje datoteke prihvata.</string>
+  <string name="localsend_declined">Primalac je odbio prenos.</string>
+  <string name="localsend_wait">Čeka se primalac</string>
+  <string name="localsend_pin">PIN primaoca (opcionalno)</string>
+  <string name="waiting_charging">Čeka se punjenje</string>
+  <string name="waiting_unmetered">Čeka se mreža bez ograničenja podataka</string>
+  <string name="waiting_folder">Ponovo povežite disk ili dozvolite pristup fascikli</string>
+</resources>

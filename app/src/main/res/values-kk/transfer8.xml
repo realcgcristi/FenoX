@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Таңдалған тексерілген файлдарды қалпына келтіру</string>
+  <string name="recovery_issues">Тексеруден өтпеген файлдар тізімін сақтау</string>
+  <string name="coverage_check">Қай файлдардың сақтық көшірмесі барын тексеру</string>
+  <string name="coverage_hint">Соңғы тексеріс нәтижесі. Өшірмес бұрын қайта қосылып, сақтық көшірмені тексеріңіз.</string>
+  <string name="coverage_never">Тексерілген сақтық көшірме жоқ</string>
+  <string name="coverage_changed">Көшірмеден кейін өзгерген</string>
+  <string name="coverage_away">Сақтық көшірме дискісі ажыратылған</string>
+  <string name="coverage_local">Көшірме тек осы телефонда</string>
+  <string name="coverage_ok">Басқа дискіде тексерілген</string>
+  <string name="coverage_bytes">Көшірмесі жасалуы керек · %1$s</string>
+  <string name="camera_second">Импортталған файлдарды екінші дискіге сақтық көшірмелеу</string>
+  <string name="camera_separate">Басқа дискіні немесе NAS таңдаңыз. Жаңа қалтаға тек осы жолы импортталған файлдар сақталады. FenoX қайталау үшін жеке тізім сақтайды.</string>
+  <string name="resume_record">Сақталған блоктарды тексеру үшін қайта қосылыңыз. Бұрынғы орын қолжетімсіз болса, жаңасын таңдаңыз.</string>
+  <string name="resume_reset">Сақталған бөліктердің мерзімі өтті немесе олар жойылды. Серверден қайта жүктеп алыңыз.</string>
+  <string name="resume_compare">Деректерді тексеру үшін сервер файлды басынан қайта жіберуі мүмкін.</string>
+  <string name="remote_date_kept">Өзгерту күні сақталды</string>
+  <string name="remote_date_assigned">Сервер басқа күнді белгіледі</string>
+  <string name="remote_browse">Қалтаны Android файл таңдау терезесінде көрсету</string>
+  <string name="remote_browse_hint">Ажыратқанша тек оқуға болады. Қолданбалар таңдалған файлдардың көшірмелерін сақтай алады.</string>
+  <string name="remote_unpublish">Android файл таңдау терезесінен алып тастау</string>
+  <string name="nfs_readonly">NFSv3 · Тек оқуға болады. Сенімді желі мен анонимді кіруге рұқсат беретін ортақ қалтаны пайдаланыңыз. Деректер шифрланбайды.</string>
+  <string name="localsend_address">Алушының IP мекенжайы немесе хост атауы</string>
+  <string name="localsend_check">Жібермес бұрын құрылғы атауын, мекенжайын және таңбасын тексеріңіз. Алушы қабылдайтын файлдарды өзі таңдайды.</string>
+  <string name="localsend_declined">Алушы тасымалдаудан бас тартты.</string>
+  <string name="localsend_wait">Алушы күтілуде</string>
+  <string name="localsend_pin">Алушының PIN коды (міндетті емес)</string>
+  <string name="waiting_charging">Зарядтау күтілуде</string>
+  <string name="waiting_unmetered">Трафигі шектеусіз желі күтілуде</string>
+  <string name="waiting_folder">Дискіні қайта жалғаңыз немесе қалтаға кіруге рұқсат беріңіз</string>
+</resources>

@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">પસંદ કરેલી ચકાસાયેલ ફાઇલો પાછી મેળવો</string>
+  <string name="recovery_issues">ચકાસણીમાં નિષ્ફળ ફાઇલોની સૂચિ સાચવો</string>
+  <string name="coverage_check">કઈ ફાઇલોનું બૅકઅપ છે તે જુઓ</string>
+  <string name="coverage_hint">છેલ્લી ચકાસણીનું પરિણામ. કાઢી નાખતાં પહેલાં ફરી જોડાઈને બૅકઅપ ચકાસો.</string>
+  <string name="coverage_never">ચકાસાયેલ બૅકઅપ નથી</string>
+  <string name="coverage_changed">બૅકઅપ પછી બદલાઈ</string>
+  <string name="coverage_away">બૅકઅપ ડ્રાઇવનું જોડાણ તૂટ્યું</string>
+  <string name="coverage_local">કૉપિ ફક્ત આ ફોનમાં છે</string>
+  <string name="coverage_ok">બીજી ડ્રાઇવ પર ચકાસેલી</string>
+  <string name="coverage_bytes">બૅકઅપ બાકી · %1$s</string>
+  <string name="camera_second">આયાત કરેલી ફાઇલોનું બીજી ડ્રાઇવમાં બૅકઅપ લો</string>
+  <string name="camera_separate">બીજી ડ્રાઇવ કે NAS પસંદ કરો. નવા ફોલ્ડરમાં ફક્ત આ વખતની ફાઇલો જશે. ફરી પ્રયાસ માટે FenoX ખાનગી સૂચિ રાખે છે.</string>
+  <string name="resume_record">સાચવેલા બ્લૉક ચકાસવા ફરી જોડાઓ. જૂનું સ્થાન ઉપલબ્ધ ન હોય તો નવું પસંદ કરો.</string>
+  <string name="resume_reset">સાચવેલા ભાગોની મુદત પૂરી થઈ અથવા તે કાઢી નંખાયા. સર્વર પરથી ફરી ડાઉનલોડ કરો.</string>
+  <string name="resume_compare">ડેટા ચકાસવા માટે સર્વરે ફાઇલ શરૂઆતથી ફરી મોકલવી પડી શકે છે.</string>
+  <string name="remote_date_kept">ફેરફારની તારીખ જાળવી</string>
+  <string name="remote_date_assigned">સર્વરે જુદી તારીખ આપી</string>
+  <string name="remote_browse">Android ફાઇલ પિકરમાં આ ફોલ્ડર બતાવો</string>
+  <string name="remote_browse_hint">જોડાણ તૂટે ત્યાં સુધી ફક્ત વાંચી શકાશે. ઍપ પસંદ કરેલી ફાઇલની કૉપિ રાખી શકે છે.</string>
+  <string name="remote_unpublish">Android ફાઇલ પિકરમાંથી દૂર કરો</string>
+  <string name="nfs_readonly">NFSv3 · ફક્ત વાંચવા માટે. વિશ્વસનીય નેટવર્ક અને ઓળખ વિના ઍક્સેસ આપતું શેર વાપરો. ડેટા એન્ક્રિપ્ટ થતો નથી.</string>
+  <string name="localsend_address">પ્રાપ્તકર્તાનો IP કે હોસ્ટનું નામ</string>
+  <string name="localsend_check">મોકલતાં પહેલાં ડિવાઇસનું નામ, સરનામું અને ફિંગરપ્રિન્ટ ચકાસો. પ્રાપ્તકર્તા કઈ ફાઇલો લેવી તે પસંદ કરે છે.</string>
+  <string name="localsend_declined">પ્રાપ્તકર્તાએ ટ્રાન્સફર નકારી.</string>
+  <string name="localsend_wait">પ્રાપ્તકર્તાની રાહ જોવાય છે</string>
+  <string name="localsend_pin">પ્રાપ્તકર્તાનો પિન (વૈકલ્પિક)</string>
+  <string name="waiting_charging">ચાર્જિંગની રાહ જોવાય છે</string>
+  <string name="waiting_unmetered">ડેટા મર્યાદા વગરના નેટવર્કની રાહ જોવાય છે</string>
+  <string name="waiting_folder">ડ્રાઇવ ફરી જોડો અથવા આ ફોલ્ડરનો ઍક્સેસ આપો</string>
+</resources>

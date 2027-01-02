@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">恢复已选且验证通过的文件</string>
+  <string name="recovery_issues">保存未通过验证的文件列表</string>
+  <string name="coverage_check">检查文件备份情况</string>
+  <string name="coverage_hint">基于上次检查结果。删除前请重新连接并验证备份。</string>
+  <string name="coverage_never">没有通过验证的备份</string>
+  <string name="coverage_changed">备份后有更改</string>
+  <string name="coverage_away">备份位置已断开连接</string>
+  <string name="coverage_local">仅在此手机上有副本</string>
+  <string name="coverage_ok">已在另一驱动器上验证</string>
+  <string name="coverage_bytes">仍需备份 · %1$s</string>
+  <string name="camera_second">将本次导入的文件备份到另一驱动器</string>
+  <string name="camera_separate">请选择另一驱动器或 NAS。新文件夹只包含本次导入的文件。FenoX 会保留私密文件清单以便重试。</string>
+  <string name="resume_record">请重新连接以验证已保存的数据块。如果原位置不可用，请选择新位置。</string>
+  <string name="resume_reset">已保存的部分已过期或已清除。请从服务器重新下载。</string>
+  <string name="resume_compare">为验证已保存的数据，服务器可能需要从头发送文件。</string>
+  <string name="remote_date_kept">已保留修改日期</string>
+  <string name="remote_date_assigned">服务器指定了其他日期</string>
+  <string name="remote_browse">在 Android 文件选择器中显示此文件夹</string>
+  <string name="remote_browse_hint">断开连接前仅可读取。应用可保留所选文件的副本。</string>
+  <string name="remote_unpublish">从 Android 文件选择器中移除</string>
+  <string name="nfs_readonly">NFSv3 · 只读。请使用可信网络和允许匿名访问的共享目录。数据未加密。</string>
+  <string name="localsend_address">接收方的 IP 地址或主机名</string>
+  <string name="localsend_check">发送前请核对设备名称、地址和指纹。接收方可选择要接收的文件。</string>
+  <string name="localsend_declined">接收方拒绝了本次传输。</string>
+  <string name="localsend_wait">正在等待接收方</string>
+  <string name="localsend_pin">接收方 PIN 码（可选）</string>
+  <string name="waiting_charging">正在等待充电</string>
+  <string name="waiting_unmetered">正在等待不计流量的网络</string>
+  <string name="waiting_folder">请重新连接驱动器或授予此文件夹的访问权限</string>
+</resources>

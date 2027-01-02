@@ -1,0 +1,32 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+  <string name="recovery_verified">Restore selected verified files</string>
+  <string name="recovery_issues">Save list of files that failed verification</string>
+  <string name="coverage_check">Check backup coverage</string>
+  <string name="coverage_hint">Based on the last checks. Reconnect and verify the backup before deleting anything.</string>
+  <string name="coverage_never">No verified backup</string>
+  <string name="coverage_changed">Changed since backup</string>
+  <string name="coverage_away">Backup location disconnected</string>
+  <string name="coverage_local">Copy on this phone only</string>
+  <string name="coverage_ok">Verified on another drive</string>
+  <string name="coverage_bytes">Still needs a backup · %1$s</string>
+  <string name="camera_second">Back up this import to a second drive</string>
+  <string name="camera_separate">Choose a different drive or NAS. Only this import goes into a new folder. FenoX keeps a private copy list for retry.</string>
+  <string name="resume_record">Reconnect to verify the saved blocks. Choose a new destination if the previous one is unavailable.</string>
+  <string name="resume_reset">Saved parts expired or were cleared. Start again from the server.</string>
+  <string name="resume_compare">This server may need to resend the file from the beginning to check the saved data.</string>
+  <string name="remote_date_kept">Modification date preserved</string>
+  <string name="remote_date_assigned">The server assigned a different date</string>
+  <string name="remote_browse">Show this folder in the Android file picker</string>
+  <string name="remote_browse_hint">Read only until you disconnect. Apps can keep copies of the files you choose.</string>
+  <string name="remote_unpublish">Remove from the Android file picker</string>
+  <string name="nfs_readonly">NFSv3 · Read only · Use a trusted network and an export that allows anonymous clients. Data is unencrypted.</string>
+  <string name="localsend" translatable="false">LocalSend</string>
+  <string name="localsend_address">Receiver IP or hostname</string>
+  <string name="localsend_check">Check the device name, address and fingerprint before you send. The receiver chooses which files to accept.</string>
+  <string name="localsend_declined">The receiver declined this transfer.</string>
+  <string name="localsend_wait">Waiting for the receiver</string>
+  <string name="localsend_pin">Receiver PIN (optional)</string>
+  <string name="waiting_charging">Waiting for charging</string>
+  <string name="waiting_unmetered">Waiting for an unmetered network</string>
+  <string name="waiting_folder">Reconnect the drive or grant access to this folder</string>
+</resources>

@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">ବାଛିଥିବା ଯାଞ୍ଚିତ ଫାଇଲଗୁଡ଼ିକ ଫେରାନ୍ତୁ</string>
+  <string name="recovery_issues">ଯାଞ୍ଚରେ ବିଫଳ ଫାଇଲ ତାଲିକା ସେଭ୍ କରନ୍ତୁ</string>
+  <string name="coverage_check">କେଉଁ ଫାଇଲର ବ୍ୟାକଅପ୍ ଅଛି ଦେଖନ୍ତୁ</string>
+  <string name="coverage_hint">ଶେଷ ଯାଞ୍ଚର ଫଳ। ଡିଲିଟ୍ ପୂର୍ବରୁ ପୁଣି ସଂଯୋଗ କରି ବ୍ୟାକଅପ୍ ଯାଞ୍ଚ କରନ୍ତୁ।</string>
+  <string name="coverage_never">ଯାଞ୍ଚିତ ବ୍ୟାକଅପ୍ ନାହିଁ</string>
+  <string name="coverage_changed">ବ୍ୟାକଅପ୍ ପରେ ବଦଳିଛି</string>
+  <string name="coverage_away">ବ୍ୟାକଅପ୍ ଡ୍ରାଇଭ୍ ବିଚ୍ଛିନ୍ନ</string>
+  <string name="coverage_local">କପି କେବଳ ଏହି ଫୋନରେ ଅଛି</string>
+  <string name="coverage_ok">ଅନ୍ୟ ଡ୍ରାଇଭରେ ଯାଞ୍ଚ ହୋଇଛି</string>
+  <string name="coverage_bytes">ବ୍ୟାକଅପ୍ ବାକି · %1$s</string>
+  <string name="camera_second">ଇମ୍ପୋର୍ଟ ଫାଇଲର ବ୍ୟାକଅପ୍ ଦ୍ୱିତୀୟ ଡ୍ରାଇଭରେ ରଖନ୍ତୁ</string>
+  <string name="camera_separate">ଅନ୍ୟ ଡ୍ରାଇଭ୍ କିମ୍ବା NAS ବାଛନ୍ତୁ। ନୂଆ ଫୋଲ୍ଡରରେ କେବଳ ଏଥରର ଫାଇଲ ରହିବ। ପୁଣି ଚେଷ୍ଟା ପାଇଁ FenoX ଏକ ବ୍ୟକ୍ତିଗତ ତାଲିକା ରଖେ।</string>
+  <string name="resume_record">ସେଭ୍ ହୋଇଥିବା ବ୍ଲକ୍ ଯାଞ୍ଚ ପାଇଁ ପୁଣି ସଂଯୋଗ କରନ୍ତୁ। ପୂର୍ବ ସ୍ଥାନ ନମିଳିଲେ ନୂଆ ସ୍ଥାନ ବାଛନ୍ତୁ।</string>
+  <string name="resume_reset">ସେଭ୍ ହୋଇଥିବା ଅଂଶର ଅବଧି ସରିଛି କିମ୍ବା ଲିଭିଯାଇଛି। ସର୍ଭରରୁ ପୁଣି ଡାଉନଲୋଡ୍ କରନ୍ତୁ।</string>
+  <string name="resume_compare">ଡାଟା ଯାଞ୍ଚ ପାଇଁ ସର୍ଭରକୁ ଆରମ୍ଭରୁ ପୁଣି ଫାଇଲ ପଠାଇବାକୁ ପଡ଼ିପାରେ।</string>
+  <string name="remote_date_kept">ପରିବର୍ତ୍ତନ ତାରିଖ ରଖାଗଲା</string>
+  <string name="remote_date_assigned">ସର୍ଭର ଅନ୍ୟ ତାରିଖ ଦେଲା</string>
+  <string name="remote_browse">Android ଫାଇଲ ଚୟନରେ ଏହି ଫୋଲ୍ଡର ଦେଖାନ୍ତୁ</string>
+  <string name="remote_browse_hint">ସଂଯୋଗ କଟିବା ଯାଏ କେବଳ ପଢ଼ିହେବ। ଆପଗୁଡ଼ିକ ବାଛିଥିବା ଫାଇଲର କପି ରଖିପାରନ୍ତି।</string>
+  <string name="remote_unpublish">Android ଫାଇଲ ଚୟନରୁ ହଟାନ୍ତୁ</string>
+  <string name="nfs_readonly">NFSv3 · କେବଳ ପଢ଼ିବା ପାଇଁ। ବିଶ୍ୱସ୍ତ ନେଟୱର୍କ ଏବଂ ପରିଚୟ ବିନା ଆକ୍ସେସ୍ ଥିବା ସେୟାର ବ୍ୟବହାର କରନ୍ତୁ। ଡାଟା ଏନକ୍ରିପ୍ଟ ହୁଏନାହିଁ।</string>
+  <string name="localsend_address">ପ୍ରାପକଙ୍କ IP କିମ୍ବା ହୋଷ୍ଟ ନାମ</string>
+  <string name="localsend_check">ପଠାଇବା ପୂର୍ବରୁ ଡିଭାଇସ୍ ନାମ, ଠିକଣା ଓ ଫିଙ୍ଗରପ୍ରିଣ୍ଟ ଯାଞ୍ଚ କରନ୍ତୁ। ପ୍ରାପକ ଫାଇଲ ବାଛନ୍ତି।</string>
+  <string name="localsend_declined">ପ୍ରାପକ ସ୍ଥାନାନ୍ତର ଅସ୍ୱୀକାର କଲେ।</string>
+  <string name="localsend_wait">ପ୍ରାପକଙ୍କୁ ଅପେକ୍ଷା</string>
+  <string name="localsend_pin">ପ୍ରାପକଙ୍କ ପିନ୍ (ଇଚ୍ଛାଧୀନ)</string>
+  <string name="waiting_charging">ଚାର୍ଜିଂକୁ ଅପେକ୍ଷା</string>
+  <string name="waiting_unmetered">ଡାଟା ସୀମା ନଥିବା ନେଟୱର୍କକୁ ଅପେକ୍ଷା</string>
+  <string name="waiting_folder">ଡ୍ରାଇଭ୍ ପୁଣି ଯୋଡ଼ନ୍ତୁ କିମ୍ବା ଫୋଲ୍ଡର ଆକ୍ସେସ୍ ଦିଅନ୍ତୁ</string>
+</resources>

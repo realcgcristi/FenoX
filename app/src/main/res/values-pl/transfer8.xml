@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Przywróć wybrane zweryfikowane pliki</string>
+  <string name="recovery_issues">Zapisz listę plików, które nie przeszły weryfikacji</string>
+  <string name="coverage_check">Sprawdź, które pliki mają kopię</string>
+  <string name="coverage_hint">Wyniki ostatniej kontroli. Przed usunięciem połącz się ponownie i sprawdź kopię.</string>
+  <string name="coverage_never">Brak zweryfikowanej kopii</string>
+  <string name="coverage_changed">Zmienione po wykonaniu kopii</string>
+  <string name="coverage_away">Dysk z kopią odłączony</string>
+  <string name="coverage_local">Kopia tylko na tym telefonie</string>
+  <string name="coverage_ok">Zweryfikowane na innym dysku</string>
+  <string name="coverage_bytes">Pozostało do skopiowania · %1$s</string>
+  <string name="camera_second">Zapisz kopię importu na drugim dysku</string>
+  <string name="camera_separate">Wybierz inny dysk lub NAS. Do nowego folderu trafi tylko ten import. FenoX zachowa prywatną listę do ponowienia próby.</string>
+  <string name="resume_record">Połącz się ponownie, by sprawdzić zapisane bloki. Wybierz inny cel, jeśli poprzedni jest niedostępny.</string>
+  <string name="resume_reset">Zapisane części wygasły lub zostały usunięte. Pobierz ponownie z serwera.</string>
+  <string name="resume_compare">Do weryfikacji danych serwer może ponownie wysłać plik od początku.</string>
+  <string name="remote_date_kept">Zachowano datę modyfikacji</string>
+  <string name="remote_date_assigned">Serwer nadał inną datę</string>
+  <string name="remote_browse">Pokaż folder w selektorze plików Androida</string>
+  <string name="remote_browse_hint">Tylko do odczytu do czasu rozłączenia. Aplikacje mogą zachować kopie wybranych plików.</string>
+  <string name="remote_unpublish">Usuń z selektora plików Androida</string>
+  <string name="nfs_readonly">NFSv3 · Tylko do odczytu. Użyj zaufanej sieci i udziału z dostępem anonimowym. Dane nie są szyfrowane.</string>
+  <string name="localsend_address">IP lub nazwa hosta odbiorcy</string>
+  <string name="localsend_check">Przed wysłaniem sprawdź nazwę, adres i odcisk urządzenia. Odbiorca wybiera, które pliki przyjąć.</string>
+  <string name="localsend_declined">Odbiorca odrzucił transfer.</string>
+  <string name="localsend_wait">Oczekiwanie na odbiorcę</string>
+  <string name="localsend_pin">PIN odbiorcy (opcjonalnie)</string>
+  <string name="waiting_charging">Oczekiwanie na ładowanie</string>
+  <string name="waiting_unmetered">Oczekiwanie na sieć bez limitu danych</string>
+  <string name="waiting_folder">Podłącz dysk ponownie lub przyznaj dostęp do folderu</string>
+</resources>

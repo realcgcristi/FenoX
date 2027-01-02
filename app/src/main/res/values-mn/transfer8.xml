@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Сонгосон баталгаажсан файлуудыг сэргээх</string>
+  <string name="recovery_issues">Шалгалтад тэнцээгүй файлын жагсаалтыг хадгалах</string>
+  <string name="coverage_check">Аль файл нөөцтэйг шалгах</string>
+  <string name="coverage_hint">Сүүлийн шалгалтын дүн. Устгахаасаа өмнө дахин холбож, нөөц хуулбарыг шалгана уу.</string>
+  <string name="coverage_never">Баталгаажсан нөөц хуулбаргүй</string>
+  <string name="coverage_changed">Нөөцөлснөөс хойш өөрчлөгдсөн</string>
+  <string name="coverage_away">Нөөцийн диск салсан</string>
+  <string name="coverage_local">Хуулбар зөвхөн энэ утсанд байна</string>
+  <string name="coverage_ok">Өөр диск дээр баталгаажсан</string>
+  <string name="coverage_bytes">Нөөцлөх үлдэгдэл · %1$s</string>
+  <string name="camera_second">Импортолсон файлуудыг хоёр дахь дискэнд нөөцлөх</string>
+  <string name="camera_separate">Өөр диск эсвэл NAS сонгоно уу. Шинэ хавтаст зөвхөн энэ удаагийн файлууд орно. FenoX дахин оролдоход зориулж хувийн жагсаалт хадгална.</string>
+  <string name="resume_record">Хадгалсан блокуудыг шалгахын тулд дахин холбоно уу. Өмнөх байршил боломжгүй бол өөрийг сонгоно уу.</string>
+  <string name="resume_reset">Хадгалсан хэсгүүд устсан эсвэл хугацаа дууссан. Серверээс дахин татна уу.</string>
+  <string name="resume_compare">Өгөгдлийг шалгахын тулд сервер файлыг эхнээс нь дахин илгээж магадгүй.</string>
+  <string name="remote_date_kept">Өөрчилсөн огноог хадгалсан</string>
+  <string name="remote_date_assigned">Сервер өөр огноо оноосон</string>
+  <string name="remote_browse">Хавтсыг Android файл сонгогчид харуулах</string>
+  <string name="remote_browse_hint">Салгах хүртэл зөвхөн унших боломжтой. Аппууд сонгосон файлын хуулбарыг хадгалж болно.</string>
+  <string name="remote_unpublish">Android файл сонгогчоос хасах</string>
+  <string name="nfs_readonly">NFSv3 · Зөвхөн унших. Итгэмжлэгдсэн сүлжээ болон нэргүй хандалттай хуваалцсан хавтас ашиглана уу. Өгөгдөл шифрлэгдэхгүй.</string>
+  <string name="localsend_address">Хүлээн авагчийн IP эсвэл хостын нэр</string>
+  <string name="localsend_check">Илгээхийн өмнө төхөөрөмжийн нэр, хаяг, хурууны хээг шалгана уу. Хүлээн авагч файлуудаа сонгоно.</string>
+  <string name="localsend_declined">Хүлээн авагч шилжүүлгээс татгалзлаа.</string>
+  <string name="localsend_wait">Хүлээн авагчийг хүлээж байна</string>
+  <string name="localsend_pin">Хүлээн авагчийн ПИН (заавал биш)</string>
+  <string name="waiting_charging">Цэнэглэхийг хүлээж байна</string>
+  <string name="waiting_unmetered">Дата хязгааргүй сүлжээ хүлээж байна</string>
+  <string name="waiting_folder">Дискийг дахин холбох эсвэл хавтас руу хандах эрх өгнө үү</string>
+</resources>

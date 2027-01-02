@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Herstel gekose geverifieerde lêers</string>
+  <string name="recovery_issues">Stoor lys van lêers wat verifikasie gedruip het</string>
+  <string name="coverage_check">Kyk watter lêers rugsteunkopieë het</string>
+  <string name="coverage_hint">Laaste kontrole se resultate. Koppel weer en verifieer die rugsteun voordat jy iets uitvee.</string>
+  <string name="coverage_never">Geen geverifieerde rugsteun nie</string>
+  <string name="coverage_changed">Verander sedert rugsteun</string>
+  <string name="coverage_away">Rugsteunskyf ontkoppel</string>
+  <string name="coverage_local">Kopie net op dié foon</string>
+  <string name="coverage_ok">Op ’n ander skyf geverifieer</string>
+  <string name="coverage_bytes">Nog om te rugsteun · %1$s</string>
+  <string name="camera_second">Rugsteun dié invoer op ’n tweede skyf</string>
+  <string name="camera_separate">Kies ’n ander skyf of NAS. Net dié invoer gaan na ’n nuwe vouer. FenoX hou ’n private lys om weer te probeer.</string>
+  <string name="resume_record">Koppel weer om gestoorde blokke te verifieer. Kies ’n nuwe bestemming as die vorige een onbeskikbaar is.</string>
+  <string name="resume_reset">Gestoorde dele het verval of is uitgevee. Laai weer van die bediener af.</string>
+  <string name="resume_compare">Die bediener moet die lêer dalk van voor af stuur om die data te verifieer.</string>
+  <string name="remote_date_kept">Wysigingsdatum behou</string>
+  <string name="remote_date_assigned">Die bediener het ’n ander datum toegewys</string>
+  <string name="remote_browse">Wys vouer in Android se lêerkieser</string>
+  <string name="remote_browse_hint">Leesalleen tot jy ontkoppel. Programme kan kopieë van gekose lêers hou.</string>
+  <string name="remote_unpublish">Verwyder uit Android se lêerkieser</string>
+  <string name="nfs_readonly">NFSv3 · Leesalleen. Gebruik ’n betroubare netwerk en ’n gedeelde vouer met anonieme toegang. Data is ongeënkripteer.</string>
+  <string name="localsend_address">Ontvanger se IP of gasheernaam</string>
+  <string name="localsend_check">Kontroleer toestelnaam, adres en vingerafdruk voor jy stuur. Die ontvanger kies watter lêers om te aanvaar.</string>
+  <string name="localsend_declined">Die ontvanger het die oordrag geweier.</string>
+  <string name="localsend_wait">Wag vir die ontvanger</string>
+  <string name="localsend_pin">Ontvanger se PIN (opsioneel)</string>
+  <string name="waiting_charging">Wag dat laai begin</string>
+  <string name="waiting_unmetered">Wag vir ’n netwerk sonder ’n datalimiet</string>
+  <string name="waiting_folder">Koppel die skyf weer of gee toegang tot die vouer</string>
+</resources>

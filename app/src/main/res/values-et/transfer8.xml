@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Taasta valitud kontrollitud failid</string>
+  <string name="recovery_issues">Salvesta kontrolli mitte läbinud failide loend</string>
+  <string name="coverage_check">Kontrolli failide varundamist</string>
+  <string name="coverage_hint">Viimase kontrolli tulemus. Enne kustutamist loo ühendus uuesti ja kontrolli varukoopiat.</string>
+  <string name="coverage_never">Kontrollitud varukoopia puudub</string>
+  <string name="coverage_changed">Pärast varundamist muudetud</string>
+  <string name="coverage_away">Varukoopia asukoht pole ühendatud</string>
+  <string name="coverage_local">Koopia ainult selles telefonis</string>
+  <string name="coverage_ok">Kontrollitud teisel kettal</string>
+  <string name="coverage_bytes">Veel varundada · %1$s</string>
+  <string name="camera_second">Varunda imporditud failid teisele kettale</string>
+  <string name="camera_separate">Vali teine ketas või NAS. Uude kausta lähevad ainult selle impordi failid. FenoX hoiab uuesti proovimiseks privaatset loendit.</string>
+  <string name="resume_record">Salvestatud plokkide kontrollimiseks loo ühendus uuesti. Kui eelmine sihtkoht pole saadaval, vali uus.</string>
+  <string name="resume_reset">Salvestatud osad on aegunud või kustutatud. Laadi fail serverist uuesti alla.</string>
+  <string name="resume_compare">Andmete kontrollimiseks võib server saata faili uuesti algusest.</string>
+  <string name="remote_date_kept">Muutmiskuupäev säilitati</string>
+  <string name="remote_date_assigned">Server määras teise kuupäeva</string>
+  <string name="remote_browse">Näita kausta Androidi failivalijas</string>
+  <string name="remote_browse_hint">Kuni ühenduse katkestamiseni ainult lugemiseks. Rakendused võivad valitud failide koopiaid säilitada.</string>
+  <string name="remote_unpublish">Eemalda Androidi failivalijast</string>
+  <string name="nfs_readonly">NFSv3 · Ainult lugemiseks. Kasuta usaldusväärset võrku ja anonüümse juurdepääsuga ühiskausta. Andmed pole krüptitud.</string>
+  <string name="localsend_address">Vastuvõtja IP või hostinimi</string>
+  <string name="localsend_check">Kontrolli enne saatmist seadme nime, aadressi ja sõrmejälge. Vastuvõtja valib, millised failid vastu võtta.</string>
+  <string name="localsend_declined">Vastuvõtja keeldus edastusest.</string>
+  <string name="localsend_wait">Oodatakse vastuvõtjat</string>
+  <string name="localsend_pin">Vastuvõtja PIN (valikuline)</string>
+  <string name="waiting_charging">Oodatakse laadimist</string>
+  <string name="waiting_unmetered">Oodatakse andmepiiranguta võrku</string>
+  <string name="waiting_folder">Ühenda ketas uuesti või luba kaustale juurdepääs</string>
+</resources>

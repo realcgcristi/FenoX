@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Аднавіць выбраныя правераныя файлы</string>
+  <string name="recovery_issues">Захаваць спіс файлаў, якія не прайшлі праверку</string>
+  <string name="coverage_check">Праверыць наяўнасць рэзервовых копій</string>
+  <string name="coverage_hint">Вынікі апошняй праверкі. Перад выдаленнем падключыцеся зноў і праверце копію.</string>
+  <string name="coverage_never">Няма праверанай рэзервовай копіі</string>
+  <string name="coverage_changed">Зменены пасля капіявання</string>
+  <string name="coverage_away">Носьбіт з копіяй адключаны</string>
+  <string name="coverage_local">Копія толькі на гэтым тэлефоне</string>
+  <string name="coverage_ok">Правераны на іншым дыску</string>
+  <string name="coverage_bytes">Засталося скапіяваць · %1$s</string>
+  <string name="camera_second">Захаваць копію імпарту на другім дыску</string>
+  <string name="camera_separate">Выберыце іншы дыск або NAS. У новую папку трапяць толькі файлы гэтага імпарту. FenoX захавае прыватны спіс для паўтору.</string>
+  <string name="resume_record">Падключыцеся зноў для праверкі захаваных блокаў. Калі ранейшая папка недаступная, выберыце іншую.</string>
+  <string name="resume_reset">Тэрмін захоўвання частак скончыўся або яны выдалены. Спампуйце з сервера нанова.</string>
+  <string name="resume_compare">Для праверкі даных серверу можа спатрэбіцца даслаць файл спачатку.</string>
+  <string name="remote_date_kept">Дата змянення захавана</string>
+  <string name="remote_date_assigned">Сервер прызначыў іншую дату</string>
+  <string name="remote_browse">Паказаць папку ў акне выбару файлаў Android</string>
+  <string name="remote_browse_hint">Толькі чытанне да адключэння. Праграмы могуць захоўваць копіі выбраных файлаў.</string>
+  <string name="remote_unpublish">Прыбраць з акна выбару файлаў Android</string>
+  <string name="nfs_readonly">NFSv3 · Толькі чытанне. Карыстайцеся надзейнай сеткай і рэсурсам з ананімным доступам. Даныя не шыфруюцца.</string>
+  <string name="localsend_address">IP або імя вузла атрымальніка</string>
+  <string name="localsend_check">Перад адпраўкай праверце назву, адрас і адбітак прылады. Атрымальнік выбірае, якія файлы прыняць.</string>
+  <string name="localsend_declined">Атрымальнік адхіліў перадачу.</string>
+  <string name="localsend_wait">Чаканне атрымальніка</string>
+  <string name="localsend_pin">PIN атрымальніка (неабавязкова)</string>
+  <string name="waiting_charging">Чаканне зарадкі</string>
+  <string name="waiting_unmetered">Чаканне сеткі без ліміту трафіку</string>
+  <string name="waiting_folder">Падключыце дыск зноў або дайце доступ да папкі</string>
+</resources>

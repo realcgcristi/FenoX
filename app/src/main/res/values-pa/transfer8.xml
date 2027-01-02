@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">ਚੁਣੀਆਂ ਹੋਈਆਂ ਤਸਦੀਕਸ਼ੁਦਾ ਫ਼ਾਈਲਾਂ ਬਹਾਲ ਕਰੋ</string>
+  <string name="recovery_issues">ਤਸਦੀਕ ਵਿੱਚ ਅਸਫਲ ਫ਼ਾਈਲਾਂ ਦੀ ਸੂਚੀ ਰੱਖਿਅਤ ਕਰੋ</string>
+  <string name="coverage_check">ਦੇਖੋ ਕਿਹੜੀਆਂ ਫ਼ਾਈਲਾਂ ਦਾ ਬੈਕਅੱਪ ਹੈ</string>
+  <string name="coverage_hint">ਪਿਛਲੀ ਜਾਂਚ ਦੇ ਨਤੀਜੇ। ਕੁਝ ਮਿਟਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਮੁੜ ਜੁੜ ਕੇ ਬੈਕਅੱਪ ਦੀ ਜਾਂਚ ਕਰੋ।</string>
+  <string name="coverage_never">ਕੋਈ ਤਸਦੀਕਸ਼ੁਦਾ ਬੈਕਅੱਪ ਨਹੀਂ</string>
+  <string name="coverage_changed">ਬੈਕਅੱਪ ਤੋਂ ਬਾਅਦ ਬਦਲੀਆਂ</string>
+  <string name="coverage_away">ਬੈਕਅੱਪ ਡਰਾਈਵ ਦਾ ਕਨੈਕਸ਼ਨ ਟੁੱਟਿਆ</string>
+  <string name="coverage_local">ਕਾਪੀ ਸਿਰਫ਼ ਇਸ ਫ਼ੋਨ ’ਤੇ ਹੈ</string>
+  <string name="coverage_ok">ਦੂਜੀ ਡਰਾਈਵ ’ਤੇ ਤਸਦੀਕ ਹੋਈ</string>
+  <string name="coverage_bytes">ਬੈਕਅੱਪ ਬਾਕੀ ਹੈ · %1$s</string>
+  <string name="camera_second">ਇੰਪੋਰਟ ਕੀਤੀਆਂ ਫ਼ਾਈਲਾਂ ਦਾ ਦੂਜੀ ਡਰਾਈਵ ’ਤੇ ਬੈਕਅੱਪ ਲਓ</string>
+  <string name="camera_separate">ਦੂਜੀ ਡਰਾਈਵ ਜਾਂ NAS ਚੁਣੋ। ਨਵੇਂ ਫੋਲਡਰ ਵਿੱਚ ਸਿਰਫ਼ ਇਸ ਵਾਰ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਜਾਣਗੀਆਂ। ਮੁੜ ਕੋਸ਼ਿਸ਼ ਲਈ FenoX ਨਿੱਜੀ ਸੂਚੀ ਰੱਖਦਾ ਹੈ।</string>
+  <string name="resume_record">ਰੱਖਿਅਤ ਬਲਾਕਾਂ ਦੀ ਜਾਂਚ ਲਈ ਮੁੜ ਜੁੜੋ। ਪਿਛਲੀ ਥਾਂ ਉਪਲਬਧ ਨਾ ਹੋਵੇ ਤਾਂ ਨਵੀਂ ਚੁਣੋ।</string>
+  <string name="resume_reset">ਰੱਖਿਅਤ ਹਿੱਸਿਆਂ ਦੀ ਮਿਆਦ ਪੁੱਗ ਗਈ ਜਾਂ ਉਹ ਮਿਟ ਗਏ। ਸਰਵਰ ਤੋਂ ਮੁੜ ਡਾਊਨਲੋਡ ਕਰੋ।</string>
+  <string name="resume_compare">ਡਾਟਾ ਜਾਂਚਣ ਲਈ ਸਰਵਰ ਨੂੰ ਫ਼ਾਈਲ ਸ਼ੁਰੂ ਤੋਂ ਮੁੜ ਭੇਜਣੀ ਪੈ ਸਕਦੀ ਹੈ।</string>
+  <string name="remote_date_kept">ਤਬਦੀਲੀ ਦੀ ਤਾਰੀਖ ਰੱਖੀ ਗਈ</string>
+  <string name="remote_date_assigned">ਸਰਵਰ ਨੇ ਵੱਖਰੀ ਤਾਰੀਖ ਲਾਈ</string>
+  <string name="remote_browse">Android ਫ਼ਾਈਲ ਚੋਣਕਾਰ ਵਿੱਚ ਇਹ ਫੋਲਡਰ ਦਿਖਾਓ</string>
+  <string name="remote_browse_hint">ਕਨੈਕਸ਼ਨ ਟੁੱਟਣ ਤੱਕ ਸਿਰਫ਼ ਪੜ੍ਹ ਸਕਦੇ ਹੋ। ਐਪਾਂ ਚੁਣੀਆਂ ਫ਼ਾਈਲਾਂ ਦੀਆਂ ਕਾਪੀਆਂ ਰੱਖ ਸਕਦੀਆਂ ਹਨ।</string>
+  <string name="remote_unpublish">Android ਫ਼ਾਈਲ ਚੋਣਕਾਰ ਤੋਂ ਹਟਾਓ</string>
+  <string name="nfs_readonly">NFSv3 · ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ। ਭਰੋਸੇਯੋਗ ਨੈੱਟਵਰਕ ਅਤੇ ਬਿਨਾਂ ਪਛਾਣ ਦੀ ਪਹੁੰਚ ਵਾਲਾ ਸ਼ੇਅਰ ਵਰਤੋ। ਡਾਟਾ ਇਨਕ੍ਰਿਪਟ ਨਹੀਂ ਹੁੰਦਾ।</string>
+  <string name="localsend_address">ਪ੍ਰਾਪਤਕਰਤਾ ਦਾ IP ਜਾਂ ਹੋਸਟ ਨਾਂ</string>
+  <string name="localsend_check">ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਡੀਵਾਈਸ ਦਾ ਨਾਂ, ਪਤਾ ਅਤੇ ਫਿੰਗਰਪ੍ਰਿੰਟ ਜਾਂਚੋ। ਪ੍ਰਾਪਤਕਰਤਾ ਚੁਣਦਾ ਹੈ ਕਿ ਕਿਹੜੀਆਂ ਫ਼ਾਈਲਾਂ ਲੈਣੀਆਂ ਹਨ।</string>
+  <string name="localsend_declined">ਪ੍ਰਾਪਤਕਰਤਾ ਨੇ ਟ੍ਰਾਂਸਫ਼ਰ ਨਕਾਰਿਆ।</string>
+  <string name="localsend_wait">ਪ੍ਰਾਪਤਕਰਤਾ ਦੀ ਉਡੀਕ</string>
+  <string name="localsend_pin">ਪ੍ਰਾਪਤਕਰਤਾ ਦਾ ਪਿੰਨ (ਵਿਕਲਪਿਕ)</string>
+  <string name="waiting_charging">ਚਾਰਜਿੰਗ ਦੀ ਉਡੀਕ</string>
+  <string name="waiting_unmetered">ਡਾਟਾ ਸੀਮਾ ਰਹਿਤ ਨੈੱਟਵਰਕ ਦੀ ਉਡੀਕ</string>
+  <string name="waiting_folder">ਡਰਾਈਵ ਮੁੜ ਜੋੜੋ ਜਾਂ ਇਸ ਫੋਲਡਰ ਦੀ ਪਹੁੰਚ ਦਿਓ</string>
+</resources>

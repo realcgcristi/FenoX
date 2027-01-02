@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Tanlangan tekshirilgan fayllarni tiklash</string>
+  <string name="recovery_issues">Tekshiruvdan o‘tmagan fayllar ro‘yxatini saqlash</string>
+  <string name="coverage_check">Qaysi fayllarning zaxira nusxasi borligini tekshirish</string>
+  <string name="coverage_hint">Oxirgi tekshiruv natijalari. O‘chirishdan avval qayta ulanib, zaxira nusxani tekshiring.</string>
+  <string name="coverage_never">Tekshirilgan zaxira nusxa yo‘q</string>
+  <string name="coverage_changed">Nusxa olingandan keyin o‘zgargan</string>
+  <string name="coverage_away">Zaxira nusxa diski uzilgan</string>
+  <string name="coverage_local">Nusxa faqat shu telefonda</string>
+  <string name="coverage_ok">Boshqa diskda tekshirilgan</string>
+  <string name="coverage_bytes">Nusxalash kerak · %1$s</string>
+  <string name="camera_second">Import qilingan fayllar nusxasini ikkinchi diskka saqlash</string>
+  <string name="camera_separate">Boshqa disk yoki NAS tanlang. Yangi jildga faqat bu safar import qilingan fayllar yoziladi. FenoX qayta urinish uchun shaxsiy ro‘yxat saqlaydi.</string>
+  <string name="resume_record">Saqlangan bloklarni tekshirish uchun qayta ulaning. Avvalgi manzil mavjud bo‘lmasa, yangisini tanlang.</string>
+  <string name="resume_reset">Saqlangan qismlarning muddati tugagan yoki ular o‘chirilgan. Serverdan qayta yuklab oling.</string>
+  <string name="resume_compare">Ma’lumotlarni tekshirish uchun server faylni boshidan qayta yuborishi mumkin.</string>
+  <string name="remote_date_kept">O‘zgartirish sanasi saqlandi</string>
+  <string name="remote_date_assigned">Server boshqa sanani belgiladi</string>
+  <string name="remote_browse">Jildni Android fayl tanlagichida ko‘rsatish</string>
+  <string name="remote_browse_hint">Uzilguncha faqat o‘qish mumkin. Ilovalar tanlangan fayllar nusxasini saqlab qolishi mumkin.</string>
+  <string name="remote_unpublish">Android fayl tanlagichidan olib tashlash</string>
+  <string name="nfs_readonly">NFSv3 · Faqat o‘qish uchun. Ishonchli tarmoq va anonim kirishga ruxsat beruvchi ulashilgan jilddan foydalaning. Ma’lumotlar shifrlanmaydi.</string>
+  <string name="localsend_address">Oluvchi IP manzili yoki host nomi</string>
+  <string name="localsend_check">Yuborishdan oldin qurilma nomi, manzili va barmoq izini tekshiring. Oluvchi qaysi fayllarni qabul qilishni tanlaydi.</string>
+  <string name="localsend_declined">Oluvchi uzatishni rad etdi.</string>
+  <string name="localsend_wait">Oluvchi kutilmoqda</string>
+  <string name="localsend_pin">Oluvchi PIN kodi (ixtiyoriy)</string>
+  <string name="waiting_charging">Quvvatlash kutilmoqda</string>
+  <string name="waiting_unmetered">Trafik cheklanmagan tarmoq kutilmoqda</string>
+  <string name="waiting_folder">Diskni qayta ulang yoki jildga kirishga ruxsat bering</string>
+</resources>

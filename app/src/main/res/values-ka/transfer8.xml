@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">არჩეული შემოწმებული ფაილების აღდგენა</string>
+  <string name="recovery_issues">შეუმოწმებელი ფაილების სიის შენახვა</string>
+  <string name="coverage_check">შეამოწმეთ, რომელ ფაილებს აქვს სარეზერვო ასლი</string>
+  <string name="coverage_hint">ბოლო შემოწმების შედეგი. წაშლამდე ხელახლა დაუკავშირდით და შეამოწმეთ სარეზერვო ასლი.</string>
+  <string name="coverage_never">შემოწმებული სარეზერვო ასლი არ არის</string>
+  <string name="coverage_changed">შეცვლილია ასლის შექმნის შემდეგ</string>
+  <string name="coverage_away">სარეზერვო დისკი გათიშულია</string>
+  <string name="coverage_local">ასლი მხოლოდ ამ ტელეფონზეა</string>
+  <string name="coverage_ok">შემოწმებულია სხვა დისკზე</string>
+  <string name="coverage_bytes">დარჩენილია ასლის შექმნა · %1$s</string>
+  <string name="camera_second">შეტანილი ფაილების ასლის მეორე დისკზე შენახვა</string>
+  <string name="camera_separate">აირჩიეთ სხვა დისკი ან NAS. ახალ საქაღალდეში მხოლოდ ამჯერად შეტანილი ფაილები იქნება. FenoX ხელახლა ცდისთვის პირად სიას ინახავს.</string>
+  <string name="resume_record">შენახული ბლოკების შესამოწმებლად ხელახლა დაუკავშირდით. თუ ძველი ადგილი მიუწვდომელია, აირჩიეთ ახალი.</string>
+  <string name="resume_reset">შენახულ ნაწილებს ვადა გაუვიდა ან წაიშალა. ხელახლა ჩამოტვირთეთ სერვერიდან.</string>
+  <string name="resume_compare">მონაცემების შესამოწმებლად სერვერს შეიძლება ფაილის თავიდან გამოგზავნა დასჭირდეს.</string>
+  <string name="remote_date_kept">ცვლილების თარიღი შენარჩუნებულია</string>
+  <string name="remote_date_assigned">სერვერმა სხვა თარიღი მიანიჭა</string>
+  <string name="remote_browse">საქაღალდის ჩვენება Android-ის ფაილების ამრჩევში</string>
+  <string name="remote_browse_hint">გათიშვამდე მხოლოდ წასაკითხად. აპებს შეუძლიათ შეინახონ არჩეული ფაილების ასლები.</string>
+  <string name="remote_unpublish">Android-ის ფაილების ამრჩევიდან ამოშლა</string>
+  <string name="nfs_readonly">NFSv3 · მხოლოდ წასაკითხად. გამოიყენეთ სანდო ქსელი და ანონიმური წვდომის მქონე გაზიარებული საქაღალდე. მონაცემები არ იშიფრება.</string>
+  <string name="localsend_address">მიმღების IP ან ჰოსტის სახელი</string>
+  <string name="localsend_check">გაგზავნამდე შეამოწმეთ მოწყობილობის სახელი, მისამართი და ანაბეჭდი. მიმღები ირჩევს მისაღებ ფაილებს.</string>
+  <string name="localsend_declined">მიმღებმა გადაცემა უარყო.</string>
+  <string name="localsend_wait">მიმღების მოლოდინში</string>
+  <string name="localsend_pin">მიმღების PIN (არასავალდებულო)</string>
+  <string name="waiting_charging">დატენის მოლოდინში</string>
+  <string name="waiting_unmetered">ულიმიტო ქსელის მოლოდინში</string>
+  <string name="waiting_folder">ხელახლა მიაერთეთ დისკი ან დაუშვით წვდომა საქაღალდეზე</string>
+</resources>

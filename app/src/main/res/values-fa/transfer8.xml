@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">بازیابی فایل‌های انتخابی تأییدشده</string>
+  <string name="recovery_issues">ذخیره فهرست فایل‌هایی که تأیید نشدند</string>
+  <string name="coverage_check">بررسی وضعیت پشتیبان‌گیری</string>
+  <string name="coverage_hint">نتیجه آخرین بررسی. پیش از حذف، دوباره متصل شوید و نسخه پشتیبان را بررسی کنید.</string>
+  <string name="coverage_never">بدون نسخه پشتیبان تأییدشده</string>
+  <string name="coverage_changed">تغییریافته پس از پشتیبان‌گیری</string>
+  <string name="coverage_away">اتصال به محل پشتیبان قطع است</string>
+  <string name="coverage_local">رونوشت فقط روی این تلفن</string>
+  <string name="coverage_ok">تأییدشده در درایوی دیگر</string>
+  <string name="coverage_bytes">نیازمند پشتیبان‌گیری · %1$s</string>
+  <string name="camera_second">پشتیبان‌گیری از این واردسازی در درایو دوم</string>
+  <string name="camera_separate">درایوی دیگر یا NAS را انتخاب کنید. فقط فایل‌های این واردسازی در پوشه جدید ذخیره می‌شوند. FenoX فهرستی خصوصی برای تلاش دوباره نگه می‌دارد.</string>
+  <string name="resume_record">برای بررسی بلوک‌های ذخیره‌شده دوباره متصل شوید. اگر مقصد قبلی در دسترس نیست، مقصد دیگری انتخاب کنید.</string>
+  <string name="resume_reset">بخش‌های ذخیره‌شده منقضی یا پاک شده‌اند. دوباره از سرور بارگیری کنید.</string>
+  <string name="resume_compare">ممکن است سرور برای بررسی داده‌های ذخیره‌شده فایل را از ابتدا بفرستد.</string>
+  <string name="remote_date_kept">تاریخ تغییر حفظ شد</string>
+  <string name="remote_date_assigned">سرور تاریخ دیگری تعیین کرد</string>
+  <string name="remote_browse">نمایش پوشه در انتخابگر فایل Android</string>
+  <string name="remote_browse_hint">تا قطع اتصال فقط خواندنی است. برنامه‌ها می‌توانند نسخه‌ای از فایل‌های انتخابی را نگه دارند.</string>
+  <string name="remote_unpublish">حذف از انتخابگر فایل Android</string>
+  <string name="nfs_readonly">NFSv3 · فقط خواندنی. از شبکه مطمئن و پوشه اشتراکی با دسترسی ناشناس استفاده کنید. داده‌ها رمزگذاری نمی‌شوند.</string>
+  <string name="localsend_address">نشانی IP یا نام میزبان گیرنده</string>
+  <string name="localsend_check">پیش از ارسال نام، نشانی و اثر انگشت دستگاه را بررسی کنید. گیرنده فایل‌های مورد پذیرش را انتخاب می‌کند.</string>
+  <string name="localsend_declined">گیرنده انتقال را رد کرد.</string>
+  <string name="localsend_wait">در انتظار گیرنده</string>
+  <string name="localsend_pin">پین گیرنده (اختیاری)</string>
+  <string name="waiting_charging">در انتظار شروع شارژ</string>
+  <string name="waiting_unmetered">در انتظار شبکه بدون محدودیت داده</string>
+  <string name="waiting_folder">درایو را دوباره وصل کنید یا به پوشه دسترسی بدهید</string>
+</resources>

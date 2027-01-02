@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">ಆಯ್ದ ಪರಿಶೀಲಿತ ಫೈಲ್‌ಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಿ</string>
+  <string name="recovery_issues">ಪರಿಶೀಲನೆ ವಿಫಲವಾದ ಫೈಲ್‌ಗಳ ಪಟ್ಟಿ ಉಳಿಸಿ</string>
+  <string name="coverage_check">ಯಾವ ಫೈಲ್‌ಗಳ ಬ್ಯಾಕಪ್ ಇದೆ ಎಂದು ನೋಡಿ</string>
+  <string name="coverage_hint">ಕೊನೆಯ ಪರಿಶೀಲನೆಯ ಫಲಿತಾಂಶ. ಅಳಿಸುವ ಮೊದಲು ಮತ್ತೆ ಸಂಪರ್ಕಿಸಿ ಬ್ಯಾಕಪ್ ಪರಿಶೀಲಿಸಿ.</string>
+  <string name="coverage_never">ಪರಿಶೀಲಿಸಿದ ಬ್ಯಾಕಪ್ ಇಲ್ಲ</string>
+  <string name="coverage_changed">ಬ್ಯಾಕಪ್ ನಂತರ ಬದಲಾಗಿದೆ</string>
+  <string name="coverage_away">ಬ್ಯಾಕಪ್ ಡ್ರೈವ್ ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ</string>
+  <string name="coverage_local">ಪ್ರತಿ ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇದೆ</string>
+  <string name="coverage_ok">ಇನ್ನೊಂದು ಡ್ರೈವ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಲಾಗಿದೆ</string>
+  <string name="coverage_bytes">ಬ್ಯಾಕಪ್ ಬಾಕಿ · %1$s</string>
+  <string name="camera_second">ಆಮದು ಮಾಡಿದ ಫೈಲ್‌ಗಳನ್ನು ಎರಡನೇ ಡ್ರೈವ್‌ನಲ್ಲಿ ಬ್ಯಾಕಪ್ ಮಾಡಿ</string>
+  <string name="camera_separate">ಬೇರೆ ಡ್ರೈವ್ ಅಥವಾ NAS ಆಯ್ಕೆಮಾಡಿ. ಹೊಸ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಈ ಬಾರಿ ಆಮದು ಮಾಡಿದ ಫೈಲ್‌ಗಳು ಮಾತ್ರ ಇರುತ್ತವೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು FenoX ಖಾಸಗಿ ಪಟ್ಟಿ ಇಡುತ್ತದೆ.</string>
+  <string name="resume_record">ಉಳಿಸಿದ ಬ್ಲಾಕ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಮರುಸಂಪರ್ಕಿಸಿ. ಹಿಂದಿನ ಸ್ಥಳ ಲಭ್ಯವಿಲ್ಲದಿದ್ದರೆ ಹೊಸದನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+  <string name="resume_reset">ಉಳಿಸಿದ ಭಾಗಗಳ ಅವಧಿ ಮುಗಿದಿದೆ ಅಥವಾ ಅಳಿಸಲಾಗಿದೆ. ಸರ್ವರ್‌ನಿಂದ ಮತ್ತೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.</string>
+  <string name="resume_compare">ಡೇಟಾ ಪರಿಶೀಲಿಸಲು ಸರ್ವರ್ ಫೈಲ್ ಅನ್ನು ಆರಂಭದಿಂದ ಮತ್ತೆ ಕಳುಹಿಸಬೇಕಾಗಬಹುದು.</string>
+  <string name="remote_date_kept">ಬದಲಾವಣೆಯ ದಿನಾಂಕ ಉಳಿಸಲಾಗಿದೆ</string>
+  <string name="remote_date_assigned">ಸರ್ವರ್ ಬೇರೆ ದಿನಾಂಕ ನಿಗದಿಪಡಿಸಿದೆ</string>
+  <string name="remote_browse">Android ಫೈಲ್ ಆಯ್ಕೆಯಲ್ಲಿ ಈ ಫೋಲ್ಡರ್ ತೋರಿಸಿ</string>
+  <string name="remote_browse_hint">ಸಂಪರ್ಕ ಕಡಿತಗೊಳ್ಳುವವರೆಗೆ ಓದಲು ಮಾತ್ರ. ಆ್ಯಪ್‌ಗಳು ಆಯ್ದ ಫೈಲ್‌ಗಳ ಪ್ರತಿಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳಬಹುದು.</string>
+  <string name="remote_unpublish">Android ಫೈಲ್ ಆಯ್ಕೆಯಿಂದ ತೆಗೆದುಹಾಕಿ</string>
+  <string name="nfs_readonly">NFSv3 · ಓದಲು ಮಾತ್ರ. ವಿಶ್ವಾಸಾರ್ಹ ನೆಟ್‌ವರ್ಕ್ ಮತ್ತು ಅನಾಮಧೇಯ ಪ್ರವೇಶದ ಹಂಚಿಕೆ ಬಳಸಿ. ಡೇಟಾ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗುವುದಿಲ್ಲ.</string>
+  <string name="localsend_address">ಸ್ವೀಕರಿಸುವವರ IP ಅಥವಾ ಹೋಸ್ಟ್ ಹೆಸರು</string>
+  <string name="localsend_check">ಕಳುಹಿಸುವ ಮೊದಲು ಸಾಧನದ ಹೆಸರು, ವಿಳಾಸ ಮತ್ತು ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಪರಿಶೀಲಿಸಿ. ಸ್ವೀಕರಿಸುವವರು ಫೈಲ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡುತ್ತಾರೆ.</string>
+  <string name="localsend_declined">ಸ್ವೀಕರಿಸುವವರು ವರ್ಗಾವಣೆ ನಿರಾಕರಿಸಿದ್ದಾರೆ.</string>
+  <string name="localsend_wait">ಸ್ವೀಕರಿಸುವವರಿಗಾಗಿ ಕಾಯುತ್ತಿದೆ</string>
+  <string name="localsend_pin">ಸ್ವೀಕರಿಸುವವರ ಪಿನ್ (ಐಚ್ಛಿಕ)</string>
+  <string name="waiting_charging">ಚಾರ್ಜಿಂಗ್‌ಗಾಗಿ ಕಾಯುತ್ತಿದೆ</string>
+  <string name="waiting_unmetered">ಡೇಟಾ ಮಿತಿಯಿಲ್ಲದ ನೆಟ್‌ವರ್ಕ್‌ಗಾಗಿ ಕಾಯುತ್ತಿದೆ</string>
+  <string name="waiting_folder">ಡ್ರೈವ್ ಮರುಸಂಪರ್ಕಿಸಿ ಅಥವಾ ಈ ಫೋಲ್ಡರ್‌ಗೆ ಪ್ರವೇಶ ನೀಡಿ</string>
+</resources>

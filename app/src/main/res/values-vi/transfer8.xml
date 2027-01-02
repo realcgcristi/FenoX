@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Khôi phục các tệp đã xác minh được chọn</string>
+  <string name="recovery_issues">Lưu danh sách tệp không qua xác minh</string>
+  <string name="coverage_check">Kiểm tra tình trạng sao lưu</string>
+  <string name="coverage_hint">Kết quả lần kiểm tra cuối. Hãy kết nối lại và xác minh bản sao lưu trước khi xóa.</string>
+  <string name="coverage_never">Chưa có bản sao lưu đã xác minh</string>
+  <string name="coverage_changed">Đã thay đổi sau khi sao lưu</string>
+  <string name="coverage_away">Đã ngắt kết nối nơi sao lưu</string>
+  <string name="coverage_local">Chỉ có bản sao trên điện thoại này</string>
+  <string name="coverage_ok">Đã xác minh trên ổ đĩa khác</string>
+  <string name="coverage_bytes">Còn cần sao lưu · %1$s</string>
+  <string name="camera_second">Sao lưu lần nhập này vào ổ đĩa thứ hai</string>
+  <string name="camera_separate">Chọn ổ đĩa khác hoặc NAS. Thư mục mới chỉ chứa các tệp vừa nhập. FenoX giữ danh sách riêng để thử lại.</string>
+  <string name="resume_record">Kết nối lại để xác minh các khối đã lưu. Chọn đích mới nếu đích cũ không khả dụng.</string>
+  <string name="resume_reset">Các phần đã lưu đã hết hạn hoặc bị xóa. Hãy tải lại từ máy chủ.</string>
+  <string name="resume_compare">Máy chủ có thể cần gửi lại tệp từ đầu để kiểm tra dữ liệu đã lưu.</string>
+  <string name="remote_date_kept">Đã giữ ngày sửa đổi</string>
+  <string name="remote_date_assigned">Máy chủ đã đặt ngày khác</string>
+  <string name="remote_browse">Hiện thư mục này trong trình chọn tệp Android</string>
+  <string name="remote_browse_hint">Chỉ đọc cho đến khi ngắt kết nối. Ứng dụng có thể giữ bản sao của tệp bạn chọn.</string>
+  <string name="remote_unpublish">Gỡ khỏi trình chọn tệp Android</string>
+  <string name="nfs_readonly">NFSv3 · Chỉ đọc. Dùng mạng đáng tin cậy và thư mục chia sẻ cho phép truy cập ẩn danh. Dữ liệu không được mã hóa.</string>
+  <string name="localsend_address">IP hoặc tên máy của bên nhận</string>
+  <string name="localsend_check">Kiểm tra tên, địa chỉ và dấu vân tay của thiết bị trước khi gửi. Bên nhận chọn tệp sẽ nhận.</string>
+  <string name="localsend_declined">Bên nhận đã từ chối lần chuyển này.</string>
+  <string name="localsend_wait">Đang chờ bên nhận</string>
+  <string name="localsend_pin">Mã PIN bên nhận (không bắt buộc)</string>
+  <string name="waiting_charging">Đang chờ sạc</string>
+  <string name="waiting_unmetered">Đang chờ mạng không giới hạn dữ liệu</string>
+  <string name="waiting_folder">Kết nối lại ổ đĩa hoặc cấp quyền truy cập thư mục này</string>
+</resources>

@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Atkurti pasirinktus patikrintus failus</string>
+  <string name="recovery_issues">Išsaugoti patikros nepraėjusių failų sąrašą</string>
+  <string name="coverage_check">Patikrinti, kurių failų kopijos sukurtos</string>
+  <string name="coverage_hint">Paskutinės patikros rezultatai. Prieš trindami vėl prisijunkite ir patikrinkite atsarginę kopiją.</string>
+  <string name="coverage_never">Patikrintos atsarginės kopijos nėra</string>
+  <string name="coverage_changed">Pakeisti sukūrus kopiją</string>
+  <string name="coverage_away">Kopijos diskas atjungtas</string>
+  <string name="coverage_local">Kopija tik šiame telefone</string>
+  <string name="coverage_ok">Patikrinti kitame diske</string>
+  <string name="coverage_bytes">Liko nukopijuoti · %1$s</string>
+  <string name="camera_second">Sukurti importuotų failų kopiją kitame diske</string>
+  <string name="camera_separate">Pasirinkite kitą diską arba NAS. Naujame aplanke bus tik šįkart importuoti failai. FenoX saugo privatų sąrašą pakartotiniam bandymui.</string>
+  <string name="resume_record">Prisijunkite iš naujo ir patikrinkite įrašytus blokus. Jei ankstesnė vieta nepasiekiama, pasirinkite kitą.</string>
+  <string name="resume_reset">Įrašytų dalių galiojimas baigėsi arba jos ištrintos. Atsisiųskite iš serverio iš naujo.</string>
+  <string name="resume_compare">Kad patikrintų duomenis, serveriui gali tekti siųsti failą iš pradžių.</string>
+  <string name="remote_date_kept">Pakeitimo data išsaugota</string>
+  <string name="remote_date_assigned">Serveris priskyrė kitą datą</string>
+  <string name="remote_browse">Rodyti aplanką „Android“ failų parinkiklyje</string>
+  <string name="remote_browse_hint">Iki atsijungimo tik skaityti. Programos gali pasilikti pasirinktų failų kopijas.</string>
+  <string name="remote_unpublish">Pašalinti iš „Android“ failų parinkiklio</string>
+  <string name="nfs_readonly">NFSv3 · Tik skaityti. Naudokite patikimą tinklą ir anoniminę prieigą leidžiantį bendrinamą aplanką. Duomenys nešifruojami.</string>
+  <string name="localsend_address">Gavėjo IP arba kompiuterio vardas</string>
+  <string name="localsend_check">Prieš siųsdami patikrinkite įrenginio pavadinimą, adresą ir kontrolinį kodą. Gavėjas pasirenka, kuriuos failus priimti.</string>
+  <string name="localsend_declined">Gavėjas atmetė siuntimą.</string>
+  <string name="localsend_wait">Laukiama gavėjo</string>
+  <string name="localsend_pin">Gavėjo PIN (nebūtina)</string>
+  <string name="waiting_charging">Laukiama įkrovimo</string>
+  <string name="waiting_unmetered">Laukiama tinklo be duomenų apribojimo</string>
+  <string name="waiting_folder">Vėl prijunkite diską arba suteikite prieigą prie aplanko</string>
+</resources>

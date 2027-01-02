@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Kijelölt ellenőrzött fájlok visszaállítása</string>
+  <string name="recovery_issues">Hibás fájlok listájának mentése</string>
+  <string name="coverage_check">Biztonsági mentések lefedettsége</string>
+  <string name="coverage_hint">A legutóbbi ellenőrzés eredménye. Törlés előtt csatlakozz újra, és ellenőrizd a mentést.</string>
+  <string name="coverage_never">Nincs ellenőrzött mentés</string>
+  <string name="coverage_changed">Mentés óta módosult</string>
+  <string name="coverage_away">A mentés helye nem csatlakozik</string>
+  <string name="coverage_local">Másolat csak ezen a telefonon</string>
+  <string name="coverage_ok">Másik meghajtón ellenőrizve</string>
+  <string name="coverage_bytes">Még mentendő · %1$s</string>
+  <string name="camera_second">Importált fájlok mentése másik meghajtóra</string>
+  <string name="camera_separate">Válassz másik meghajtót vagy NAS-t. Csak ez az import kerül az új mappába. A FenoX az újrapróbálkozáshoz privát listát őriz meg.</string>
+  <string name="resume_record">Csatlakozz újra a mentett blokkok ellenőrzéséhez. Ha a régi cél nem érhető el, válassz másikat.</string>
+  <string name="resume_reset">A mentett részek lejártak vagy törlődtek. Töltsd le újra a kiszolgálóról.</string>
+  <string name="resume_compare">Az ellenőrzéshez a kiszolgáló újraküldheti a fájlt az elejétől.</string>
+  <string name="remote_date_kept">Módosítás dátuma megőrizve</string>
+  <string name="remote_date_assigned">A kiszolgáló más dátumot állított be</string>
+  <string name="remote_browse">Mappa megjelenítése az Android fájlválasztójában</string>
+  <string name="remote_browse_hint">Bontásig csak olvasható. Az alkalmazások megtarthatják a kiválasztott fájlok másolatait.</string>
+  <string name="remote_unpublish">Eltávolítás az Android fájlválasztójából</string>
+  <string name="nfs_readonly">NFSv3 · Csak olvasható. Használj megbízható hálózatot és névtelen hozzáférést engedő megosztást. Az adatok titkosítatlanok.</string>
+  <string name="localsend_address">Fogadó IP-címe vagy gépneve</string>
+  <string name="localsend_check">Küldés előtt ellenőrizd az eszköz nevét, címét és ujjlenyomatát. A fogadó választja ki, mely fájlokat fogadja el.</string>
+  <string name="localsend_declined">A fogadó elutasította az átvitelt.</string>
+  <string name="localsend_wait">Várakozás a fogadóra</string>
+  <string name="localsend_pin">Fogadó PIN-kódja (nem kötelező)</string>
+  <string name="waiting_charging">Várakozás a töltésre</string>
+  <string name="waiting_unmetered">Várakozás adatkorlát nélküli hálózatra</string>
+  <string name="waiting_folder">Csatlakoztasd újra a meghajtót, vagy engedélyezd a mappa elérését</string>
+</resources>

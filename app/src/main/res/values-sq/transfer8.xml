@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Rikthe skedarët e verifikuar të përzgjedhur</string>
+  <string name="recovery_issues">Ruaj listën e skedarëve që nuk e kaluan verifikimin</string>
+  <string name="coverage_check">Kontrollo cilët skedarë kanë kopje rezervë</string>
+  <string name="coverage_hint">Rezultatet e fundit. Rilidhu dhe verifiko kopjen rezervë para se të fshish diçka.</string>
+  <string name="coverage_never">Pa kopje rezervë të verifikuar</string>
+  <string name="coverage_changed">Ndryshuar pas kopjimit</string>
+  <string name="coverage_away">Disku i kopjes është shkëputur</string>
+  <string name="coverage_local">Kopje vetëm në këtë telefon</string>
+  <string name="coverage_ok">Verifikuar në disk tjetër</string>
+  <string name="coverage_bytes">Mbetet për t’u kopjuar · %1$s</string>
+  <string name="camera_second">Ruaj një kopje të importit në disk të dytë</string>
+  <string name="camera_separate">Zgjidh disk tjetër ose NAS. Vetëm ky import do të ruhet në dosjen e re. FenoX ruan një listë private për riprovë.</string>
+  <string name="resume_record">Rilidhu për të verifikuar blloqet e ruajtura. Nëse destinacioni i vjetër mungon, zgjidh një tjetër.</string>
+  <string name="resume_reset">Pjesët e ruajtura kanë skaduar ose janë fshirë. Shkarko sërish nga serveri.</string>
+  <string name="resume_compare">Për verifikim serverit mund t’i duhet ta ridërgojë skedarin nga fillimi.</string>
+  <string name="remote_date_kept">Data e ndryshimit u ruajt</string>
+  <string name="remote_date_assigned">Serveri caktoi një datë tjetër</string>
+  <string name="remote_browse">Shfaq dosjen në zgjedhësin e skedarëve të Android</string>
+  <string name="remote_browse_hint">Vetëm për lexim deri në shkëputje. Aplikacionet mund të mbajnë kopje të skedarëve të zgjedhur.</string>
+  <string name="remote_unpublish">Hiqe nga zgjedhësi i skedarëve të Android</string>
+  <string name="nfs_readonly">NFSv3 · Vetëm lexim. Përdor rrjet të besuar dhe dosje të përbashkët me qasje anonime. Të dhënat nuk kriptohen.</string>
+  <string name="localsend_address">IP-ja ose emri i hostit të marrësit</string>
+  <string name="localsend_check">Kontrollo emrin, adresën dhe gjurmën e pajisjes para dërgimit. Marrësi zgjedh skedarët që pranon.</string>
+  <string name="localsend_declined">Marrësi e refuzoi transferimin.</string>
+  <string name="localsend_wait">Në pritje të marrësit</string>
+  <string name="localsend_pin">PIN-i i marrësit (opsional)</string>
+  <string name="waiting_charging">Në pritje të karikimit</string>
+  <string name="waiting_unmetered">Në pritje të rrjetit pa kufi të dhënash</string>
+  <string name="waiting_folder">Rilidh diskun ose lejo qasjen te dosja</string>
+</resources>

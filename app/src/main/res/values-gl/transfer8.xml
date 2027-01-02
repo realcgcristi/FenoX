@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Restaurar os ficheiros verificados seleccionados</string>
+  <string name="recovery_issues">Gardar a lista dos ficheiros que non superaron a verificación</string>
+  <string name="coverage_check">Comprobar que ficheiros teñen copia</string>
+  <string name="coverage_hint">Resultados da última revisión. Volve conectar e verifica a copia antes de eliminar nada.</string>
+  <string name="coverage_never">Sen copia de seguranza verificada</string>
+  <string name="coverage_changed">Modificados desde a copia</string>
+  <string name="coverage_away">Destino da copia desconectado</string>
+  <string name="coverage_local">Copia só neste teléfono</string>
+  <string name="coverage_ok">Verificados noutra unidade</string>
+  <string name="coverage_bytes">Pendente de copia · %1$s</string>
+  <string name="camera_second">Gardar esta importación nunha segunda unidade</string>
+  <string name="camera_separate">Escolle outra unidade ou un NAS. Só esta importación irá a un cartafol novo. FenoX garda unha lista privada para tentalo de novo.</string>
+  <string name="resume_record">Volve conectar para verificar os bloques gardados. Escolle outro destino se o anterior non está dispoñible.</string>
+  <string name="resume_reset">As partes gardadas caducaron ou borráronse. Descarga de novo do servidor.</string>
+  <string name="resume_compare">O servidor pode ter que reenviar o ficheiro desde o inicio para verificar os datos.</string>
+  <string name="remote_date_kept">Mantívose a data de modificación</string>
+  <string name="remote_date_assigned">O servidor asignou outra data</string>
+  <string name="remote_browse">Amosar o cartafol no selector de ficheiros de Android</string>
+  <string name="remote_browse_hint">Só lectura ata que desconectes. As aplicacións poden gardar copias dos ficheiros escollidos.</string>
+  <string name="remote_unpublish">Quitar do selector de ficheiros de Android</string>
+  <string name="nfs_readonly">NFSv3 · Só lectura. Usa unha rede de confianza e un recurso compartido con acceso anónimo. Datos sen cifrar.</string>
+  <string name="localsend_address">IP ou nome do servidor destinatario</string>
+  <string name="localsend_check">Comproba o nome, o enderezo e a pegada do dispositivo antes de enviar. O destinatario escolle os ficheiros que acepta.</string>
+  <string name="localsend_declined">O destinatario rexeitou a transferencia.</string>
+  <string name="localsend_wait">Agardando polo destinatario</string>
+  <string name="localsend_pin">PIN do destinatario (opcional)</string>
+  <string name="waiting_charging">Agardando polo inicio da carga</string>
+  <string name="waiting_unmetered">Agardando por unha rede sen límite de datos</string>
+  <string name="waiting_folder">Volve conectar a unidade ou permite o acceso ao cartafol</string>
+</resources>

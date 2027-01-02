@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Վերականգնել ընտրված ստուգված ֆայլերը</string>
+  <string name="recovery_issues">Պահել ստուգումը չանցած ֆայլերի ցանկը</string>
+  <string name="coverage_check">Ստուգել՝ որ ֆայլերն ունեն պահուստային պատճեն</string>
+  <string name="coverage_hint">Վերջին ստուգման արդյունքները։ Ջնջելուց առաջ նորից միացեք և ստուգեք պահուստային պատճենը։</string>
+  <string name="coverage_never">Ստուգված պահուստային պատճեն չկա</string>
+  <string name="coverage_changed">Փոփոխվել է պատճենումից հետո</string>
+  <string name="coverage_away">Պահուստային սկավառակն անջատված է</string>
+  <string name="coverage_local">Պատճենը միայն այս հեռախոսում է</string>
+  <string name="coverage_ok">Ստուգվել է այլ սկավառակում</string>
+  <string name="coverage_bytes">Մնացել է պատճենել · %1$s</string>
+  <string name="camera_second">Ներմուծված ֆայլերը պատճենել երկրորդ սկավառակում</string>
+  <string name="camera_separate">Ընտրեք այլ սկավառակ կամ NAS։ Նոր պանակում կպահվեն միայն այս անգամ ներմուծված ֆայլերը։ FenoX-ը պահում է մասնավոր ցանկ՝ կրկին փորձելու համար։</string>
+  <string name="resume_record">Նորից միացեք՝ պահված բլոկները ստուգելու համար։ Եթե հին տեղը հասանելի չէ, ընտրեք նորը։</string>
+  <string name="resume_reset">Պահված մասերի ժամկետը լրացել է կամ դրանք ջնջվել են։ Նորից ներբեռնեք սերվերից։</string>
+  <string name="resume_compare">Տվյալները ստուգելու համար սերվերը կարող է ֆայլը նորից ուղարկել սկզբից։</string>
+  <string name="remote_date_kept">Փոփոխման ամսաթիվը պահպանվել է</string>
+  <string name="remote_date_assigned">Սերվերը այլ ամսաթիվ է սահմանել</string>
+  <string name="remote_browse">Ցույց տալ պանակը Android-ի ֆայլերի ընտրիչում</string>
+  <string name="remote_browse_hint">Միայն կարդալու համար՝ մինչև անջատվելը։ Հավելվածները կարող են պահել ընտրված ֆայլերի պատճենները։</string>
+  <string name="remote_unpublish">Հեռացնել Android-ի ֆայլերի ընտրիչից</string>
+  <string name="nfs_readonly">NFSv3 · Միայն կարդալու համար։ Օգտագործեք վստահելի ցանց և անանուն մուտքով համօգտագործվող պանակ։ Տվյալները չեն գաղտնագրվում։</string>
+  <string name="localsend_address">Ստացողի IP հասցեն կամ հոսթի անունը</string>
+  <string name="localsend_check">Ուղարկելուց առաջ ստուգեք սարքի անունը, հասցեն և մատնահետքը։ Ստացողն ընտրում է ընդունվող ֆայլերը։</string>
+  <string name="localsend_declined">Ստացողը մերժեց փոխանցումը։</string>
+  <string name="localsend_wait">Սպասում է ստացողին</string>
+  <string name="localsend_pin">Ստացողի PIN կոդը (ըստ ցանկության)</string>
+  <string name="waiting_charging">Սպասում է լիցքավորման</string>
+  <string name="waiting_unmetered">Սպասում է անսահմանափակ ցանցի</string>
+  <string name="waiting_folder">Նորից միացրեք սկավառակը կամ թույլատրեք մուտքը պանակ</string>
+</resources>

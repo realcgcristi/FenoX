@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">ກູ້ຄືນໄຟລ໌ທີ່ເລືອກ ແລະ ກວດສອບແລ້ວ</string>
+  <string name="recovery_issues">ບັນທຶກລາຍຊື່ໄຟລ໌ທີ່ກວດສອບບໍ່ຜ່ານ</string>
+  <string name="coverage_check">ກວດເບິ່ງໄຟລ໌ທີ່ມີຂໍ້ມູນສຳຮອງ</string>
+  <string name="coverage_hint">ຜົນກວດຫຼ້າສຸດ. ເຊື່ອມຕໍ່ໃໝ່ ແລະ ກວດຂໍ້ມູນສຳຮອງກ່ອນລຶບ.</string>
+  <string name="coverage_never">ບໍ່ມີສຳເນົາທີ່ຢືນຢັນແລ້ວ</string>
+  <string name="coverage_changed">ປ່ຽນຫຼັງຈາກສຳຮອງ</string>
+  <string name="coverage_away">ບ່ອນສຳຮອງຖືກຕັດການເຊື່ອມຕໍ່</string>
+  <string name="coverage_local">ມີສຳເນົາໃນໂທລະສັບນີ້ເທົ່ານັ້ນ</string>
+  <string name="coverage_ok">ຢືນຢັນໃນໄດຣຟ໌ອື່ນແລ້ວ</string>
+  <string name="coverage_bytes">ຍັງຕ້ອງສຳຮອງ · %1$s</string>
+  <string name="camera_second">ສຳຮອງໄຟລ໌ທີ່ນຳເຂົ້າໃສ່ໄດຣຟ໌ທີສອງ</string>
+  <string name="camera_separate">ເລືອກໄດຣຟ໌ອື່ນ ຫຼື NAS. ໂຟນເດີໃໝ່ຈະມີແຕ່ໄຟລ໌ນຳເຂົ້າຄັ້ງນີ້. FenoX ເກັບລາຍຊື່ສ່ວນຕົວເພື່ອລອງໃໝ່.</string>
+  <string name="resume_record">ເຊື່ອມຕໍ່ໃໝ່ເພື່ອກວດສ່ວນທີ່ບັນທຶກ. ຖ້າປາຍທາງເກົ່າໃຊ້ບໍ່ໄດ້ ໃຫ້ເລືອກບ່ອນໃໝ່.</string>
+  <string name="resume_reset">ສ່ວນທີ່ບັນທຶກໝົດອາຍຸ ຫຼື ຖືກລຶບ. ດາວໂຫຼດຈາກເຊີບເວີໃໝ່.</string>
+  <string name="resume_compare">ເຊີບເວີອາດຕ້ອງສົ່ງໄຟລ໌ໃໝ່ຈາກຕົ້ນເພື່ອກວດຂໍ້ມູນ.</string>
+  <string name="remote_date_kept">ຮັກສາວັນທີແກ້ໄຂໄວ້</string>
+  <string name="remote_date_assigned">ເຊີບເວີກຳນົດວັນທີອື່ນ</string>
+  <string name="remote_browse">ສະແດງໂຟນເດີໃນຕົວເລືອກໄຟລ໌ Android</string>
+  <string name="remote_browse_hint">ອ່ານໄດ້ຢ່າງດຽວຈົນກວ່າຈະຕັດການເຊື່ອມຕໍ່. ແອັບອາດເກັບສຳເນົາຂອງໄຟລ໌ທີ່ເລືອກ.</string>
+  <string name="remote_unpublish">ເອົາອອກຈາກຕົວເລືອກໄຟລ໌ Android</string>
+  <string name="nfs_readonly">NFSv3 · ອ່ານຢ່າງດຽວ. ໃຊ້ເຄືອຂ່າຍທີ່ໄວ້ໃຈ ແລະ ໂຟນເດີແຊທີ່ເຂົ້າໄດ້ໂດຍບໍ່ລະບຸຊື່. ຂໍ້ມູນບໍ່ຖືກເຂົ້າລະຫັດ.</string>
+  <string name="localsend_address">IP ຫຼື ຊື່ໂຮສຂອງຜູ້ຮັບ</string>
+  <string name="localsend_check">ກວດຊື່, ທີ່ຢູ່ ແລະ ລາຍນິ້ວມືອຸປະກອນກ່ອນສົ່ງ. ຜູ້ຮັບເລືອກໄຟລ໌ທີ່ຈະຮັບ.</string>
+  <string name="localsend_declined">ຜູ້ຮັບປະຕິເສດການໂອນ.</string>
+  <string name="localsend_wait">ກຳລັງລໍຖ້າຜູ້ຮັບ</string>
+  <string name="localsend_pin">PIN ຜູ້ຮັບ (ບໍ່ບັງຄັບ)</string>
+  <string name="waiting_charging">ກຳລັງລໍຖ້າການສາກ</string>
+  <string name="waiting_unmetered">ກຳລັງລໍຖ້າເຄືອຂ່າຍບໍ່ຈຳກັດຂໍ້ມູນ</string>
+  <string name="waiting_folder">ເຊື່ອມຕໍ່ໄດຣຟ໌ໃໝ່ ຫຼື ໃຫ້ສິດເຂົ້າເຖິງໂຟນເດີນີ້</string>
+</resources>

@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Gendan valgte bekræftede filer</string>
+  <string name="recovery_issues">Gem liste over filer, der ikke bestod kontrollen</string>
+  <string name="coverage_check">Se hvilke filer der er sikkerhedskopieret</string>
+  <string name="coverage_hint">Seneste kontrol. Opret forbindelse igen, og tjek kopien, før du sletter noget.</string>
+  <string name="coverage_never">Ingen bekræftet sikkerhedskopi</string>
+  <string name="coverage_changed">Ændret siden sikkerhedskopiering</string>
+  <string name="coverage_away">Drevet med kopien er afbrudt</string>
+  <string name="coverage_local">Kopi kun på denne telefon</string>
+  <string name="coverage_ok">Bekræftet på et andet drev</string>
+  <string name="coverage_bytes">Mangler sikkerhedskopi · %1$s</string>
+  <string name="camera_second">Sikkerhedskopiér importen til et andet drev</string>
+  <string name="camera_separate">Vælg et andet drev eller en NAS. Kun denne import gemmes i en ny mappe. FenoX gemmer en privat liste til nye forsøg.</string>
+  <string name="resume_record">Opret forbindelse igen for at tjekke gemte blokke. Vælg en anden destination, hvis den gamle er utilgængelig.</string>
+  <string name="resume_reset">Gemte dele er udløbet eller slettet. Hent igen fra serveren.</string>
+  <string name="resume_compare">Serveren skal muligvis sende filen forfra for at kontrollere de gemte data.</string>
+  <string name="remote_date_kept">Ændringsdato bevaret</string>
+  <string name="remote_date_assigned">Serveren har tildelt en anden dato</string>
+  <string name="remote_browse">Vis mappen i Androids filvælger</string>
+  <string name="remote_browse_hint">Kun læsning, indtil forbindelsen afbrydes. Apps kan beholde kopier af valgte filer.</string>
+  <string name="remote_unpublish">Fjern fra Androids filvælger</string>
+  <string name="nfs_readonly">NFSv3 · Kun læsning. Brug et betroet netværk og en delt mappe med anonym adgang. Data er ukrypterede.</string>
+  <string name="localsend_address">Modtagerens IP eller værtsnavn</string>
+  <string name="localsend_check">Tjek enhedsnavn, adresse og fingeraftryk, før du sender. Modtageren vælger, hvilke filer der accepteres.</string>
+  <string name="localsend_declined">Modtageren afviste overførslen.</string>
+  <string name="localsend_wait">Venter på modtageren</string>
+  <string name="localsend_pin">Modtagerens pinkode (valgfri)</string>
+  <string name="waiting_charging">Venter på opladning</string>
+  <string name="waiting_unmetered">Venter på netværk uden datagrænse</string>
+  <string name="waiting_folder">Tilslut drevet igen, eller tillad adgang til mappen</string>
+</resources>

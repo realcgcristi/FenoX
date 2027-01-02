@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Palauta valitut tarkistetut tiedostot</string>
+  <string name="recovery_issues">Tallenna luettelo tarkistuksessa hylätyistä tiedostoista</string>
+  <string name="coverage_check">Tarkista varmuuskopioinnin kattavuus</string>
+  <string name="coverage_hint">Edellisen tarkistuksen tulokset. Yhdistä uudelleen ja tarkista varmuuskopio ennen poistamista.</string>
+  <string name="coverage_never">Ei tarkistettua varmuuskopiota</string>
+  <string name="coverage_changed">Muuttunut varmuuskopioinnin jälkeen</string>
+  <string name="coverage_away">Yhteys varmuuskopioon katkennut</string>
+  <string name="coverage_local">Kopio vain tässä puhelimessa</string>
+  <string name="coverage_ok">Tarkistettu toisella asemalla</string>
+  <string name="coverage_bytes">Vielä varmuuskopioitavaa · %1$s</string>
+  <string name="camera_second">Varmuuskopioi tuonti toiselle asemalle</string>
+  <string name="camera_separate">Valitse toinen asema tai NAS. Uuteen kansioon tallennetaan vain tämä tuonti. FenoX säilyttää yksityisen luettelon uutta yritystä varten.</string>
+  <string name="resume_record">Yhdistä uudelleen tarkistaaksesi tallennetut lohkot. Valitse uusi kohde, jos aiempi ei ole käytettävissä.</string>
+  <string name="resume_reset">Tallennetut osat ovat vanhentuneet tai ne on poistettu. Lataa tiedosto uudelleen palvelimelta.</string>
+  <string name="resume_compare">Palvelin saattaa lähettää tiedoston alusta asti tietojen tarkistamiseksi.</string>
+  <string name="remote_date_kept">Muokkauspäivä säilytettiin</string>
+  <string name="remote_date_assigned">Palvelin asetti eri päivämäärän</string>
+  <string name="remote_browse">Näytä kansio Androidin tiedostonvalitsimessa</string>
+  <string name="remote_browse_hint">Vain luku yhteyden katkaisuun asti. Sovellukset voivat säilyttää valittujen tiedostojen kopiot.</string>
+  <string name="remote_unpublish">Poista Androidin tiedostonvalitsimesta</string>
+  <string name="nfs_readonly">NFSv3 · Vain luku. Käytä luotettua verkkoa ja jakoa, joka sallii nimettömän käytön. Tietoja ei salata.</string>
+  <string name="localsend_address">Vastaanottajan IP-osoite tai palvelinnimi</string>
+  <string name="localsend_check">Tarkista laitteen nimi, osoite ja sormenjälki ennen lähetystä. Vastaanottaja valitsee hyväksyttävät tiedostot.</string>
+  <string name="localsend_declined">Vastaanottaja hylkäsi siirron.</string>
+  <string name="localsend_wait">Odotetaan vastaanottajaa</string>
+  <string name="localsend_pin">Vastaanottajan PIN (valinnainen)</string>
+  <string name="waiting_charging">Odotetaan latauksen alkamista</string>
+  <string name="waiting_unmetered">Odotetaan verkkoa ilman datarajaa</string>
+  <string name="waiting_folder">Liitä asema uudelleen tai salli pääsy kansioon</string>
+</resources>

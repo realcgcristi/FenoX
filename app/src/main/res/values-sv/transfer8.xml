@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Återställ valda verifierade filer</string>
+  <string name="recovery_issues">Spara lista över filer som inte klarade kontrollen</string>
+  <string name="coverage_check">Se vilka filer som säkerhetskopierats</string>
+  <string name="coverage_hint">Senaste kontrollen. Anslut igen och kontrollera säkerhetskopian innan du raderar något.</string>
+  <string name="coverage_never">Ingen verifierad säkerhetskopia</string>
+  <string name="coverage_changed">Ändrade sedan säkerhetskopieringen</string>
+  <string name="coverage_away">Säkerhetskopians enhet frånkopplad</string>
+  <string name="coverage_local">Kopia bara på den här telefonen</string>
+  <string name="coverage_ok">Verifierade på en annan enhet</string>
+  <string name="coverage_bytes">Återstår att säkerhetskopiera · %1$s</string>
+  <string name="camera_second">Säkerhetskopiera importen till en andra enhet</string>
+  <string name="camera_separate">Välj en annan enhet eller NAS. Endast den här importen sparas i en ny mapp. FenoX sparar en privat lista för nya försök.</string>
+  <string name="resume_record">Anslut igen och kontrollera sparade block. Välj ett nytt mål om det tidigare inte är tillgängligt.</string>
+  <string name="resume_reset">Sparade delar har upphört att gälla eller raderats. Hämta på nytt från servern.</string>
+  <string name="resume_compare">Servern kan behöva skicka filen från början för att kontrollera sparade data.</string>
+  <string name="remote_date_kept">Ändringsdatum bevarat</string>
+  <string name="remote_date_assigned">Servern tilldelade ett annat datum</string>
+  <string name="remote_browse">Visa mappen i Androids filväljare</string>
+  <string name="remote_browse_hint">Skrivskyddad tills du kopplar från. Appar kan behålla kopior av valda filer.</string>
+  <string name="remote_unpublish">Ta bort från Androids filväljare</string>
+  <string name="nfs_readonly">NFSv3 · Skrivskyddad. Använd ett betrott nätverk och en delning med anonym åtkomst. Data är okrypterade.</string>
+  <string name="localsend_address">Mottagarens IP eller värdnamn</string>
+  <string name="localsend_check">Kontrollera enhetens namn, adress och fingeravtryck innan du skickar. Mottagaren väljer vilka filer som tas emot.</string>
+  <string name="localsend_declined">Mottagaren avböjde överföringen.</string>
+  <string name="localsend_wait">Väntar på mottagaren</string>
+  <string name="localsend_pin">Mottagarens pinkod (valfri)</string>
+  <string name="waiting_charging">Väntar på laddning</string>
+  <string name="waiting_unmetered">Väntar på nätverk utan datagräns</string>
+  <string name="waiting_folder">Anslut enheten igen eller ge åtkomst till mappen</string>
+</resources>

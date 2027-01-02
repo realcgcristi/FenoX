@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Restaurar los archivos verificados seleccionados</string>
+  <string name="recovery_issues">Guardar la lista de archivos que no pasaron la verificación</string>
+  <string name="coverage_check">Comprobar qué archivos tienen copia</string>
+  <string name="coverage_hint">Resultados de la última revisión. Vuelve a conectarte y verifica la copia antes de borrar nada.</string>
+  <string name="coverage_never">Sin copia de seguridad verificada</string>
+  <string name="coverage_changed">Cambiados desde la copia de seguridad</string>
+  <string name="coverage_away">Destino de la copia desconectado</string>
+  <string name="coverage_local">Copia solo en este teléfono</string>
+  <string name="coverage_ok">Verificados en otra unidad</string>
+  <string name="coverage_bytes">Pendiente de copia · %1$s</string>
+  <string name="camera_second">Guardar esta importación en una segunda unidad</string>
+  <string name="camera_separate">Elige otra unidad o un NAS. Solo esta importación irá a una carpeta nueva. FenoX guarda una lista privada para reintentar.</string>
+  <string name="resume_record">Vuelve a conectarte para verificar los bloques guardados. Elige otro destino si el anterior no está disponible.</string>
+  <string name="resume_reset">Las partes guardadas caducaron o se borraron. Descarga de nuevo desde el servidor.</string>
+  <string name="resume_compare">El servidor podría reenviar el archivo desde el principio para verificar los datos guardados.</string>
+  <string name="remote_date_kept">Fecha de modificación conservada</string>
+  <string name="remote_date_assigned">El servidor asignó una fecha distinta</string>
+  <string name="remote_browse">Mostrar esta carpeta en el selector de archivos de Android</string>
+  <string name="remote_browse_hint">Solo lectura hasta que te desconectes. Las apps pueden guardar copias de los archivos elegidos.</string>
+  <string name="remote_unpublish">Quitar del selector de archivos de Android</string>
+  <string name="nfs_readonly">NFSv3 · Solo lectura. Usa una red de confianza y un recurso compartido con acceso anónimo. Los datos no están cifrados.</string>
+  <string name="localsend_address">IP o nombre de host del destinatario</string>
+  <string name="localsend_check">Comprueba el nombre, la dirección y la huella del dispositivo antes de enviar. El destinatario elige qué archivos acepta.</string>
+  <string name="localsend_declined">El destinatario rechazó la transferencia.</string>
+  <string name="localsend_wait">Esperando al destinatario</string>
+  <string name="localsend_pin">PIN del destinatario (opcional)</string>
+  <string name="waiting_charging">Esperando a que empiece la carga</string>
+  <string name="waiting_unmetered">Esperando una red sin límite de datos</string>
+  <string name="waiting_folder">Vuelve a conectar la unidad o permite el acceso a esta carpeta</string>
+</resources>

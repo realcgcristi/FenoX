@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Obnoviť vybrané overené súbory</string>
+  <string name="recovery_issues">Uložiť zoznam súborov, ktoré neprešli kontrolou</string>
+  <string name="coverage_check">Zistiť, ktoré súbory sú zálohované</string>
+  <string name="coverage_hint">Výsledky poslednej kontroly. Pred odstránením sa znova pripojte a overte zálohu.</string>
+  <string name="coverage_never">Bez overenej zálohy</string>
+  <string name="coverage_changed">Zmenené od zálohovania</string>
+  <string name="coverage_away">Disk so zálohou odpojený</string>
+  <string name="coverage_local">Kópia len v tomto telefóne</string>
+  <string name="coverage_ok">Overené na inom disku</string>
+  <string name="coverage_bytes">Zostáva zálohovať · %1$s</string>
+  <string name="camera_second">Zálohovať import na druhý disk</string>
+  <string name="camera_separate">Vyberte iný disk alebo NAS. Do nového priečinka sa uloží len tento import. FenoX si pre ďalší pokus uloží súkromný zoznam.</string>
+  <string name="resume_record">Znova sa pripojte a overte uložené bloky. Ak pôvodný cieľ nie je dostupný, vyberte iný.</string>
+  <string name="resume_reset">Uložené časti vypršali alebo boli odstránené. Stiahnite súbor zo servera znova.</string>
+  <string name="resume_compare">Pri overovaní údajov môže byť potrebné, aby server odoslal súbor od začiatku.</string>
+  <string name="remote_date_kept">Dátum úpravy zachovaný</string>
+  <string name="remote_date_assigned">Server nastavil iný dátum</string>
+  <string name="remote_browse">Zobraziť priečinok vo výbere súborov Androidu</string>
+  <string name="remote_browse_hint">Do odpojenia len na čítanie. Aplikácie si môžu ponechať kópie vybraných súborov.</string>
+  <string name="remote_unpublish">Odobrať z výberu súborov Androidu</string>
+  <string name="nfs_readonly">NFSv3 · Len na čítanie. Použite dôveryhodnú sieť a zdieľanie s anonymným prístupom. Údaje nie sú šifrované.</string>
+  <string name="localsend_address">IP alebo názov hostiteľa príjemcu</string>
+  <string name="localsend_check">Pred odoslaním overte názov, adresu a odtlačok zariadenia. Príjemca vyberie súbory, ktoré prijme.</string>
+  <string name="localsend_declined">Príjemca prenos odmietol.</string>
+  <string name="localsend_wait">Čaká sa na príjemcu</string>
+  <string name="localsend_pin">PIN príjemcu (voliteľné)</string>
+  <string name="waiting_charging">Čaká sa na nabíjanie</string>
+  <string name="waiting_unmetered">Čaká sa na sieť bez dátového limitu</string>
+  <string name="waiting_folder">Znova pripojte disk alebo povoľte prístup k priečinku</string>
+</resources>

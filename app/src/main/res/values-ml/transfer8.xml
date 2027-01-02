@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">തിരഞ്ഞെടുത്തതും പരിശോധിച്ചതുമായ ഫയലുകൾ പുനഃസ്ഥാപിക്കുക</string>
+  <string name="recovery_issues">പരിശോധന പരാജയപ്പെട്ട ഫയലുകളുടെ പട്ടിക സംരക്ഷിക്കുക</string>
+  <string name="coverage_check">ഏതൊക്കെ ഫയലുകൾക്ക് ബാക്കപ്പ് ഉണ്ടെന്ന് കാണുക</string>
+  <string name="coverage_hint">അവസാന പരിശോധനാഫലം. ഇല്ലാതാക്കുന്നതിനു മുമ്പ് വീണ്ടും ബന്ധിപ്പിച്ച് ബാക്കപ്പ് പരിശോധിക്കുക.</string>
+  <string name="coverage_never">പരിശോധിച്ച ബാക്കപ്പ് ഇല്ല</string>
+  <string name="coverage_changed">ബാക്കപ്പിന് ശേഷം മാറ്റിയവ</string>
+  <string name="coverage_away">ബാക്കപ്പ് ഡ്രൈവ് വിച്ഛേദിച്ചു</string>
+  <string name="coverage_local">പകർപ്പ് ഈ ഫോണിൽ മാത്രം</string>
+  <string name="coverage_ok">മറ്റൊരു ഡ്രൈവിൽ പരിശോധിച്ചു</string>
+  <string name="coverage_bytes">ബാക്കപ്പ് എടുക്കാൻ ബാക്കി · %1$s</string>
+  <string name="camera_second">ഇറക്കുമതി ചെയ്ത ഫയലുകൾ രണ്ടാമത്തെ ഡ്രൈവിൽ ബാക്കപ്പ് ചെയ്യുക</string>
+  <string name="camera_separate">മറ്റൊരു ഡ്രൈവോ NAS-ഓ തിരഞ്ഞെടുക്കുക. പുതിയ ഫോൾഡറിൽ ഇപ്പോൾ ഇറക്കുമതി ചെയ്തവ മാത്രമേ ഉണ്ടാകൂ. വീണ്ടും ശ്രമിക്കാൻ FenoX സ്വകാര്യ പട്ടിക സൂക്ഷിക്കുന്നു.</string>
+  <string name="resume_record">സംരക്ഷിച്ച ബ്ലോക്കുകൾ പരിശോധിക്കാൻ വീണ്ടും ബന്ധിപ്പിക്കുക. പഴയ സ്ഥലം ലഭ്യമല്ലെങ്കിൽ പുതിയത് തിരഞ്ഞെടുക്കുക.</string>
+  <string name="resume_reset">സംരക്ഷിച്ച ഭാഗങ്ങൾ കാലഹരണപ്പെട്ടു അല്ലെങ്കിൽ മായ്ച്ചു. സെർവറിൽനിന്ന് വീണ്ടും ഡൗൺലോഡ് ചെയ്യുക.</string>
+  <string name="resume_compare">ഡാറ്റ പരിശോധിക്കാൻ സെർവർ ഫയൽ ആദ്യം മുതൽ വീണ്ടും അയയ്ക്കേണ്ടി വന്നേക്കാം.</string>
+  <string name="remote_date_kept">മാറ്റിയ തീയതി നിലനിർത്തി</string>
+  <string name="remote_date_assigned">സെർവർ മറ്റൊരു തീയതി നൽകി</string>
+  <string name="remote_browse">Android ഫയൽ പിക്കറിൽ ഈ ഫോൾഡർ കാണിക്കുക</string>
+  <string name="remote_browse_hint">വിച്ഛേദിക്കുന്നതുവരെ വായിക്കാൻ മാത്രം. ആപ്പുകൾക്ക് തിരഞ്ഞെടുത്ത ഫയലുകളുടെ പകർപ്പ് സൂക്ഷിക്കാം.</string>
+  <string name="remote_unpublish">Android ഫയൽ പിക്കറിൽനിന്ന് നീക്കുക</string>
+  <string name="nfs_readonly">NFSv3 · വായിക്കാൻ മാത്രം. വിശ്വസനീയ നെറ്റ്‌വർക്കും അജ്ഞാത ആക്‌സസ് അനുവദിക്കുന്ന ഷെയറും ഉപയോഗിക്കുക. ഡാറ്റ എൻക്രിപ്റ്റ് ചെയ്യുന്നില്ല.</string>
+  <string name="localsend_address">സ്വീകർത്താവിന്റെ IP അല്ലെങ്കിൽ ഹോസ്റ്റ് നാമം</string>
+  <string name="localsend_check">അയയ്ക്കും മുമ്പ് ഉപകരണത്തിന്റെ പേര്, വിലാസം, വിരലടയാളം എന്നിവ പരിശോധിക്കുക. സ്വീകരിക്കേണ്ട ഫയലുകൾ സ്വീകർത്താവ് തിരഞ്ഞെടുക്കും.</string>
+  <string name="localsend_declined">സ്വീകർത്താവ് കൈമാറ്റം നിരസിച്ചു.</string>
+  <string name="localsend_wait">സ്വീകർത്താവിനായി കാത്തിരിക്കുന്നു</string>
+  <string name="localsend_pin">സ്വീകർത്താവിന്റെ PIN (ഐച്ഛികം)</string>
+  <string name="waiting_charging">ചാർജിങ്ങിനായി കാത്തിരിക്കുന്നു</string>
+  <string name="waiting_unmetered">ഡാറ്റാ പരിധിയില്ലാത്ത നെറ്റ്‌വർക്കിനായി കാത്തിരിക്കുന്നു</string>
+  <string name="waiting_folder">ഡ്രൈവ് വീണ്ടും ബന്ധിപ്പിക്കുക അല്ലെങ്കിൽ ഫോൾഡറിലേക്ക് ആക്‌സസ് നൽകുക</string>
+</resources>

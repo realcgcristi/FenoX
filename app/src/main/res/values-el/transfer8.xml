@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Επαναφορά επιλεγμένων επαληθευμένων αρχείων</string>
+  <string name="recovery_issues">Αποθήκευση λίστας αρχείων που δεν πέρασαν τον έλεγχο</string>
+  <string name="coverage_check">Έλεγχος κάλυψης αντιγράφων ασφαλείας</string>
+  <string name="coverage_hint">Αποτελέσματα τελευταίου ελέγχου. Πριν από τη διαγραφή, συνδεθείτε ξανά και ελέγξτε το αντίγραφο.</string>
+  <string name="coverage_never">Χωρίς επαληθευμένο αντίγραφο</string>
+  <string name="coverage_changed">Άλλαξαν μετά την αντιγραφή</string>
+  <string name="coverage_away">Ο δίσκος αντιγράφων αποσυνδέθηκε</string>
+  <string name="coverage_local">Αντίγραφο μόνο σε αυτό το τηλέφωνο</string>
+  <string name="coverage_ok">Επαληθεύτηκαν σε άλλο δίσκο</string>
+  <string name="coverage_bytes">Απομένουν για αντιγραφή · %1$s</string>
+  <string name="camera_second">Αντίγραφο της εισαγωγής σε δεύτερο δίσκο</string>
+  <string name="camera_separate">Επιλέξτε άλλο δίσκο ή NAS. Μόνο η τρέχουσα εισαγωγή θα μπει σε νέο φάκελο. Το FenoX κρατά ιδιωτική λίστα για νέα προσπάθεια.</string>
+  <string name="resume_record">Συνδεθείτε ξανά για έλεγχο των αποθηκευμένων τμημάτων. Επιλέξτε νέο προορισμό αν ο παλιός δεν είναι διαθέσιμος.</string>
+  <string name="resume_reset">Τα αποθηκευμένα τμήματα έληξαν ή διαγράφηκαν. Κάντε ξανά λήψη από τον διακομιστή.</string>
+  <string name="resume_compare">Για έλεγχο δεδομένων, ο διακομιστής ίσως στείλει ξανά το αρχείο από την αρχή.</string>
+  <string name="remote_date_kept">Η ημερομηνία τροποποίησης διατηρήθηκε</string>
+  <string name="remote_date_assigned">Ο διακομιστής όρισε άλλη ημερομηνία</string>
+  <string name="remote_browse">Εμφάνιση φακέλου στην επιλογή αρχείων Android</string>
+  <string name="remote_browse_hint">Μόνο ανάγνωση μέχρι την αποσύνδεση. Οι εφαρμογές μπορούν να κρατήσουν αντίγραφα των επιλεγμένων αρχείων.</string>
+  <string name="remote_unpublish">Κατάργηση από την επιλογή αρχείων Android</string>
+  <string name="nfs_readonly">NFSv3 · Μόνο ανάγνωση. Χρησιμοποιήστε έμπιστο δίκτυο και κοινόχρηστο φάκελο με ανώνυμη πρόσβαση. Τα δεδομένα δεν κρυπτογραφούνται.</string>
+  <string name="localsend_address">IP ή όνομα κεντρικού υπολογιστή παραλήπτη</string>
+  <string name="localsend_check">Ελέγξτε όνομα, διεύθυνση και αποτύπωμα συσκευής πριν από την αποστολή. Ο παραλήπτης επιλέγει ποια αρχεία θα δεχτεί.</string>
+  <string name="localsend_declined">Ο παραλήπτης απέρριψε τη μεταφορά.</string>
+  <string name="localsend_wait">Αναμονή παραλήπτη</string>
+  <string name="localsend_pin">PIN παραλήπτη (προαιρετικό)</string>
+  <string name="waiting_charging">Αναμονή φόρτισης</string>
+  <string name="waiting_unmetered">Αναμονή δικτύου χωρίς όριο δεδομένων</string>
+  <string name="waiting_folder">Επανασυνδέστε τον δίσκο ή επιτρέψτε πρόσβαση στον φάκελο</string>
+</resources>

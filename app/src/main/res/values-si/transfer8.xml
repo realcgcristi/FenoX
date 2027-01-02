@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">තෝරාගත් සත්‍යාපිත ගොනු ප්‍රතිසාධනය කරන්න</string>
+  <string name="recovery_issues">පරීක්ෂාව අසමත් ගොනු ලැයිස්තුව සුරකින්න</string>
+  <string name="coverage_check">උපස්ථ ඇති ගොනු පරීක්ෂා කරන්න</string>
+  <string name="coverage_hint">අවසාන පරීක්ෂණ ප්‍රතිඵල. මැකීමට පෙර යළි සම්බන්ධ කර උපස්ථය පරීක්ෂා කරන්න.</string>
+  <string name="coverage_never">සත්‍යාපිත උපස්ථයක් නැත</string>
+  <string name="coverage_changed">උපස්ථයෙන් පසු වෙනස් වී ඇත</string>
+  <string name="coverage_away">උපස්ථ ධාවකය විසන්ධි වී ඇත</string>
+  <string name="coverage_local">පිටපත මේ දුරකථනයේ පමණි</string>
+  <string name="coverage_ok">වෙනත් ධාවකයක සත්‍යාපිතයි</string>
+  <string name="coverage_bytes">උපස්ථ කිරීමට ඉතිරිය · %1$s</string>
+  <string name="camera_second">ආයාත කළ ගොනු දෙවන ධාවකයක උපස්ථ කරන්න</string>
+  <string name="camera_separate">වෙනත් ධාවකයක් හෝ NAS තෝරන්න. නව ෆෝල්ඩරයේ මෙවර ආයාත කළ ගොනු පමණක් තිබේ. FenoX නැවත උත්සාහයට පුද්ගලික ලැයිස්තුවක් තබා ගනී.</string>
+  <string name="resume_record">සුරැකි කොටස් පරීක්ෂා කිරීමට නැවත සම්බන්ධ කරන්න. පැරණි ස්ථානය නොමැති නම් නව ස්ථානයක් තෝරන්න.</string>
+  <string name="resume_reset">සුරැකි කොටස් කල් ඉකුත් වී හෝ මකා ඇත. සේවාදායකයෙන් නැවත බාගන්න.</string>
+  <string name="resume_compare">දත්ත පරීක්ෂා කිරීමට සේවාදායකයට ගොනුව මුල සිට නැවත යැවීමට සිදු විය හැක.</string>
+  <string name="remote_date_kept">වෙනස් කළ දිනය තබා ඇත</string>
+  <string name="remote_date_assigned">සේවාදායකය වෙනත් දිනයක් යොදා ඇත</string>
+  <string name="remote_browse">Android ගොනු තෝරනයේ මෙම ෆෝල්ඩරය පෙන්වන්න</string>
+  <string name="remote_browse_hint">විසන්ධි කරන තෙක් කියවීමට පමණයි. යෙදුම් තෝරාගත් ගොනු පිටපත් තබාගත හැක.</string>
+  <string name="remote_unpublish">Android ගොනු තෝරනයෙන් ඉවත් කරන්න</string>
+  <string name="nfs_readonly">NFSv3 · කියවීමට පමණයි. විශ්වාසදායී ජාලයක් සහ නිර්නාමික ප්‍රවේශය ඇති හවුල් ෆෝල්ඩරයක් භාවිතා කරන්න. දත්ත සංකේතනය නොවේ.</string>
+  <string name="localsend_address">ලබන්නාගේ IP හෝ ධාරක නම</string>
+  <string name="localsend_check">යැවීමට පෙර උපාංග නම, ලිපිනය සහ ඇඟිලි සලකුණ පරීක්ෂා කරන්න. ලබන්නා පිළිගන්නා ගොනු තෝරයි.</string>
+  <string name="localsend_declined">ලබන්නා මාරුව ප්‍රතික්ෂේප කළේය.</string>
+  <string name="localsend_wait">ලබන්නා එනතෙක් රැඳෙමින්</string>
+  <string name="localsend_pin">ලබන්නාගේ PIN (විකල්ප)</string>
+  <string name="waiting_charging">ආරෝපණය සඳහා රැඳෙමින්</string>
+  <string name="waiting_unmetered">දත්ත සීමා නැති ජාලයක් සඳහා රැඳෙමින්</string>
+  <string name="waiting_folder">ධාවකය යළි සම්බන්ධ කරන්න හෝ ෆෝල්ඩරයට ප්‍රවේශය දෙන්න</string>
+</resources>

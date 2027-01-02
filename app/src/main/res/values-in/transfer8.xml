@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">Pulihkan file terverifikasi yang dipilih</string>
+  <string name="recovery_issues">Simpan daftar file yang gagal diverifikasi</string>
+  <string name="coverage_check">Periksa file mana yang sudah dicadangkan</string>
+  <string name="coverage_hint">Hasil pemeriksaan terakhir. Hubungkan kembali dan verifikasi cadangan sebelum menghapus apa pun.</string>
+  <string name="coverage_never">Tidak ada cadangan terverifikasi</string>
+  <string name="coverage_changed">Berubah sejak dicadangkan</string>
+  <string name="coverage_away">Lokasi cadangan terputus</string>
+  <string name="coverage_local">Salinan hanya di ponsel ini</string>
+  <string name="coverage_ok">Terverifikasi di drive lain</string>
+  <string name="coverage_bytes">Masih perlu dicadangkan · %1$s</string>
+  <string name="camera_second">Cadangkan impor ini ke drive kedua</string>
+  <string name="camera_separate">Pilih drive lain atau NAS. Hanya impor ini yang masuk ke folder baru. FenoX menyimpan daftar pribadi untuk mencoba lagi.</string>
+  <string name="resume_record">Hubungkan kembali untuk memeriksa blok tersimpan. Pilih tujuan baru jika yang lama tidak tersedia.</string>
+  <string name="resume_reset">Bagian tersimpan kedaluwarsa atau dihapus. Download ulang dari server.</string>
+  <string name="resume_compare">Server mungkin perlu mengirim ulang file dari awal untuk memeriksa data tersimpan.</string>
+  <string name="remote_date_kept">Tanggal perubahan dipertahankan</string>
+  <string name="remote_date_assigned">Server menetapkan tanggal lain</string>
+  <string name="remote_browse">Tampilkan folder ini di pemilih file Android</string>
+  <string name="remote_browse_hint">Hanya baca hingga koneksi terputus. Aplikasi dapat menyimpan salinan file yang dipilih.</string>
+  <string name="remote_unpublish">Hapus dari pemilih file Android</string>
+  <string name="nfs_readonly">NFSv3 · Hanya baca. Gunakan jaringan tepercaya dan folder bersama dengan akses anonim. Data tidak dienkripsi.</string>
+  <string name="localsend_address">IP atau nama host penerima</string>
+  <string name="localsend_check">Periksa nama, alamat, dan sidik jari perangkat sebelum mengirim. Penerima memilih file yang akan diterima.</string>
+  <string name="localsend_declined">Penerima menolak transfer.</string>
+  <string name="localsend_wait">Menunggu penerima</string>
+  <string name="localsend_pin">PIN penerima (opsional)</string>
+  <string name="waiting_charging">Menunggu pengisian daya</string>
+  <string name="waiting_unmetered">Menunggu jaringan tanpa batas data</string>
+  <string name="waiting_folder">Hubungkan ulang drive atau izinkan akses ke folder ini</string>
+</resources>

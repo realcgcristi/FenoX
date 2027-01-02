@@ -1,0 +1,31 @@
+<resources>
+  <string name="recovery_verified">ရွေးထားသော အတည်ပြုပြီးဖိုင်များ ပြန်ယူရန်</string>
+  <string name="recovery_issues">စစ်ဆေးမှု မအောင်မြင်သည့် ဖိုင်စာရင်း သိမ်းရန်</string>
+  <string name="coverage_check">အရန်ကူးထားသော ဖိုင်များ စစ်ရန်</string>
+  <string name="coverage_hint">နောက်ဆုံး စစ်ဆေးမှုရလဒ်။ မဖျက်မီ ပြန်ချိတ်ပြီး အရန်မိတ္တူကို စစ်ပါ။</string>
+  <string name="coverage_never">အတည်ပြုပြီး အရန်မိတ္တူမရှိ</string>
+  <string name="coverage_changed">အရန်ကူးပြီးနောက် ပြောင်းထားသည်</string>
+  <string name="coverage_away">အရန်ဒရိုက် ချိတ်ဆက်မှုပြတ်နေသည်</string>
+  <string name="coverage_local">ဤဖုန်းတွင်သာ မိတ္တူရှိသည်</string>
+  <string name="coverage_ok">အခြားဒရိုက်တွင် အတည်ပြုပြီး</string>
+  <string name="coverage_bytes">အရန်ကူးရန် ကျန်သည် · %1$s</string>
+  <string name="camera_second">တင်သွင်းထားသောဖိုင်များကို ဒုတိယဒရိုက်တွင် အရန်ကူးရန်</string>
+  <string name="camera_separate">အခြားဒရိုက် သို့မဟုတ် NAS ကို ရွေးပါ။ ယခုတင်သွင်းသည့်ဖိုင်များသာ ဖိုင်တွဲအသစ်ထဲသို့ ရောက်မည်။ ထပ်စမ်းရန် FenoX က သီးသန့်စာရင်း သိမ်းထားသည်။</string>
+  <string name="resume_record">သိမ်းထားသောအပိုင်းများစစ်ရန် ပြန်ချိတ်ပါ။ မူလနေရာ မရနိုင်ပါက နေရာအသစ်ရွေးပါ။</string>
+  <string name="resume_reset">သိမ်းထားသောအပိုင်းများ သက်တမ်းကုန်သွားသည် သို့မဟုတ် ဖျက်ထားသည်။ ဆာဗာမှ ပြန်ဒေါင်းလုဒ်လုပ်ပါ။</string>
+  <string name="resume_compare">ဒေတာစစ်ရန် ဆာဗာက ဖိုင်ကို အစမှ ပြန်ပို့ရနိုင်သည်။</string>
+  <string name="remote_date_kept">ပြင်ဆင်ရက်ကို ထိန်းထားသည်</string>
+  <string name="remote_date_assigned">ဆာဗာက အခြားရက် သတ်မှတ်ထားသည်</string>
+  <string name="remote_browse">Android ဖိုင်ရွေးစနစ်တွင် ဤဖိုင်တွဲကို ပြရန်</string>
+  <string name="remote_browse_hint">ချိတ်ဆက်မှုမဖြတ်မချင်း ဖတ်ရန်သာ။ အက်ပ်များသည် ရွေးထားသောဖိုင်များ၏ မိတ္တူကို သိမ်းထားနိုင်သည်။</string>
+  <string name="remote_unpublish">Android ဖိုင်ရွေးစနစ်မှ ဖယ်ရန်</string>
+  <string name="nfs_readonly">NFSv3 · ဖတ်ရန်သာ။ ယုံကြည်ရသော ကွန်ရက်နှင့် အမည်မဖော်ဘဲ ဝင်ခွင့်ရှိသည့် မျှဝေဖိုင်တွဲကို သုံးပါ။ ဒေတာကို ကုဒ်မဝှက်ထားပါ။</string>
+  <string name="localsend_address">လက်ခံသူ IP သို့မဟုတ် ဟို့စ်အမည်</string>
+  <string name="localsend_check">မပို့မီ စက်အမည်၊ လိပ်စာနှင့် လက်ဗွေကို စစ်ပါ။ လက်ခံသူက လက်ခံမည့်ဖိုင်များကို ရွေးသည်။</string>
+  <string name="localsend_declined">လက်ခံသူက လွှဲပြောင်းမှုကို ငြင်းပယ်သည်။</string>
+  <string name="localsend_wait">လက်ခံသူကို စောင့်နေသည်</string>
+  <string name="localsend_pin">လက်ခံသူ PIN (ရွေးချယ်နိုင်သည်)</string>
+  <string name="waiting_charging">အားသွင်းရန် စောင့်နေသည်</string>
+  <string name="waiting_unmetered">ဒေတာကန့်သတ်ချက်မရှိသည့် ကွန်ရက်ကို စောင့်နေသည်</string>
+  <string name="waiting_folder">ဒရိုက်ကို ပြန်ချိတ်ပါ သို့မဟုတ် ဤဖိုင်တွဲကို ဝင်ခွင့်ပြုပါ</string>
+</resources>
