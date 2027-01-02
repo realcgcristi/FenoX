@@ -39,12 +39,15 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.data.Style
+import com.local.filemanager.data.SettingsStore
+import androidx.compose.runtime.collectAsState
 import com.local.filemanager.ui.theme.LocalConsole
 import com.local.filemanager.ui.theme.LocalAqua
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.data.Cover
+import com.local.filemanager.data.bit
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.entry
 import com.local.filemanager.data.FileOperations
@@ -69,8 +72,11 @@ data class FolderPreview(val count: Int?, val files: List<FileEntry> = emptyList
 
 @Composable
 fun rememberFolder(entry: FileEntry, hidden: Boolean, revision: Int): FolderPreview {
-  var folder by remember(entry, hidden, revision) { mutableStateOf(FolderPreview(entry.itemCount)) }
-  if (!LocalInspectionMode.current) LaunchedEffect(entry, hidden, revision) {
+  val settings = SettingsStore.get(LocalContext.current)
+  val masks by settings.previewRules.collectAsState()
+  val omitted by settings.omissions.collectAsState()
+  var folder by remember(entry, hidden, revision, masks, omitted) { mutableStateOf(FolderPreview(entry.itemCount)) }
+  if (!LocalInspectionMode.current) LaunchedEffect(entry, hidden, revision, masks, omitted) {
     folder = withContext(folders) {
       val names = runCatching {
         if (OsConstants.S_ISDIR(Os.lstat(entry.path).st_mode)) File(entry.path).list() else null
@@ -80,9 +86,12 @@ fun rememberFolder(entry: FileEntry, hidden: Boolean, revision: Int): FolderPrev
       for (name in names) {
         ensureActive()
         if (name.startsWith('.') && (!hidden || FileOperations.staging(File(entry.path, name).path))) continue
-        count++
-        if (files.size == 3 || cover(name) == null) continue
         val path = File(entry.path, name).path
+        if (settings.omitted(path)) continue
+        count++
+        if (files.size == 3) continue
+        val kind = cover(name) ?: continue
+        if (settings.mask(path) and kind.bit != 0) continue
         val stat = runCatching { Os.lstat(path) }.getOrNull() ?: continue
         if (OsConstants.S_ISREG(stat.st_mode) && stat.st_size > 0) {
           files += stat.entry(name, path)
@@ -103,7 +112,11 @@ fun FolderThumbnail(folder: FolderPreview?, modifier: Modifier, badge: FolderBad
   if (LocalConsole.current == Style.Mobile65) return Mobile65Icon("folder", modifier)
   if (LocalConsole.current == Style.S60) return S60Icon("folder", modifier)
   if (LocalConsole.current == Style.Newton) return NewtonIcon("folder", modifier)
-  val files = folder?.files.orEmpty()
+  val settings = SettingsStore.get(context)
+  val masks by settings.previewRules.collectAsState()
+  val files = remember(folder, masks) { folder?.files.orEmpty().filter {
+    settings.mask(it.path) and (cover(it.name)?.bit ?: 0) == 0
+  } }
   var size by remember { mutableIntStateOf(0) }
   var bitmap by remember(files, size) { mutableStateOf<ImageBitmap?>(null) }
   LaunchedEffect(files, size) {
@@ -135,7 +148,9 @@ fun FolderThumbnail(folder: FolderPreview?, modifier: Modifier, badge: FolderBad
 @Composable
 fun Thumbnail(entry: FileEntry, modifier: Modifier) {
   val kind = remember(entry.name) { fileKindFor(entry.name) }
-  val cover = cover(entry.name, kind)
+  val settings = SettingsStore.get(LocalContext.current)
+  val masks by settings.previewRules.collectAsState()
+  val cover = remember(entry.path, kind, masks) { cover(entry.name, kind)?.takeIf { settings.mask(entry.path) and it.bit == 0 } }
   if (cover == null || entry.sizeBytes == 0L || LocalInspectionMode.current) {
     Box(modifier, contentAlignment = Alignment.Center) {
       FileRowIcon(if (LocalMetro.current || LocalAero.current || LocalAqua.current) Modifier.fillMaxSize() else Modifier.size(56.dp), kind)

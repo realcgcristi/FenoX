@@ -65,6 +65,7 @@ internal fun FastScroll(
   entries: List<FileEntry>,
   sort: SortOption,
   headers: Int,
+  measured: Map<String, Long>,
   modifier: Modifier,
 ) {
   if (entries.size < 24 || (!list.canScrollBackward && !list.canScrollForward)) return
@@ -72,6 +73,7 @@ internal fun FastScroll(
   val dates = remember(locale) { SimpleDateFormat("MMM yyyy", locale) }
   val label = stringResource(R.string.fast_scroll)
   val folder = stringResource(R.string.properties_type_folder)
+  val unknown = stringResource(R.string.unknown)
   val feedback = LocalHapticFeedback.current
   val height = with(LocalDensity.current) { 56.dp.toPx() }
   var travel by remember { mutableFloatStateOf(1f) }
@@ -99,8 +101,9 @@ internal fun FastScroll(
     val index = if (position == 1f) entries.lastIndex + headers else (position * extent).roundToInt()
     val item = entries[(index - headers).coerceIn(entries.indices)]
     val next = when (sort) {
+      SortOption.Captured -> measured[item.path]?.let { dates.format(Date(it)) } ?: unknown
       SortOption.DateNewest, SortOption.DateOldest -> dates.format(Date(item.received ?: item.lastModified))
-      SortOption.SizeLargest, SortOption.SizeSmallest -> if (item.isDirectory) folder else formatSize(item.sizeBytes)
+      SortOption.SizeLargest, SortOption.SizeSmallest -> if (item.isDirectory) measured[item.path]?.let(::formatSize) ?: folder else formatSize(item.sizeBytes)
       else -> {
         val first = item.name.trimStart('.', ' ').firstOrNull()
         if (first != null && first.isLetter()) first.toString().uppercase(locale) else "#"

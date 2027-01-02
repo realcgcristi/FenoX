@@ -54,6 +54,8 @@ internal fun FolderStyle(path: String, dismiss: () -> Unit) {
   val style = settings.style(path) ?: 0
   var cascade by remember(path) { mutableStateOf(settings.cascade(path)) }
   var hidden by remember(path) { mutableStateOf(settings.omitted(path)) }
+  var mask by remember(path) { mutableIntStateOf(settings.previewRules.value[path] ?: 0) }
+  val inherited = File(path).parent?.let(settings::mask) ?: 0
   var icon by remember { mutableIntStateOf(style / 10) }
   var color by remember { mutableIntStateOf(style % 10) }
   BrowserSheet(File(path).name, dismiss) {
@@ -72,16 +74,23 @@ internal fun FolderStyle(path: String, dismiss: () -> Unit) {
       Swatches(color) { color = it }
       com.local.filemanager.ui.browser.Choice(R.string.folder_inherit, cascade) { cascade = it }
       settings.inherited(path)?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+      Text(stringResource(R.string.icons_only), style = MaterialTheme.typography.titleSmall)
+      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+        for ((bit, name) in listOf(1 to "PDF", 2 to stringResource(R.string.blades_media), 4 to "APK")) {
+          FilterChip((mask or inherited) and bit != 0, { mask = mask xor bit }, label = { Text(name) },
+            enabled = inherited and bit == 0)
+        }
+      }
       if (path != android.os.Environment.getExternalStorageDirectory().path) {
         com.local.filemanager.ui.browser.Choice(R.string.folder_omit, hidden) { hidden = it }
         if (hidden) com.local.filemanager.ui.browser.Published(path)
       }
     }
     Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-      TextButton({ settings.style(path, null); settings.defaults(path); dismiss() }, Modifier.weight(1f, fill = false)) {
+      TextButton({ settings.style(path, null); settings.defaults(path); settings.previews(path, 0); dismiss() }, Modifier.weight(1f, fill = false)) {
         Text(stringResource(R.string.reset_layout))
       }
-      ActionButton({ settings.style(path, icon * 10 + color); settings.cascade(path, cascade); settings.omit(path, hidden); dismiss() }) {
+      ActionButton({ settings.style(path, icon * 10 + color); settings.cascade(path, cascade); settings.omit(path, hidden); settings.previews(path, mask); dismiss() }) {
         Text(stringResource(R.string.editor_save))
       }
     }

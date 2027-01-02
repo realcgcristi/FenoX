@@ -26,6 +26,12 @@ import kotlinx.coroutines.withContext
 enum class Cover { Image, Video, Audio, Pdf, Apk }
 
 /** Small in-memory thumbnail cache that works without extra image libraries. */
+internal val Cover.bit: Int get() = when (this) {
+  Cover.Pdf -> 1
+  Cover.Apk -> 4
+  else -> 2
+}
+
 object ThumbnailLoader {
   private val budget = minOf(28 * 1024 * 1024L, Runtime.getRuntime().maxMemory() / 8).toInt()
 
@@ -45,6 +51,8 @@ object ThumbnailLoader {
   fun clear() = cache.evictAll()
 
   suspend fun load(context: Context, entry: FileEntry, sizePx: Int, cover: Cover): ImageBitmap? {
+    val settings = SettingsStore.get(context)
+    if (settings.mask(entry.path) and cover.bit != 0) return null
     val key = cacheKey(entry, sizePx)
     return withContext(workers) {
       cache.get(key)?.let { return@withContext it }
@@ -61,6 +69,7 @@ object ThumbnailLoader {
         } ?: return@withContext null
         scaleDown(source, sizePx).asImageBitmap()
       }.getOrNull()
+      if (settings.mask(entry.path) and cover.bit != 0) return@withContext null
       if (thumb != null) cache.put(key, thumb)
       thumb
     }
