@@ -18,6 +18,35 @@ import java.util.UUID
 import kotlinx.coroutines.*
 
 private const val count = 20
+private val updates = java.util.concurrent.ConcurrentHashMap<Int, Any>()
+
+private class Visibility(private val app: Context) {
+  private val settings = SettingsStore.get(app)
+  private val recording = settings.recording
+  private val omitted = settings.omissions.value
+  private val hidden = settings.home.value.hidden
+  private val access = FileRepository(app).hasStorageAccess()
+  private val plan = IndexPlan.read(app)
+
+  fun current() = recording == settings.recording && omitted == settings.omissions.value &&
+    hidden == settings.home.value.hidden && access == FileRepository(app).hasStorageAccess() && plan == IndexPlan.read(app)
+}
+
+internal fun refreshCollections(app: Context) {
+  CoroutineScope(Dispatchers.IO).launch {
+    runCatching {
+      val manager = AppWidgetManager.getInstance(app)
+      val ids = manager.getAppWidgetIds(android.content.ComponentName(app, CollectionWidget::class.java))
+      if (ids.isNotEmpty()) {
+        manager.partiallyUpdateAppWidget(ids, RemoteViews(app.packageName, R.layout.widget_collection).apply {
+          setTextViewText(R.id.widget_title, app.getString(R.string.widget_collection))
+          setViewVisibility(R.id.widget_rows, android.view.View.INVISIBLE)
+        })
+        CollectionWidget().onUpdate(app, manager, ids)
+      }
+    }
+  }
+}
 
 internal class Members(val files: List<FileEntry> = emptyList(), val empty: Int = R.string.widget_unavailable)
 
@@ -116,7 +145,9 @@ class CollectionRows : RemoteViewsService() {
       if (!WidgetForm.collection(app, id)) return
       val form = WidgetForm.read(app, id) ?: return
       if (form.token != intent.getStringExtra("token")) return
-      list = runBlocking(Dispatchers.IO) { rows(app, form, WidgetStyle.read(app, form)) }
+      val visibility = Visibility(app)
+      val loaded = runBlocking(Dispatchers.IO) { rows(app, form, WidgetStyle.read(app, form)) }
+      if (visibility.current() && WidgetForm.read(app, id)?.token == form.token) list = loaded
     }
   }
 }
@@ -131,18 +162,31 @@ class CollectionWidget : FenoXWidget(false) {
   override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
     val pending = goAsync()
     val app = context.applicationContext
+    val token = Any()
+    val batch = ids.distinct()
+    for (id in batch) updates[id] = token
     CoroutineScope(Dispatchers.IO).launch {
       try {
         val localized = SettingsStore.readAppLanguage(app).localizedContext(app)
-        for (id in ids) runCatching { update(localized, manager, id) }
+        withTimeoutOrNull(7_000L) {
+          val pool = Dispatchers.IO.limitedParallelism(3)
+          for (id in batch) launch(pool) refresh@{
+            if (updates[id] !== token) return@refresh
+            try { update(localized, manager, id, token) }
+            catch (e: CancellationException) { throw e }
+            catch (_: Exception) { }
+          }
+        }
       } finally {
+        for (id in batch) updates.remove(id, token)
         pending?.finish()
       }
     }
   }
 
   @Suppress("DEPRECATION")
-  internal suspend fun update(app: Context, manager: AppWidgetManager, id: Int) {
+  internal suspend fun update(app: Context, manager: AppWidgetManager, id: Int, token: Any? = null) {
+    val visibility = Visibility(app)
     val form = WidgetForm.read(app, id) ?: return
     val item = form.slots.singleOrNull() ?: return
     val style = WidgetStyle.read(app, form)
@@ -155,6 +199,7 @@ class CollectionWidget : FenoXWidget(false) {
       .putExtra("fenoxWidget", id).putExtra("token", form.token).putExtra("slot", 0)
     val views = RemoteViews(app.packageName, R.layout.widget_collection).apply {
       style.panel(this, R.id.widget_collection)
+      setViewVisibility(R.id.widget_rows, android.view.View.VISIBLE)
       val title = if (form.names && SettingsStore.get(app).recording && FileRepository(app).hasStorageAccess())
         WidgetCatalog(app).label(item) else app.getString(R.string.widget_collection)
       setTextViewText(R.id.widget_title, title)
@@ -172,6 +217,8 @@ class CollectionWidget : FenoXWidget(false) {
       } else setRemoteAdapter(R.id.widget_rows, target("rows", CollectionRows::class.java))
     }
     if (WidgetForm.read(app, id)?.token != form.token || !WidgetForm.collection(app, id)) return
+    currentCoroutineContext().ensureActive()
+    if (token != null && updates[id] !== token || !visibility.current()) return
     manager.updateAppWidget(id, views)
     if (Build.VERSION.SDK_INT < 31) manager.notifyAppWidgetViewDataChanged(id, R.id.widget_rows)
   }

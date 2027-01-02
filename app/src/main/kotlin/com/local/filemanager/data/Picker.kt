@@ -37,7 +37,7 @@ internal object Picker {
     val file = File(path)
     require(file.startsWith(root) && file.canonicalFile == file && "/." !in path && !FileOperations.staging(path))
     Os.lstat(path).also { require(OsConstants.S_ISREG(it.st_mode) && it.st_nlink == 1L) }
-  }.getOrNull() else tagged(path)
+  }.getOrNull() else if (SettingsStore.get(app).omitted(path)) null else tagged(path)
 
   @Synchronized
   fun prune(app: Context, kept: Set<String>) {

@@ -17,6 +17,30 @@ import java.io.File
 import java.io.FileNotFoundException
 import java.util.UUID
 
+internal const val pickerLimit = 200
+
+internal fun <T> pickerMatches(rows: Sequence<T>, query: String, name: (T) -> String): List<T> {
+  fun rank(item: T): Int {
+    val value = name(item)
+    return when {
+      value.equals(query, true) -> 0
+      value.startsWith(query, true) -> 1
+      else -> 2
+    }
+  }
+  val order = compareBy<T> { rank(it) }.thenBy(String.CASE_INSENSITIVE_ORDER, name)
+  val best = java.util.PriorityQueue(pickerLimit, order.reversed())
+  for (row in rows) {
+    if (!name(row).contains(query, true)) continue
+    if (best.size == pickerLimit) {
+      if (order.compare(row, best.peek()) >= 0) continue
+      best.poll()
+    }
+    best.add(row)
+  }
+  return best.sortedWith(order)
+}
+
 class TagProvider : DocumentsProvider() {
   private val app get() = checkNotNull(context)
   private val authority get() = app.packageName + ".tags"
@@ -117,13 +141,12 @@ class TagProvider : DocumentsProvider() {
     return cursor
   }
 
-  private fun MatrixCursor.members(tag: Tag, term: String? = null) {
+  private fun MatrixCursor.members(tag: Tag, matches: List<String>? = null) {
     val previous = checkNotNull(tag.picker).files
     val frozen = tag.id.startsWith("offline:") || tag.id.startsWith("shelf:")
-    val files = if (term == null) mutableMapOf() else previous.toMutableMap()
-    for (path in tag.paths) {
+    val files = if (matches == null) mutableMapOf() else previous.toMutableMap()
+    for (path in matches ?: tag.paths) {
       val name = File(path).name
-      if (term != null && !name.contains(term, true)) continue
       val stat = Picker.stat(app, tag.id, path) ?: continue
       val stamp = stat.stamp()
       if (frozen && previous[path]?.stamp != stamp) continue
@@ -138,9 +161,19 @@ class TagProvider : DocumentsProvider() {
   override fun querySearchDocuments(rootId: String, query: String, projection: Array<out String>?): MatrixCursor {
     if (rootId != ROOT) throw FileNotFoundException()
     val cursor = MatrixCursor(projection ?: columns)
-    for (tag in folders()) {
-      if (tag.name.contains(query, true)) cursor.document(checkNotNull(tag.picker).id, tag.name)
-      cursor.members(tag, query)
+    val roots = folders()
+    val candidates = roots.asSequence().flatMap { tag ->
+      sequenceOf(tag to "") + tag.paths.asSequence().map { path -> tag to path }
+    }
+    val best = pickerMatches(candidates, query) { (tag, path) -> if (path.isEmpty()) tag.name else path.substringAfterLast('/') }
+    for ((_, results) in best.groupBy { it.first.id }) {
+      val tag = results.first().first
+      if (results.any { it.second.isEmpty() }) cursor.document(checkNotNull(tag.picker).id, tag.name)
+      val paths = results.map { it.second }.filter { it.isNotEmpty() }
+      if (paths.isNotEmpty()) cursor.members(tag, paths)
+    }
+    if (best.size == pickerLimit) cursor.extras = android.os.Bundle().apply {
+      putString(Documents.EXTRA_INFO, app.getString(R.string.search_truncated))
     }
     cursor.setNotificationUri(app.contentResolver, Documents.buildRootsUri(authority))
     return cursor

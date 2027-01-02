@@ -97,13 +97,14 @@ internal fun shelfEntries(): List<Pair<FileEntry, String>> {
   val paused by store.paused.collectAsState()
   if (paused || !store.recording || tabs?.isPrivate(tabs.active) == true) return emptyList()
   val shelf = shelfKey()
-  return key(shelf) {
+  val omissions by store.omissions.collectAsState()
+  return key(shelf, omissions) {
     val items by produceState(emptyList<Pair<FileEntry, String>>()) {
       value = withContext(Dispatchers.IO) {
         val pins = try { Shelves.read(app, shelf.first) } catch (_: org.json.JSONException) { emptyMap() }
         pins.mapNotNull { (path, stamp) ->
           ensureActive()
-          val file = if ("/." in path) null else Shelves.inspect(path)
+          val file = if ("/." in path || store.omitted(path)) null else Shelves.inspect(path)
           if (file != null && stamp == version(File(path))) file to stamp else null
         }
       }
@@ -149,13 +150,18 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
   var linked by remember { mutableStateOf(store.getBoolean("linked", false)) }
   val key = temporary?.name ?: Shelves.key(workspace.takeIf { linked }.orEmpty())
   val title = temporary?.name ?: (stringResource(R.string.shelf_title) + if (linked) " · $workspace" else "")
-  var saved by remember(key) { mutableStateOf(emptyMap<String, String>()) }
-  var valid by remember(key) { mutableStateOf(emptyMap<String, FileEntry>()) }
+  val settings = SettingsStore.get(app)
+  val omissions by settings.omissions.collectAsState()
+  var raw by remember(key) { mutableStateOf(emptyMap<String, String>()) }
+  var loaded by remember(key) { mutableStateOf(emptyMap<String, FileEntry>()) }
+  val saved = remember(raw, omissions) { raw.filterKeys { !settings.omitted(it) } }
+  val valid = remember(loaded, omissions) { loaded.filterKeys { !settings.omitted(it) } }
   var selected by remember(key) { mutableStateOf(emptySet<String>()) }
   var busy by remember { mutableStateOf(true) }
   var failed by remember { mutableStateOf(false) }
   var locate by remember { mutableStateOf<String?>(null) }
   var sharing by remember { mutableStateOf<List<FileEntry>?>(null) }
+  var audit by remember { mutableStateOf<List<FileEntry>?>(null) }
   fun update(remove: String? = null, additions: List<String> = emptyList()) {
     busy = true
     failed = false
@@ -178,8 +184,8 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
           values to files
         }
         temporary?.files = all
-        saved = all
-        valid = available
+        raw = all
+        loaded = available
         selected = if (temporary != null && additions.isNotEmpty()) available.keys else (selected + additions).intersect(available.keys)
       } catch (e: CancellationException) { throw e }
       catch (_: Exception) { failed = true }
@@ -194,12 +200,12 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
     busy = true
     scope.launch {
       val ok = withContext(Dispatchers.IO) {
-        picks.all { Shelves.inspect(it) != null && version(File(it)) == saved[it] }
+        picks.all { !settings.omitted(it) && Shelves.inspect(it) != null && version(File(it)) == saved[it] }
       }
       busy = false
       if (!ok) { update(); return@launch }
       if (share) {
-        if (zip) {
+        if (zip || picks.size > 1) {
           sharing = picks.mapNotNull(valid::get)
           return@launch
         }
@@ -216,6 +222,10 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
       }
       close()
     }
+  }
+  audit?.let { entries ->
+    CompanionAudit({ audit = null }, reveal?.let { open -> { path -> close(); open(path) } }, entries)
+    return
   }
   sharing?.let {
     ZipShare(it, { sharing = null }, close)
@@ -289,6 +299,9 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
           }
         }
       }
+      if (valid.isNotEmpty()) Option(R.string.workflow_companions, Icons.Rounded.Search) {
+        audit = if (picks.isEmpty()) valid.values.toList() else picks.mapNotNull(valid::get)
+      }
       if (temporary == null) PickerSwitch("shelf:$key", title) {
         valid.filter { (path, entry) -> !entry.isDirectory && version(File(path)) == saved[path] }.keys.toList()
       }
@@ -310,11 +323,13 @@ internal fun ExportHistory(jobs: List<Receipt>, hidden: Boolean) {
       try {
         withContext(Dispatchers.IO) {
           val history = Receipts.get(app)
+          val settings = SettingsStore.get(app)
           checkNotNull(app.contentResolver.openOutputStream(uri, "wt")).bufferedWriter().use { out ->
             out.write("[")
             var first = true
             for (job in jobs) for (row in history.rows(job.id)) {
               ensureActive()
+              if (settings.omitted(row.source) || settings.omitted(row.target)) continue
               if (!hidden && ("/." in row.source || "/." in row.target)) continue
               if (!first) out.write(",\n")
               val record = JSONObject().put("time", job.time).put("action", if (job.moving) "move" else "copy")

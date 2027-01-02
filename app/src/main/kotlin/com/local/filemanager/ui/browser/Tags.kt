@@ -94,7 +94,7 @@ internal fun tagAction(paths: List<String>, dismiss: () -> Unit): () -> Unit {
       BrowserSheet(stringResource(R.string.tags), close) {
         Detail(selected.singleOrNull()?.let { File(it).name } ?: stringResource(R.string.selected_count, selected.size))
         TagPicker(selected)
-        ActionButton(close, Modifier.align(Alignment.End).padding(top = 8.dp)) {
+        if (!sheetClose) ActionButton(close, Modifier.align(Alignment.End).padding(top = 8.dp)) {
           Text(stringResource(R.string.review_done))
         }
       }
@@ -125,13 +125,14 @@ internal fun Collections(
         TagName(tag, Modifier.weight(1f))
       }
       val hidden by settings.hidden.collectAsStateWithLifecycle()
-      key(tag.id, hidden) {
+      val omissions by settings.omissions.collectAsStateWithLifecycle()
+      key(tag.id, hidden, omissions) {
         val entries by produceState<List<FileEntry>?>(null, tag.paths) {
           value = withContext(Dispatchers.IO) {
             val root = Environment.getExternalStorageDirectory().path + "/"
             tag.paths.mapNotNull { path ->
               ensureActive()
-              if (!path.startsWith(root) || (!hidden && path.contains("/.")) ||
+              if (!path.startsWith(root) || settings.omitted(path) || (!hidden && path.contains("/.")) ||
                 Trash.reserved(path) || FileOperations.staging(path)) return@mapNotNull null
               val file = File(path)
               runCatching {
