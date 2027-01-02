@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -34,6 +35,7 @@ data class MediaUiState(
   val items: List<MediaItem> = emptyList(),
   val query: String = "",
   val sort: SortOption = SortOption.DateNewest,
+  val unavailable: Boolean = false,
 )
 
 internal data class MediaChange(val removed: List<TrashItem>, val failed: Int, val restoring: Boolean)
@@ -59,7 +61,7 @@ class MediaViewModel(
   fun onResume() {
     val access = repository.hasStorageAccess()
     val state = _uiState.value
-    if (state.hasAccess != access || (access && version != repository.version && !state.loading)) {
+    if (state.hasAccess != access || (access && (state.unavailable || version != repository.version) && !state.loading)) {
       load()
     }
   }
@@ -136,7 +138,7 @@ class MediaViewModel(
     loading = viewModelScope.launch {
       version = repository.version
       val hasAccess = repository.hasStorageAccess()
-      _uiState.value = _uiState.value.copy(loading = true, hasAccess = hasAccess)
+      _uiState.value = _uiState.value.copy(loading = true, hasAccess = hasAccess, unavailable = false)
       if (!hasAccess) {
         sorting?.cancel()
         rawBuckets = emptyList()
@@ -148,8 +150,19 @@ class MediaViewModel(
         )
         return@launch
       }
-      val buckets = withContext(Dispatchers.IO) {
-        runCatching { repository.loadMediaBuckets(kind) }.getOrDefault(emptyList())
+      val buckets = try {
+        withContext(Dispatchers.IO) { repository.loadMediaBuckets(kind) }
+      } catch (cancelled: kotlinx.coroutines.CancellationException) {
+        throw cancelled
+      } catch (_: Exception) {
+        if (!isActive) return@launch
+        sorting?.cancel()
+        rawBuckets = emptyList()
+        _uiState.value = _uiState.value.copy(
+          loading = false, hasAccess = repository.hasStorageAccess(), unavailable = true,
+          buckets = emptyList(), selectedBucket = null, items = emptyList(),
+        )
+        return@launch
       }
       rawBuckets = buckets
       val state = _uiState.value

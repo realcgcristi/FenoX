@@ -429,7 +429,7 @@ class FileRepository(internal val context: Context) {
   internal val hidden get() = SettingsStore.get(context).hidden.value
   internal val version get() = revision.get()
 
-  fun loadMediaBuckets(kind: MediaKind): List<MediaBucket> = mediaRepository.loadBuckets(kind)
+  suspend fun loadMediaBuckets(kind: MediaKind): List<MediaBucket> = mediaRepository.loadBuckets(kind)
 
   // ---- Storage analysis ----
 

@@ -729,6 +729,7 @@ internal fun MediaContent(
     ) {
       when {
         !state.hasAccess -> CenteredMessage(stringResource(R.string.permission_denied))
+        state.unavailable -> CenteredMessage(stringResource(R.string.skip_unreadable))
         empty && state.loading -> CenteredMessage(stringResource(R.string.loading))
         empty && state.query.isNotBlank() -> CenteredMessage(stringResource(R.string.no_search_results, state.query))
         empty -> CenteredMessage(stringResource(if (inBucket) R.string.media_empty_bucket else emptyRes(state.kind)))

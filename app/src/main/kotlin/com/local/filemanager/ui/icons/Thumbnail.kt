@@ -97,6 +97,8 @@ fun rememberFolder(entry: FileEntry, hidden: Boolean, revision: Int): FolderPrev
 @Composable
 fun FolderThumbnail(folder: FolderPreview?, modifier: Modifier, badge: FolderBadge) {
   val context = LocalContext.current
+  val skin = LocalConsole.current
+  if (skin != null && skin.custom) return StudioIcon(skin, "folder", modifier)
   if (LocalConsole.current == Style.Beos) return BeIcon("folder", modifier)
   if (LocalConsole.current == Style.Mobile65) return Mobile65Icon("folder", modifier)
   if (LocalConsole.current == Style.S60) return S60Icon("folder", modifier)

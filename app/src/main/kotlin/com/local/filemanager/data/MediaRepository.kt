@@ -15,6 +15,11 @@ private val mediaFilter = listOf("ass", "ssa", "srt", "vtt", "lrc", "ttml")
 internal fun playable(collection: Uri): String? =
   if (collection == MediaStore.Images.Media.EXTERNAL_CONTENT_URI) null else mediaFilter
 
+// mediastore can assign the folder name and an unrelated photo to untagged audio
+internal fun taggedAlbum(album: String?, artist: String?, folder: String): Boolean =
+  !album.isNullOrBlank() && album != "<unknown>" &&
+    (!album.equals(folder, true) || !artist.isNullOrBlank() && artist != "<unknown>")
+
 data class MediaItem(
   val id: Long,
   val uri: String,
@@ -70,20 +75,21 @@ class MediaRepository(private val context: Context) {
 
   fun hasStorageAccess(): Boolean = FileRepository(context).hasStorageAccess()
 
-  fun loadBuckets(kind: MediaKind): List<MediaBucket> {
-    val items = loadItems(kind)
-    return items
-      .groupBy { it.bucketId.ifEmpty { it.bucketName } }
-      .map { (id, list) ->
-        MediaBucket(
-          id = id,
-          name = list.first().bucketName,
-          items = list.sortedByDescending { it.dateModified },
-        )
+  suspend fun loadBuckets(kind: MediaKind): List<MediaBucket> = kotlinx.coroutines.suspendCancellableCoroutine { result ->
+    val signal = android.os.CancellationSignal()
+    result.invokeOnCancellation { signal.cancel() }
+    try {
+      val buckets = loadItems(kind, signal).map { (id, list) ->
+        signal.throwIfCanceled()
+        MediaBucket(id, list.first().bucketName, list)
       }
+      result.resumeWith(Result.success(buckets))
+    } catch (error: Exception) {
+      result.resumeWith(Result.failure(error))
+    }
   }
 
-  private fun loadItems(kind: MediaKind): List<MediaItem> {
+  private fun loadItems(kind: MediaKind, signal: android.os.CancellationSignal): Map<String, List<MediaItem>> {
     val collection = when (kind) {
       MediaKind.Image -> MediaStore.Images.Media.EXTERNAL_CONTENT_URI
       MediaKind.Audio -> MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
@@ -110,10 +116,10 @@ class MediaRepository(private val context: Context) {
     if (android.os.Build.VERSION.SDK_INT >= 30) baseColumns += MediaStore.MediaColumns.GENERATION_MODIFIED
     val projection = baseColumns.toTypedArray()
     val sortOrder = "${MediaStore.MediaColumns.DATE_MODIFIED} DESC"
-    val result = ArrayList<MediaItem>()
+    val result = linkedMapOf<String, MutableList<MediaItem>>()
     val preferences = SettingsStore.get(context)
-    try {
-      context.contentResolver.query(collection, projection, playable(collection), null, sortOrder)?.use { cursor ->
+    return checkNotNull(context.contentResolver.query(collection, projection, playable(collection), null, sortOrder, signal))
+      .use { cursor ->
         val idIdx = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns._ID)
         val nameIdx = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DISPLAY_NAME)
         val sizeIdx = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.SIZE)
@@ -131,6 +137,7 @@ class MediaRepository(private val context: Context) {
           if (idx >= 0 && !cursor.isNull(idx)) cursor.getString(idx)?.takeIf { it.isNotBlank() } else null
 
         while (cursor.moveToNext()) {
+          signal.throwIfCanceled()
           val id = cursor.getLong(idIdx)
           val name = cursor.getString(nameIdx) ?: continue
           val dataPath = if (dataIdx >= 0 && !cursor.isNull(dataIdx)) cursor.getString(dataIdx) else null
@@ -142,12 +149,14 @@ class MediaRepository(private val context: Context) {
           val dateModified = cursor.getLong(dateIdx) * 1000L
           val duration = if (durationIdx >= 0 && !cursor.isNull(durationIdx)) cursor.getLong(durationIdx) else 0L
           val albumId = if (albumIdx >= 0 && !cursor.isNull(albumIdx)) cursor.getLong(albumIdx) else -1L
-          val albumArt = if (kind == MediaKind.Audio && albumId > 0L) {
+          val artist = textOrNull(artistIdx)
+          val album = textOrNull(albumNameIdx)?.takeIf { taggedAlbum(it, artist, bucketName) }
+          val albumArt = if (album != null && albumId > 0L) {
             ContentUris.withAppendedId(ALBUM_ART_BASE, albumId).toString()
           } else {
             null
           }
-          result += MediaItem(
+          result.getOrPut(bucketId) { mutableListOf() } += MediaItem(
             id = id,
             uri = ContentUris.withAppendedId(collection, id).toString(),
             name = name,
@@ -160,15 +169,13 @@ class MediaRepository(private val context: Context) {
             durationMs = duration,
             mimeType = if (cursor.isNull(mimeIdx)) null else cursor.getString(mimeIdx),
             albumArtUri = albumArt,
-            artist = if (kind == MediaKind.Audio) textOrNull(artistIdx) else null,
-            album = if (kind == MediaKind.Audio) textOrNull(albumNameIdx) else null,
+            artist = artist,
+            album = album,
           )
         }
+        signal.throwIfCanceled()
+        result
       }
-    } catch (_: Exception) {
-      // Permission missing or provider unavailable: return what we have.
-    }
-    return result
   }
 
   private companion object {

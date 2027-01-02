@@ -86,6 +86,10 @@ object ThumbnailLoader {
     } catch (_: Exception) {
       return null
     }
+    if (!providerOnly && (uri.startsWith("content://media/") && "/audio/media/" in uri ||
+        parsed.scheme == "file" && cover == Cover.Audio)) {
+      return runCatching { frame(sizePx, artwork = true) { setDataSource(context, parsed) }?.asImageBitmap() }.getOrNull()
+    }
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
       try {
         val bmp: Bitmap? = context.contentResolver.loadThumbnail(parsed, Size(sizePx, sizePx), null)
@@ -153,21 +157,24 @@ object ThumbnailLoader {
     }
   }
 
-  internal fun page(descriptor: ParcelFileDescriptor, index: Int, edge: Int): Pair<Bitmap, Int> {
-    descriptor.use {
-      PdfRenderer(descriptor).use { document ->
-        document.openPage(index).use { page ->
-          val ratio = scale(page.width, page.height, edge)
-          val width = (page.width * ratio).roundToInt().coerceAtLeast(1)
-          val height = (page.height * ratio).roundToInt().coerceAtLeast(1)
-          val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-          bitmap.eraseColor(android.graphics.Color.WHITE)
-          page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-          return bitmap to document.pageCount
-        }
+  internal fun page(descriptor: ParcelFileDescriptor, index: Int, edge: Int): Pair<Bitmap, Int> =
+    descriptor.use { PdfRenderer(it).use { document -> page(document, index, edge) } }
+
+  internal fun page(document: PdfRenderer, index: Int, edge: Int): Pair<Bitmap, Int> =
+    document.openPage(index).use { page ->
+      val ratio = scale(page.width, page.height, edge)
+      val width = (page.width * ratio).roundToInt().coerceAtLeast(1)
+      val height = (page.height * ratio).roundToInt().coerceAtLeast(1)
+      val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+      try {
+        bitmap.eraseColor(android.graphics.Color.WHITE)
+        page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+        bitmap to document.pageCount
+      } catch (problem: Throwable) {
+        bitmap.recycle()
+        throw problem
       }
     }
-  }
 
   internal fun scale(width: Int, height: Int, edge: Int, pixels: Int = 4_000_000): Float {
     require(width > 0 && height > 0)
