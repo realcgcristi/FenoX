@@ -122,20 +122,32 @@ internal fun WhatsNew(version: String, close: () -> Unit) {
           for (id in labels) parts.add(stringResource(id))
           Note(symbol, if (english) text else parts.joinToString(" · "))
         }
-        Note(Icons.Rounded.DesktopWindows, if (english) "sailfish, inbox, op-1 tape, garmin, gear s2 and lazyvim are here"
-          else stringResource(R.string.interface_style) + " · Silica · Inbox · OP-1 · Garmin · Gear S2 · LazyVim")
-        change(Icons.Rounded.FolderCopy, "save the tabs, filters and layout on both sides of a workspace", R.string.dual_panes, R.string.workspaces)
-        change(Icons.Rounded.Downloading, "leave a download batch for tomorrow or the next time you open the inbox", R.string.download_inbox, R.string.workflow_later)
-        change(Icons.Rounded.Dns, "see what needs attention and what other apps can open in the android picker", R.string.workflow_attention, R.string.workflow_picker)
-        change(Icons.Rounded.FolderZip, "check for missing companion files and fit a share under a size limit", R.string.workflow_companions, R.string.share_zip)
-        change(Icons.Rounded.PictureAsPdf, "compare scanned pages, split a book and keep pdf comments with your notes", R.string.side_compare, R.string.documents_spread, R.string.documents_annotations)
-        change(Icons.Rounded.Search, "jump to matching files in archives and preview csv columns before importing", R.string.search_contents, R.string.documents_csv)
-        change(Icons.Rounded.Subtitles, "watch with two subtitle tracks or skip silence while listening", R.string.play_secondary, R.string.play_silence)
-        for (release in listOf("6.0", "5.0", "4.4", "3.3", "3.2", "3.1", "3.0", "2.9", "2.8", "2.7.2", "2.7.1", "2.7", "2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
+        Note(Icons.Rounded.DesktopWindows, if (english) "try kin, sgi fsn, xperia timescape, lg arena, pebble time, risc os and courier"
+          else stringResource(R.string.interface_style) + " · KIN · SGI fsn · Timescape · Arena · Pebble · RISC OS · Courier")
+        change(Icons.Rounded.Palette, "compare two themes on the same files and try the new fonts", R.string.styles_compare)
+        change(Icons.Rounded.FolderCopy, "link both panes and check which links a move would break", R.string.linked_panes, R.string.affected_links)
+        change(Icons.Rounded.Downloading, "pick up a download where it stopped and see which files still need a backup", R.string.transfer_resume, R.string.coverage_check)
+        change(Icons.Rounded.Dns, "send files with localsend and open a nas folder in the android picker", R.string.localsend, R.string.remote_browse)
+        change(Icons.Rounded.FolderZip, "compare a zip with a folder before unpacking it", R.string.compare_zip)
+        change(Icons.Rounded.PhotoCamera, "pick the best shot in a burst and share a numbered contact sheet", R.string.burst_title, R.string.contact_title)
+        change(Icons.Rounded.PictureAsPdf, "turn a printed table into a csv and find words on scanned pages", R.string.table_read, R.string.scan_find)
+        change(Icons.Rounded.Subtitles, "cut a clip by picking sentences and bookmark the parts you want to hear again", R.string.cut_text, R.string.moments_title)
+        for (release in listOf("7.0", "6.0", "5.0", "4.4", "3.3", "3.2", "3.1", "3.0", "2.9", "2.8", "2.7.2", "2.7.1", "2.7", "2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
           val show = expanded == release
           TextButton({ expanded = if (show) "" else release }, Modifier.crystal()) {
             Text(stringResource(R.string.app_name) + " " + release)
             Icon(if (show) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
+          }
+          if (show && release == "7.0") {
+            Note(Icons.Rounded.DesktopWindows, if (english) "sailfish, inbox, op-1 tape, garmin, gear s2 and lazyvim are here"
+              else stringResource(R.string.interface_style) + " · Silica · Inbox · OP-1 · Garmin · Gear S2 · LazyVim")
+            change(Icons.Rounded.FolderCopy, "save the tabs, filters and layout on both sides of a workspace", R.string.dual_panes, R.string.workspaces)
+            change(Icons.Rounded.Downloading, "leave a download batch for tomorrow or the next time you open the inbox", R.string.download_inbox, R.string.workflow_later)
+            change(Icons.Rounded.Dns, "see what needs attention and what other apps can open in the android picker", R.string.workflow_attention, R.string.workflow_picker)
+            change(Icons.Rounded.FolderZip, "check for missing companion files and fit a share under a size limit", R.string.workflow_companions, R.string.share_zip)
+            change(Icons.Rounded.PictureAsPdf, "compare scanned pages, split a book and keep pdf comments with your notes", R.string.side_compare, R.string.documents_spread, R.string.documents_annotations)
+            change(Icons.Rounded.Search, "jump to matching files in archives and preview csv columns before importing", R.string.search_contents, R.string.documents_csv)
+            change(Icons.Rounded.Subtitles, "watch with two subtitle tracks or skip silence while listening", R.string.play_secondary, R.string.play_silence)
           }
           if (show && release == "6.0") {
             Note(Icons.Rounded.DesktopWindows, if (english) "try windows mobile 6.5, beos tracker and the nokia n95 menu"
