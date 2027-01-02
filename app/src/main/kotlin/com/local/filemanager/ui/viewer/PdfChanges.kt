@@ -83,7 +83,7 @@ private fun storage(context: Context): MemoryUsageSetting {
   return MemoryUsageSetting.setupMixed(4L * 1024 * 1024, 512L * 1024 * 1024).setTempDir(context.cacheDir)
 }
 
-private fun File.document(context: Context): PDDocument {
+internal fun File.document(context: Context): PDDocument {
   val pdf = try {
     PDDocument.load(this, storage(context))
   } catch (e: InvalidPasswordException) {
@@ -249,10 +249,25 @@ internal class PdfOrigin private constructor(
         job.ensureActive()
         val image = page.render(2400)
         try {
+          val covered = android.graphics.Region()
           for (mark in group) for (box in mark.boxes) {
-            val x = (box.center.x * image.width).toInt().coerceIn(0, image.width - 1)
-            val y = (box.center.y * image.height).toInt().coerceIn(0, image.height - 1)
-            check(image.getPixel(x, y) == Color.BLACK)
+            val left = floor(box.left * image.width).toInt().coerceIn(0, image.width - 1)
+            val top = floor(box.top * image.height).toInt().coerceIn(0, image.height - 1)
+            val right = ceil(box.right * image.width).toInt().coerceIn(left + 1, image.width)
+            val bottom = ceil(box.bottom * image.height).toInt().coerceIn(top + 1, image.height)
+            covered.op(left, top, right, bottom, android.graphics.Region.Op.UNION)
+          }
+          check(!covered.isEmpty)
+          val spans = android.graphics.RegionIterator(covered)
+          val area = android.graphics.Rect()
+          val pixels = IntArray(image.width * 32)
+          while (spans.next(area)) {
+            for (top in area.top until area.bottom step 32) {
+              job.ensureActive()
+              val height = minOf(32, area.bottom - top)
+              image.getPixels(pixels, 0, area.width(), area.left, top, area.width(), height)
+              for (i in 0 until area.width() * height) check(pixels[i] == Color.BLACK)
+            }
           }
         } finally { image.recycle() }
       }
@@ -270,7 +285,7 @@ internal class PdfOrigin private constructor(
         draft.pages { check(it.pageCount == count) }
         job.ensureActive()
         validate()
-        PublishedPdf(file, version, parent, draft, file.length(), draft.length(), count, 0).save(context, file.name)
+        PublishedPdf(file, version, parent, draft, file.length(), draft.length(), count, null).save(context, file.name)
       } finally {
         draft.delete()
       }

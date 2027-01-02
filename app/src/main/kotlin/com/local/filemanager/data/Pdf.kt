@@ -287,7 +287,7 @@ internal class PdfCopy(
   val original: Long,
   val bytes: Long,
   val count: Int,
-  val added: Int,
+  val report: OcrCounts?,
 ) {
   suspend fun save(context: Context, name: String): File = withContext(Dispatchers.IO) {
     val folder = checkNotNull(source.parentFile)
@@ -323,7 +323,8 @@ internal class PdfCopy(
 }
 
 internal suspend fun preparePdf(
-  context: Context, source: File, draft: File, quality: PdfQuality, language: String?, progress: (Int, Int) -> Unit,
+  context: Context, source: File, draft: File, quality: PdfQuality, language: String?, mixed: Boolean = false,
+  progress: (Int, Int) -> Unit,
 ): PdfCopy = withContext(Dispatchers.IO) {
   val folder = checkNotNull(source.parentFile)
   require(folder.startsWith(FileRepository(context).root) && folder.canonicalFile == folder)
@@ -331,14 +332,16 @@ internal suspend fun preparePdf(
   val parent = checkNotNull(stamp(folder.path, true))
   val version = checkNotNull(stamp(source.path))
   val original = source.length()
-  var added = 0
+  var report: OcrCounts? = null
   val memory = scratch(context)
   val count = read(source, memory) { document ->
     val count = document.numberOfPages
     if (language == null) document.compress(quality) { progress(it, count) }
     else {
-      added = document.recognize(context, source, memory, language) { progress(it, count) }
-      if (added <= 0) return@read count
+      val result = document.recognize(context, source, memory, language, mixed) { progress(it, count) }
+      report = result
+      check(result.total == count)
+      if (result.added == 0) return@read count
     }
     ensureActive()
     document.save(draft)
@@ -346,10 +349,10 @@ internal suspend fun preparePdf(
   }
   ensureActive()
   check(stamp(source.path) == version)
-  if (language == null || added > 0) {
+  if (language == null || checkNotNull(report).added > 0) {
     ParcelFileDescriptor.open(draft, ParcelFileDescriptor.MODE_READ_ONLY).use { descriptor ->
       PdfRenderer(descriptor).use { check(it.pageCount == count) }
     }
   }
-  PdfCopy(source, version, parent, draft, original, draft.length(), count, added)
+  PdfCopy(source, version, parent, draft, original, draft.length(), count, report)
 }
