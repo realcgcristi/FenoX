@@ -110,13 +110,16 @@ internal class Sftp(
     }
   }
 
-  override fun upload(path: List<String>, input: InputStream) = open(path) { file ->
+  override fun upload(path: List<String>, input: InputStream) = put(path, input, 0L)
+
+  fun put(path: List<String>, input: InputStream, modified: Long) = open(path) { file ->
     val target = file.literal()
     vacant(target)
     exclusive()
     val partial = target.substringBeforeLast('/') + "/.fenox-" + UUID.randomUUID()
     try {
       put(input, partial)
+      if (modified / 1000 in 1..Int.MAX_VALUE.toLong()) runCatching { setMtime(partial, (modified / 1000).toInt()) }
       publish(partial, target) {}
     } finally {
       runCatching { rm(partial) }

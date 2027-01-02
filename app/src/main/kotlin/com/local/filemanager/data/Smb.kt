@@ -1,6 +1,8 @@
 package com.local.filemanager.data
 
 import com.hierynomus.msdtyp.AccessMask
+import com.hierynomus.msdtyp.FileTime
+import com.hierynomus.msfscc.fileinformation.FileBasicInformation
 import com.hierynomus.mserref.NtStatus
 import com.hierynomus.msfscc.FileAttributes
 import com.hierynomus.mssmb2.SMB2CreateDisposition
@@ -89,13 +91,19 @@ internal class Smb(endpoint: URI, username: String, private val password: String
     }
   }
 
-  override fun upload(path: List<String>, input: InputStream) {
+  override fun upload(path: List<String>, input: InputStream) = put(path, input, 0L)
+
+  fun put(path: List<String>, input: InputStream, modified: Long) {
     open(path) { name ->
       val temp = name.removeSuffix(path.last()) + ".fenox-" + UUID.randomUUID()
       val access = setOf(AccessMask.GENERIC_WRITE, AccessMask.DELETE)
       openFile(temp, access, null, emptySet(), SMB2CreateDisposition.FILE_CREATE, null).use { file ->
         try {
           file.outputStream.use { input.copyTo(it, 64 * 1024) }
+          if (modified > 0) runCatching {
+            val same = FileBasicInformation.DONT_SET
+            file.setFileInformation(FileBasicInformation(same, same, FileTime.ofEpochMillis(modified), same, 0L))
+          }
           file.rename(name, false)
         } catch (error: Exception) {
           runCatching { file.deleteOnClose() }

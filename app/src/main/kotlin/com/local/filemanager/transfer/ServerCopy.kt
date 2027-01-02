@@ -67,6 +67,8 @@ internal class ServerCopy(
   val localTarget = target.local()
   val cloudUpload = !backup && origin.local() != null && target is Location.Server && target.client.cloud && target.writable
   private var skip = false
+  private var preserved = 0
+  private var reassigned = 0
   @Volatile var budget: Budget? = null
   var throttle: ((Int) -> Unit)? = null
   @Volatile var shortage: Space? = null
@@ -143,7 +145,13 @@ internal class ServerCopy(
     }
     val conflict = if (cloudUpload && !result.stopped && SettingsStore.get(context).recording)
       result.failed.firstOrNull { it.issue == PasteIssue.Changed && !it.path.startsWith('.') && "/." !in it.path } else null
-    Toast.makeText(context, if (conflict == null) label else label + "\n" + conflict.path, Toast.LENGTH_LONG).show()
+    val summary = buildString {
+      append(label)
+      if (conflict != null) append("\n").append(conflict.path)
+      if (preserved > 0) append("\n").append(context.getString(R.string.remote_date_kept)).append(" · ").append(preserved)
+      if (reassigned > 0) append("\n").append(context.getString(R.string.remote_date_assigned)).append(" · ").append(reassigned)
+    }
+    Toast.makeText(context, summary, Toast.LENGTH_LONG).show()
   }
 
   private class Conflict : Exception()
@@ -322,7 +330,7 @@ internal class ServerCopy(
     private fun <T> read(step: Step, block: (InputStream) -> T): T {
       val (source, item) = step
       return source.read(context, item) stream@{ input ->
-        if (!queuedCloud) return@stream block(input)
+        if (queued.isEmpty()) return@stream block(input)
         val file = File(checkNotNull(source.local()), item.name)
         val (captured, hash) = queued.getValue(step.path)
         check(input is FileInputStream && version(file) == captured)
@@ -431,7 +439,10 @@ internal class ServerCopy(
       try {
         fun write(input: InputStream) = when (folder) {
           is Location.Local -> local(input, item, folder)
-          is Location.Server -> digest(input, item) { folder.client.upload(folder.path + item.name, it, item.bytes) }
+          is Location.Server -> digest(input, item) {
+            val proof = if (queuedCloud) UploadProof(queued.getValue(step.path).second, ready = ::ready) else null
+            folder.client.upload(folder.path + item.name, it, item.bytes, item.modified, context, proof)
+          }
           is Location.Device -> digest(input, item) { stream ->
             val resolver = context.contentResolver
             val mime = if (staging) "application/octet-stream" else item.grant?.type ?: FileSharing.mimeTypeFor(File(item.name))
@@ -459,7 +470,11 @@ internal class ServerCopy(
               if (added in 1..131072L) throttle?.invoke(added.toInt())
               done = start + bytes
               publish(item)
-            }, ::write)
+            }, when (folder) {
+              is Location.Local -> File(folder.directory, item.name).path
+              is Location.Device -> folder.onPhone()?.let { File(it, item.name).path } ?: folder.folder.lastPathSegment?.plus("/" + item.name)
+              else -> null
+            }, publish = ::write)
           } catch (failure: Exception) {
             if (cancelled() && !interrupted) runCatching { incoming.discard(remote) }
             throw failure
@@ -468,7 +483,7 @@ internal class ServerCopy(
           }
         } else read(step, ::write)
         if (saved != null) check(expected.serial() == saved)
-        if (queuedCloud) check(expected.serial() == queued.getValue(step.path).second)
+        if (queued.isNotEmpty()) check(expected.serial() == queued.getValue(step.path).second)
         if (folder !is Location.Local) {
           publish(item, true, true)
           val entry = folder.listing(context).items.single {
@@ -477,6 +492,13 @@ internal class ServerCopy(
           if (backup) check(entry.name == name)
           val actual = folder.read(context, entry) { digest(it, entry) }
           check(expected.contentEquals(actual))
+          if (folder is Location.Server) {
+            val remote = checkNotNull(entry.remote)
+            when (folder.client.date(folder.path, remote, item.modified)) {
+              R.string.remote_date_kept -> preserved++
+              R.string.remote_date_assigned -> reassigned++
+            }
+          }
           if (staging) {
             source.current(context, item)
             val current = page(folder)
@@ -554,8 +576,8 @@ internal class ServerCopy(
         }
         prior = ledger.manifest(id, checkNotNull(origin.local() ?: localTarget),
           plan.values.asSequence().flatten().map { it.path to it.item })
-        if (queuedCloud) {
-          queued = ledger.queued(id)
+        if (queuedCloud || backup && retry) queued = ledger.queued(id)
+        if (queuedCloud || queued.isNotEmpty()) {
           for (steps in plan.values) for (step in steps) if (!step.item.folder) {
             val file = File(checkNotNull(step.location.local()), step.item.name)
             check(version(file) == queued.getValue(step.path).first)

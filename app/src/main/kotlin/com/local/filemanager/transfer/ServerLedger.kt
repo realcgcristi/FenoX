@@ -40,7 +40,8 @@ internal data class CopyRecord(
   val source get() = if (upload) local.path else destination
   val target get() = if (upload) destination else local.path
   val root get() = File(local, first)
-  val hidden get() = "/." in source || "/." in target || first.startsWith('.')
+  val hidden get() = "/." in source || "/." in target || first.startsWith('.') ||
+    !place.server && ":." in destination
 
   fun matches(server: Location.Server) = place.address == server.client.address && account == server.client.account.serial()
 
@@ -127,17 +128,54 @@ internal class ServerLedger private constructor(private val context: Context) {
       this@ServerLedger.insert(id, manifest ?: copy.items.asSequence().map { it.name to it })
       if (manifest != null) {
         this@ServerLedger.bind(id, "", volume as Location.Server, true)
-        compileStatement("INSERT INTO queued VALUES(?,?,?,?)").use { add ->
-          add.bindString(1, id)
-          for ((path, proof) in files) {
-            add.bindString(2, path)
-            add.bindString(3, proof.first)
-            add.bindString(4, proof.second)
-            add.executeInsert()
-          }
-        }
-        execSQL("UPDATE jobs SET scanned=1 WHERE id=?", arrayOf(id))
+        this@ServerLedger.queue(id, files)
       }
+    }
+  }
+
+  private fun queue(id: String, files: Map<String, Pair<String, String>>) {
+    db.compileStatement("INSERT INTO queued VALUES(?,?,?,?)").use { add ->
+      add.bindString(1, id)
+      for ((path, proof) in files) {
+        add.bindString(2, path)
+        add.bindString(3, proof.first)
+        add.bindString(4, proof.second)
+        add.executeInsert()
+      }
+    }
+    db.execSQL("UPDATE jobs SET scanned=1 WHERE id=?", arrayOf(id))
+  }
+
+  fun imported(id: String, folder: File, place: ConnectedPlace, originals: List<CardMatch>) {
+    check(originals.isNotEmpty() && !SettingsStore.get(context).conceals(folder))
+    val parent = checkNotNull(folder.parentFile)
+    val serial = checkNotNull(stamp(parent.path, true))
+    val files = linkedMapOf<String, Pair<String, String>>()
+    val manifest = linkedMapOf<String, LinkedItem>()
+    fun entry(file: File, directory: Boolean) {
+      check(file.canonicalFile == file && file.isDirectory == directory)
+      val path = file.relativeTo(parent).path
+      manifest[path] = LinkedItem(file.name, directory, if (directory) 0L else file.length(),
+        signature = checkNotNull(stamp(file.path)))
+    }
+    entry(folder, true)
+    for ((file, token, hash) in originals) {
+      check(file.startsWith(folder) && file.isFile && stamp(file.path) == token && hash.isNotEmpty())
+      val group = checkNotNull(file.parentFile)
+      if (group != folder) {
+        check(group.parentFile == folder)
+        if (group.relativeTo(parent).path !in manifest) entry(group, true)
+      }
+      entry(file, false)
+      files[file.relativeTo(parent).path] = checkNotNull(version(file)) to hash
+    }
+    check(files.size == originals.size)
+    db.transaction(exclusive = false) {
+      execSQL("""INSERT INTO jobs(id,local,serial,address,trail,account,upload,backup,time)
+        VALUES(?,?,?,?,?,?,1,1,?)""", arrayOf<Any>(id, parent.path, serial, place.address, JSONArray(place.path).toString(),
+        place.owner, System.currentTimeMillis()))
+      this@ServerLedger.insert(id, manifest.asSequence().map { it.key to it.value })
+      this@ServerLedger.queue(id, files)
     }
   }
 
@@ -164,7 +202,19 @@ internal class ServerLedger private constructor(private val context: Context) {
   fun pending(hidden: Boolean): List<CopyRecord> {
     val waiting = db.rawQuery("SELECT 1 FROM jobs WHERE verified=0 LIMIT 1", null).use { it.moveToFirst() }
     if (!waiting) return emptyList()
-    return records().filter { !it.verified && (hidden || !it.hidden) }
+    return visible(SettingsStore.get(context), hidden).filter { !it.verified }
+  }
+
+  fun visible(settings: SettingsStore, hidden: Boolean): List<CopyRecord> {
+    if (!settings.recording) return emptyList()
+    val blocked = hashSetOf<String>()
+    if (!hidden) db.rawQuery("SELECT DISTINCT job FROM nodes WHERE instr('/'||path,'/.')>0", null).use { rows ->
+      while (rows.moveToNext()) blocked.add(rows.getString(0))
+    }
+    return records().filter { row ->
+      row.id !in blocked && (hidden || !row.hidden) && !settings.omitted(row.local.path) &&
+        (settings.omissions.value.isEmpty() || roots(row.id).keys.none { settings.conceals(File(row.local, it)) })
+    }
   }
 
   fun records(): List<CopyRecord> {
