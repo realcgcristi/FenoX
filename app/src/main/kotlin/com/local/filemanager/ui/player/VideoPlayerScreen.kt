@@ -168,11 +168,14 @@ fun VideoPlayerScreen(
   var panel by rememberSaveable { mutableStateOf<VideoPanel?>(null) }
   val tracks by viewModel.tracks.state.collectAsStateWithLifecycle()
   val cues by viewModel.tracks.cues.collectAsStateWithLifecycle()
-  val caption = remember(cues) { cues.mapNotNull { it.text }.joinToString("\n") }
+  val secondary by viewModel.tracks.second.collectAsStateWithLifecycle()
+  val caption = remember(cues, secondary) { (secondary + cues).mapNotNull { it.text }.joinToString("\n") }
   var captionSize by rememberSaveable { mutableIntStateOf(viewModel.memory.size) }
   var resume by rememberSaveable { mutableStateOf(false) }
+  var second by rememberSaveable { mutableStateOf(false) }
   val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-    if (uri != null) viewModel.tracks.open(uri)
+    if (uri != null) viewModel.tracks.open(uri, secondary = second)
+    second = false
     if (resume) viewModel.resume()
     resume = false
   }
@@ -335,11 +338,14 @@ fun VideoPlayerScreen(
           else -> 116.dp
         }
         val letterbox = if (fill) 0.dp else (maxHeight - maxWidth / aspect) / 2f
-        Captions(
-          cues,
-          if (floating) captionSize.coerceAtMost(14) else captionSize,
-          Modifier.matchParentSize().displayCutoutPadding().padding(bottom = maxOf(controls, letterbox - 60.dp)),
-        )
+        val size = if (floating) captionSize.coerceAtMost(14) else captionSize
+        val area = Modifier.matchParentSize().displayCutoutPadding().padding(bottom = maxOf(controls, letterbox - 60.dp))
+        if (tracks.secondary == null || !tracks.primary) {
+          Captions(if (tracks.primary) cues else secondary, size, area)
+        } else androidx.compose.foundation.layout.Column(area) {
+          Captions(secondary, size, Modifier.fillMaxWidth().weight(1f))
+          Captions(cues, size, Modifier.fillMaxWidth().weight(1f))
+        }
       }
     }
 
@@ -762,8 +768,9 @@ fun VideoPlayerScreen(
         VideoPanel.Tracks -> TrackPanel(
           viewModel.tracks, tracks, captionSize, { captionSize = it; viewModel.memory.size = it }, dismiss,
           chapters = if (state.seekable && tracks.chapters.isNotEmpty()) ({ panel = VideoPanel.Chapters }) else null,
-          browse = {
+          browse = { additional ->
             dismiss()
+            second = additional
             resume = state.isPlaying
             try {
               picker.launch(arrayOf("*/*"))

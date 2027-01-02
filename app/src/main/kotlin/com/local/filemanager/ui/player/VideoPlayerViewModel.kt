@@ -64,6 +64,7 @@ class VideoPlayerViewModel(
   private var started = false
   private var requested = false
   private var savedAt = 0L
+  private var revision: String? = null
 
   init {
     val audioAttributes = AudioAttributes.Builder()
@@ -108,6 +109,7 @@ class VideoPlayerViewModel(
     requested = autoplay
     viewModelScope.launch {
       val mark = if (attachment || streaming) VideoMark() else memory.mark(source)
+      revision = mark.revision
       tracks.offset(mark.delay)
       player.setMediaItem(MediaItem.fromUri(source), mark.position)
       player.prepare()
@@ -120,7 +122,7 @@ class VideoPlayerViewModel(
     if (streaming || attachment || player.playerError != null || player.duration <= 0L) return
     savedAt = SystemClock.elapsedRealtime()
     val position = if (player.playbackState == Player.STATE_ENDED) 0L else player.currentPosition
-    memory.mark(source, position, tracks.state.value.offset)
+    memory.mark(source, position, tracks.state.value.offset, revision)
   }
 
   fun attachSurface(view: TextureView) {

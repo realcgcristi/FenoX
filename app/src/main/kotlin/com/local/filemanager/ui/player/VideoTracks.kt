@@ -18,6 +18,7 @@ import androidx.media3.extractor.text.CuesWithTiming
 import androidx.media3.extractor.text.DefaultSubtitleParserFactory
 import androidx.media3.extractor.text.SubtitleParser
 import com.local.filemanager.R
+import com.local.filemanager.data.sidecar
 import com.local.filemanager.playback.Marker
 import com.local.filemanager.playback.PlaybackMemory
 import com.local.filemanager.playback.Streams
@@ -45,17 +46,23 @@ private fun mime(name: String) = when (name.substringAfterLast('.').lowercase())
   else -> null
 }
 
-internal data class Sidecar(val uri: Uri, val name: String)
+internal data class Sidecar(val uri: Uri, val name: String) {
+  val secondary get() = uri.scheme in listOf("file", "content") &&
+    name.substringAfterLast('.').lowercase() in listOf("srt", "vtt")
+}
 
 internal data class TrackOptions(
   val tracks: Tracks = Tracks.EMPTY,
   val files: List<Sidecar> = emptyList(),
   val active: Sidecar? = null,
   val offset: Int = 0,
+  val secondary: Sidecar? = null,
+  val secondOffset: Int = 0,
   val chapters: List<Marker> = emptyList(),
   val automatic: Boolean = true,
 ) {
-  val enabled get() = active != null || tracks.isTypeSelected(C.TRACK_TYPE_TEXT)
+  val primary get() = active != null || tracks.isTypeSelected(C.TRACK_TYPE_TEXT)
+  val enabled get() = primary || secondary != null
 }
 
 @androidx.annotation.OptIn(UnstableApi::class)
@@ -72,6 +79,10 @@ internal class VideoTracks(
   val state = options.asStateFlow()
   private val lines = MutableStateFlow<List<Cue>>(emptyList())
   val cues = lines.asStateFlow()
+  private val translations = MutableStateFlow<List<Cue>>(emptyList())
+  val second = translations.asStateFlow()
+  private var subtitles = emptyList<CuesWithTiming>()
+  private var loading: Job? = null
   private var times = emptyList<CuesWithTiming>()
   private var selecting: Job? = null
   private var chosen = false
@@ -106,10 +117,9 @@ internal class VideoTracks(
     } ?: return emptyList()
     val video = File(path)
     val base = video.nameWithoutExtension
-    val suffix = Regex("""(?:[a-z]{2,3}(?:[-_][a-z]{2})?\.)?(?:(?:sdh|forced|cc)\.)?\w+""", RegexOption.IGNORE_CASE)
     val language = Locale.getDefault().language
     fun matches(name: String) =
-      name.startsWith("$base.", ignoreCase = true) && mime(name) != null && suffix.matches(name.drop(base.length + 1))
+      mime(name) != null && sidecar(base, name)
     val candidates = if (remote != null) {
       Streams.subtitles(uri).filter { matches(it.entry.name) && it.entry.size in 0L..limit.toLong() }
         .map { Sidecar(it.uri, it.entry.name) }
@@ -160,13 +170,23 @@ internal class VideoTracks(
     }
   }
 
-  fun open(uri: Uri, name: String? = null) {
-    chosen = true
-    selecting?.cancel()
-    selecting = scope.launch {
+  fun clearSecondary() {
+    loading?.cancel()
+    subtitles = emptyList()
+    translations.value = emptyList()
+    options.value = options.value.copy(secondary = null, secondOffset = 0)
+  }
+
+  fun open(uri: Uri, name: String? = null, secondary: Boolean = false) {
+    if (secondary) loading?.cancel() else {
+      chosen = true
+      selecting?.cancel()
+    }
+    val task = scope.launch {
       val (file, parsed) = try {
         withContext(Dispatchers.IO) {
           val file = Sidecar(uri, name ?: requireNotNull(column(uri, OpenableColumns.DISPLAY_NAME)))
+          if (secondary) require(file.secondary && options.value.active?.uri != uri)
           file to parse(file)
         }
       } catch (e: CancellationException) {
@@ -175,14 +195,21 @@ internal class VideoTracks(
         Toast.makeText(context, R.string.video_caption_error, Toast.LENGTH_LONG).show()
         return@launch
       }
-      times = parsed
-      player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
-        .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true).build()
-      val current = options.value
-      val files = if (file in current.files) current.files else current.files + file
-      options.value = current.copy(files = files, active = file)
+      val files = (options.value.files + file).distinctBy { it.uri }
+      if (secondary) {
+        if (options.value.active?.uri == file.uri) return@launch
+        subtitles = parsed
+        options.value = options.value.copy(files = files, secondary = file, secondOffset = 0)
+      } else {
+        if (options.value.secondary?.uri == file.uri) clearSecondary()
+        times = parsed
+        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+          .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true).build()
+        options.value = options.value.copy(files = files, active = file)
+      }
       refresh()
     }
+    if (secondary) loading = task else selecting = task
   }
 
   private fun parse(file: Sidecar): List<CuesWithTiming> {
@@ -217,13 +244,23 @@ internal class VideoTracks(
     refresh()
   }
 
+  fun secondaryOffset(ms: Int) {
+    options.value = options.value.copy(secondOffset = ms.coerceIn(-10000, 10000))
+    refresh()
+  }
+
   fun refresh(): Long {
-    if (times.isEmpty()) {
+    val state = options.value
+    val next = if (times.isEmpty()) {
       // let the text renderer consume its end marker before the video clock stops
-      delay.set(if (player.duration - player.currentPosition in 0L..800L) 0 else options.value.offset)
-      return 250L
-    }
-    val now = (player.currentPosition - options.value.offset) * 1000L
+      delay.set(if (player.duration - player.currentPosition in 0L..800L) 0 else state.offset)
+      250L
+    } else update(times, state.offset, lines)
+    return if (subtitles.isEmpty()) next else minOf(next, update(subtitles, state.secondOffset, translations))
+  }
+
+  private fun update(times: List<CuesWithTiming>, offset: Int, lines: MutableStateFlow<List<Cue>>): Long {
+    val now = (player.currentPosition - offset) * 1000L
     val search = times.binarySearchBy(now) { it.startTimeUs }
     val index = if (search < 0) -search - 2 else search
     val current = times.getOrNull(index)?.takeIf { it.endTimeUs == C.TIME_UNSET || now < it.endTimeUs }

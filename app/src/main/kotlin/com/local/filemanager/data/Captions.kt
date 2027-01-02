@@ -4,6 +4,11 @@ import java.io.File
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 
+private val suffix = Regex("""(?:[a-z]{2,3}(?:[-_][a-z]{2})?\.)?(?:(?:sdh|forced|cc)\.)?\w+""", RegexOption.IGNORE_CASE)
+
+internal fun sidecar(base: String, name: String) =
+  name.startsWith("$base.", ignoreCase = true) && suffix.matches(name.drop(base.length + 1))
+
 private val cueTime = Regex("""(?:(\d{1,4}):)?(\d{2}):(\d{2})[.,](\d{3})""")
 
 private fun stamp(value: String): Long {

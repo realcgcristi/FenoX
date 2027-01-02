@@ -203,7 +203,7 @@ internal fun TrackPanel(
   resize: (Int) -> Unit,
   dismiss: () -> Unit,
   chapters: (() -> Unit)?,
-  browse: () -> Unit,
+  browse: (Boolean) -> Unit,
 ) {
   val audio = remember(state.tracks) { state.tracks.supported(C.TRACK_TYPE_AUDIO) }
   val subtitles = remember(state.tracks) { state.tracks.supported(C.TRACK_TYPE_TEXT) }
@@ -216,7 +216,7 @@ internal fun TrackPanel(
     }
     if (subtitles.isNotEmpty() || state.files.isNotEmpty()) {
       Heading(stringResource(R.string.video_subtitles))
-      Choice(stringResource(R.string.video_captions_off), !state.enabled) {
+      Choice(stringResource(R.string.video_captions_off), !state.primary) {
         player.select(null)
         dismiss()
       }
@@ -240,14 +240,34 @@ internal fun TrackPanel(
         }
       },
       leadingIcon = { Icon(Icons.Rounded.FolderOpen, null) },
-      onClick = browse,
+      onClick = { browse(false) },
     )
     if (state.enabled) {
+      Heading(stringResource(R.string.play_secondary))
+      Choice(stringResource(R.string.video_captions_off), state.secondary == null) {
+        player.clearSecondary()
+        dismiss()
+      }
+      for (file in state.files.filter { it.secondary && it.uri != state.active?.uri }) {
+        Choice(file.name, state.secondary?.uri == file.uri) {
+          if (state.secondary?.uri != file.uri) player.open(file.uri, file.name, secondary = true)
+          dismiss()
+        }
+      }
+      SheetAction({ Text(stringResource(R.string.video_browse) + " · SRT · VTT") },
+        { Icon(Icons.Rounded.FolderOpen, null) }) { browse(true) }
+      if (state.secondary != null) {
+        val label = stringResource(R.string.play_secondary) + " · " + stringResource(R.string.video_delay)
+        Heading(label)
+        Adjust(label, stringResource(R.string.video_ms, state.secondOffset), state.secondOffset / 100, -100..100) {
+          player.secondaryOffset(it * 100)
+        }
+      }
       val label = stringResource(R.string.video_caption_size)
       Heading(label)
       Adjust(label, size.toString(), size, 12..36, resize)
     }
-    if (state.enabled) {
+    if (state.primary) {
       val label = stringResource(R.string.video_delay)
       Heading(label)
       val value = stringResource(R.string.video_ms, state.offset)
