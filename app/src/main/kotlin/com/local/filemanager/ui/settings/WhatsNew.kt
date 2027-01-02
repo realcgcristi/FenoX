@@ -122,20 +122,31 @@ internal fun WhatsNew(version: String, close: () -> Unit) {
           for (id in labels) parts.add(stringResource(id))
           Note(symbol, if (english) text else parts.joinToString(" · "))
         }
-        Note(Icons.Rounded.DesktopWindows, if (english) "try windows mobile 6.5, beos tracker and the nokia n95 menu"
-          else stringResource(R.string.interface_style) + " · Windows Mobile 6.5 · BeOS R5 · S60")
-        change(Icons.Rounded.FolderCopy, "swap panes, drag the divider and keep separate tabs on each side", R.string.dual_panes, R.string.dual_flip, R.string.tabs)
-        change(Icons.Rounded.Search, "find text in archives and jump to matching moments in subtitles", R.string.search_contents, R.string.search_transcripts)
-        change(Icons.Rounded.Dns, "get files back from remote trash and manage offline folders together", R.string.remote_trash, R.string.offline_manage)
-        change(Icons.Rounded.FolderZip, "make a zip per folder or send a whole folder in one go", R.string.archive_per_folder, R.string.share_zip)
-        change(Icons.Rounded.Difference, "compare two pdfs, combine double sided scans and keep reading notes", R.string.side_compare, R.string.media_interleave, R.string.media_notes)
-        change(Icons.Rounded.PhotoCamera, "match photos to a gpx track and save motion photo edits as copies", R.string.camera_clock, R.string.media_motion)
-        change(Icons.Rounded.Tune, "adjust row height and pass a folder view down to its subfolders", R.string.row_height, R.string.folder_inherit)
-        for (release in listOf("5.0", "4.4", "3.3", "3.2", "3.1", "3.0", "2.9", "2.8", "2.7.2", "2.7.1", "2.7", "2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
+        Note(Icons.Rounded.DesktopWindows, if (english) "sailfish, inbox, op-1 tape, garmin, gear s2 and lazyvim are here"
+          else stringResource(R.string.interface_style) + " · Silica · Inbox · OP-1 · Garmin · Gear S2 · LazyVim")
+        change(Icons.Rounded.FolderCopy, "save the tabs, filters and layout on both sides of a workspace", R.string.dual_panes, R.string.workspaces)
+        change(Icons.Rounded.Downloading, "leave a download batch for tomorrow or the next time you open the inbox", R.string.download_inbox, R.string.workflow_later)
+        change(Icons.Rounded.Dns, "see what needs attention and what other apps can open in the android picker", R.string.workflow_attention, R.string.workflow_picker)
+        change(Icons.Rounded.FolderZip, "check for missing companion files and fit a share under a size limit", R.string.workflow_companions, R.string.share_zip)
+        change(Icons.Rounded.PictureAsPdf, "compare scanned pages, split a book and keep pdf comments with your notes", R.string.side_compare, R.string.documents_spread, R.string.documents_annotations)
+        change(Icons.Rounded.Search, "jump to matching files in archives and preview csv columns before importing", R.string.search_contents, R.string.documents_csv)
+        change(Icons.Rounded.Subtitles, "watch with two subtitle tracks or skip silence while listening", R.string.play_secondary, R.string.play_silence)
+        for (release in listOf("6.0", "5.0", "4.4", "3.3", "3.2", "3.1", "3.0", "2.9", "2.8", "2.7.2", "2.7.1", "2.7", "2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
           val show = expanded == release
           TextButton({ expanded = if (show) "" else release }, Modifier.crystal()) {
             Text(stringResource(R.string.app_name) + " " + release)
             Icon(if (show) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
+          }
+          if (show && release == "6.0") {
+            Note(Icons.Rounded.DesktopWindows, if (english) "try windows mobile 6.5, beos tracker and the nokia n95 menu"
+              else stringResource(R.string.interface_style) + " · Windows Mobile 6.5 · BeOS R5 · S60")
+            change(Icons.Rounded.FolderCopy, "swap panes, drag the divider and keep separate tabs on each side", R.string.dual_panes, R.string.dual_flip, R.string.tabs)
+            change(Icons.Rounded.Search, "find text in archives and jump to matching moments in subtitles", R.string.search_contents, R.string.search_transcripts)
+            change(Icons.Rounded.Dns, "get files back from remote trash and manage offline folders together", R.string.remote_trash, R.string.offline_manage)
+            change(Icons.Rounded.FolderZip, "make a zip per folder or send a whole folder in one go", R.string.archive_per_folder, R.string.share_zip)
+            change(Icons.Rounded.Difference, "compare two pdfs, combine double sided scans and keep reading notes", R.string.side_compare, R.string.media_interleave, R.string.media_notes)
+            change(Icons.Rounded.PhotoCamera, "match photos to a gpx track and save motion photo edits as copies", R.string.camera_clock, R.string.media_motion)
+            change(Icons.Rounded.Tune, "adjust row height and pass a folder view down to its subfolders", R.string.row_height, R.string.folder_inherit)
           }
           if (show && release == "5.0") {
             change(Icons.Rounded.DesktopWindows, "try apple newton, hold and draw a circle around the files you want", R.string.interface_style, R.string.newton_hint)
