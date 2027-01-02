@@ -355,7 +355,7 @@ internal fun ArchiveTools(entries: List<FileEntry>, close: () -> Unit) {
           files.single().extension.lowercase() in listOf("apks", "apkm", "xapk"))
           Option(R.string.package_install, Icons.Rounded.InstallMobile) { mode = R.string.package_install }
       }
-      Option(R.string.package_export, Icons.Rounded.Apps) { mode = R.string.package_export }
+      if (files.isEmpty()) Option(R.string.package_export, Icons.Rounded.Apps) { mode = R.string.package_export }
       return@Workshop
     }
     if (mode == R.string.archive_per_folder || mode == R.string.archive_all) {

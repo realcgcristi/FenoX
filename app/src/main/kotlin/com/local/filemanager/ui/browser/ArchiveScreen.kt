@@ -119,13 +119,14 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
 }
 
 @Composable
-private fun ArchiveLayer(path: String, destination: File, depth: Int, onBack: () -> Unit, onOpen: (String) -> Unit) {
+internal fun ArchiveLayer(path: String, destination: File, depth: Int, onBack: () -> Unit, onOpen: (String) -> Unit,
+  member: String? = null) {
   val context = LocalContext.current.applicationContext
   val repository = remember(context) { FileRepository(context) }
   val file = remember(path) { File(path) }
   val scope = rememberCoroutineScope()
   var book by remember(path) { mutableStateOf<ArchiveIndex?>(null) }
-  var folder by remember(path) { mutableStateOf("") }
+  var folder by remember(path, member) { mutableStateOf(member?.substringBeforeLast('/', "").orEmpty()) }
   var selected by remember(path) { mutableStateOf(BitSet()) }
   var preview by remember(path, folder) { mutableStateOf<ArchiveItem?>(null) }
   var parent by remember(path) { mutableStateOf(destination) }
@@ -179,6 +180,10 @@ private fun ArchiveLayer(path: String, destination: File, depth: Int, onBack: ()
 
   val index = book
   val current = index?.items?.get(folder)
+  LaunchedEffect(index, member) {
+    val entry = index?.items?.get(member) ?: return@LaunchedEffect
+    if (entry.folder) folder = entry.path else if (entry.previewable()) preview = entry
+  }
   val target by produceState<File?>(null, index, parent, revision) {
     value = null
     if (index != null) value = withContext(Dispatchers.IO) { index.destination(parent) }

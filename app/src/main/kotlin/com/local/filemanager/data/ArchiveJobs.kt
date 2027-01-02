@@ -101,7 +101,8 @@ internal class ArchiveJobs(
         for (child in checkNotNull(file.listFiles())) visit(child, "$path/${child.name}", depth + 1)
       }
     }
-    for (file in files) visit(file, file.name, 1)
+    val roots = FileOperations.Names()
+    for (file in files) visit(file, roots.reserve(file.name, file.isDirectory), 1)
     fun write(target: File) {
       status(name + format)
       when (format) {

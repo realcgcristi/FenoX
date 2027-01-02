@@ -211,15 +211,22 @@ internal object Archives {
     book.unchanged()
   }
 
-  fun search(book: ArchiveIndex, term: String, checkpoint: () -> Unit): String? {
+  fun search(book: ArchiveIndex, term: String, partial: (Int) -> Unit, checkpoint: () -> Unit): Pair<String, String>? {
     var budget = 4L * 1024 * 1024
     var candidates = 128
-    var match: String? = null
-    if (book.leaves.any { it.size < 0 } || book.leaves.sumOf { it.size.coerceAtMost(67108865) } > 67108864) return null
+    var match: Pair<String, String>? = null
+    var skipped = 0
+    if (book.leaves.any { it.size < 0 } || book.leaves.sumOf { it.size.coerceAtMost(67108865) } > 67108864) {
+      val count = book.leaves.count { com.local.filemanager.ui.editor.editable(it.name) }
+      if (count > 0) partial(count)
+      return null
+    }
     book.unchanged()
     walk(book.volumes, null, checkpoint, { name, folder, size ->
-      match == null && !folder && size in 1..minOf(budget, 524288L) && candidates > 0 &&
-        com.local.filemanager.ui.editor.editable(name.substringAfterLast('/'))
+      val eligible = match == null && !folder && size != 0L && com.local.filemanager.ui.editor.editable(name.substringAfterLast('/'))
+      val fits = size in 1..minOf(budget, 524288L) && candidates > 0
+      if (eligible && !fits) skipped++
+      eligible && fits
     }) { path, size, crc, read ->
       candidates--
       budget -= size
@@ -231,10 +238,11 @@ internal object Archives {
       val at = text.indexOf(term, ignoreCase = true)
       if (at >= 0 && '\u0000' !in text) {
         val excerpt = text.substring(maxOf(0, at - 24), minOf(text.length, at + term.length + 60))
-        match = path + " · " + excerpt.replace('\n', ' ').replace('\r', ' ').trim()
+        match = path to path + " · " + excerpt.replace('\n', ' ').replace('\r', ' ').trim()
       }
     }
     book.unchanged()
+    if (skipped > 0) partial(skipped)
     return match
   }
 

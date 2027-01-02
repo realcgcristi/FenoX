@@ -52,11 +52,8 @@ internal object ArchiveFormats {
           if (item == 0L) break
           if (raw) require(Archive.filterCount(archive) > 1)
           val kind = Entry.filetype(item)
-          if (kind != Entry.AE_IFREG && kind != Entry.AE_IFDIR || Entry.hardlink(item) != null ||
-            Entry.symlink(item) != null) {
-            Archive.readDataSkip(archive)
-            continue
-          }
+          require((kind == Entry.AE_IFREG || kind == Entry.AE_IFDIR) &&
+            Entry.hardlink(item) == null && Entry.symlink(item) == null)
           val name = if (raw) file.nameWithoutExtension else Entry.pathnameUtf8(item)
             ?: requireNotNull(Entry.pathname(item)).decodeToString(throwOnInvalidSequence = true)
           if (type in listOf(".ar", ".deb") && name in listOf("/", "//", "/SYM64/")) continue

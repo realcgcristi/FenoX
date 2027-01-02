@@ -131,8 +131,10 @@ class ArchiveProvider : DocumentsProvider() {
     val (mount, book, root) = resolve(rootId)
     if (root.path.isNotEmpty()) throw FileNotFoundException()
     return MatrixCursor(projection ?: columns).apply {
-      for (item in book.items.values) {
-        if (item.path.isNotEmpty() && item.name.contains(query, true)) row(mount, item, book)
+      val hits = pickerMatches(book.items.values.asSequence().filter { it.path.isNotEmpty() }, query) { it.name }
+      for (entry in hits) row(mount, entry, book)
+      if (hits.size == pickerLimit) extras = android.os.Bundle().apply {
+        putString(Documents.EXTRA_INFO, app.getString(R.string.search_truncated))
       }
       if (!store.allowed(mount)) throw FileNotFoundException()
       setNotificationUri(app.contentResolver, Documents.buildChildDocumentsUri(authority, mount.id))
