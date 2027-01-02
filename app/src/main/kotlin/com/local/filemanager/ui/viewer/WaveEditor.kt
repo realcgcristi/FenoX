@@ -46,9 +46,17 @@ internal data class WaveCut(
 internal suspend fun FileRepository.join(cuts: List<WaveCut>, type: SoundOutput, report: (String) -> Unit): File {
   val inputs = cuts.map { mediaInput(it.entry) }
   val first = File(cuts.first().entry.path)
-  val job = currentCoroutineContext().job
   fun valid() = inputs.all { it.matches() && !TransferService.inUse(it.path) }
   return mediaCopy(checkNotNull(first.parentFile), first.nameWithoutExtension + "." + type.ext, ::valid) { stage ->
+    recordCuts(stage, cuts, type, report)
+  }
+}
+
+internal suspend fun FileRepository.recordCuts(
+  stage: File, cuts: List<WaveCut>, type: SoundOutput, report: (String) -> Unit,
+) {
+  val job = currentCoroutineContext().job
+  withContext(Dispatchers.IO) {
     var writer: SoundWriter? = null
     var layout: SoundFormat? = null
     var temporary = ByteBuffer.allocate(0)

@@ -106,6 +106,7 @@ private fun Transcript.Sheet(reveal: ((String) -> Unit)?, close: () -> Unit) {
   var playing by remember { mutableStateOf<Cue?>(null) }
   var stopAt by remember { mutableStateOf<Long?>(null) }
   var clip by remember { mutableStateOf<WaveCut?>(null) }
+  var sequence by remember { mutableStateOf(false) }
   LifecycleEventEffect(Lifecycle.Event.ON_STOP) { player?.pause(); playing = null }
   DisposableEffect(file) { onDispose { player?.release() } }
   fun run(error: Int, block: suspend () -> Unit) {
@@ -291,6 +292,10 @@ private fun Transcript.Sheet(reveal: ((String) -> Unit)?, close: () -> Unit) {
     })
     return
   }
+  if (sequence) {
+    SentenceEditor(file, rows, track, ::original) { sequence = false }
+    return
+  }
   clip?.let { cut ->
     WaveEditor(listOf(cut.entry), { clip = null }, cut.start..checkNotNull(cut.end), cut.track)
     return
@@ -451,6 +456,10 @@ private fun Transcript.Sheet(reveal: ((String) -> Unit)?, close: () -> Unit) {
             Icon(Icons.Rounded.SaveAlt, stringResource(R.string.editor_save))
             Text(format.uppercase(), Modifier.padding(start = 4.dp))
           }
+        }
+        Option(R.string.cut_text, Icons.Rounded.MovieCreation) {
+          stop()
+          sequence = true
         }
         if (rows.size > 1) Option(R.string.video_delay, Icons.Rounded.Schedule) {
           stop()

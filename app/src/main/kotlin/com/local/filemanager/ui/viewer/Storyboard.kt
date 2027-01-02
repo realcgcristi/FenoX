@@ -45,6 +45,7 @@ import com.local.filemanager.R
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.StorageItem
+import com.local.filemanager.data.SoundTrack
 import com.local.filemanager.data.Undo
 import com.local.filemanager.data.formatDuration
 import com.local.filemanager.playback.mediaPlayer
@@ -58,23 +59,24 @@ import java.io.File
 import kotlin.math.abs
 import kotlinx.coroutines.*
 
-private data class Cut(val start: Long, val end: Long) {
+internal data class Cut(val start: Long, val end: Long) {
   val length get() = end - start
   fun media(file: File): MediaItem = MediaItem.Builder().setUri(Uri.fromFile(file)).setClippingConfiguration(
     MediaItem.ClippingConfiguration.Builder().setStartPositionMs(start).setEndPositionMs(end).build()).build()
 }
 
-private data class Footage(val original: StorageItem, val file: File, val length: Long, val audio: Boolean)
+internal data class Footage(val original: StorageItem, val file: File, val length: Long, val audio: Boolean)
 private val thumbnails = Dispatchers.IO.limitedParallelism(1)
 
 @androidx.annotation.OptIn(UnstableApi::class)
-private suspend fun FileRepository.exportCuts(
-  movie: Footage, cuts: List<Cut>, suffix: String, progress: (Int) -> Unit,
+internal suspend fun FileRepository.exportCuts(
+  movie: Footage, cuts: List<Cut>, suffix: String, soundtrack: File? = null,
+  unchanged: () -> Boolean = { true }, progress: (Int) -> Unit,
 ): File {
   val source = movie.file
   val name = source.nameWithoutExtension + suffix + ".mp4"
   return mediaCopy(checkNotNull(source.parentFile), name, {
-    movie.original.matches() && !TransferService.inUse(source.path)
+    movie.original.matches() && !TransferService.inUse(source.path) && unchanged()
   }) { stage ->
     withContext(Dispatchers.Main.immediate) {
       val completed = CompletableDeferred<Unit>()
@@ -87,9 +89,14 @@ private suspend fun FileRepository.exportCuts(
             completed.completeExceptionally(exportException)
           }
         }).build()
-      val items = cuts.map { EditedMediaItem.Builder(it.media(source)).build() }
+      val items = cuts.map { EditedMediaItem.Builder(it.media(source)).setRemoveAudio(soundtrack != null).build() }
       try {
-        if (items.size == 1) transformer.start(items.first(), stage.path)
+        if (soundtrack != null) {
+          val audio = EditedMediaItem.Builder(MediaItem.fromUri(Uri.fromFile(soundtrack))).setRemoveVideo(true).build()
+          val video = EditedMediaItemSequence.Builder(setOf(C.TRACK_TYPE_VIDEO)).addItems(items).build()
+          val sound = EditedMediaItemSequence.Builder(setOf(C.TRACK_TYPE_AUDIO)).addItems(listOf(audio)).build()
+          transformer.start(Composition.Builder(listOf(video, sound)).build(), stage.path)
+        } else if (items.size == 1) transformer.start(items.first(), stage.path)
         else {
           val tracks = if (movie.audio) setOf(C.TRACK_TYPE_VIDEO, C.TRACK_TYPE_AUDIO) else setOf(C.TRACK_TYPE_VIDEO)
           val sequence = EditedMediaItemSequence.Builder(tracks).addItems(items).build()
@@ -117,7 +124,7 @@ private suspend fun FileRepository.exportCuts(
 
 @androidx.annotation.OptIn(UnstableApi::class)
 @Composable
-private fun StoryPreview(movie: Footage, cuts: List<Cut>, close: () -> Unit) {
+internal fun StoryPreview(movie: Footage, cuts: List<Cut>, track: SoundTrack? = null, close: () -> Unit) {
   val context = LocalContext.current.applicationContext
   val player = remember(movie, cuts) { mediaPlayer(context).build() }
   var error by remember { mutableStateOf(false) }
@@ -125,6 +132,12 @@ private fun StoryPreview(movie: Footage, cuts: List<Cut>, close: () -> Unit) {
   LifecycleEventEffect(Lifecycle.Event.ON_STOP) { player.pause() }
   DisposableEffect(player) {
     player.addListener(object : Player.Listener {
+      override fun onTracksChanged(tracks: androidx.media3.common.Tracks) {
+        if (track != null && !player.audio(tracks, track)) {
+          player.pause()
+          error = true
+        }
+      }
       override fun onPlayerError(failure: PlaybackException) { error = true }
       override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) { index = player.currentMediaItemIndex }
     })
