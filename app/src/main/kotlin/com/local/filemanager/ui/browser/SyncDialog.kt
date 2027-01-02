@@ -239,7 +239,6 @@ private fun Comparison(pair: SyncPair, settings: (Boolean?) -> Unit, refresh: ()
                     FilterChip(
                       selected = direction == value,
                       onClick = { direction = value },
-                      modifier = Modifier.crystal(RoundedCornerShape(12.dp)),
                       label = { Text(when (value) {
                         true -> "A → B"
                         false -> "B → A"

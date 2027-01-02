@@ -42,6 +42,7 @@ internal fun devicePicker(path: String, clear: () -> Unit): () -> Unit {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
   var pending by rememberSaveable { mutableStateOf<String?>(null) }
+  var reviewing by remember { mutableStateOf<Pair<Uri, DeviceCopy>?>(null) }
   fun unavailable() {
     Toast.makeText(context, R.string.provider_unavailable, Toast.LENGTH_SHORT).show()
   }
@@ -63,7 +64,8 @@ internal fun devicePicker(path: String, clear: () -> Unit): () -> Unit {
           held += tree
           DeviceCopy(Uri.fromFile(file), target, file.name, title)
         }
-        if (job.enqueue(context)) clear()
+        reviewing = tree to job
+        held.clear()
       } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
       catch (_: Exception) { unavailable() }
       finally {
@@ -71,21 +73,35 @@ internal fun devicePicker(path: String, clear: () -> Unit): () -> Unit {
       }
     }
   }
-  return {
+  val launch = {
     pending = path
     runCatching { picker.launch(null) }.onFailure { pending = null; unavailable() }
+    Unit
   }
+  reviewing?.let { (tree, job) ->
+    DisposableEffect(tree) { onDispose { TreeGrants.done(context, listOf(tree)) } }
+    DeviceReview(job, { reviewing = null }, { reviewing = null; launch() }) {
+      reviewing = null
+      clear()
+    }
+  }
+  return launch
 }
 
 @Composable
 internal fun DeviceFolder(uri: Uri, name: String, sending: Boolean, dismiss: () -> Unit) {
   val context = LocalContext.current
+  var review by remember { mutableStateOf<DeviceCopy?>(null) }
+  review?.let { job ->
+    DeviceReview(job, { review = null }, queued = dismiss)
+    return
+  }
   val selection = if (sending) null else FileClipboardState(ClipboardMode.Copy, listOf(name))
   Destination(Environment.getExternalStorageDirectory().path, dismiss, selection, source = sending) { path ->
     val local = File(path)
     val job = if (sending) DeviceCopy(Uri.fromFile(local), uri, local.name, name)
       else DeviceCopy(uri, Uri.fromFile(local), name, local.name)
-    if (job.enqueue(context)) dismiss()
+    if (sending) review = job else if (job.enqueue(context)) dismiss()
   }
 }
 

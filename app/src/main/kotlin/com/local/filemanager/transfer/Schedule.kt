@@ -46,6 +46,7 @@ internal class Schedule(val time: Long, val charging: Boolean) {
     val limits = plan.limits ?: CopyLimits.defaults(context)
     val request = OneTimeWorkRequestBuilder<CopyWorker>()
       .setInputData(androidx.work.workDataOf("limit" to limits.rate, "workers" to limits.workers))
+      .addTag("transfer:${limits.rate}:${limits.workers}")
       .setInitialDelay(delay, TimeUnit.MILLISECONDS)
       .setConstraints(Constraints.Builder().setRequiresCharging(charging).build())
       .build()
@@ -78,6 +79,24 @@ internal class Schedule(val time: Long, val charging: Boolean) {
         if (state == null || state.isFinished)
           log.unschedule(job.id, failed = state != androidx.work.WorkInfo.State.CANCELLED)
       }
+    }
+
+    suspend fun now(context: Context, job: Receipt) = withContext(Dispatchers.IO) {
+      val manager = WorkManager.getInstance(context)
+      val settings = SettingsStore.get(context)
+      val store = Receipts.get(context)
+      check(job.scheduled && job in store.visible(settings, settings.hidden.value))
+      val info = checkNotNull(manager.getWorkInfoById(UUID.fromString(job.id)).get())
+      check(info.state == androidx.work.WorkInfo.State.ENQUEUED)
+      val tag = info.tags.single { it.startsWith("transfer:") }
+      val fields = tag.split(':')
+      val limits = CopyLimits(fields[1].toInt(), fields[2].toInt())
+      check(FileRepository(context).hasStorageAccess() && store.planned(job).entries.isNotEmpty())
+      val request = OneTimeWorkRequestBuilder<CopyWorker>().setId(info.id)
+        .setInputData(androidx.work.workDataOf("limit" to limits.rate, "workers" to limits.workers))
+        .build()
+      check(manager.updateWork(request).get() == WorkManager.UpdateResult.APPLIED_IMMEDIATELY)
+      TransferService.changed()
     }
 
     suspend fun cancel(context: Context, job: Receipt) = withContext(Dispatchers.IO) {

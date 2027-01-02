@@ -48,6 +48,7 @@ internal data class DeviceCopy(
   val source: Uri, val destination: Uri, val name: String, val label: String,
   val id: String = UUID.randomUUID().toString(), val verified: Int = 0, val remaining: Int = 0,
   val partial: String? = null,
+  val reviewed: List<Proposal>? = null,
 ) {
   val importing get() = destination.local
   val provider get() = if (importing) source else destination
@@ -64,11 +65,43 @@ internal data class DeviceCopy(
 
   fun record(context: Context) {
     val sql = "INSERT OR IGNORE INTO jobs(id,source,destination,name,label) VALUES(?,?,?,?,?)"
-    DeviceCopies.db(context).compileStatement(sql).use { insert ->
-      listOf(id, source.toString(), destination.toString(), name, label).forEachIndexed { index, value ->
-        insert.bindString(index + 1, value)
+    val db = DeviceCopies.db(context)
+    db.transaction(exclusive = false) {
+      db.compileStatement(sql).use { insert ->
+        listOf(id, source.toString(), destination.toString(), name, label).forEachIndexed { index, value ->
+          insert.bindString(index + 1, value)
+        }
+        fresh = insert.executeInsert() != -1L
       }
-      fresh = insert.executeInsert() != -1L
+      if (fresh && reviewed != null) {
+        require(source.local && reviewed.isNotEmpty())
+        val base = checkNotNull(source.file.parentFile)
+        val parents = hashMapOf("" to 0L)
+        db.compileStatement("INSERT INTO entries(job,parent,source,name,dir,size,modified) VALUES(?,?,?,?,?,?,?)").use { row ->
+          for (output in reviewed) {
+            val item = output.item
+            val file = base.resolve(item.path)
+            check(file.startsWith(source.file) && file.canonicalFile == file && file.isDirectory == item.folder &&
+              file.lastModified() == item.modified && (item.folder || file.isFile && file.length() == item.size))
+            val parent = parents.getValue(item.path.substringBeforeLast('/', ""))
+            val title = output.path.substringAfterLast('/')
+            for (i in 0 until maxOf(1, output.chunks)) {
+              val start = i * chunkSize
+              val part = output.chunks > 0
+              val uri = Uri.fromFile(file)
+              row.bindString(1, id)
+              row.bindLong(2, parent)
+              row.bindString(3, if (part) uri.buildUpon().fragment("$start:${item.size}").build().toString() else uri.toString())
+              row.bindString(4, if (part) title + "." + (i + 1).toString().padStart(3, '0') else title)
+              row.bindLong(5, if (item.folder) 1L else 0L)
+              row.bindLong(6, if (part) minOf(chunkSize, item.size - start) else item.size)
+              row.bindLong(7, item.modified)
+              val key = row.executeInsert()
+              if (item.folder) parents[item.path] = key
+            }
+          }
+        }
+      }
     }
   }
 
@@ -360,13 +393,20 @@ private class Session(
   private fun digest(uri: Uri, expected: Long, output: OutputStream? = null): ByteArray {
     val digest = MessageDigest.getInstance("SHA-256")
     var size = 0L
+    val segment = uri.fragment?.takeIf { uri.local }
     val input = if (uri.local) Trash.original(uri.file.path).inputStream()
       else checkNotNull(resolver.openAssetFileDescriptor(uri, "r", job.signal)).createInputStream()
     input.use {
+      if (segment != null) {
+        val start = segment.substringBefore(':').toLong()
+        require(start >= 0 && expected in 1..chunkSize && start <= segment.substringAfter(':').toLong() - expected)
+        (it as java.io.FileInputStream).channel.position(start)
+      }
       job.reading = it
       while (true) {
         ready()
-        val n = it.read(buffer)
+        if (segment != null && size == expected) break
+        val n = if (segment == null) it.read(buffer) else it.read(buffer, 0, minOf(buffer.size.toLong(), expected - size).toInt())
         if (n < 0) break
         size += n
         check(expected < 0 || size <= expected)
@@ -394,8 +434,9 @@ private class Session(
 
   private fun unchanged(item: Entry) {
     val current = inspect(item.uri)
-    if (current.directory != item.directory || current.name != item.name ||
-      !item.directory && (current.size != item.size || current.modified != item.modified)) throw Changed()
+    val total = item.uri.fragment?.takeIf { item.uri.local }?.substringAfter(':')?.toLong() ?: item.size
+    if (current.directory != item.directory || !item.uri.local && current.name != item.name ||
+      !item.directory && (current.size != total || current.modified != item.modified)) throw Changed()
   }
 
   private fun copy(id: Long, item: Entry, folder: Folder, name: String, expected: ByteArray?): Pair<Uri, ByteArray> {
@@ -555,6 +596,7 @@ private class Session(
             } else dir.clean(partial, ".fenox-${job.id}-$id.part", serial)
           }
           val name = dir.name(item)
+          if (item.uri.local && item.uri.fragment != null && name != item.name) throw Changed()
           val (target, hash) = if (item.directory) dir.create(name, Document.MIME_TYPE_DIR) to null
             else copy(id, item, dir, name, expected)
           val serial = if (target.local && item.directory) checkNotNull(stamp(target.file.path, true)) else null
