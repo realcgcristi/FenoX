@@ -233,15 +233,39 @@ object FileOperations {
     }
   }
 
-  internal fun numberedName(name: String, isDirectory: Boolean, index: Int): String {
-    if (isDirectory) return "$name ($index)"
-    val dot = name.lastIndexOf('.')
-    // Leave hidden files without an extension (e.g. ".nomedia") intact.
-    return if (dot > 0) {
-      "${name.substring(0, dot)} ($index)${name.substring(dot)}"
-    } else {
-      "$name ($index)"
+  internal class Names {
+    private val used = hashSetOf<String>()
+    private val next = hashMapOf<Pair<String, Boolean>, Int>()
+
+    fun reserve(name: String, folder: Boolean): String {
+      val key = name.lowercase()
+      if (used.add(key)) return name
+      val group = key to folder
+      var index = next[group] ?: 1
+      while (true) {
+        val label = numberedName(name, folder, index++)
+        if (used.add(label.lowercase())) {
+          next[group] = index
+          return label
+        }
+      }
     }
+  }
+
+  internal fun numberedName(name: String, isDirectory: Boolean, index: Int): String {
+    val suffix = " ($index)"
+    val limit = 255 - suffix.length
+    val dot = if (isDirectory) -1 else name.lastIndexOf('.')
+    val extension = if (dot > 0) name.substring(dot) else ""
+    if (name.length <= limit / 3 || name.toByteArray().size <= limit)
+      return name.removeSuffix(extension) + suffix + extension
+
+    // leave room for at least one full code point before the suffix
+    val tail = extension.takeIf { it.toByteArray().size <= limit - 4 }.orEmpty()
+    val bytes = name.toByteArray()
+    var end = limit - tail.toByteArray().size
+    while ((bytes[end].toInt() and 0xc0) == 0x80) end--
+    return bytes.decodeToString(0, end) + suffix + tail
   }
 
   /**

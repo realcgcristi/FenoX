@@ -179,6 +179,9 @@ object Trash {
     cleanup(slot, item)
   }
 
+  internal fun canPurge(context: Context, item: TrashItem) =
+    !item.partial || journal(context, item).baseFile.isFile
+
   @Synchronized
   fun delete(context: Context, item: TrashItem): Boolean = runCatching {
     check(load(item.id) == item)

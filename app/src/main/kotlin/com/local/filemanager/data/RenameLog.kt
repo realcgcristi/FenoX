@@ -90,10 +90,14 @@ internal object RenameLog {
           require(original.startsWith(repo.root) && FileOperations.isValidName(name))
           val target = File(original.parentFile, name)
           if (stamp(checkNotNull(original.parent), true) != parent) return@repeat
-          if (original.name.equals(name, true) && !original.exists()) {
+          if (original.name.equals(name, true)) {
             val stage = intermediate(original)
             if (stage.exists() && stage.canonicalFile == stage && identity(stage) == key) {
-              Trash.transfer(stage, original, stage.isDirectory) { identity(stage) == key }
+              val destination = FileOperations.uniqueDestination(checkNotNull(original.parentFile), original.name, stage.isDirectory)
+              Trash.transfer(stage, destination, stage.isDirectory) {
+                identity(stage) == key && stamp(checkNotNull(original.parent), true) == parent
+              }
+              if (destination != original) repo.notifyFilesChanged(listOf(destination.path))
               return@repeat
             }
           }

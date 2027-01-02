@@ -15,7 +15,7 @@ import com.local.filemanager.data.NameProblem
 import com.local.filemanager.data.Rename
 import com.local.filemanager.data.RenameResultSet
 import com.local.filemanager.data.CompressOutcome
-import com.local.filemanager.data.Tags
+import com.local.filemanager.data.ArchiveJobs
 import com.local.filemanager.data.Trash
 import com.local.filemanager.data.TrashItem
 import com.local.filemanager.data.Undo
@@ -27,7 +27,6 @@ import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.localEntry
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.FileRepository
-import com.local.filemanager.data.RenameResult
 import com.local.filemanager.data.SearchResult
 import com.local.filemanager.data.StorageInfo
 import com.local.filemanager.data.SettingsStore
@@ -116,6 +115,7 @@ data class DeleteDialogState(
   val paths: List<String>,
   val names: List<String>,
   val includesFolders: Boolean,
+  val reviewed: Map<String, FileEntry>,
 ) {
   /** Set when exactly one item is being deleted, so the dialog can name it. */
   val singleName: String? get() = if (paths.size == 1) names.firstOrNull() else null
@@ -561,49 +561,21 @@ class BrowserViewModel(
     }
     viewModelScope.launch {
       val paired = !dialog.isDirectory && (Companions.photo(source.name) || fileKindFor(source.name) in setOf(FileKind.Video, FileKind.Audio))
-      if (paired || source.name.equals(newName, true)) {
-        val reviewed = withContext(Dispatchers.IO) {
-          val rows = listOf(Rename(source, newName))
-          if (paired) Companions.rename(rows, listOf(source.path)) else rows
-        }
-        if (reviewed == null) {
-          _uiState.update { it.copy(busy = false, renameDialog = dialog) }
-          return@launch
-        }
-        val result = apply(reviewed)
-        if (result.undo.isEmpty()) {
-          updateRenameError(if (result.failed.any { it.problem == NameProblem.Conflict }) RenameError.AlreadyExists else RenameError.Failed)
-        } else {
-          _uiState.update { it.copy(busy = false, renameDialog = null) }
-          reload(showLoading = false)
-          send(BrowserEvent.Renamed(newName, result.action, result.undo.size, result.failed.size))
-        }
+      val reviewed = withContext(Dispatchers.IO) {
+        val rows = listOf(Rename(source, newName))
+        if (paired) Companions.rename(rows, listOf(source.path)) else rows
+      }
+      if (reviewed == null) {
+        _uiState.update { it.copy(busy = false, renameDialog = dialog) }
         return@launch
       }
-      var action: Undo.Action? = null
-      val result = withContext(Dispatchers.IO + NonCancellable) {
-        FileOperations.rename(source, newName).also {
-          if (it is RenameResult.Success) {
-            action = Undo.Recorder(Undo.Kind.Rename).apply { add(source, it.file) }.save(repository.context)
-            val moves = mapOf(dialog.path to it.file.absolutePath)
-            Tags.get(repository.context).moved(moves)
-            settings.renamed(moves)
-            FileClipboard.renamed(dialog.path, it.file.absolutePath)
-          }
-        }
-      }
-      when (result) {
-        is RenameResult.Success -> {
-          // Scan both paths so MediaStore forgets the old name as well as learning the new one.
-          repository.notifyFilesChanged(listOf(dialog.path, result.file.absolutePath))
-          _uiState.update { it.copy(busy = false, renameDialog = null) }
-          reload(showLoading = false)
-          send(BrowserEvent.Renamed(newName, action))
-        }
-        RenameResult.Unchanged -> _uiState.update { it.copy(busy = false, renameDialog = null) }
-        RenameResult.InvalidName -> updateRenameError(RenameError.InvalidName)
-        RenameResult.AlreadyExists -> updateRenameError(RenameError.AlreadyExists)
-        RenameResult.Failed -> updateRenameError(RenameError.Failed)
+      val result = apply(reviewed)
+      if (result.undo.isEmpty()) {
+        updateRenameError(if (result.failed.any { it.problem == NameProblem.Conflict }) RenameError.AlreadyExists else RenameError.Failed)
+      } else {
+        _uiState.update { it.copy(busy = false, renameDialog = null) }
+        reload(showLoading = false)
+        send(BrowserEvent.Renamed(newName, result.action, result.undo.size, result.failed.size))
       }
     }
   }
@@ -625,14 +597,30 @@ class BrowserViewModel(
     }
     val entries = state.selectedEntries
     if (entries.isEmpty()) return
-    _uiState.update {
-      it.copy(
-        deleteDialog = DeleteDialogState(
+    viewModelScope.launch {
+      val reviewed = withContext(Dispatchers.IO) {
+        entries.mapNotNull { item ->
+          File(item.path).localEntry()?.takeIf { current ->
+            current.isDirectory == item.isDirectory &&
+              (item.inode == 0L || current.inode == item.inode && current.changed == item.changed)
+          }?.let { item.path to it }
+        }.toMap()
+      }
+      val now = _uiState.value
+      if (now.path != state.path || now.selectedPaths != state.selectedPaths || now.busy) return@launch
+      if (reviewed.size != entries.size) {
+        reload(showLoading = false)
+        send(BrowserEvent.Trashed(emptyList(), entries.size))
+        return@launch
+      }
+      _uiState.update {
+        it.copy(deleteDialog = DeleteDialogState(
           paths = entries.map { entry -> entry.path },
           includesFolders = entries.any { entry -> entry.isDirectory },
           names = entries.map { entry -> entry.path.removePrefix("$currentPath/") },
-        ),
-      )
+          reviewed = reviewed,
+        ))
+      }
     }
   }
 
@@ -654,7 +642,11 @@ class BrowserViewModel(
     _uiState.update { it.copy(busy = true, deleteDialog = null, selectedPaths = emptySet()) }
     viewModelScope.launch {
       val moved = withContext(Dispatchers.IO + NonCancellable) {
-        val items = Trash.move(repository.context, paths)
+        val items = paths.sortedBy(String::length).flatMap { path ->
+          Trash.move(repository.context, listOf(path)) {
+            !TransferService.inUse(path) && File(path).localEntry() == dialog.reviewed.getValue(path)
+          }
+        }
         val removed = items.map { it.path }
         if (removed.isNotEmpty()) {
           FileClipboard.prune(removed)
@@ -708,9 +700,19 @@ class BrowserViewModel(
     if (state.busy) return
     val paths = state.selectedEntries.map { it.path }
     if (paths.isEmpty()) return
+    val folder = File(currentPath)
     archive(R.string.compressing, password) {
       val outcome = withContext(Dispatchers.IO) {
-        val result = FileOperations.compress(paths, File(currentPath), password) { ensureActive() }
+        val files = paths.map(::File)
+        val stem = files.singleOrNull()?.name?.let { if (it.endsWith(".zip", true)) it.dropLast(4) else it } ?: "Archive"
+        val result = try {
+          val zip = ArchiveJobs(repository, folder) {}.pack(files, ".zip", stem, password)
+          CompressOutcome(zip.path, files.size)
+        } catch (e: CancellationException) {
+          throw e
+        } catch (_: Exception) {
+          CompressOutcome(failedCount = files.size)
+        }
         result.zipPath?.let { repository.notifyFilesChanged(listOf(it)) }
         result
       }

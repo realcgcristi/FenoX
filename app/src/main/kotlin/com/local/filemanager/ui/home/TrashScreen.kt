@@ -141,6 +141,7 @@ fun TrashScreen(onBack: () -> Unit) {
   val visible = remember(entries, query) {
     entries.orEmpty().filter { query.isBlank() || it.path.removePrefix(root).contains(query.trim(), true) }
   }
+  val blocked = remember(entries) { entries.orEmpty().filterNot { Trash.canPurge(context, it) }.toSet() }
   val selectedItems = remember(visible, picked) { visible.filter { it.id in picked } }
   val selecting = selectedItems.isNotEmpty()
   fun toggle(item: TrashItem) {
@@ -214,7 +215,7 @@ fun TrashScreen(onBack: () -> Unit) {
         IconButton(onClick = { destination = selectedItems }, enabled = !busy) {
           Icon(Icons.Rounded.FolderOpen, stringResource(R.string.trash_elsewhere))
         }
-        IconButton(onClick = { pending = Change(selectedItems, false) }, enabled = !busy) {
+        IconButton(onClick = { pending = Change(selectedItems, false) }, enabled = !busy && selectedItems.none { it in blocked }) {
           Icon(Icons.Rounded.DeleteForever, stringResource(R.string.trash_permanent), tint = MaterialTheme.colorScheme.error)
         }
       }
@@ -300,7 +301,7 @@ fun TrashScreen(onBack: () -> Unit) {
               HomeButton(enabled = !busy, onClick = { pending = Change(entries, true, all = true) }, tonal = true) {
                 Text(stringResource(R.string.trash_restore_all))
               }
-              TextButton(enabled = !busy, modifier = Modifier.crystal(), onClick = { pending = Change(entries, false, all = true) }) {
+              TextButton(enabled = !busy && blocked.isEmpty(), modifier = Modifier.crystal(), onClick = { pending = Change(entries, false, all = true) }) {
                 Text(stringResource(R.string.trash_empty_action))
               }
             }
@@ -340,7 +341,7 @@ fun TrashScreen(onBack: () -> Unit) {
                 }
               },
               trailingContent = {
-                if (!selecting) IconButton(modifier = Modifier.crystal(), enabled = !busy, onClick = { pending = Change(listOf(item), false) }) {
+                if (!selecting) IconButton(modifier = Modifier.crystal(), enabled = !busy && item !in blocked, onClick = { pending = Change(listOf(item), false) }) {
                   Icon(Icons.Rounded.DeleteForever, stringResource(R.string.trash_delete_item, target))
                 }
               },
@@ -373,7 +374,7 @@ fun TrashScreen(onBack: () -> Unit) {
         options = null
         destination = listOf(item)
       }
-      Option(R.string.trash_permanent, Icons.Rounded.DeleteForever) {
+      if (item !in blocked) Option(R.string.trash_permanent, Icons.Rounded.DeleteForever) {
         options = null
         pending = Change(listOf(item), false)
       }
