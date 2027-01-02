@@ -15,6 +15,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
+import com.local.filemanager.ui.browser.Destination
+import com.local.filemanager.ui.browser.ReviewRows
+import com.local.filemanager.ui.browser.Run
+import com.local.filemanager.ui.browser.ShortField
+import com.local.filemanager.ui.browser.Workshop
+import com.local.filemanager.ui.browser.saveText
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
@@ -139,7 +146,7 @@ private fun LocalRepo.listing(history: Boolean, page: Int, id: String?): Listing
   return Listing(branch, changes, entries, message, head?.name, com.local.filemanager.transfer.version(indexFile))
 }
 
-private fun LocalRepo.patch(change: Delta, id: String?): List<String>? {
+private fun LocalRepo.patch(change: Delta, id: String?): ByteArray? {
   val output = PatchStream()
   return try {
     DiffFormatter(output).use { formatter ->
@@ -164,7 +171,7 @@ private fun LocalRepo.patch(change: Delta, id: String?): List<String>? {
       }
       formatter.flush()
     }
-    output.toString("UTF-8").lines()
+    output.toByteArray()
   } catch (_: TooBig) { null }
 }
 
@@ -182,6 +189,7 @@ private fun <T> repoData(folder: File, revision: Int, vararg keys: Any?, load: L
 internal fun Repository(folder: File, close: () -> Unit) {
   var revision by remember { mutableIntStateOf(0) }
   var manage by remember { mutableStateOf(false) }
+  var exporting by remember { mutableStateOf(false) }
   var history by rememberSaveable { mutableStateOf(false) }
   var page by rememberSaveable { mutableIntStateOf(0) }
   var commit by rememberSaveable { mutableStateOf<String?>(null) }
@@ -198,13 +206,14 @@ internal fun Repository(folder: File, close: () -> Unit) {
   }
   val branch = listing?.getOrNull()?.branch.orEmpty()
   val subtitle = listOf("Git", branch).filter { it.isNotBlank() }.joinToString(" · ")
+  if (exporting) listing?.getOrNull()?.let { data -> Export(folder, data) { exporting = false; revision++ } }
   if (manage) listing?.getOrNull()?.let { data -> GitChanges(folder, data) { revision++; manage = false } }
   Inspect(current?.name ?: id?.take(12) ?: folder.name, subtitle, ::back, { revision++ }) {
     if (current != null) {
       val patch = repoData(folder, revision, current, id) { patch(current, id) }
       if (patch?.isSuccess == true && patch.getOrNull() == null) {
         Text(stringResource(R.string.git_diff_limit), Modifier.padding(12.dp))
-      } else Inspection(patch?.map { it.orEmpty() }) { lines -> Patch(lines) }
+      } else Inspection(patch?.map { it?.decodeToString()?.lines().orEmpty() }) { lines -> Patch(lines) }
       return@Inspect
     }
     if (id == null) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp),
@@ -212,6 +221,8 @@ internal fun Repository(folder: File, close: () -> Unit) {
       ScopeButton(!history, { history = false }, { Text(stringResource(R.string.git_status)) })
       ScopeButton(history, { history = true }, { Text(stringResource(R.string.git_log)) })
       if (!history && listing?.isSuccess == true) ScopeButton(false, { manage = true }, { Text("Git") })
+      if (!history && listing?.getOrNull()?.changes?.isNotEmpty() == true)
+        ScopeButton(false, { exporting = true }, { Text(".patch") })
       if (history) {
         ToolButton({ page-- }, enabled = page > 0) {
           Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, stringResource(R.string.player_previous))
@@ -356,6 +367,79 @@ private fun GitChanges(folder: File, data: Listing, close: () -> Unit) {
       com.local.filemanager.ui.theme.BorderButton({
         work.run({ folder.openRepo().use { repo -> Git(repo).tag().setName(name).setSigned(false).setAnnotated(false).call().name } }) { result = it }
       }, Modifier.fillMaxWidth(), enabled = valid) { Text("git tag") }
+    }
+  }
+}
+
+private fun LocalRepo.export(data: Listing, changes: List<Delta>): String {
+  require(changes.isNotEmpty() && changes.map { it.layer == Layer.Staged }.distinct().size == 1)
+  fun checkBase() {
+    check(data.head == resolve(Constants.HEAD)?.name && data.index == com.local.filemanager.transfer.version(indexFile))
+  }
+  checkBase()
+  val output = PatchStream()
+  for (change in changes) {
+    require(change.kind != "U" && change.layer != Layer.History)
+    val raw = checkNotNull(patch(change, null))
+    require(raw.isNotEmpty())
+    output.write(raw, 0, raw.size)
+  }
+  checkBase()
+  return output.toByteArray().decodeToString(throwOnInvalidSequence = true).also { text ->
+    require(text.startsWith("diff --git ") && text.lineSequence().none {
+      it.startsWith("Binary files ") || it == "GIT binary patch" || it.startsWith("Binary file ")
+    })
+    require(text.none { it.isISOControl() && it !in "\r\n\t" || it in '\u202a'..'\u202e' })
+  }
+}
+
+@Composable
+private fun Export(folder: File, data: Listing, close: () -> Unit) {
+  val app = LocalContext.current
+  var staged by remember { mutableStateOf(data.changes.all { it.layer == Layer.Staged }) }
+  var selected by remember(staged) { mutableStateOf(emptySet<Delta>()) }
+  val changes = data.changes.filter { (it.layer == Layer.Staged) == staged }
+  var name by remember { mutableStateOf(folder.name + ".patch") }
+  var picking by remember { mutableStateOf(false) }
+  var preview by remember { mutableStateOf<String?>(null) }
+  var saved by remember { mutableStateOf<String?>(null) }
+  Workshop(R.string.git_status, { if (preview != null && saved == null) preview = null else close() }) { work ->
+    val patch = preview
+    if (saved != null) {
+      Text(saved.orEmpty())
+      com.local.filemanager.ui.browser.SheetDone(close)
+    } else if (patch == null) {
+      Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ScopeButton(!staged, { staged = false }, { Text(stringResource(R.string.git_status)) })
+        ScopeButton(staged, { staged = true }, { Text(stringResource(R.string.git_staged)) })
+      }
+      ReviewRows(changes.map { (if (it in selected) "✓  " else "○  ") + it.kind + "  " + it.name }) { i ->
+        val change = changes[i]
+        selected = if (change in selected) selected - change else selected + change
+      }
+      if (work.failed) Text(stringResource(R.string.patch_invalid), color = MaterialTheme.colorScheme.error)
+      Run(R.string.project_preview, selected.isNotEmpty()) {
+        val batch = changes.filter { it in selected }
+        work.run({ folder.openRepo().use { it.export(data, batch) } }) { preview = it }
+      }
+    } else {
+      ShortField(R.string.batch_name, name) { name = it }
+      Text(".patch · " + com.local.filemanager.data.formatSize(patch.toByteArray().size.toLong()))
+      Box(Modifier.fillMaxWidth().heightIn(max = 300.dp)) {
+        Patch(remember(patch) { patch.replace("\r", "␍").split('\n') })
+      }
+      Run(R.string.editor_save, name.endsWith(".patch") && name.length > 6 &&
+        com.local.filemanager.data.FileOperations.isValidName(name)) { picking = true }
+      if (picking) Destination(folder.path, { picking = false }) { path ->
+        picking = false
+        val batch = changes.filter { it in selected }
+        work.run({
+          val base = File(path)
+          require(!base.startsWith(folder.resolve(".git")))
+          check(folder.openRepo().use { it.export(data, batch) } == patch)
+          saveText(app, base, name, patch)
+        }) { saved = it }
+      }
     }
   }
 }
