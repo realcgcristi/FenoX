@@ -43,11 +43,28 @@ enum class Style(val title: String, val console: Boolean = false) {
   Tape("OP-1 Tape", true),
   Garmin("Garmin DriveSmart", true),
   Gear("Samsung Gear S2", true),
-  Vim("LazyVim", true);
+  Vim("LazyVim", true),
+  Kin("Microsoft KIN", true),
+  Fsn("SGI File System Navigator", true),
+  Timescape("Xperia Timescape", true),
+  Arena("LG Arena S-Class", true),
+  Pebble("Pebble Time", true),
+  Risc("RISC OS Filer", true),
+  Courier("Microsoft Courier", true);
 
-  val custom get() = this == Silica || this == Inbox || this == Tape || this == Garmin || this == Gear || this == Vim
+  val collection get() = this == Kin || this == Fsn || this == Timescape || this == Arena ||
+    this == Pebble || this == Risc || this == Courier
+
+  val custom get() = collection || this == Silica || this == Inbox || this == Tape || this == Garmin || this == Gear || this == Vim
 
   val aliases get() = when (this) {
+    Kin -> "Kin One Two Loop Spot"
+    Fsn -> "IRIX fsn Fusion Silicon Graphics"
+    Timescape -> "Sony Ericsson Xperia X10 Infinity"
+    Arena -> "KM900 cube reel"
+    Pebble -> "Rebble timeline"
+    Risc -> "Acorn Archimedes RISC OS 3"
+    Courier -> "Journal dual screen booklet"
     Silica -> "Jolla pulley"
     Inbox -> "Google mail bundles"
     Tape -> "Teenage Engineering OP1 recorder"
@@ -300,6 +317,7 @@ class SettingsStore private constructor(context: Context) {
   fun omit(path: String, enabled: Boolean) {
     if (!path.startsWith(android.os.Environment.getExternalStorageDirectory().path + "/")) return
     omissions(if (enabled) omissions.value + path else omissions.value - path)
+    com.local.filemanager.ui.browser.watch(app)
     if (enabled) {
       opened = opened.filterNot(::omitted)
       count()
@@ -357,6 +375,22 @@ class SettingsStore private constructor(context: Context) {
     }
   }
 
+  private val _previewRules = MutableStateFlow(prefs.all.mapNotNull { (key, value) ->
+    if (key.startsWith("previews:") && value is Int) key.drop(9) to value else null
+  }.toMap())
+  internal val previewRules = _previewRules.asStateFlow()
+
+  internal fun previews(path: String, mask: Int) {
+    val before = _previewRules.value
+    if (mask == 0) prefs.edit { remove("previews:$path") } else prefs.edit { putInt("previews:$path", mask) }
+    _previewRules.value = if (mask == 0) before - path else before + (path to mask)
+    ThumbnailLoader.clear()
+  }
+
+  internal fun mask(path: String) = previewRules.value.entries.fold(0) { bits, (root, value) ->
+    if (path == root || path.startsWith("$root/")) bits or value else bits
+  }
+
   fun style(path: String) = styles[path]
 
   fun style(path: String, style: Int?) {
@@ -379,11 +413,43 @@ class SettingsStore private constructor(context: Context) {
     }
   }
 
+  private fun workspacePaths(editor: android.content.SharedPreferences.Editor? = null, map: (String, String) -> String) {
+    fun visit(key: String, item: JSONObject) {
+      for (field in listOf("source", "first", "second", "path", "anchor")) {
+        val path = item.optString(field)
+        if (path.startsWith('/')) item.put(field, map("$key/$field", path))
+      }
+      item.optJSONArray("history")?.let { rows ->
+        for (i in 0 until rows.length()) rows.put(i, map("$key/history/$i", rows.getString(i)))
+      }
+      for (field in listOf("tabs", "views", "left", "right")) {
+        val rows = item.optJSONArray(field) ?: continue
+        for (i in 0 until rows.length()) rows.optJSONObject(i)?.let { visit("$key/$field/$i", it) }
+      }
+      item.optJSONObject("panes")?.let { visit("$key/panes", it) }
+    }
+    runCatching {
+      val saved = JSONObject(workspaces)
+      for (name in saved.keys()) saved.optJSONObject(name)?.let { visit("space/${name.length}/$name", it) }
+      val next = saved.toString()
+      if (next != workspaces) editor?.putString("named_workspaces", next)
+    }
+    if (panes.isNotBlank()) runCatching {
+      val saved = JSONObject(panes)
+      visit("dual", saved)
+      if (saved.toString() != panes) editor?.putString("workspace_panes", saved.toString())
+    }
+  }
+
   // a replacement can temporarily collapse two bookmarks into one
   internal fun links(source: String, target: String): Set<String> = buildSet {
     fun under(path: String, root: String) = path == root || path.startsWith("$root/")
     fun keep(kind: String, items: Iterable<String>) {
       for (path in items) if (under(path, source) || under(path, target)) add("$kind:$path")
+    }
+    workspacePaths { key, path ->
+      if (under(path, target)) add("$key:$path")
+      path
     }
     keep(KEY_BOOKMARKS, _bookmarks.value)
     keep("recent_destinations", _destinations.value)
@@ -425,6 +491,16 @@ class SettingsStore private constructor(context: Context) {
       }.toList()
       val editor = prefs.edit()
       omissions(omissions.value.map { move(it) }.toSet())
+      val previousMasks = previewRules.value
+      if (previousMasks.isNotEmpty()) {
+        val mapped = previousMasks.entries.groupBy { move(it.key) }.mapValues { (_, rows) -> rows.fold(0) { n, row -> n or row.value } }
+        if (mapped != previousMasks) {
+          previousMasks.keys.forEach { editor.remove("previews:$it") }
+          mapped.forEach { (key, value) -> editor.putInt("previews:$key", value) }
+          _previewRules.value = mapped
+          ThumbnailLoader.clear()
+        }
+      }
       val keys = setOf("style", "grid", "columns", "order", "group", "tree")
       for ((key, value) in prefs.all) {
         val kind = key.substringBefore(':')
@@ -465,6 +541,9 @@ class SettingsStore private constructor(context: Context) {
         editor.putString("home_order", JSONArray(updated.order).toString())
         editor.putString("home_pins", JSONArray(updated.pins).toString())
         editor.putStringSet("home_hidden", updated.hidden)
+      }
+      workspacePaths(editor) { key, path ->
+        if ("$key:$path" in savedLinks) path else move(path)
       }
       // a background move may finish with no browser attached
       runCatching {
@@ -614,6 +693,8 @@ class SettingsStore private constructor(context: Context) {
     val current = _folders.value
     val existing = current.indexOfFirst { it.id == folder.id }
     val next = current.toMutableList()
+    if (remove || existing >= 0 && current[existing].query != folder.query)
+      app.getSharedPreferences("seen_folders", Context.MODE_PRIVATE).edit().remove(folder.id).apply()
     if (remove) {
       next.removeAll { it.id == folder.id }
       unplace(folder.id)
@@ -648,13 +729,17 @@ class SettingsStore private constructor(context: Context) {
     val changed = if (secret) privateWindows.add(window) else privateWindows.remove(window)
     val before = privateTab
     privateTab = privateWindows.isNotEmpty()
-    if (before != privateTab) com.local.filemanager.refreshCollections(app)
+    if (before != privateTab) {
+      if (privateTab) RemoteFolder.current.value?.source?.client?.let(RemoteFolder::remove)
+      com.local.filemanager.refreshCollections(app)
+    }
     return changed
   }
   internal val recording get() = !privateTab && !_paused.value
   internal fun pause(enabled: Boolean) {
     prefs.edit { putBoolean("history_paused", enabled) }
     _paused.value = enabled
+    if (enabled) RemoteFolder.current.value?.source?.client?.let(RemoteFolder::remove)
     com.local.filemanager.refreshCollections(app)
     if (enabled) ThumbnailLoader.clear()
   }
@@ -752,6 +837,9 @@ class SettingsStore private constructor(context: Context) {
   }
 
   fun clearOpened() {
+    com.local.filemanager.transfer.Downloads.clear(app)
+    app.getSharedPreferences("cloud_sessions", Context.MODE_PRIVATE).edit().clear().apply()
+    app.getSharedPreferences("seen_folders", Context.MODE_PRIVATE).edit().clear().apply()
     opened = emptyList()
     count()
     prefs.edit { remove("recent_destinations") }

@@ -65,6 +65,10 @@ internal object Profiles {
     if (remove) {
       check(value in stored)
       if (value.address.startsWith("cloud:", true)) disconnect(context, value)
+      RemoteFolder.current.value?.source?.client?.let { client ->
+        if (client.address == value.address && (value.owner.isEmpty() || value.owner == client.account.serial()))
+          RemoteFolder.remove(client)
+      }
     }
     val entries = stored.filter { it.id != value.id }
     val data = JSONArray()
