@@ -248,14 +248,47 @@ internal class Cloud(
     if (identified) bind(path, created.getString("id"))
   }
 
-  fun put(path: List<String>, input: InputStream, size: Long, revision: String? = null) {
+  private fun session(path: List<String>, size: Long, modified: Long, fileId: String?): Pair<String, String?> {
+    if (service == "google") {
+      val file = fileId ?: json(request(url("drive/v3/files/generateIds").query("count", "1").build()))
+        .getJSONArray("ids").getString(0)
+      val item = metadata(path).put("id", file)
+      if (modified > 0) item.put("modifiedTime", java.time.Instant.ofEpochMilli(modified).toString())
+      val start = request(url("upload/drive/v3/files").query("uploadType", "resumable").build())
+        .header("X-Upload-Content-Length", size.toString()).header("X-Upload-Content-Type", "application/octet-stream")
+        .post(item.body()).build()
+      return client.newCall(start).execute().use { reply ->
+        if (!reply.isSuccessful) throw RemoteError(reply.code)
+        checkNotNull(reply.header("Location")) to file
+      }
+    }
+    require(path.last().none { it in "\\:*?\"<>|" })
+    val id = id(path.dropLast(1))
+    val parent = if (id == "root") json(request(url("v1.0/me/drive/root").build())).getString("id") else id
+    val route = url("v1.0/me/drive/items").addPathSegment("$parent:")
+      .addPathSegment(path.last() + ":").addPathSegment("createUploadSession").build()
+    val item = JSONObject().put("@microsoft.graph.conflictBehavior", "fail").put("name", path.last())
+    return json(request(route).post(JSONObject().put("item", item).body())).getString("uploadUrl") to null
+  }
+
+  fun put(path: List<String>, input: InputStream, size: Long, revision: String? = null,
+    context: android.content.Context? = null, proof: UploadProof? = null, modified: Long = 0L,
+  ) {
     require(revision == null || editable)
     if (revision == null && list(path.dropLast(1)).any { it.name.equals(path.last(), true) }) throw RemoteError(553)
+    if (size > UploadProof.block && (service == "onedrive" || service == "google")) {
+      val scope = JSONArray().put(service).put(token).put(id(path.dropLast(1))).put(JSONArray(path)).toString()
+      return UploadSession(context, client, service == "google", size, proof, scope).send(input) {
+        session(path, size, modified, it)
+      }
+    }
     val body = input.outgoing(size)
     val call = when (service) {
       "google" -> request(url("upload/drive/v3/files").query("uploadType", "multipart").build())
         .post(MultipartBody.Builder().setType("multipart/related".toMediaType())
-          .addPart(metadata(path).body()).addPart(body).build())
+          .addPart(metadata(path).apply {
+            if (modified > 0) put("modifiedTime", java.time.Instant.ofEpochMilli(modified).toString())
+          }.body()).addPart(body).build())
       "onedrive" -> {
         require(path.last().none { it in "\\:*?\"<>|" })
         val parent = id(path.dropLast(1))
